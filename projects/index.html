@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>آزمایشگاه دستیارهای هوشمند</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  background-color: #f7f9fc;
+  background-image:
+    linear-gradient(rgba(247,249,252,0.65), rgba(247,249,252,0.65)),
+    url("../ai-background.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #263449;
+  line-height: 1.9;
+}
+
+header {
+  background: rgba(255,255,255,0.94);
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #e8edf4;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+}
+
+.brand h2 {
+  font-size: 17px;
+  color: #173b68;
+}
+
+.brand p {
+  font-size: 12px;
+  color: #8290a2;
+}
+
+header a {
+  color: #2863a5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 45px 22px 70px;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.hero .tag {
+  display: inline-block;
+  background: #e4efff;
+  color: #2863a5;
+  padding: 7px 20px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 5vw, 42px);
+  color: #173b68;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  color: #65758a;
+  font-size: 16px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  margin: 35px 0 25px;
+}
+
+.section-title h2 {
+  color: #173b68;
+  font-size: 25px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: block;
+  background: rgba(255,255,255,0.94);
+  border: 1px solid #e4eaf2;
+  border-radius: 20px;
+  padding: 25px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 8px 28px rgba(30,65,110,0.07);
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(30,65,110,0.12);
+}
+
+.icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  color: #173b68;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #788699;
+  font-size: 14px;
+}
+
+.intro {
+  background: rgba(255,255,255,0.92);
+  border-radius: 20px;
+  padding: 28px;
+  margin-top: 35px;
+  border: 1px solid #e4eaf2;
+}
+
+.intro h2 {
+  color: #173b68;
+  margin-bottom: 12px;
+}
+
+.intro p {
+  color: #65758a;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #8290a2;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 14px;
+  }
+
+  .brand img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .brand h2 {
+    font-size: 14px;
+  }
+
+  .brand p {
+    font-size: 10px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 35px 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="../course-logo.png" alt="لوگوی دوره">
+    <div>
+      <h2>آزمایشگاه دستیارهای هوشمند</h2>
+      <p>از گفت‌وگوی ساده تا ساخت دستیار تخصصی</p>
+    </div>
+  </div>
+
+  <a href="../">صفحه اصلی ←</a>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="tag">یادگیری، طراحی و تجربه عملی</span>
+
+    <h1>آزمایشگاه دستیارهای هوشمند</h1>
+
+    <p>
+      اینجا فقط یاد نمی‌گیریم با هوش مصنوعی گفت‌وگو کنیم؛
+      یاد می‌گیریم چگونه برای مسائل واقعی، پروژه‌ها و
+      دستیارهای هوشمند طراحی کنیم.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>مسیرهای یادگیری</h2>
+    </div>
+
+    <div class="cards">
+
+      <a class="card" href="#projects">
+        <div class="icon">📁</div>
+        <h3>آشنایی با Projects</h3>
+        <p>ساخت پروژه، تنظیم دستورالعمل‌ها و مدیریت منابع در ChatGPT.</p>
+      </a>
+
+      <a class="card" href="#design">
+        <div class="icon">🧩</div>
+        <h3>طراحی پروژه هوشمند</h3>
+        <p>تبدیل یک مسئله واقعی به پروژه‌ای منظم و قابل اجرا.</p>
+      </a>
+
+      <a class="card" href="#assistants">
+        <div class="icon">🤖</div>
+        <h3>دستیارهای تخصصی</h3>
+        <p>طراحی دستیارهای پژوهشی، آموزشی، مدیریتی و تحلیلی.</p>
+      </a>
+
+      <a class="card" href="#workshops">
+        <div class="icon">🛠️</div>
+        <h3>کارگاه‌های عملی</h3>
+        <p>تمرین و ساخت دستیارهای هوشمند برای کاربردهای واقعی.</p>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="intro" id="projects">
+    <h2>۱. آشنایی با Projects</h2>
+    <p>
+      پروژه‌ها به ما کمک می‌کنند گفتگوها، فایل‌ها و دستورالعمل‌های
+      مرتبط با یک موضوع را در محیطی منظم و متمرکز نگهداری کنیم.
+    </p>
+  </section>
+
+  <section class="intro" id="design">
+    <h2>۲. طراحی یک پروژه واقعی</h2>
+    <p>
+      از تعریف هدف و محدوده پروژه تا آماده‌سازی منابع،
+      طراحی گردش کار و ارزیابی نتایج.
+    </p>
+  </section>
+
+  <section class="intro" id="assistants">
+    <h2>۳. دستیارهای تخصصی</h2>
+    <p>
+      بررسی روش طراحی دستیارهای هوشمند و تفاوت آن‌ها
+      با گفت‌وگوهای معمولی و ابزارهای ساده.
+    </p>
+  </section>
+
+  <section class="intro" id="workshops">
+    <h2>۴. کارگاه‌های عملی</h2>
+    <p>
+      ساخت نمونه‌های کاربردی از دستیار پژوهشگر،
+      دستیار آموزشی، دستیار مدیریت پروژه و تحلیلگر اسناد.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  مرکز آموزش و تجربه هوش مصنوعی
+  <br>
+  هوش مصنوعی؛ از افسانه تا واقعیت
+</footer>
+
+</body>
+</html>
