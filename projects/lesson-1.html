@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درس اول | آشنایی با Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Vazirmatn, sans-serif;
+  color: #233d5b;
+  line-height: 2;
+  background:
+    linear-gradient(rgba(239,247,255,.88),rgba(239,247,255,.94)),
+    url("../ai-background.png") center/cover fixed;
+}
+
+header {
+  padding: 22px 6%;
+  background: rgba(255,255,255,.85);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+header img { width: 65px; }
+
+a { color: #1766a5; text-decoration: none; }
+
+main {
+  max-width: 900px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.hero, .lesson, .exercise {
+  background: rgba(255,255,255,.91);
+  border: 1px solid #dce8f3;
+  border-radius: 22px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 25px rgba(30,70,110,.07);
+}
+
+.hero { text-align: center; padding: 42px 25px; }
+
+h1 { font-size: 30px; line-height: 1.7; }
+h2 { font-size: 23px; color: #174b78; }
+h3 { font-size: 19px; }
+
+.lead { font-size: 19px; color: #657587; }
+
+.note {
+  background: #edf5fc;
+  border-right: 4px solid #3985bd;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin: 18px 0;
+}
+
+.example {
+  background: #f5f8fb;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 16px 0;
+}
+
+ul { padding-right: 24px; }
+
+li { margin-bottom: 8px; }
+
+.button {
+  display: inline-block;
+  background: #205e91;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 12px;
+  margin: 8px 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  background: white;
+}
+
+td, th {
+  border: 1px solid #dce5ed;
+  padding: 10px;
+  text-align: right;
+}
+
+th { background: #eaf2f9; }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #718096;
+}
+
+@media(max-width:600px) {
+  h1 { font-size: 25px; }
+  h2 { font-size: 21px; }
+  .hero, .lesson, .exercise { padding: 21px; }
+  table { font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="../">صفحه اصلی</a>
+  <img src="../course-logo.png" alt="لوگوی دوره">
+</header>
+
+<main>
+
+<section class="hero">
+  <p>آزمایشگاه دستیارهای هوشمند</p>
+  <h1>درس اول: آشنایی با Projects</h1>
+  <p class="lead">
+    چگونه از گفت‌وگوهای پراکنده به یک محیط کاری منظم و هدفمند برسیم؟
+  </p>
+</section>
+
+<section class="lesson">
+  <h2>۱. مسئله از کجا شروع می‌شود؟</h2>
+
+  <p>
+    فرض کنید می‌خواهید یک نیروگاه خورشیدی طراحی کنید.
+    برای این کار باید درباره میزان مصرف برق، تجهیزات،
+    هزینه‌ها، شرایط محل اجرا و محاسبات فنی گفت‌وگو کنید.
+  </p>
+
+  <p>
+    اگر هر بار یک گفت‌وگوی جداگانه باز کنید، به‌تدریج
+    اطلاعات شما در گفتگوهای مختلف پراکنده می‌شود.
+    بخشی از اطلاعات را باید دوباره توضیح دهید و پیدا کردن
+    مطالب قبلی هم دشوار می‌شود.
+  </p>
+
+  <div class="note">
+    مسئله اصلی کمبود هوش مصنوعی نیست؛ مسئله، پراکندگی
+    اطلاعات و نبود یک محیط کاری سازمان‌یافته است.
+  </div>
+</section>
+
+<section class="lesson">
+  <h2>۲. Projects چیست؟</h2>
+
+  <p>
+    Projects در ChatGPT محیطی برای سازمان‌دهی کارهای
+    مستمر و چندمرحله‌ای است. در یک پروژه می‌توان
+    گفت‌وگوهای مرتبط، فایل‌های مرجع و دستورالعمل‌های
+    اختصاصی را کنار هم قرار داد.
+  </p>
+
+  <p>در یک پروژه می‌توانید:</p>
+  <ul>
+    <li>گفت‌وگوهای مرتبط با یک هدف را سازمان‌دهی کنید.</li>
+    <li>فایل‌هایی مانند PDF، اسناد، صفحات گسترده و تصاویر را اضافه کنید.</li>
+    <li>دستورالعمل‌های اختصاصی برای نحوه پاسخ‌گویی تعریف کنید.</li>
+    <li>کار را در چند گفت‌وگوی مرتبط ادامه دهید.</li>
+    <li>از ابزارهای در دسترس ChatGPT در گفت‌وگوهای پروژه استفاده کنید.</li>
+  </ul>
+</section>
+
+<section class="lesson">
+  <h2>۳. تفاوت گفت‌وگوی معمولی و Project</h2>
+
+  <table>
+    <tr>
+      <th>گفت‌وگوی معمولی</th>
+      <th>پروژه</th>
+    </tr>
+    <tr>
+      <td>مناسب یک درخواست یا موضوع مشخص</td>
+      <td>مناسب یک هدف مستمر</td>
+    </tr>
+    <tr>
+      <td>تمرکز بر همان گفت‌وگو</td>
+      <td>امکان سازمان‌دهی چند گفت‌وگوی مرتبط</td>
+    </tr>
+    <tr>
+      <td>بدون منابع اختصاصی در سطح پروژه</td>
+      <td>امکان افزودن فایل و منابع پروژه</td>
+    </tr>
+    <tr>
+      <td>بدون دستورالعمل اختصاصی پروژه</td>
+      <td>امکان تعریف دستورالعمل اختصاصی</td>
+    </tr>
+  </table>
+
+  <div class="note">
+    Project جایگزین همه گفت‌وگوهای معمولی نیست.
+    برای پرسش‌های کوتاه و مستقل، گفت‌وگوی معمولی همچنان
+    انتخاب مناسبی است.
+  </div>
+</section>
+
+<section class="lesson">
+  <h2>۴. یک مثال کاربردی</h2>
+
+  <div class="example">
+    <h3>پروژه: طراحی نیروگاه خورشیدی</h3>
+    <p>هدف: طراحی و ارزیابی یک سامانه خورشیدی برای یک مجموعه کشاورزی و صنعتی.</p>
+    <p><strong>فایل‌ها:</strong> قبض‌های برق، مشخصات تجهیزات، نقشه محل و گزارش مصرف انرژی.</p>
+    <p><strong>گفت‌وگوها:</strong> تحلیل مصرف، انتخاب تجهیزات، برآورد هزینه و بررسی اقتصادی.</p>
+    <p><strong>دستورالعمل:</strong> پاسخ‌ها فنی، مستند و همراه با ذکر فرضیات و محدودیت‌ها باشند.</p>
+  </div>
+
+  <p>
+    به این ترتیب، به جای شروع مکرر از نقطه صفر،
+    یک محیط کاری مشخص برای پیشبرد پروژه خواهیم داشت.
+  </p>
+</section>
+
+<section class="lesson">
+  <h2>۵. نقش حافظه در Projects</h2>
+
+  <p>
+    پروژه می‌تواند از گفت‌وگوها و فایل‌های مرتبط با خود
+    برای فراهم کردن زمینه پاسخ‌های بعدی استفاده کند.
+    اما نباید تصور کنیم که تمام جزئیات همیشه و بدون محدودیت
+    به خاطر سپرده می‌شوند.
+  </p>
+
+  <p>
+    در تنظیمات حافظه پروژه، بسته به امکانات حساب و فضای کاری،
+    ممکن است دو حالت وجود داشته باشد:
+  </p>
+
+  <ul>
+    <li>
+      <strong>حافظه پیش‌فرض:</strong>
+      امکان استفاده از زمینه پروژه و در شرایط مجاز،
+      اطلاعات خارج از پروژه نیز وجود دارد.
+    </li>
+    <li>
+      <strong>حافظه فقط پروژه:</strong>
+      زمینه گفت‌وگوها به همان پروژه محدود می‌شود و
+      گفت‌وگوهای خارج از آن مرجع قرار نمی‌گیرند.
+    </li>
+  </ul>
+
+  <div class="note">
+    دسترسی به این تنظیمات و رفتار حافظه به تنظیمات حساب
+    و نوع فضای کاری بستگی دارد.
+  </div>
+</section>
+
+<section class="exercise">
+  <h2>۶. تمرین عملی: اولین پروژه خود را بسازید</h2>
+
+  <p>
+    حالا نوبت تجربه عملی است. در ChatGPT یک پروژه جدید
+    با عنوان «دستیار مدیریت پروژه» ایجاد کنید.
+  </p>
+
+  <ol>
+    <li>وارد محیط ChatGPT شوید.</li>
+    <li>بخش Projects را باز کنید.</li>
+    <li>گزینه ایجاد پروژه جدید یا علامت + را انتخاب کنید.</li>
+    <li>نام «دستیار مدیریت پروژه» را وارد کنید.</li>
+    <li>در صورت تمایل، برای آن نماد و رنگ انتخاب کنید.</li>
+    <li>پروژه را ایجاد کنید.</li>
+  </ol>
+
+  <div class="note">
+    فعلاً فایل یا دستورالعملی اضافه نکنید.
+    هدف این مرحله فقط شناخت محیط و ساخت اولین پروژه است.
+  </div>
+
+  <h3>پرسش پایانی</h3>
+  <p>
+    به نظر شما برای مدیریت یک پروژه واقعی،
+    چه اطلاعاتی باید از همان ابتدا در اختیار دستیار قرار گیرد؟
+  </p>
+</section>
+
+<section class="lesson">
+  <h2>منبع رسمی برای مطالعه بیشتر</h2>
+  <p>
+    برای مشاهده راهنمای به‌روز قابلیت Projects به مستندات رسمی OpenAI مراجعه کنید:
+  </p>
+  <a class="button"
+     href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt"
+     target="_blank">
+    راهنمای رسمی Projects
+  </a>
+</section>
+
+</main>
+
+<footer>
+  آزمایشگاه دستیارهای هوشمند
+  <br>
+  از گفت‌وگوی ساده تا ساخت دستیار تخصصی
+</footer>
+
+</body>
+</html>
