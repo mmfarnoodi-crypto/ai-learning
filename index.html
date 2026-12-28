@@ -4,32 +4,324 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title> هوش مصنوعی؛ از افسانه تا واقعیت </title>
+  <meta name="theme-color" content="#ffffff">
+  <title>هوش مصنوعی؛ از افسانه تا واقعیت</title>
+  <meta name="description" content="مرکز آموزش، یادگیری و تجربه هوش مصنوعی؛ از مبانی تا کاربردهای عملی.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: Tahoma, sans-serif;
-      background: #f0f4f8;
-      text-align: center;
-      padding: 40px 20px;
-      color: #243447;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: #f7f9fc;
+      color: #263449;
+      line-height: 1.9;
     }
-    .box {
-      background: white;
-      max-width: 600px;
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
       margin: auto;
-      padding: 30px;
-      border-radius: 15px;
     }
-    h1 { color: #1769aa; }
+
+    header {
+      background: white;
+      border-bottom: 1px solid #e8edf4;
+    }
+
+    .navbar {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    .brand h2 {
+      font-size: 17px;
+      color: #173b68;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: #7b8797;
+    }
+
+    .nav-link {
+      color: #2863a5;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 65px 0 55px;
+      text-align: center;
+      background: linear-gradient(180deg, #edf5ff 0%, #f7f9fc 100%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: #e0edff;
+      color: #2863a5;
+      padding: 5px 17px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(27px, 5vw, 43px);
+      line-height: 1.6;
+      color: #15375f;
+      margin-bottom: 15px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      color: #64748b;
+      font-size: 16px;
+    }
+
+    .section {
+      padding: 55px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      color: #173b68;
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #8290a2;
+      font-size: 14px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e8edf4;
+      border-radius: 17px;
+      padding: 27px 23px;
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(34, 72, 120, 0.09);
+      border-color: #b9d4f5;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #eaf3ff;
+      color: #2863a5;
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      color: #23466f;
+      font-size: 17px;
+      margin-bottom: 9px;
+    }
+
+    .card p {
+      color: #77869a;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .more {
+      color: #2670bd;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .message {
+      background: #eaf3ff;
+      border: 1px solid #d6e7fb;
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .message h2 {
+      color: #173b68;
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .message p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    footer {
+      background: #173653;
+      color: #d8e5f2;
+      padding: 25px 0;
+      text-align: center;
+      font-size: 12px;
+      margin-top: 35px;
+    }
+
+    @media (max-width: 750px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar {
+        min-height: 80px;
+      }
+
+      .brand img {
+        width: 52px;
+        height: 52px;
+      }
+
+      .brand h2 {
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 45px 0;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+    }
   </style>
 </head>
-<body>
-  <div class="box">
 
-  <img src="course-logo.png" alt="لوگوی دوره هوش مصنوعی" style="width:180px; max-width:80%; height:auto; margin-bottom:20px;"> 
-    <h1>  هوش مصنوعی؛ از افسانه تا واقعیت </h1>
-    <p>اینجا قرار است با مفاهیم هوش مصنوعی آشنا شویم.</p>
-    <p>یادگیری، پرسشگری و تفکر انتقادی را فراموش نکنید!</p>
-  </div>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="brand">
+        <img src="course-logo.png" alt="لوگوی دوره">
+        <div>
+          <h2>هوش مصنوعی؛ از افسانه تا واقعیت</h2>
+          <p>مرکز آموزش و تجربه هوش مصنوعی</p>
+        </div>
+      </div>
+      <a class="nav-link" href="#learning">مسیرهای یادگیری</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">دانش، تجربه و تفکر مستقل</span>
+        <h1>به دنیای هوش مصنوعی خوش آمدید</h1>
+        <p>
+          اینجا قرار نیست فقط چند دستور به هوش مصنوعی بدهیم؛
+          می‌خواهیم آن را بشناسیم، توانایی‌ها و محدودیت‌هایش را درک کنیم
+          و یاد بگیریم چگونه آگاهانه از آن استفاده کنیم.
+        </p>
+      </div>
+    </section>
+
+    <section class="section container" id="learning">
+      <div class="section-title">
+        <h2>مسیرهای یادگیری</h2>
+        <p>از شناخت مفاهیم تا تجربه کاربردهای واقعی</p>
+      </div>
+
+      <div class="cards">
+
+        <a class="card" href="#learning">
+          <div class="icon">📘</div>
+          <h3>آموزش هوش مصنوعی</h3>
+          <p>
+            آشنایی با تاریخچه، مبانی، مدل‌های زبانی
+            و سازوکار هوش مصنوعی.
+          </p>
+          <span class="more">به‌زودی ←</span>
+        </a>
+
+        <a class="card" href="projects/">
+          <div class="icon">🤖</div>
+          <h3>آزمایشگاه دستیارهای هوشمند</h3>
+          <p>
+            یادگیری طراحی پروژه‌ها، ساخت دستیارهای تخصصی
+            و گردش‌کارهای هوشمند.
+          </p>
+          <span class="more">ورود به آزمایشگاه ←</span>
+        </a>
+
+        <a class="card" href="#learning">
+          <div class="icon">💡</div>
+          <h3>کاربردهای عملی</h3>
+          <p>
+            تجربه استفاده از هوش مصنوعی برای
+            تحلیل، حل مسئله و انجام کارهای واقعی.
+          </p>
+          <span class="more">به‌زودی ←</span>
+        </a>
+
+      </div>
+
+      <div class="message">
+        <h2>هدف ما چیست؟</h2>
+        <p>
+          تبدیل‌شدن از مصرف‌کننده ابزارهای هوش مصنوعی
+          به کاربری آگاه، نقاد و مستقل.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      هوش مصنوعی؛ از افسانه تا واقعیت
+      <br>
+      یادگیری آگاهانه در دنیای هوشمند
+    </div>
+  </footer>
+
 </body>
 </html>
