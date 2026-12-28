@@ -140,18 +140,26 @@
     }
 
     .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
 
-    .card {
-      background: white;
-      border: 1px solid #e8edf4;
-      border-radius: 17px;
-      padding: 27px 23px;
-      transition: 0.25s;
-    }
+@media (max-width: 768px) {
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+   .card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(220, 230, 242, 0.9);
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow: 0 8px 28px rgba(30, 65, 110, 0.07);
+  transition: all 0.25s ease;
+} 
 
     .card:hover {
       transform: translateY(-5px);
