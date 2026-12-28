@@ -298,6 +298,111 @@ footer {
   </a>
 </section>
 
+ 
+<section class="exercise" id="quiz">
+  <h2>۷. آزمون سنجش یادگیری</h2>
+  <p>به پنج سؤال زیر پاسخ دهید و در پایان نتیجه خود را مشاهده کنید.</p>
+
+  <form id="quizForm">
+
+    <div class="example">
+      <h3>سؤال ۱: هدف اصلی Projects چیست؟</h3>
+      <label><input type="radio" name="q1" value="a"> افزایش سرعت اینترنت</label><br>
+      <label><input type="radio" name="q1" value="b"> سازمان‌دهی کارهای مستمر و مرتبط</label><br>
+      <label><input type="radio" name="q1" value="c"> جایگزینی کامل انسان</label>
+    </div>
+
+    <div class="example">
+      <h3>سؤال ۲: کدام مورد را می‌توان به یک پروژه اضافه کرد؟</h3>
+      <label><input type="radio" name="q2" value="a"> فایل و دستورالعمل اختصاصی</label><br>
+      <label><input type="radio" name="q2" value="b"> فقط عکس پروفایل</label><br>
+      <label><input type="radio" name="q2" value="c"> فقط پیام صوتی</label>
+    </div>
+
+    <div class="example">
+      <h3>سؤال ۳: برای یک کار کوتاه و مستقل، کدام گزینه مناسب‌تر است؟</h3>
+      <label><input type="radio" name="q3" value="a"> ساخت یک پروژه بزرگ</label><br>
+      <label><input type="radio" name="q3" value="b"> گفت‌وگوی معمولی</label><br>
+      <label><input type="radio" name="q3" value="c"> ساخت چند پروژه هم‌زمان</label>
+    </div>
+
+    <div class="example">
+      <h3>سؤال ۴: آیا حافظه پروژه به معنای به‌خاطر سپردن دائمی همه اطلاعات است؟</h3>
+      <label><input type="radio" name="q4" value="a"> بله، بدون هیچ محدودیتی</label><br>
+      <label><input type="radio" name="q4" value="b"> فقط برای فایل‌های PDF</label><br>
+      <label><input type="radio" name="q4" value="c"> خیر، رفتار حافظه به تنظیمات و امکانات حساب بستگی دارد</label>
+    </div>
+
+    <div class="example">
+      <h3>سؤال ۵: مهم‌ترین مزیت استفاده از Project در یک کار مستمر چیست؟</h3>
+      <label><input type="radio" name="q5" value="a"> حذف نیاز به بررسی پاسخ‌ها</label><br>
+      <label><input type="radio" name="q5" value="b"> تمرکز و سازمان‌دهی اطلاعات و گفت‌وگوهای مرتبط</label><br>
+      <label><input type="radio" name="q5" value="c"> تضمین صحت تمام پاسخ‌ها</label>
+    </div>
+
+    <button type="button" class="button" onclick="checkQuiz()">
+      مشاهده نتیجه آزمون
+    </button>
+  </form>
+
+  <div id="quizResult" class="note" style="display:none;" aria-live="polite"></div>
+</section>
+
+<script>
+function checkQuiz() {
+  const answers = {
+    q1: "b",
+    q2: "a",
+    q3: "b",
+    q4: "c",
+    q5: "b"
+  };
+
+  const explanations = [
+    "Projects برای سازمان‌دهی کارهای مستمر و مرتبط طراحی شده است.",
+    "فایل‌ها و دستورالعمل‌ها می‌توانند بخشی از محیط کاری پروژه باشند.",
+    "گفت‌وگوی معمولی برای پرسش‌های کوتاه و مستقل مناسب است.",
+    "حافظه و امکانات در دسترس به تنظیمات و نوع حساب بستگی دارند.",
+    "Project به متمرکز شدن منابع و گفت‌وگوهای مرتبط کمک می‌کند."
+  ];
+
+  let score = 0;
+  let feedback = "";
+
+  for (let i = 1; i <= 5; i++) {
+    const selected = document.querySelector(
+      'input[name="q' + i + '"]:checked'
+    );
+
+    if (!selected) {
+      alert("لطفاً به همه پنج سؤال پاسخ دهید.");
+      return;
+    }
+
+    const correct = selected.value === answers["q" + i];
+
+    if (correct) score++;
+
+    feedback += "<p><strong>سؤال " + i + ":</strong> " +
+      (correct ? "پاسخ درست ✓" : "پاسخ نادرست ✗") +
+      "<br>" + explanations[i - 1] + "</p>";
+  }
+
+  const result = document.getElementById("quizResult");
+  result.style.display = "block";
+
+  result.innerHTML =
+    "<h3>نتیجه شما: " + score + " از ۵</h3>" +
+    "<p>" +
+    (score === 5 ? "عالی! بر مفاهیم اصلی درس مسلط شده‌اید." :
+     score >= 3 ? "خوب است؛ پاسخ‌های نادرست را مرور کنید." :
+     "پیشنهاد می‌کنیم درس را دوباره مرور کنید.") +
+    "</p>" + feedback;
+
+  result.scrollIntoView({behavior: "smooth", block: "start"});
+}
+</script>
+ 
 </main>
 
 <footer>
