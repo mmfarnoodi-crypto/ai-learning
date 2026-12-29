@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>درس چهارم | دستیارهای هوشمند</title>
 
 <style>
@@ -41,8 +40,6 @@ body {
     margin: auto;
 }
 
-/* سربرگ */
-
 .top {
     background: linear-gradient(125deg, #0b203b, #174d7b);
     color: white;
@@ -69,8 +66,6 @@ body {
     color: #e5effb;
     margin: 0;
 }
-
-/* محتوای اصلی */
 
 main {
     padding: 28px 0 50px;
@@ -113,16 +108,12 @@ main {
     margin: 3px 0;
 }
 
-/* چیدمان دو ستونه */
-
 .feature {
     display: grid;
     grid-template-columns: 1fr 1.05fr;
     gap: 22px;
     align-items: center;
 }
-
-/* تصویر حرفه ها */
 
 .profession-img {
     width: 100%;
@@ -131,8 +122,6 @@ main {
     display: block;
     margin: 18px 0;
 }
-
-/* کادر آموزشی */
 
 .note {
     background: #fff7dc;
@@ -170,8 +159,6 @@ main {
     color: #145b91;
 }
 
-/* کارت مشاغل */
-
 .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -193,8 +180,6 @@ main {
     margin: 0 0 6px;
 }
 
-/* چهار رکن دستیار تخصصی */
-
 .pillars {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -213,8 +198,6 @@ main {
     display: block;
     color: #12588b;
 }
-
-/* مراحل نمایش عملی */
 
 .steps {
     counter-reset: step;
@@ -244,8 +227,6 @@ main {
     font-weight: bold;
 }
 
-/* جمع بندی */
-
 .closing {
     background: linear-gradient(120deg, #0e3157, #1769aa);
     color: white;
@@ -258,8 +239,6 @@ main {
     color: #ffdc72;
     font-size: 22px;
 }
-
-/* آزمون */
 
 .quiz-question {
     background: #f7faff;
@@ -310,10 +289,7 @@ button:hover {
     font-weight: bold;
 }
 
-/* تنظیمات موبایل */
-
 @media (max-width: 760px) {
-
     .feature {
         grid-template-columns: 1fr;
     }
@@ -372,20 +348,13 @@ button:hover {
 
 <main class="wrap">
 
-<!-- هدف درس -->
-
 <div class="intro">
-
 <b>هدف این درس</b>
-
 <p>
 قرار نیست وارد جزئیات فنی ساخت دستیار شویم.
 هدف این است که ببینیم چگونه می‌توان بخشی از کارهای وقت‌گیر و تکراری را به یک دستیار هوشمند سپرد تا متخصص زمان و تمرکز بیشتری برای کارهای مهم و تخصصی خود داشته باشد.
 </p>
-
 </div>
-
-<!-- بخش اول -->
 
 <section class="section">
 
@@ -394,7 +363,6 @@ button:hover {
 <div class="feature">
 
 <div>
-
 <p>
 فرض کنیم یک دبیر فیزیک می‌خواهد مبحث مدارهای الکتریکی را تدریس کند. او می‌تواند از دستیار خود بخواهد:
 </p>
@@ -407,11 +375,9 @@ button:hover {
 <li>اشتباهات مفهومی و نقاط ضعف یادگیری را تشخیص دهد.</li>
 <li>تمرین جبرانی و پیشنهاد آموزشی ارائه کند.</li>
 </ul>
-
 </div>
 
 <div class="teacher-box">
-
 <h3>دستیار دبیر در عمل چه می‌کند؟</h3>
 
 <div class="tasks">
@@ -458,8 +424,6 @@ button:hover {
 
 </section>
 
-<!-- بخش دوم -->
-
 <section class="section">
 
 <h2>۲. همین ایده در حرفه‌های دیگر</h2>
@@ -467,8 +431,6 @@ button:hover {
 <p>
 الگوی دستیار تخصصی محدود به آموزش نیست. در هر حرفه‌ای که با اطلاعات، اسناد، تحلیل و تصمیم‌گیری سروکار دارد، می‌توان از آن بهره گرفت.
 </p>
-
-<!-- مسیر صحیح تصویر: فایل در همان پوشه lesson-4.html قرار دارد -->
 
 <img
 class="profession-img"
@@ -480,69 +442,54 @@ alt="دستیار حقوقی، روان‌شناس و کنترل پروژه صن
 
 <article class="card">
 <div class="body">
-
 <h3>دستیار حقوقی و وکیل</h3>
-
 <ul>
 <li>بررسی و خلاصه‌سازی اسناد</li>
 <li>جست‌وجو در قوانین و مقررات</li>
 <li>آماده‌سازی پیش‌نویس‌ها</li>
 <li>شناسایی نکات کلیدی و تناقض‌ها</li>
 </ul>
-
 <p>
 <b>مرز مسئولیت:</b>
 تصمیم حقوقی نهایی با وکیل است.
 </p>
-
 </div>
 </article>
 
 <article class="card">
 <div class="body">
-
 <h3>دستیار روان‌شناس</h3>
-
 <ul>
 <li>سازمان‌دهی اطلاعات مراجعان</li>
 <li>خلاصه‌سازی یادداشت جلسات</li>
 <li>شناسایی موضوعات تکرارشونده</li>
 <li>آماده‌سازی پرسش‌های ارزیابی</li>
 </ul>
-
 <p>
 <b>مرز مسئولیت:</b>
 تشخیص و تصمیم درمانی با متخصص است؛ محرمانگی اطلاعات ضروری است.
 </p>
-
 </div>
 </article>
 
 <article class="card">
 <div class="body">
-
 <h3>دستیار کنترل پروژه صنعتی</h3>
-
 <ul>
 <li>تحلیل گزارش‌های پیشرفت</li>
 <li>مقایسه برنامه و عملکرد واقعی</li>
 <li>شناسایی تأخیرها و ریسک‌ها</li>
 <li>تهیه گزارش مدیریتی</li>
 </ul>
-
 <p>
 <b>مرز مسئولیت:</b>
 داده‌ها و تصمیم‌های اجرایی باید بررسی و تأیید شوند.
 </p>
-
 </div>
 </article>
 
 </div>
-
 </section>
-
-<!-- بخش سوم -->
 
 <section class="section">
 
@@ -575,10 +522,7 @@ alt="دستیار حقوقی، روان‌شناس و کنترل پروژه صن
 </div>
 
 </div>
-
 </section>
-
-<!-- بخش چهارم -->
 
 <section class="section">
 
@@ -589,15 +533,11 @@ alt="دستیار حقوقی، روان‌شناس و کنترل پروژه صن
 </p>
 
 <div class="note">
-
 <b>اصل مهم:</b>
 هوش مصنوعی ابزار افزایش توان متخصص است، نه جایگزین مسئولیت تخصصی او.
-
 </div>
 
 </section>
-
-<!-- بخش پنجم -->
 
 <section class="section">
 
@@ -609,31 +549,14 @@ alt="دستیار حقوقی، روان‌شناس و کنترل پروژه صن
 
 <div class="steps">
 
-<div class="step">
-درخواست طرح درس
-</div>
-
-<div class="step">
-توضیح در سطح‌های مختلف
-</div>
-
-<div class="step">
-طراحی تمرین و سؤال
-</div>
-
-<div class="step">
-تحلیل پاسخ اشتباه
-</div>
-
-<div class="step">
-نقد خروجی توسط معلم
-</div>
+<div class="step">درخواست طرح درس</div>
+<div class="step">توضیح در سطح‌های مختلف</div>
+<div class="step">طراحی تمرین و سؤال</div>
+<div class="step">تحلیل پاسخ اشتباه</div>
+<div class="step">نقد خروجی توسط معلم</div>
 
 </div>
-
 </section>
-
-<!-- بخش ششم: آزمون -->
 
 <section class="section">
 
@@ -646,125 +569,48 @@ alt="دستیار حقوقی، روان‌شناس و کنترل پروژه صن
 <form id="quiz">
 
 <div class="quiz-question">
-
 <b>۱. مهم‌ترین هدف دستیار هوشمند دبیر چیست؟</b>
-
-<label>
-<input type="radio" name="q1" value="a">
-حذف کامل نقش معلم
-</label>
-
-<label>
-<input type="radio" name="q1" value="b">
-کاهش کارهای تکراری و افزایش فرصت آموزش
-</label>
-
-<label>
-<input type="radio" name="q1" value="c">
-جایگزینی کتاب درسی
-</label>
-
+<label><input type="radio" name="q1" value="a"> حذف کامل نقش معلم</label>
+<label><input type="radio" name="q1" value="b"> کاهش کارهای تکراری و افزایش فرصت آموزش</label>
+<label><input type="radio" name="q1" value="c"> جایگزینی کتاب درسی</label>
 </div>
 
 <div class="quiz-question">
-
 <b>۲. کدام مورد یکی از ارکان دستیار تخصصی است؟</b>
-
-<label>
-<input type="radio" name="q2" value="a">
-رنگ و ظاهر زیبا
-</label>
-
-<label>
-<input type="radio" name="q2" value="b">
-تعداد زیاد گفتگوها
-</label>
-
-<label>
-<input type="radio" name="q2" value="c">
-حدود اختیار و مسئولیت
-</label>
-
+<label><input type="radio" name="q2" value="a"> رنگ و ظاهر زیبا</label>
+<label><input type="radio" name="q2" value="b"> تعداد زیاد گفتگوها</label>
+<label><input type="radio" name="q2" value="c"> حدود اختیار و مسئولیت</label>
 </div>
 
 <div class="quiz-question">
-
 <b>۳. در دستیار حقوقی، تصمیم نهایی با چه کسی است؟</b>
-
-<label>
-<input type="radio" name="q3" value="a">
-وکیل متخصص
-</label>
-
-<label>
-<input type="radio" name="q3" value="b">
-هوش مصنوعی
-</label>
-
-<label>
-<input type="radio" name="q3" value="c">
-نرم‌افزار جست‌وجو
-</label>
-
+<label><input type="radio" name="q3" value="a"> وکیل متخصص</label>
+<label><input type="radio" name="q3" value="b"> هوش مصنوعی</label>
+<label><input type="radio" name="q3" value="c"> نرم‌افزار جست‌وجو</label>
 </div>
 
 <div class="quiz-question">
-
 <b>۴. در مواجهه با اطلاعات ناقص، دستیار باید چه کند؟</b>
-
-<label>
-<input type="radio" name="q4" value="a">
-حدس بزند و با اطمینان پاسخ دهد
-</label>
-
-<label>
-<input type="radio" name="q4" value="b">
-ابهام را اعلام کند و سؤال بپرسد
-</label>
-
-<label>
-<input type="radio" name="q4" value="c">
-اطلاعات ساختگی تولید کند
-</label>
-
+<label><input type="radio" name="q4" value="a"> حدس بزند و با اطمینان پاسخ دهد</label>
+<label><input type="radio" name="q4" value="b"> ابهام را اعلام کند و سؤال بپرسد</label>
+<label><input type="radio" name="q4" value="c"> اطلاعات ساختگی تولید کند</label>
 </div>
 
 <div class="quiz-question">
-
 <b>۵. رابطه درست متخصص و دستیار هوشمند کدام است؟</b>
-
-<label>
-<input type="radio" name="q5" value="a">
-واگذاری کامل مسئولیت به دستیار
-</label>
-
-<label>
-<input type="radio" name="q5" value="b">
-بی‌نیازی متخصص از بررسی خروجی
-</label>
-
-<label>
-<input type="radio" name="q5" value="c">
-افزایش توان متخصص همراه با حفظ مسئولیت انسانی
-</label>
-
+<label><input type="radio" name="q5" value="a"> واگذاری کامل مسئولیت به دستیار</label>
+<label><input type="radio" name="q5" value="b"> بی‌نیازی متخصص از بررسی خروجی</label>
+<label><input type="radio" name="q5" value="c"> افزایش توان متخصص همراه با حفظ مسئولیت انسانی</label>
 </div>
 
 <button type="button" onclick="checkQuiz()">
 مشاهده نتیجه
 </button>
 
-<div
-id="result"
-class="quiz-result"
-aria-live="polite">
-</div>
+<div id="result" class="quiz-result" aria-live="polite"></div>
 
 </form>
-
 </section>
-
-<!-- جمع بندی -->
 
 <section class="closing">
 
@@ -782,14 +628,14 @@ aria-live="polite">
 
 </section>
 
-<a class="back" href="index.html">
+<!-- مسیر مستقیم و اصلاح‌شده بازگشت به فهرست درس‌ها -->
+<a class="back" href="https://mmfarnoodi-crypto.github.io/ai-learning/projects/">
 بازگشت به فهرست درس‌ها ←
 </a>
 
 </main>
 
 <script>
-
 function checkQuiz() {
 
     const answers = {
@@ -842,9 +688,7 @@ function checkQuiz() {
             "<b>نتیجه شما: " + score + " از ۵</b><br>" +
             message;
     }
-
 }
-
 </script>
 
 </body>
