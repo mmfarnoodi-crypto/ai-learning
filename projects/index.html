@@ -20,8 +20,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    /* =====================================
+       1. متغیرها و تنظیمات پایه
+    ===================================== */
+
     :root {
-      /* رنگ‌های رسمی استاندارد نسخه ۱ */
       --navy: #10243E;
       --navy-light: #193A5A;
       --gold: #F4B400;
@@ -29,16 +32,18 @@
       --white: #FFFFFF;
       --ink: #17191D;
       --muted: #647184;
+
       --bg: #F4F6F9;
+      --surface: #FFFFFF;
       --border: #E1E6ED;
 
-      --surface: #FFFFFF;
       --light-blue: #EDF2F8;
       --light-gold: #FFF8E5;
       --light-orange: #FFF1E8;
 
       --radius: 18px;
       --shadow: 0 8px 28px rgba(16, 36, 62, .07);
+      --shadow-hover: 0 14px 34px rgba(16, 36, 62, .13);
     }
 
     * {
@@ -47,15 +52,13 @@
 
     html {
       width: 100%;
-      max-width: 100%;
       scroll-behavior: smooth;
-      scroll-padding-top: 25px;
+      scroll-padding-top: 24px;
     }
 
     body {
       margin: 0;
       width: 100%;
-      max-width: 100%;
       min-width: 0;
       font-family: "Vazirmatn", Tahoma, sans-serif;
       color: var(--ink);
@@ -73,6 +76,7 @@
     }
 
     img {
+      display: block;
       max-width: 100%;
     }
 
@@ -84,39 +88,45 @@
     a:focus-visible {
       outline: 3px solid var(--orange);
       outline-offset: 4px;
-      border-radius: 5px;
+      border-radius: 6px;
     }
 
-    /* دسترسی سریع به محتوای اصلی */
+    /* =====================================
+       2. دسترسی سریع
+    ===================================== */
 
     .skip-link {
       position: absolute;
       top: -100px;
       right: 12px;
-      z-index: 100;
-      background: var(--gold);
-      color: var(--navy);
+      z-index: 1000;
       padding: 10px 16px;
       border-radius: 8px;
-      font-weight: 700;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
     }
 
     .skip-link:focus {
       top: 12px;
     }
 
-    /* سربرگ */
+    /* =====================================
+       3. سربرگ
+    ===================================== */
 
-    header {
+    .site-header {
       width: 100%;
-      background: rgba(255, 255, 255, .97);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 5%;
+      padding: 13px 5%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
       flex-wrap: wrap;
+      gap: 16px;
+
+      background: rgba(255, 255, 255, .98);
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 3px 14px rgba(16, 36, 62, .05);
     }
 
     .brand {
@@ -138,27 +148,33 @@
     }
 
     .brand h2 {
+      margin: 0;
       color: var(--navy);
       font-size: 16px;
       font-weight: 800;
-      margin: 0;
+      line-height: 1.6;
     }
 
     .brand p {
+      margin: 0;
       color: var(--muted);
       font-size: 12px;
-      margin: 0;
     }
 
     .home-link {
-      display: inline-block;
-      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 10px;
+
       background: var(--navy);
+      color: var(--white);
+
       font-size: 13px;
       font-weight: 700;
-      padding: 9px 15px;
-      border-radius: 10px;
       white-space: nowrap;
+
       transition: background-color .2s ease;
     }
 
@@ -166,59 +182,86 @@
       background: var(--navy-light);
     }
 
-    /* محدوده اصلی */
+    /* =====================================
+       4. محدوده اصلی
+    ===================================== */
 
     .container {
       width: 92%;
       max-width: 1050px;
-      margin-inline: auto;
       min-width: 0;
+      margin-inline: auto;
     }
 
-    /* معرفی آزمایشگاه */
+    /* =====================================
+       5. بخش معرفی
+    ===================================== */
 
     .hero {
+      position: relative;
+      overflow-wrap: anywhere;
       text-align: center;
-      padding: 52px 18px 42px;
-      min-width: 0;
+
+      margin-top: 30px;
+      padding: 48px 25px 42px;
+
+      background:
+        linear-gradient(
+          135deg,
+          var(--navy),
+          var(--navy-light)
+        );
+
+      border-bottom: 5px solid var(--gold);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
     }
 
     .hero .tag {
       display: inline-block;
-      background: var(--light-gold);
-      color: var(--navy);
-      border: 1px solid #F1DEA0;
+      margin-bottom: 17px;
       padding: 7px 19px;
+
+      background: var(--gold);
+      color: var(--navy);
+
       border-radius: 30px;
-      margin-bottom: 20px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .hero h1 {
-      color: var(--navy);
+      margin: 0 0 14px;
+      color: var(--white);
+
       font-size: clamp(27px, 5vw, 42px);
       font-weight: 800;
       line-height: 1.6;
-      margin: 0 0 15px;
     }
 
     .hero p {
-      color: var(--muted);
-      font-size: 16px;
       max-width: 720px;
       margin: 0 auto;
+
+      color: #E5EDF6;
+      font-size: 15px;
+      line-height: 2.1;
     }
 
-    /* مسیر پیشنهادی */
+    /* =====================================
+       6. مسیر پیشنهادی یادگیری
+    ===================================== */
 
     .learning-note {
-      max-width: 800px;
-      margin: 0 auto 34px;
-      padding: 16px 20px;
-      background: var(--light-blue);
-      border-right: 4px solid var(--gold);
+      max-width: 850px;
+      margin: 27px auto 35px;
+      padding: 17px 21px;
+
+      background: var(--light-gold);
+      border: 1px solid #F1DEA0;
+      border-right: 5px solid var(--gold);
       border-radius: 12px;
+
       color: #405570;
       font-size: 14px;
     }
@@ -227,27 +270,36 @@
       color: var(--navy);
     }
 
-    /* عنوان بخش‌ها */
+    /* =====================================
+       7. عنوان بخش‌ها
+    ===================================== */
 
     .section-title {
       text-align: center;
-      margin: 30px 0 24px;
+      margin: 38px 0 24px;
     }
 
     .section-title h2 {
+      display: inline-block;
+      margin: 0 0 8px;
+      padding-bottom: 7px;
+
       color: var(--navy);
       font-size: 25px;
       font-weight: 800;
-      margin: 0 0 6px;
+
+      border-bottom: 3px solid var(--gold);
     }
 
     .section-title p {
+      margin: 0;
       color: var(--muted);
       font-size: 14px;
-      margin: 0;
     }
 
-    /* کارت‌های درس */
+    /* =====================================
+       8. کارت‌های آموزشی
+    ===================================== */
 
     .cards {
       display: grid;
@@ -256,85 +308,117 @@
     }
 
     .card {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+
       min-width: 0;
       height: 100%;
+      padding: 23px;
+
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
       border-radius: var(--radius);
-      padding: 23px;
-      color: inherit;
+
       box-shadow: var(--shadow);
+
       transition:
         transform .2s ease,
         box-shadow .2s ease,
         border-color .2s ease;
     }
 
+    .card:nth-child(even) {
+      border-top-color: var(--orange);
+    }
+
     .card:hover {
       transform: translateY(-4px);
       border-color: var(--gold);
-      box-shadow: 0 13px 32px rgba(16, 36, 62, .12);
+      box-shadow: var(--shadow-hover);
     }
 
     .card .icon {
+      margin-bottom: 8px;
       font-size: 31px;
-      margin-bottom: 9px;
+      line-height: 1.5;
+    }
+
+    .lesson-label {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 10px;
+
+      background: var(--light-orange);
+      color: #A94A0C;
+
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
     }
 
     .card h3 {
+      margin: 0 0 9px;
       color: var(--navy);
+
       font-size: 18px;
-      font-weight: 700;
-      margin: 0 0 8px;
+      font-weight: 800;
+      line-height: 1.8;
     }
 
     .card p {
+      margin: 0;
       color: var(--muted);
       font-size: 14px;
-      margin: 0;
+      line-height: 2;
     }
 
-    .card .card-link {
+    .card-link {
       display: inline-block;
-      margin-top: 12px;
+      margin-top: auto;
+      padding-top: 15px;
+
       color: var(--navy-light);
       font-size: 13px;
       font-weight: 800;
     }
 
-    .card:focus-visible {
-      outline: 3px solid var(--orange);
-      outline-offset: 4px;
+    .card:hover .card-link {
+      color: #B65310;
     }
 
-    /* برچسب درس */
-
-    .lesson-label {
-      display: inline-block;
-      color: var(--orange);
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 7px;
-    }
-
-    /* بخش‌های توضیحی */
+    /* =====================================
+       9. بخش‌های توضیحی
+    ===================================== */
 
     .info-section {
       min-width: 0;
+      margin-top: 30px;
+      padding: 26px;
+
       background: var(--surface);
       border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
       border-radius: var(--radius);
-      padding: 26px;
-      margin-top: 30px;
+
       box-shadow: var(--shadow);
       scroll-margin-top: 20px;
     }
 
+    .info-section:nth-of-type(even) {
+      border-top-color: var(--orange);
+    }
+
     .info-section h2 {
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+
       color: var(--navy);
       font-size: 21px;
-      margin: 0 0 12px;
+      font-weight: 800;
+
+      border-bottom: 1px solid var(--border);
     }
 
     .info-section h3 {
@@ -342,12 +426,26 @@
     }
 
     .info-section p {
+      margin: 0 0 12px;
       color: #52647A;
       font-size: 14px;
-      margin: 0 0 10px;
+      line-height: 2.1;
     }
 
-    /* مقایسه پروژه و ایجنت */
+    .subheading {
+      margin: 23px 0 10px;
+      padding-right: 12px;
+
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 800;
+
+      border-right: 4px solid var(--gold);
+    }
+
+    /* =====================================
+       10. مقایسه پروژه و ایجنت
+    ===================================== */
 
     .comparison-grid {
       display: grid;
@@ -358,31 +456,48 @@
 
     .comparison-item {
       min-width: 0;
+      padding: 19px;
+
       background: var(--light-blue);
-      border: 1px solid var(--border);
+      border: 1px solid #D8E2EF;
+      border-right: 5px solid var(--navy);
+
       border-radius: 13px;
-      padding: 18px;
+    }
+
+    .comparison-item:nth-child(2) {
+      background: var(--light-orange);
+      border-color: #F4D6C1;
+      border-right-color: var(--orange);
     }
 
     .comparison-item h3 {
+      margin: 0 0 10px;
       color: var(--navy);
       font-size: 16px;
-      margin: 0 0 9px;
+      font-weight: 800;
     }
 
     .comparison-item p {
-      font-size: 13px;
       margin: 0;
+      color: #52647A;
+      font-size: 13px;
+      line-height: 2.1;
     }
 
     .example-box {
-      background: var(--light-gold);
-      border-right: 4px solid var(--gold);
-      border-radius: 11px;
-      padding: 17px 20px;
       margin-top: 20px;
+      padding: 18px 20px;
+
+      background: var(--light-gold);
+      border: 1px solid #F1DEA0;
+      border-right: 5px solid var(--gold);
+
+      border-radius: 12px;
+
       color: #405570;
       font-size: 14px;
+      line-height: 2.1;
     }
 
     .example-box strong {
@@ -390,14 +505,20 @@
     }
 
     .detail-link {
-      display: inline-block;
-      margin-top: 17px;
-      padding: 10px 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      margin-top: 18px;
+      padding: 11px 18px;
+
       background: var(--navy);
       color: var(--white);
+
       border-radius: 9px;
       font-size: 14px;
       font-weight: 700;
+
       transition: background-color .2s ease;
     }
 
@@ -405,82 +526,124 @@
       background: var(--navy-light);
     }
 
-    /* مراحل کارگاه */
+    /* =====================================
+       11. مراحل کارگاه
+    ===================================== */
 
     .steps {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 13px;
-      margin-top: 17px;
+      gap: 14px;
+      margin-top: 18px;
     }
 
     .step {
       display: flex;
       align-items: flex-start;
       gap: 12px;
+
       min-width: 0;
+      padding: 15px;
+
       background: var(--light-blue);
-      padding: 14px;
+      border: 1px solid #D8E2EF;
+      border-right: 4px solid var(--navy);
+
       border-radius: 11px;
-      border: 1px solid var(--border);
+    }
+
+    .step:nth-child(even) {
+      background: var(--light-orange);
+      border-color: #F4D6C1;
+      border-right-color: var(--orange);
     }
 
     .step-number {
-      background: var(--navy);
-      color: var(--white);
-      min-width: 29px;
-      height: 29px;
-      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
+
+      width: 31px;
+      height: 31px;
+      min-width: 31px;
+
+      background: var(--navy);
+      color: var(--gold);
+
+      border-radius: 50%;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       flex-shrink: 0;
     }
 
     .step p {
       margin: 0;
+      color: #52647A;
       font-size: 13px;
+      line-height: 2;
     }
 
-    /* یادآوری پایانی */
+    .step strong {
+      color: var(--navy);
+    }
+
+    /* =====================================
+       12. اصل استفاده مسئولانه
+    ===================================== */
 
     .principle {
-      background: var(--light-gold);
-      border-right: 4px solid var(--orange);
-      border-radius: 11px;
-      padding: 17px 20px;
       margin-top: 22px;
+      padding: 18px 20px;
+
+      background: var(--light-gold);
+      border: 1px solid #F1DEA0;
+      border-right: 5px solid var(--orange);
+
+      border-radius: 12px;
+
       color: #405570;
       font-size: 14px;
+      line-height: 2.1;
     }
 
     .principle strong {
       color: var(--navy);
     }
 
-    /* پابرگ */
+    /* =====================================
+       13. پابرگ
+    ===================================== */
 
-    footer {
-      text-align: center;
-      padding: 25px 15px;
-      margin-top: 40px;
-      color: #DCE5EF;
-      font-size: 13px;
-      line-height: 2;
+    .site-footer {
+      margin-top: 45px;
+      padding: 27px 15px;
+
       background: var(--navy);
-      border-top: 4px solid var(--gold);
+      border-top: 5px solid var(--gold);
+
+      color: #DCE5EF;
+      text-align: center;
+
+      font-size: 13px;
+      line-height: 2.1;
     }
 
-    footer strong {
+    .site-footer strong {
       color: var(--white);
+      font-size: 15px;
     }
 
-    /* تبلت */
+    .footer-accent {
+      color: var(--gold);
+    }
+
+    /* =====================================
+       14. تبلت
+    ===================================== */
 
     @media (max-width: 760px) {
-      header {
+
+      .site-header {
         padding: 13px 4%;
       }
 
@@ -495,12 +658,8 @@
         grid-template-columns: 1fr;
       }
 
-      .container {
-        width: 92%;
-      }
-
       .hero {
-        padding: 42px 12px 32px;
+        padding: 42px 18px 35px;
       }
 
       .hero p {
@@ -510,23 +669,30 @@
       .section-title h2 {
         font-size: 22px;
       }
+
+      .info-section {
+        padding: 23px;
+      }
     }
 
-    /* موبایل */
+    /* =====================================
+       15. موبایل
+    ===================================== */
 
     @media (max-width: 480px) {
+
       body {
         background-attachment: scroll;
       }
 
-      header {
+      .site-header {
         padding: 12px 14px;
         gap: 10px;
       }
 
       .brand {
-        gap: 8px;
         flex: 1 1 100%;
+        gap: 9px;
       }
 
       .brand img {
@@ -543,8 +709,8 @@
       }
 
       .home-link {
-        font-size: 12px;
         padding: 8px 12px;
+        font-size: 12px;
       }
 
       .container {
@@ -552,7 +718,9 @@
       }
 
       .hero {
-        padding: 35px 5px 28px;
+        margin-top: 20px;
+        padding: 34px 14px 29px;
+        border-radius: 16px;
       }
 
       .hero h1 {
@@ -560,32 +728,50 @@
       }
 
       .hero p {
-        font-size: 14px;
+        font-size: 13px;
+      }
+
+      .hero .tag {
+        font-size: 12px;
       }
 
       .learning-note {
+        margin-top: 21px;
         padding: 14px;
         font-size: 13px;
       }
 
       .section-title {
-        margin: 25px 0 20px;
+        margin: 28px 0 19px;
       }
 
       .section-title h2 {
-        font-size: 21px;
+        font-size: 20px;
+      }
+
+      .section-title p {
+        font-size: 12px;
       }
 
       .card {
         padding: 19px;
       }
 
+      .card h3 {
+        font-size: 17px;
+      }
+
       .info-section {
+        margin-top: 22px;
         padding: 19px;
       }
 
       .info-section h2 {
         font-size: 19px;
+      }
+
+      .subheading {
+        font-size: 15px;
       }
 
       .comparison-item {
@@ -595,12 +781,26 @@
       .example-box,
       .principle {
         padding: 15px;
+        font-size: 13px;
+      }
+
+      .step {
+        padding: 13px;
+      }
+
+      .site-footer {
+        margin-top: 30px;
+        padding: 22px 12px;
+        font-size: 12px;
       }
     }
 
-    /* کاهش حرکت برای کاربران حساس به انیمیشن */
+    /* =====================================
+       16. کاهش حرکت
+    ===================================== */
 
     @media (prefers-reduced-motion: reduce) {
+
       html {
         scroll-behavior: auto;
       }
@@ -616,366 +816,443 @@
         transform: none;
       }
     }
+
   </style>
 </head>
 
 <body>
 
-<a class="skip-link" href="#main-content">
-  رفتن به محتوای اصلی
-</a>
-
-<header>
-
-  <div class="brand">
-
-    <img
-      src="../course-logo.png"
-      alt="لوگوی دوره هوش مصنوعی"
-      width="58"
-      height="58"
-    >
-
-    <div class="brand-text">
-      <h2>آزمایشگاه دستیارهای هوشمند</h2>
-      <p>از گفت‌وگوی ساده تا ساخت دستیار تخصصی</p>
-    </div>
-
-  </div>
-
-  <a class="home-link" href="../index.html">
-    صفحه اصلی سایت ←
+  <a class="skip-link" href="#main-content">
+    رفتن به محتوای اصلی
   </a>
 
-</header>
+  <!-- سربرگ -->
 
+  <header class="site-header">
 
-<main id="main-content" class="container">
+    <div class="brand">
 
-  <!-- معرفی آزمایشگاه -->
+      <img
+        src="../course-logo.png"
+        alt="لوگوی دوره هوش مصنوعی"
+        width="58"
+        height="58"
+      >
 
-  <section class="hero" aria-labelledby="hero-title">
+      <div class="brand-text">
 
-    <span class="tag">یادگیری، طراحی و تجربه عملی</span>
+        <h2>آزمایشگاه دستیارهای هوشمند</h2>
 
-    <h1 id="hero-title">
-      آزمایشگاه دستیارهای هوشمند
-    </h1>
-
-    <p>
-      اینجا فقط یاد نمی‌گیریم با هوش مصنوعی گفت‌وگو کنیم؛
-      یاد می‌گیریم چگونه برای مسائل واقعی، پروژه‌های هدفمند
-      و دستیارهای تخصصی طراحی کنیم.
-    </p>
-
-  </section>
-
-
-  <!-- مسیر پیشنهادی یادگیری -->
-
-  <div class="learning-note">
-
-    <strong>مسیر پیشنهادی یادگیری:</strong>
-    ابتدا چهار درس را به ترتیب مطالعه کنید.
-    سپس یک مسئله واقعی از حوزه کاری خود انتخاب کنید
-    و با استفاده از آموخته‌ها، دستیار تخصصی خود را طراحی و آزمایش کنید.
-
-  </div>
-
-
-  <!-- درس‌های آموزشی -->
-
-  <section aria-labelledby="lessons-title">
-
-    <div class="section-title">
-
-      <h2 id="lessons-title">درس‌ها و مسیر یادگیری</h2>
-
-      <p>
-        چهار گام از آشنایی با پروژه‌ها تا طراحی دستیارهای تخصصی
-      </p>
-
-    </div>
-
-
-    <div class="cards">
-
-      <a class="card" href="lesson-1.html">
-
-        <div class="icon" aria-hidden="true">📁</div>
-
-        <span class="lesson-label">درس اول</span>
-
-        <h3>آشنایی با Projects</h3>
-
-        <p>
-          آشنایی با محیط پروژه در ChatGPT،
-          تفاوت آن با گفت‌وگوی معمولی و مدیریت
-          دستورالعمل‌ها، فایل‌ها و گفتگوها.
-        </p>
-
-        <span class="card-link">ورود به درس اول ←</span>
-
-      </a>
-
-
-      <a class="card" href="lesson-2.html">
-
-        <div class="icon" aria-hidden="true">🧩</div>
-
-        <span class="lesson-label">درس دوم</span>
-
-        <h3>طراحی یک پروژه هوشمند</h3>
-
-        <p>
-          تبدیل یک مسئله واقعی به پروژه‌ای منظم؛
-          از تعریف هدف و محدوده تا آماده‌سازی منابع،
-          طراحی گردش کار و ارزیابی نتایج.
-        </p>
-
-        <span class="card-link">ورود به درس دوم ←</span>
-
-      </a>
-
-
-      <a class="card" href="lesson-3.html">
-
-        <div class="icon" aria-hidden="true">🧠</div>
-
-        <span class="lesson-label">درس سوم</span>
-
-        <h3>طراحی دستورالعمل و ساخت مغز پروژه</h3>
-
-        <p>
-          طراحی دستورالعمل‌های مؤثر،
-          شناخت تفاوت دستورالعمل، منابع و حافظه
-          و تعیین محدوده اختیار دستیار.
-        </p>
-
-        <span class="card-link">ورود به درس سوم ←</span>
-
-      </a>
-
-
-      <a class="card" href="lesson-4.html">
-
-        <div class="icon" aria-hidden="true">🎓</div>
-
-        <span class="lesson-label">درس چهارم</span>
-
-        <h3>دستیارهای هوشمند</h3>
-
-        <p>
-          طراحی دستیار دبیر فیزیک و آشنایی با کاربرد
-          دستیارهای تخصصی در آموزش، حقوق،
-          روان‌شناسی و مدیریت پروژه.
-        </p>
-
-        <span class="card-link">ورود به درس چهارم ←</span>
-
-      </a>
-
-    </div>
-
-  </section>
-
-
-  <!-- تفاوت پروژه و ایجنت -->
-
-  <section class="info-section" id="assistants" aria-labelledby="assistants-title">
-
-    <h2 id="assistants-title">پروژه، دستیار یا ایجنت؟</h2>
-
-    <p>
-      تا اینجا یاد گرفتیم چگونه در محیط Projects،
-      اطلاعات و منابع را سازمان‌دهی کنیم، دستورالعمل بنویسیم
-      و با کمک هوش مصنوعی یک دستیار تخصصی بسازیم.
-      اما آیا این همان ایجنت هوش مصنوعی است؟
-      پاسخ کوتاه: خیر.
-    </p>
-
-    <div class="comparison-grid">
-
-      <div class="comparison-item">
-
-        <h3>📁 پروژه (Project)</h3>
-
-        <p>
-          پروژه را می‌توان یک محیط کاری منظم در نظر گرفت
-          که در آن گفتگوها، فایل‌ها، منابع و دستورالعمل‌های
-          مرتبط با یک موضوع کنار هم قرار می‌گیرند.
-          کاربر مسئله را مطرح می‌کند و هوش مصنوعی
-          با استفاده از این زمینه به او کمک می‌کند.
-        </p>
-
-      </div>
-
-
-      <div class="comparison-item">
-
-        <h3>🤖 ایجنت (Agent)</h3>
-
-        <p>
-          ایجنت سامانه‌ای است که برای رسیدن به یک هدف،
-          می‌تواند چند مرحله را برنامه‌ریزی کند،
-          از ابزارها و منابع مختلف استفاده کند،
-          نتیجه اقدامات را بررسی کند و در صورت نیاز
-          مسیر خود را تغییر دهد.
-        </p>
+        <p>از گفت‌وگوی ساده تا ساخت دستیار تخصصی</p>
 
       </div>
 
     </div>
 
-
-    <div class="example-box">
-
-      <strong>یک مثال ساده:</strong>
-
-      فرض کنید می‌خواهیم گزارش ماهانه یک شرکت را تهیه کنیم.
-
-      در یک پروژه، اسناد و اطلاعات را در اختیار هوش مصنوعی
-      قرار می‌دهیم، از او تحلیل می‌خواهیم و گزارش را
-      با کمک خودمان آماده می‌کنیم.
-
-      اما یک ایجنت می‌تواند، در صورت داشتن دسترسی و ابزارهای
-      لازم، اطلاعات را از منابع تعیین‌شده جمع‌آوری کند،
-      داده‌ها را تحلیل کند، گزارش اولیه بسازد و برای
-      تأیید نهایی به انسان ارائه دهد.
-
-    </div>
-
-
-    <h3 class="subheading">آیا پروژه‌ها جای ایجنت‌ها را می‌گیرند؟</h3>
-
-    <p>
-      خیر. این دو مفهوم قرار نیست جای یکدیگر را بگیرند.
-      پروژه بیشتر محیطی برای سازمان‌دهی دانش و همکاری با هوش مصنوعی است؛
-      ایجنت بیشتر بر اجرای هدفمند و چندمرحله‌ای کارها تمرکز دارد.
-      حتی می‌توان از پروژه برای طراحی، مستندسازی و مدیریت
-      دانش موردنیاز یک ایجنت استفاده کرد.
-    </p>
-
-    <h3 class="subheading">چرا ساخت ایجنت دشوارتر است؟</h3>
-
-    <p>
-      ساخت یک ایجنت قابل اتکا فقط نوشتن چند دستور نیست.
-      باید ابزارهای موردنیاز به آن متصل شوند،
-      سطح دسترسی‌ها مشخص باشد، خطاهای احتمالی کنترل شوند
-      و عملکرد آن در شرایط مختلف آزمایش شود.
-      امنیت، نظارت، نگهداری و به‌روزرسانی نیز اهمیت زیادی دارند.
-    </p>
-
-    <p>
-      بنابراین ساخت و نگهداری ایجنت‌های حرفه‌ای معمولاً
-      به دانش فنی بیشتر، طراحی دقیق‌تر و نظارت مستمر
-      نیاز دارد. به همین دلیل، در این آزمایشگاه ابتدا
-      پایه‌های طراحی پروژه و دستیار تخصصی را یاد می‌گیریم.
-    </p>
-
-    <a class="detail-link" href="agents-vs-projects.html">
-      مطالعه توضیحات کامل تفاوت پروژه و ایجنت ←
+    <a class="home-link" href="../index.html">
+      صفحه اصلی سایت ←
     </a>
 
-  </section>
+  </header>
 
 
-  <!-- کارگاه‌های عملی -->
+  <!-- محتوای اصلی -->
 
-  <section class="info-section" id="workshops" aria-labelledby="workshops-title">
+  <main id="main-content" class="container">
 
-    <h2 id="workshops-title">کارگاه‌های عملی؛ از یادگیری تا ساخت</h2>
+    <!-- معرفی آزمایشگاه -->
 
-    <p>
-      هدف نهایی آزمایشگاه، ساخت دستیارهایی است که بتوانند
-      در یک فعالیت واقعی به ما کمک کنند.
-      در کارگاه‌ها به‌جای تمرین‌های صرفاً نمایشی،
-      با مسئله‌های واقعی سروکار خواهیم داشت.
-    </p>
+    <section class="hero" aria-labelledby="hero-title">
 
-    <div class="steps">
+      <span class="tag">
+        یادگیری، طراحی و تجربه عملی
+      </span>
 
-      <div class="step">
-        <span class="step-number">۱</span>
+      <h1 id="hero-title">
+        آزمایشگاه دستیارهای هوشمند
+      </h1>
+
+      <p>
+        اینجا فقط یاد نمی‌گیریم با هوش مصنوعی گفت‌وگو کنیم؛
+        یاد می‌گیریم چگونه برای مسائل واقعی، پروژه‌های هدفمند
+        و دستیارهای تخصصی طراحی کنیم.
+      </p>
+
+    </section>
+
+
+    <!-- مسیر یادگیری -->
+
+    <aside class="learning-note" aria-label="مسیر پیشنهادی یادگیری">
+
+      <strong>مسیر پیشنهادی یادگیری:</strong>
+
+      ابتدا چهار درس را به ترتیب مطالعه کنید.
+      سپس یک مسئله واقعی از حوزه کاری خود انتخاب کنید
+      و با استفاده از آموخته‌ها، دستیار تخصصی خود را طراحی و آزمایش کنید.
+
+    </aside>
+
+
+    <!-- درس‌ها -->
+
+    <section aria-labelledby="lessons-title">
+
+      <div class="section-title">
+
+        <h2 id="lessons-title">
+          درس‌ها و مسیر یادگیری
+        </h2>
+
         <p>
-          <strong>انتخاب مسئله</strong><br>
-          شناسایی یک فعالیت واقعی و تکرارشونده.
+          چهار گام از آشنایی با پروژه‌ها تا طراحی دستیارهای تخصصی
         </p>
+
       </div>
 
-      <div class="step">
-        <span class="step-number">۲</span>
-        <p>
-          <strong>آماده‌سازی منابع</strong><br>
-          گردآوری فایل‌ها، اسناد و اطلاعات موردنیاز.
-        </p>
+
+      <div class="cards">
+
+        <a class="card" href="lesson-1.html">
+
+          <div class="icon" aria-hidden="true">📁</div>
+
+          <span class="lesson-label">درس اول</span>
+
+          <h3>آشنایی با Projects</h3>
+
+          <p>
+            آشنایی با محیط پروژه در ChatGPT،
+            تفاوت آن با گفت‌وگوی معمولی و مدیریت
+            دستورالعمل‌ها، فایل‌ها و گفتگوها.
+          </p>
+
+          <span class="card-link">
+            ورود به درس اول ←
+          </span>
+
+        </a>
+
+
+        <a class="card" href="lesson-2.html">
+
+          <div class="icon" aria-hidden="true">🧩</div>
+
+          <span class="lesson-label">درس دوم</span>
+
+          <h3>طراحی یک پروژه هوشمند</h3>
+
+          <p>
+            تبدیل یک مسئله واقعی به پروژه‌ای منظم؛
+            از تعریف هدف و محدوده تا آماده‌سازی منابع،
+            طراحی گردش کار و ارزیابی نتایج.
+          </p>
+
+          <span class="card-link">
+            ورود به درس دوم ←
+          </span>
+
+        </a>
+
+
+        <a class="card" href="lesson-3.html">
+
+          <div class="icon" aria-hidden="true">🧠</div>
+
+          <span class="lesson-label">درس سوم</span>
+
+          <h3>طراحی دستورالعمل و ساخت مغز پروژه</h3>
+
+          <p>
+            طراحی دستورالعمل‌های مؤثر،
+            شناخت تفاوت دستورالعمل، منابع و حافظه
+            و تعیین محدوده اختیار دستیار.
+          </p>
+
+          <span class="card-link">
+            ورود به درس سوم ←
+          </span>
+
+        </a>
+
+
+        <a class="card" href="lesson-4.html">
+
+          <div class="icon" aria-hidden="true">🎓</div>
+
+          <span class="lesson-label">درس چهارم</span>
+
+          <h3>دستیارهای هوشمند</h3>
+
+          <p>
+            طراحی دستیار دبیر فیزیک و آشنایی با کاربرد
+            دستیارهای تخصصی در آموزش، حقوق،
+            روان‌شناسی و مدیریت پروژه.
+          </p>
+
+          <span class="card-link">
+            ورود به درس چهارم ←
+          </span>
+
+        </a>
+
       </div>
 
-      <div class="step">
-        <span class="step-number">۳</span>
-        <p>
-          <strong>طراحی دستورالعمل</strong><br>
-          تعیین نقش، هدف، محدوده و روش کار دستیار.
-        </p>
+    </section>
+
+
+    <!-- مقایسه پروژه و ایجنت -->
+
+    <section
+      class="info-section"
+      id="assistants"
+      aria-labelledby="assistants-title"
+    >
+
+      <h2 id="assistants-title">
+        پروژه، دستیار یا ایجنت؟
+      </h2>
+
+      <p>
+        تا اینجا یاد گرفتیم چگونه در محیط Projects،
+        اطلاعات و منابع را سازمان‌دهی کنیم، دستورالعمل بنویسیم
+        و با کمک هوش مصنوعی یک دستیار تخصصی بسازیم.
+        اما آیا این همان ایجنت هوش مصنوعی است؟
+        پاسخ کوتاه: خیر.
+      </p>
+
+
+      <div class="comparison-grid">
+
+        <div class="comparison-item">
+
+          <h3>📁 پروژه (Project)</h3>
+
+          <p>
+            پروژه را می‌توان یک محیط کاری منظم در نظر گرفت
+            که در آن گفتگوها، فایل‌ها، منابع و دستورالعمل‌های
+            مرتبط با یک موضوع کنار هم قرار می‌گیرند.
+            کاربر مسئله را مطرح می‌کند و هوش مصنوعی
+            با استفاده از این زمینه به او کمک می‌کند.
+          </p>
+
+        </div>
+
+
+        <div class="comparison-item">
+
+          <h3>🤖 ایجنت (Agent)</h3>
+
+          <p>
+            ایجنت سامانه‌ای است که برای رسیدن به یک هدف،
+            می‌تواند چند مرحله را برنامه‌ریزی کند،
+            از ابزارها و منابع مختلف استفاده کند،
+            نتیجه اقدامات را بررسی کند و در صورت نیاز
+            مسیر خود را تغییر دهد.
+          </p>
+
+        </div>
+
       </div>
 
-      <div class="step">
-        <span class="step-number">۴</span>
-        <p>
-          <strong>آزمون و ارزیابی</strong><br>
-          بررسی پاسخ‌ها، شناسایی خطاها و اصلاح عملکرد.
-        </p>
+
+      <div class="example-box">
+
+        <strong>یک مثال ساده:</strong>
+
+        <br>
+
+        فرض کنید می‌خواهیم گزارش ماهانه یک شرکت را تهیه کنیم.
+
+        در یک پروژه، اسناد و اطلاعات را در اختیار هوش مصنوعی
+        قرار می‌دهیم، از او تحلیل می‌خواهیم و گزارش را
+        با کمک خودمان آماده می‌کنیم.
+
+        اما یک ایجنت می‌تواند، در صورت داشتن دسترسی و ابزارهای
+        لازم، اطلاعات را از منابع تعیین‌شده جمع‌آوری کند،
+        داده‌ها را تحلیل کند، گزارش اولیه بسازد و برای
+        تأیید نهایی به انسان ارائه دهد.
+
       </div>
 
-    </div>
 
-  </section>
+      <h3 class="subheading">
+        آیا پروژه‌ها جای ایجنت‌ها را می‌گیرند؟
+      </h3>
 
-
-  <!-- اصول استفاده مسئولانه -->
-
-  <section class="info-section" aria-labelledby="principles-title">
-
-    <h2 id="principles-title">یک اصل مهم در استفاده از دستیارهای هوشمند</h2>
-
-    <p>
-      دستیار هوش مصنوعی ممکن است اشتباه کند،
-      منابع را ناقص برداشت کند یا اطلاعاتی ظاهراً منطقی
-      اما نادرست ارائه دهد.
-    </p>
-
-    <p>
-      بنابراین خروجی آن باید متناسب با اهمیت کار بررسی شود.
-      در موضوعات تخصصی، تصمیم نهایی و مسئولیت استفاده
-      از نتیجه بر عهده انسان متخصص است.
-      همچنین اطلاعات محرمانه نباید بدون مجوز و بررسی
-      الزامات حفاظت از داده‌ها وارد سیستم شود.
-    </p>
-
-    <div class="principle">
-      <strong>هدف ما:</strong>
-      تبدیل هوش مصنوعی از یک ابزار پاسخ‌گویی ساده
-      به دستیار قابل ارزیابی و مفیدی برای حل مسائل واقعی.
-    </div>
-
-  </section>
-
-</main>
+      <p>
+        خیر. این دو مفهوم قرار نیست جای یکدیگر را بگیرند.
+        پروژه بیشتر محیطی برای سازمان‌دهی دانش و همکاری با هوش مصنوعی است؛
+        ایجنت بیشتر بر اجرای هدفمند و چندمرحله‌ای کارها تمرکز دارد.
+        حتی می‌توان از پروژه برای طراحی، مستندسازی و مدیریت
+        دانش موردنیاز یک ایجنت استفاده کرد.
+      </p>
 
 
-<footer>
+      <h3 class="subheading">
+        چرا ساخت ایجنت دشوارتر است؟
+      </h3>
 
-  <strong>آزمایشگاه دستیارهای هوشمند</strong>
+      <p>
+        ساخت یک ایجنت قابل اتکا فقط نوشتن چند دستور نیست.
+        باید ابزارهای موردنیاز به آن متصل شوند،
+        سطح دسترسی‌ها مشخص باشد، خطاهای احتمالی کنترل شوند
+        و عملکرد آن در شرایط مختلف آزمایش شود.
+        امنیت، نظارت، نگهداری و به‌روزرسانی نیز اهمیت زیادی دارند.
+      </p>
 
-  <br>
+      <p>
+        بنابراین ساخت و نگهداری ایجنت‌های حرفه‌ای معمولاً
+        به دانش فنی بیشتر، طراحی دقیق‌تر و نظارت مستمر
+        نیاز دارد. به همین دلیل، در این آزمایشگاه ابتدا
+        پایه‌های طراحی پروژه و دستیار تخصصی را یاد می‌گیریم.
+      </p>
 
-  از گفت‌وگوی ساده تا ساخت دستیار تخصصی
 
-  <br>
+      <a class="detail-link" href="agents-vs-projects.html">
+        مطالعه توضیحات کامل تفاوت پروژه و ایجنت ←
+      </a>
 
-  هوش مصنوعی؛ از افسانه تا واقعیت
+    </section>
 
-</footer>
+
+    <!-- کارگاه عملی -->
+
+    <section
+      class="info-section"
+      id="workshops"
+      aria-labelledby="workshops-title"
+    >
+
+      <h2 id="workshops-title">
+        کارگاه‌های عملی؛ از یادگیری تا ساخت
+      </h2>
+
+      <p>
+        هدف نهایی آزمایشگاه، ساخت دستیارهایی است که بتوانند
+        در یک فعالیت واقعی به ما کمک کنند.
+        در کارگاه‌ها به‌جای تمرین‌های صرفاً نمایشی،
+        با مسئله‌های واقعی سروکار خواهیم داشت.
+      </p>
+
+
+      <div class="steps">
+
+        <div class="step">
+
+          <span class="step-number">۱</span>
+
+          <p>
+            <strong>انتخاب مسئله</strong>
+            <br>
+            شناسایی یک فعالیت واقعی و تکرارشونده.
+          </p>
+
+        </div>
+
+
+        <div class="step">
+
+          <span class="step-number">۲</span>
+
+          <p>
+            <strong>آماده‌سازی منابع</strong>
+            <br>
+            گردآوری فایل‌ها، اسناد و اطلاعات موردنیاز.
+          </p>
+
+        </div>
+
+
+        <div class="step">
+
+          <span class="step-number">۳</span>
+
+          <p>
+            <strong>طراحی دستورالعمل</strong>
+            <br>
+            تعیین نقش، هدف، محدوده و روش کار دستیار.
+          </p>
+
+        </div>
+
+
+        <div class="step">
+
+          <span class="step-number">۴</span>
+
+          <p>
+            <strong>آزمون و ارزیابی</strong>
+            <br>
+            بررسی پاسخ‌ها، شناسایی خطاها و اصلاح عملکرد.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- استفاده مسئولانه -->
+
+    <section
+      class="info-section"
+      aria-labelledby="principles-title"
+    >
+
+      <h2 id="principles-title">
+        یک اصل مهم در استفاده از دستیارهای هوشمند
+      </h2>
+
+      <p>
+        دستیار هوش مصنوعی ممکن است اشتباه کند،
+        منابع را ناقص برداشت کند یا اطلاعاتی ظاهراً منطقی
+        اما نادرست ارائه دهد.
+      </p>
+
+      <p>
+        بنابراین خروجی آن باید متناسب با اهمیت کار بررسی شود.
+        در موضوعات تخصصی، تصمیم نهایی و مسئولیت استفاده
+        از نتیجه بر عهده انسان متخصص است.
+        همچنین اطلاعات محرمانه نباید بدون مجوز و بررسی
+        الزامات حفاظت از داده‌ها وارد سیستم شود.
+      </p>
+
+
+      <div class="principle">
+
+        <strong>هدف ما:</strong>
+
+        تبدیل هوش مصنوعی از یک ابزار پاسخ‌گویی ساده
+        به دستیار قابل ارزیابی و مفیدی برای حل مسائل واقعی.
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- پابرگ -->
+
+  <footer class="site-footer">
+
+    <strong>
+      آزمایشگاه دستیارهای هوشمند
+    </strong>
+
+    <br>
+
+    از گفت‌وگوی ساده تا ساخت دستیار تخصصی
+
+    <br>
+
+    <span class="footer-accent">
+      هوش مصنوعی؛ از افسانه تا واقعیت
+    </span>
+
+  </footer>
 
 </body>
 </html>
