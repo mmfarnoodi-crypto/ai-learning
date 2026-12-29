@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -15,6 +16,12 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -66,9 +73,11 @@ header a {
   color: #2863a5;
   text-decoration: none;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .container {
+  width: 100%;
   max-width: 1050px;
   margin: auto;
   padding: 45px 22px 70px;
@@ -134,6 +143,12 @@ header a {
   box-shadow: 0 12px 30px rgba(30,65,110,0.12);
 }
 
+.card:focus-visible,
+header a:focus-visible {
+  outline: 3px solid #2863a5;
+  outline-offset: 4px;
+}
+
 .icon {
   font-size: 32px;
   margin-bottom: 12px;
@@ -177,6 +192,7 @@ footer {
 @media (max-width: 650px) {
   header {
     padding: 14px;
+    flex-wrap: wrap;
   }
 
   .brand img {
@@ -198,6 +214,10 @@ footer {
 
   .hero {
     padding: 35px 10px;
+  }
+
+  .container {
+    padding: 30px 18px 55px;
   }
 }
 </style>
@@ -240,20 +260,28 @@ footer {
 
       <a class="card" href="lesson-1.html">
         <div class="icon">📁</div>
-        <h3>آشنایی با Projects</h3>
+        <h3>درس اول: آشنایی با Projects</h3>
         <p>ساخت پروژه، تنظیم دستورالعمل‌ها و مدیریت منابع در ChatGPT.</p>
       </a>
 
-     <a class="card" href="lesson-2.html"> 
+      <a class="card" href="lesson-2.html">
         <div class="icon">🧩</div>
-        <h3>طراحی پروژه هوشمند</h3>
+        <h3>درس دوم: طراحی پروژه هوشمند</h3>
         <p>تبدیل یک مسئله واقعی به پروژه‌ای منظم و قابل اجرا.</p>
       </a>
-<a class="card" href="lesson-3.html">
-    <div class="icon">🧠</div>
-    <h3>طراحی دستورالعمل و ساخت مغز پروژه</h3>
-    <p>آموزش طراحی دستورالعمل‌های مؤثر و ساخت دستیار تخصصی قابل‌اعتماد</p>
-</a>
+
+      <a class="card" href="lesson-3.html">
+        <div class="icon">🧠</div>
+        <h3>درس سوم: طراحی دستورالعمل و ساخت مغز پروژه</h3>
+        <p>آموزش طراحی دستورالعمل‌های مؤثر و ساخت دستیار تخصصی قابل‌اعتماد.</p>
+      </a>
+
+      <a class="card" href="lesson-4.html">
+        <div class="icon">🎓</div>
+        <h3>درس چهارم: دستیارهای هوشمند</h3>
+        <p>از کمک به معلم تا پشتیبانی از متخصصان و افزایش کیفیت عملکرد حرفه‌ای.</p>
+      </a>
+
       <a class="card" href="#assistants">
         <div class="icon">🤖</div>
         <h3>دستیارهای تخصصی</h3>
