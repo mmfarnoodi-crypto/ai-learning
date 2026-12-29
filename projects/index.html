@@ -8,7 +8,7 @@
 
 <title>آزمایشگاه دستیارهای هوشمند | هوش مصنوعی؛ از افسانه تا واقعیت</title>
 
-<meta name="description" content="آزمایشگاه دستیارهای هوشمند؛ آموزش طراحی پروژه، ساخت دستورالعمل و استفاده از دستیارهای تخصصی برای حل مسائل واقعی.">
+<meta name="description" content="آزمایشگاه دستیارهای هوشمند؛ آموزش طراحی پروژه، ساخت دستورالعمل و استفاده از دستیارهای تخصصی و آشنایی با ایجنت‌های هوش مصنوعی.">
 <meta name="theme-color" content="#173b68">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,7 +198,7 @@ header {
   font-size: 14px;
 }
 
-/* کارت‌ها */
+/* کارت‌های درس */
 
 .cards {
   display: grid;
@@ -283,28 +283,61 @@ header {
   margin-bottom: 10px;
 }
 
-/* فهرست کاربردها */
+/* مقایسه پروژه و ایجنت */
 
-.application-grid {
+.comparison-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 18px;
+  gap: 15px;
+  margin-top: 20px;
 }
 
-.application-item {
+.comparison-item {
   background: #f5f8fc;
   border: 1px solid #e7edf5;
-  padding: 13px;
-  border-radius: 10px;
-  font-size: 14px;
-  color: #405570;
+  border-radius: 13px;
+  padding: 18px;
 }
 
-.application-item strong {
+.comparison-item h3 {
   color: var(--primary);
-  display: block;
-  margin-bottom: 4px;
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.comparison-item p {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+.example-box {
+  background: #eef5f8;
+  border-right: 4px solid var(--accent);
+  border-radius: 11px;
+  padding: 17px 20px;
+  margin-top: 20px;
+  color: #405570;
+  font-size: 14px;
+}
+
+.example-box strong {
+  color: var(--primary);
+}
+
+.detail-link {
+  display: inline-block;
+  margin-top: 17px;
+  padding: 10px 17px;
+  background: var(--primary);
+  color: white;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.detail-link:hover {
+  background: var(--secondary);
 }
 
 /* مراحل کارگاه */
@@ -423,7 +456,7 @@ footer {
   }
 
   .cards,
-  .application-grid,
+  .comparison-grid,
   .steps {
     grid-template-columns: 1fr;
   }
@@ -601,48 +634,106 @@ footer {
   </section>
 
 
-  <!-- بخش دستیارهای تخصصی -->
+  <!-- تفاوت پروژه و ایجنت -->
 
   <section class="info-section" id="assistants">
 
-    <h2>دستیارهای تخصصی؛ از ایده تا کاربرد</h2>
+    <h2>پروژه، دستیار یا ایجنت؟</h2>
 
     <p>
-      یک دستیار تخصصی زمانی ارزشمند است که برای یک فعالیت
-      مشخص طراحی شده باشد، منابع مرتبط را بشناسد و مطابق
-      دستورالعمل و گردش کار معینی عمل کند.
+      تا اینجا یاد گرفتیم چگونه در محیط Projects،
+      اطلاعات و منابع را سازمان‌دهی کنیم، دستورالعمل بنویسیم
+      و با کمک هوش مصنوعی یک دستیار تخصصی بسازیم.
+      اما آیا این همان ایجنت هوش مصنوعی است؟
+      پاسخ کوتاه: خیر.
     </p>
 
-    <p>
-      در این آزمایشگاه، دستیارها را با تکیه بر پروژه،
-      دستورالعمل‌ها، منابع و گفتگوهای مرتبط طراحی می‌کنیم.
-      این مفهوم لزوماً به معنی ساخت یک عامل خودمختار
-      یا سیستم مستقلاً تصمیم‌گیرنده نیست.
-    </p>
+    <div class="comparison-grid">
 
-    <div class="application-grid">
+      <div class="comparison-item">
 
-      <div class="application-item">
-        <strong>دستیار آموزشی</strong>
-        کمک به طراحی درس، تمرین، آزمون و تحلیل پاسخ دانش‌آموزان.
+        <h3>📁 پروژه (Project)</h3>
+
+        <p>
+          پروژه را می‌توان یک محیط کاری منظم در نظر گرفت
+          که در آن گفتگوها، فایل‌ها، منابع و دستورالعمل‌های
+          مرتبط با یک موضوع کنار هم قرار می‌گیرند.
+          کاربر مسئله را مطرح می‌کند و هوش مصنوعی
+          با استفاده از این زمینه به او کمک می‌کند.
+        </p>
+
       </div>
 
-      <div class="application-item">
-        <strong>دستیار پژوهشی</strong>
-        کمک به بررسی منابع، دسته‌بندی اطلاعات و تهیه گزارش.
-      </div>
 
-      <div class="application-item">
-        <strong>دستیار مدیریتی</strong>
-        کمک به تحلیل گزارش‌ها، برنامه‌ریزی و پیگیری فعالیت‌ها.
-      </div>
+      <div class="comparison-item">
 
-      <div class="application-item">
-        <strong>دستیار فنی و مهندسی</strong>
-        کمک به تحلیل اسناد فنی، بررسی مسائل و آماده‌سازی مستندات.
+        <h3>🤖 ایجنت (Agent)</h3>
+
+        <p>
+          ایجنت سامانه‌ای است که برای رسیدن به یک هدف،
+          می‌تواند چند مرحله را برنامه‌ریزی کند،
+          از ابزارها و منابع مختلف استفاده کند،
+          نتیجه اقدامات را بررسی کند و در صورت نیاز
+          مسیر خود را تغییر دهد.
+        </p>
+
       </div>
 
     </div>
+
+
+    <div class="example-box">
+
+      <strong>یک مثال ساده:</strong>
+
+      فرض کنید می‌خواهیم گزارش ماهانه یک شرکت را تهیه کنیم.
+
+      در یک پروژه، اسناد و اطلاعات را در اختیار هوش مصنوعی
+      قرار می‌دهیم، از او تحلیل می‌خواهیم و گزارش را
+      با کمک خودمان آماده می‌کنیم.
+
+      اما یک ایجنت می‌تواند، در صورت داشتن دسترسی و ابزارهای
+      لازم، اطلاعات را از منابع تعیین‌شده جمع‌آوری کند،
+      داده‌ها را تحلیل کند، گزارش اولیه بسازد و برای
+      تأیید نهایی به انسان ارائه دهد.
+
+    </div>
+
+
+    <h3 style="color:var(--primary); margin-top:22px; font-size:17px;">
+      آیا پروژه‌ها جای ایجنت‌ها را می‌گیرند؟
+    </h3>
+
+    <p>
+      خیر. این دو مفهوم قرار نیست جای یکدیگر را بگیرند.
+      پروژه بیشتر محیطی برای سازمان‌دهی دانش و همکاری با هوش مصنوعی است؛
+      ایجنت بیشتر بر اجرای هدفمند و چندمرحله‌ای کارها تمرکز دارد.
+      حتی می‌توان از پروژه برای طراحی، مستندسازی و مدیریت
+      دانش موردنیاز یک ایجنت استفاده کرد.
+    </p>
+
+    <h3 style="color:var(--primary); margin-top:18px; font-size:17px;">
+      چرا ساخت ایجنت دشوارتر است؟
+    </h3>
+
+    <p>
+      ساخت یک ایجنت قابل اتکا فقط نوشتن چند دستور نیست.
+      باید ابزارهای موردنیاز به آن متصل شوند،
+      سطح دسترسی‌ها مشخص باشد، خطاهای احتمالی کنترل شوند
+      و عملکرد آن در شرایط مختلف آزمایش شود.
+      امنیت، نظارت، نگهداری و به‌روزرسانی نیز اهمیت زیادی دارند.
+    </p>
+
+    <p>
+      بنابراین ساخت و نگهداری ایجنت‌های حرفه‌ای معمولاً
+      به دانش فنی بیشتر، طراحی دقیق‌تر و نظارت مستمر
+      نیاز دارد. به همین دلیل، در این آزمایشگاه ابتدا
+      پایه‌های طراحی پروژه و دستیار تخصصی را یاد می‌گیریم.
+    </p>
+
+    <a class="detail-link" href="agents-vs-projects.html">
+      مطالعه توضیحات کامل تفاوت پروژه و ایجنت ←
+    </a>
 
   </section>
 
