@@ -7,9 +7,10 @@
 
   <title>هوش مصنوعی؛ از افسانه تا واقعیت | آموزش و یادگیری</title>
 
-  <meta name="description" content="مرکز آموزش هوش مصنوعی؛ شناخت مبانی، یادگیری سازوکار مدل‌های هوشمند، طراحی دستیارهای تخصصی و استفاده آگاهانه و نقادانه از هوش مصنوعی.">
+  <meta name="description" content="مرکز آموزش هوش مصنوعی؛ شناخت مبانی، سازوکار مدل‌های هوشمند، طراحی دستیارهای تخصصی و استفاده آگاهانه و نقادانه از هوش مصنوعی.">
 
   <meta name="theme-color" content="#10243E">
+  <meta name="color-scheme" content="light">
 
   <link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/">
 
@@ -30,6 +31,8 @@
       --light: #F5F7FA;
       --border: #E1E7EF;
       --shadow: 0 12px 32px rgba(16,36,62,.09);
+      --radius: 16px;
+      --content-width: 1120px;
     }
 
     * {
@@ -38,7 +41,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 110px;
+      scroll-padding-top: 120px;
     }
 
     body {
@@ -48,12 +51,12 @@
       line-height: 2;
       color: var(--text);
       background: var(--white);
-      overflow-x: hidden;
     }
 
     img {
       display: block;
       max-width: 100%;
+      height: auto;
     }
 
     a {
@@ -64,11 +67,30 @@
     a:focus-visible {
       outline: 3px solid var(--orange);
       outline-offset: 4px;
+      border-radius: 5px;
     }
 
     .container {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
+      width: min(var(--content-width), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Accessibility */
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      right: 12px;
+      z-index: 1000;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--yellow);
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .skip-link:focus {
+      top: 12px;
     }
 
     /* Header */
@@ -125,18 +147,22 @@
       font-weight: 600;
     }
 
-    .nav-links a:hover {
-      color: var(--orange);
+    .nav-links a {
+      transition: color .2s ease;
     }
 
-    .nav-contact {
+    .nav-links a:hover {
+      color: #A84A0A;
+    }
+
+    .nav-links .nav-contact {
       background: var(--navy);
-      color: white;
+      color: var(--white);
       padding: 8px 17px;
       border-radius: 9px;
     }
 
-    .nav-contact:hover {
+    .nav-links .nav-contact:hover {
       background: var(--orange);
       color: var(--black);
     }
@@ -148,7 +174,7 @@
       isolation: isolate;
       overflow: hidden;
       padding: 75px 0 80px;
-      color: white;
+      color: var(--white);
       background:
         linear-gradient(110deg,
           rgba(10,28,49,.96),
@@ -169,6 +195,7 @@
       box-shadow:
         0 0 0 55px rgba(244,180,0,.035),
         0 0 0 110px rgba(244,180,0,.025);
+      pointer-events: none;
     }
 
     .hero-layout {
@@ -228,6 +255,7 @@
       font-size: 13px;
       font-weight: 800;
       transition: transform .2s ease, background .2s ease;
+      text-align: center;
     }
 
     .button:hover {
@@ -245,7 +273,7 @@
 
     .button-outline {
       border: 1px solid rgba(255,255,255,.65);
-      color: white;
+      color: var(--white);
     }
 
     .button-outline:hover {
@@ -308,7 +336,7 @@
 
     .section-kicker {
       margin-bottom: 7px;
-      color: #A56B00;
+      color: #875900;
       font-size: 13px;
       font-weight: 800;
     }
@@ -347,8 +375,8 @@
       min-height: 320px;
       padding: 25px 23px;
       border: 1px solid var(--border);
-      border-radius: 17px;
-      background: white;
+      border-radius: var(--radius);
+      background: var(--white);
       box-shadow: var(--shadow);
       transition: transform .2s ease, box-shadow .2s ease;
     }
@@ -422,7 +450,7 @@
 
     .card-upcoming {
       margin-top: auto;
-      color: #687587;
+      color: #536276;
       font-size: 13px;
       font-weight: 700;
     }
@@ -430,7 +458,7 @@
     /* Philosophy */
 
     .philosophy-section {
-      background: white;
+      background: var(--white);
     }
 
     .philosophy-layout {
@@ -449,7 +477,7 @@
     }
 
     .philosophy-text h2 span {
-      color: #B87900;
+      color: #A56B00;
     }
 
     .philosophy-text p {
@@ -511,14 +539,14 @@
       border: 1px solid rgba(244,180,0,.45);
       border-radius: 21px;
       background: linear-gradient(115deg,var(--navy),var(--navy-light));
-      color: white;
+      color: var(--white);
       text-align: center;
       box-shadow: var(--shadow);
     }
 
     .contact-panel h2 {
       margin: 0 0 10px;
-      color: white;
+      color: var(--white);
       font-size: 26px;
       font-weight: 900;
     }
@@ -566,7 +594,7 @@
       margin: 0 auto 11px;
       padding: 5px;
       border-radius: 12px;
-      background: white;
+      background: var(--white);
       object-fit: contain;
     }
 
@@ -608,8 +636,12 @@
     }
 
     @media(max-width:650px) {
+      html {
+        scroll-padding-top: 145px;
+      }
+
       .container {
-        width: min(100% - 32px,540px);
+        width: min(calc(100% - 32px),540px);
       }
 
       .header-inner {
@@ -636,11 +668,12 @@
       .nav-links {
         width: 100%;
         justify-content: center;
-        gap: 13px;
+        flex-wrap: wrap;
+        gap: 10px 13px;
         font-size: 12px;
       }
 
-      .nav-contact {
+      .nav-links .nav-contact {
         padding: 6px 12px;
       }
 
@@ -731,11 +764,19 @@
       *,*::before,*::after {
         transition: none !important;
       }
+
+      .button:hover,
+      .learning-card:hover,
+      .telegram-button:hover {
+        transform: none;
+      }
     }
   </style>
 </head>
 
 <body>
+
+<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
 
 <header class="site-header">
   <div class="container header-inner">
@@ -743,6 +784,8 @@
     <a class="brand" href="index.html" aria-label="صفحه اصلی">
       <img class="brand-logo"
            src="course-logo.png"
+           width="61"
+           height="61"
            alt="لوگوی دوره هوش مصنوعی از افسانه تا واقعیت">
 
       <div>
@@ -760,16 +803,16 @@
   </div>
 </header>
 
-<main>
+<main id="main-content">
 
-  <section class="hero">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-layout">
 
       <div class="hero-content">
 
         <div class="hero-label">فراتر از هیاهوی فناوری</div>
 
-        <h1>
+        <h1 id="hero-title">
           هوش مصنوعی؛
           <br>
           <span>از افسانه تا واقعیت</span>
@@ -799,13 +842,16 @@
 
           <img class="hero-logo"
                src="course-logo.png"
+               width="250"
+               height="250"
+               fetchpriority="high"
                alt="لوگوی اصلی دوره">
 
           <div class="logo-caption">
             هوش مصنوعی؛ از افسانه تا واقعیت
           </div>
 
-          <span class="logo-accent"></span>
+          <span class="logo-accent" aria-hidden="true"></span>
 
         </div>
       </div>
@@ -813,7 +859,9 @@
     </div>
   </section>
 
-  <section class="section learning-section" id="learning">
+  <section class="section learning-section"
+           id="learning"
+           aria-labelledby="learning-title">
 
     <div class="container">
 
@@ -821,7 +869,7 @@
 
         <div class="section-kicker">مسیر یادگیری</div>
 
-        <h2 class="section-title">از شناخت تا توانمندی</h2>
+        <h2 class="section-title" id="learning-title">از شناخت تا توانمندی</h2>
 
         <p class="section-description">
           هدف این مجموعه، آموزش چند ابزار یا حفظ‌کردن چند دستور نیست؛
@@ -838,7 +886,7 @@
 
           <div class="card-status">مرکز آموزش</div>
 
-          <div class="card-number">۰۱</div>
+          <div class="card-number" aria-hidden="true">۰۱</div>
 
           <h3>آموزش هوش مصنوعی؛ از افسانه تا واقعیت</h3>
 
@@ -860,7 +908,7 @@
 
           <div class="card-status">مسیر فعال آموزشی</div>
 
-          <div class="card-number">۰۲</div>
+          <div class="card-number" aria-hidden="true">۰۲</div>
 
           <h3>آزمایشگاه دستیارهای هوشمند</h3>
 
@@ -879,7 +927,7 @@
 
         <article class="learning-card">
 
-          <div class="card-number">۰۳</div>
+          <div class="card-number" aria-hidden="true">۰۳</div>
 
           <h3>کاربردهای عملی هوش مصنوعی</h3>
 
@@ -900,7 +948,9 @@
     </div>
   </section>
 
-  <section class="section philosophy-section" id="philosophy">
+  <section class="section philosophy-section"
+           id="philosophy"
+           aria-labelledby="philosophy-title">
 
     <div class="container philosophy-layout">
 
@@ -908,7 +958,7 @@
 
         <div class="section-kicker">فلسفه آموزشی ما</div>
 
-        <h2>
+        <h2 id="philosophy-title">
           قرار نیست فقط مصرف‌کننده هوش مصنوعی باشیم؛
           <span>باید آن را بفهمیم.</span>
         </h2>
@@ -926,25 +976,25 @@
 
       </div>
 
-      <div class="principles">
+      <div class="principles" aria-label="اصول آموزشی">
 
         <div class="principle">
-          <span class="principle-mark">۱</span>
+          <span class="principle-mark" aria-hidden="true">۱</span>
           شناخت سازوکارها، نه فقط کار با ابزارها
         </div>
 
         <div class="principle">
-          <span class="principle-mark">۲</span>
+          <span class="principle-mark" aria-hidden="true">۲</span>
           تفکر انتقادی و ارزیابی پاسخ‌ها
         </div>
 
         <div class="principle">
-          <span class="principle-mark">۳</span>
+          <span class="principle-mark" aria-hidden="true">۳</span>
           تجربه عملی و حل مسئله واقعی
         </div>
 
         <div class="principle">
-          <span class="principle-mark">۴</span>
+          <span class="principle-mark" aria-hidden="true">۴</span>
           استفاده مسئولانه و حفظ قضاوت انسانی
         </div>
 
@@ -953,13 +1003,15 @@
     </div>
   </section>
 
-  <section class="contact-section" id="contact">
+  <section class="contact-section"
+           id="contact"
+           aria-labelledby="contact-title">
 
     <div class="container">
 
       <div class="contact-panel">
 
-        <h2>ارتباط با مدرس</h2>
+        <h2 id="contact-title">ارتباط با مدرس</h2>
 
         <p>
           برای طرح پرسش، دریافت اطلاعات دوره‌ها و ارتباط مستقیم،
@@ -969,7 +1021,8 @@
         <a class="telegram-button"
            href="https://t.me/M_Farnood"
            target="_blank"
-           rel="noopener noreferrer">
+           rel="noopener noreferrer"
+           aria-label="ارتباط با مدرس در تلگرام؛ باز شدن در صفحه جدید">
 
           <span aria-hidden="true">✈</span>
           ارتباط در تلگرام
@@ -989,6 +1042,9 @@
 
     <img class="footer-logo"
          src="course-logo.png"
+         width="56"
+         height="56"
+         loading="lazy"
          alt="لوگوی دوره">
 
     <div class="footer-title">
