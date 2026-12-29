@@ -4,25 +4,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f8fc">
-  <meta name="description" content="آموزش آگاهانه، انتقادی و کاربردی هوش مصنوعی؛ از شناخت سازوکارها تا طراحی دستیارهای هوشمند.">
+
+  <meta name="theme-color" content="#10243E">
+  <meta name="description" content="هوش مصنوعی؛ از افسانه تا واقعیت. آموزش برای شناخت سازوکارها، تفکر انتقادی و استفاده آگاهانه از هوش مصنوعی.">
+
   <title>هوش مصنوعی؛ از افسانه تا واقعیت</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
+    /* =========================
+       رنگ‌ها و تنظیمات پایه
+    ========================= */
+
     :root {
-      --navy: #10243e;
-      --blue: #1769aa;
-      --cyan: #16a6b6;
-      --text: #26364a;
-      --muted: #64748b;
-      --light: #f4f8fc;
-      --white: #ffffff;
-      --border: #e2eaf2;
-      --shadow: 0 12px 35px rgba(24, 55, 85, .09);
+      --navy: #10243E;
+      --navy-light: #193A5A;
+      --yellow: #F4B400;
+      --orange: #F07824;
+      --white: #FFFFFF;
+      --black: #17191D;
+
+      --text: #263445;
+      --muted: #536276;
+      --light: #F5F7FA;
+      --border: #E1E7EF;
+
+      --shadow: 0 12px 32px rgba(16, 36, 62, 0.09);
     }
 
     * {
@@ -33,40 +43,54 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 100px;
     }
 
     body {
-      font-family: "Vazirmatn", sans-serif;
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      font-size: 16px;
+      line-height: 2;
       color: var(--text);
-      background: var(--light);
-      line-height: 1.9;
+      background: var(--white);
       overflow-x: hidden;
     }
 
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
     a {
-      text-decoration: none;
       color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
     }
 
     .container {
-      width: min(1120px, 92%);
-      margin: auto;
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
     }
 
-    /* Header */
+    /* =========================
+       سربرگ
+    ========================= */
 
-    header {
-      background: rgba(255,255,255,.94);
-      border-bottom: 1px solid var(--border);
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 14px rgba(16, 36, 62, 0.04);
       backdrop-filter: blur(12px);
     }
 
-    .nav {
-      min-height: 82px;
+    .header-inner {
+      min-height: 86px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -77,294 +101,392 @@
       display: flex;
       align-items: center;
       gap: 13px;
+      min-width: 0;
     }
 
-    .brand img {
-      width: 65px;
-      height: 65px;
+    .brand-logo {
+      width: 66px;
+      height: 66px;
       object-fit: contain;
+      flex-shrink: 0;
     }
 
-    .brand-title {
+    .brand-name {
       color: var(--navy);
       font-size: 17px;
-      font-weight: 800;
-      line-height: 1.5;
+      font-weight: 900;
+      line-height: 1.6;
     }
 
-    .brand-subtitle {
+    .brand-caption {
       color: var(--muted);
-      font-size: 11px;
-      font-weight: 400;
+      font-size: 12px;
+      font-weight: 500;
     }
 
-    .menu {
+    .nav-links {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 25px;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
-      color: #43546a;
+      color: var(--text);
     }
 
-    .menu a:hover {
-      color: var(--blue);
+    .nav-links a:not(.nav-contact):hover {
+      color: var(--orange);
     }
 
-    .menu .contact-link {
-      background: var(--navy);
-      color: white;
-      padding: 8px 17px;
+    .nav-contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 6px 18px;
       border-radius: 9px;
+      background: var(--navy);
+      color: var(--white);
+      transition: background 0.2s ease;
     }
 
-    .menu .contact-link:hover {
-      background: var(--blue);
-      color: white;
+    .nav-contact:hover {
+      background: var(--orange);
+      color: var(--black);
     }
 
-    /* Hero */
+    /* =========================
+       بخش معرفی اصلی
+    ========================= */
 
     .hero {
       position: relative;
-      padding: 85px 0 90px;
-      background:
-        linear-gradient(110deg, rgba(10,31,57,.94), rgba(17,68,105,.88)),
-        url("ai-background.png") center/cover;
-      color: white;
+      isolation: isolate;
       overflow: hidden;
+      padding: 76px 0 82px;
+      color: var(--white);
+
+      background:
+        linear-gradient(
+          110deg,
+          rgba(10, 28, 49, 0.96),
+          rgba(16, 36, 62, 0.89)
+        ),
+        url("ai-background.png") center / cover no-repeat;
     }
 
-    .hero::after {
+    .hero::before {
       content: "";
       position: absolute;
-      width: 420px;
-      height: 420px;
-      border: 1px solid rgba(255,255,255,.12);
+      z-index: -1;
+      width: 470px;
+      height: 470px;
+      border: 1px solid rgba(244, 180, 0, 0.20);
       border-radius: 50%;
-      left: -150px;
-      top: -170px;
+      left: -190px;
+      top: -190px;
       box-shadow:
-        0 0 0 45px rgba(255,255,255,.025),
-        0 0 0 90px rgba(255,255,255,.02);
+        0 0 0 55px rgba(244, 180, 0, 0.035),
+        0 0 0 110px rgba(244, 180, 0, 0.025);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 55px;
     }
 
     .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
+      max-width: 710px;
     }
 
-    .hero-logo {
-      width: 112px;
-      height: 112px;
-      object-fit: contain;
-      background: white;
-      border-radius: 25px;
-      padding: 9px;
-      margin-bottom: 24px;
-      box-shadow: 0 12px 35px rgba(0,0,0,.2);
-    }
-
-    .eyebrow {
+    .hero-label {
       display: inline-block;
-      color: #9de8ef;
-      border: 1px solid rgba(157,232,239,.4);
+      margin-bottom: 20px;
+      padding: 5px 15px;
+      border: 1px solid rgba(244, 180, 0, 0.65);
       border-radius: 30px;
-      padding: 4px 15px;
-      font-size: 12px;
-      margin-bottom: 18px;
+      color: var(--yellow);
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .hero h1 {
-      font-size: clamp(29px, 5vw, 48px);
-      line-height: 1.55;
+      margin-bottom: 18px;
+      color: var(--white);
+      font-size: clamp(32px, 5vw, 49px);
       font-weight: 900;
-      margin-bottom: 15px;
+      line-height: 1.55;
     }
 
     .hero h1 span {
-      color: #73dce5;
+      color: var(--yellow);
     }
 
-    .hero p {
+    .hero-description {
       max-width: 680px;
-      color: #d6e4f0;
-      font-size: 16px;
-      line-height: 2.2;
       margin-bottom: 28px;
+      color: #E7EDF4;
+      font-size: 17px;
+      line-height: 2.2;
+      font-weight: 400;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      align-items: center;
+      gap: 13px;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 11px 24px;
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 49px;
+      padding: 10px 22px;
       border-radius: 10px;
       font-size: 14px;
-      font-weight: 700;
-      transition: .2s;
+      font-weight: 800;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .btn-primary {
-      background: #38c0cc;
-      color: #09263d;
-    }
-
-    .btn-primary:hover {
-      background: #75e1e8;
+    .button:hover {
       transform: translateY(-2px);
     }
 
-    .btn-outline {
-      border: 1px solid rgba(255,255,255,.55);
-      color: white;
+    .button-yellow {
+      background: var(--yellow);
+      color: var(--navy);
     }
 
-    .btn-outline:hover {
-      background: rgba(255,255,255,.12);
+    .button-yellow:hover {
+      background: #FFD04A;
     }
 
-    /* Intro */
+    .button-outline {
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: var(--white);
+    }
 
-    .intro {
-      padding: 75px 0 45px;
+    .button-outline:hover {
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    /* جایگاه لوگوی اصلی در بخش معرفی */
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo-frame {
+      position: relative;
+      width: min(290px, 100%);
+      padding: 23px;
+      border: 2px solid rgba(244, 180, 0, 0.75);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-logo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+    }
+
+    .logo-caption {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.8;
+    }
+
+    .logo-accent {
+      position: absolute;
+      width: 34px;
+      height: 7px;
+      border-radius: 10px;
+      background: var(--orange);
+      bottom: -5px;
+      left: 28px;
+    }
+
+    /* =========================
+       معرفی مسیر یادگیری
+    ========================= */
+
+    .section {
+      padding: 75px 0;
+    }
+
+    .section-heading {
+      max-width: 800px;
+      margin: 0 auto 38px;
       text-align: center;
     }
 
-    .section-label {
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 800;
+    .section-kicker {
       margin-bottom: 8px;
+      color: #A56B00;
+      font-size: 14px;
+      font-weight: 800;
     }
 
     .section-title {
+      margin-bottom: 13px;
       color: var(--navy);
-      font-size: clamp(23px, 3vw, 32px);
-      font-weight: 800;
-      margin-bottom: 14px;
+      font-size: clamp(25px, 3.5vw, 33px);
+      font-weight: 900;
+      line-height: 1.6;
     }
 
     .section-description {
       color: var(--muted);
-      max-width: 750px;
-      margin: auto;
-      font-size: 14px;
+      font-size: 16px;
+      line-height: 2.2;
     }
 
-    /* Learning cards */
+    /* =========================
+       کارت‌های آموزشی
+    ========================= */
 
-    .learning {
-      padding: 30px 0 80px;
+    .learning-section {
+      background: var(--light);
     }
 
-    .cards {
+    .learning-cards {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
-      margin-top: 35px;
     }
 
-    .card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 17px;
-      padding: 27px 24px;
-      box-shadow: var(--shadow);
-      transition: .25s;
+    .learning-card {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      min-width: 0;
+      min-height: 310px;
+      padding: 27px 24px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 40px rgba(24,55,85,.14);
+    .learning-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(16, 36, 62, 0.13);
     }
 
-    .card-icon {
-      width: 49px;
-      height: 49px;
-      display: grid;
-      place-items: center;
-      background: #eaf5fb;
-      color: var(--blue);
-      border-radius: 13px;
-      font-size: 24px;
-      margin-bottom: 17px;
-    }
-
-    .card h3 {
-      color: var(--navy);
-      font-size: 17px;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2;
-      margin-bottom: 18px;
-    }
-
-    .card-link {
-      color: var(--blue);
-      font-size: 13px;
-      font-weight: 800;
-      margin-top: auto;
-    }
-
-    .card-link:hover {
-      color: var(--cyan);
-    }
-
-    .featured {
-      border: 2px solid #6ccbd5;
+    .learning-card.featured {
+      border: 2px solid var(--yellow);
       position: relative;
     }
 
-    .featured-tag {
-      background: #dff7f8;
-      color: #087c87;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 10px;
+    .card-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 51px;
+      height: 51px;
+      margin-bottom: 18px;
+      border-radius: 13px;
+      background: #FFF3C7;
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .featured .card-number {
+      background: var(--yellow);
+    }
+
+    .card-status {
+      align-self: flex-start;
+      margin-bottom: 10px;
+      padding: 3px 11px;
       border-radius: 20px;
-      margin-bottom: 13px;
+      background: #FFF0DF;
+      color: #84400D;
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    /* Philosophy */
-
-    .philosophy {
-      padding: 70px 0;
-      background: white;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+    .learning-card h3 {
+      margin-bottom: 11px;
+      color: var(--navy);
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.7;
     }
 
-    .philosophy-box {
+    .learning-card p {
+      margin-bottom: 21px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 2.1;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: auto;
+      color: #174D7A;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .card-link:hover {
+      color: #A84A0A;
+    }
+
+    .card-upcoming {
+      margin-top: auto;
+      color: #687587;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* =========================
+       فلسفه و رویکرد آموزشی
+    ========================= */
+
+    .philosophy-section {
+      background: var(--white);
+    }
+
+    .philosophy-layout {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 50px;
       align-items: center;
+      gap: 55px;
     }
 
-    .philosophy h2 {
+    .philosophy-text h2 {
+      margin-bottom: 17px;
       color: var(--navy);
-      font-size: 27px;
-      line-height: 1.7;
-      margin-bottom: 15px;
+      font-size: clamp(25px, 3vw, 31px);
+      line-height: 1.8;
+      font-weight: 900;
     }
 
-    .philosophy p {
+    .philosophy-text h2 span {
+      color: #B87900;
+    }
+
+    .philosophy-text p {
       color: var(--muted);
-      font-size: 14px;
-      line-height: 2.2;
+      font-size: 16px;
+      line-height: 2.3;
     }
 
     .principles {
@@ -374,172 +496,339 @@
 
     .principle {
       display: flex;
-      gap: 13px;
       align-items: center;
-      background: var(--light);
+      gap: 14px;
+      min-height: 64px;
+      padding: 13px 17px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 13px 16px;
-      font-size: 14px;
-      font-weight: 600;
+      background: var(--light);
       color: var(--navy);
+      font-size: 15px;
+      font-weight: 700;
     }
 
-    .principle span {
-      color: var(--cyan);
-      font-size: 19px;
+    .principle-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 900;
     }
 
-    /* Contact */
+    .principle:nth-child(even) .principle-mark {
+      background: var(--orange);
+    }
 
-    .contact {
-      padding: 75px 0;
+    /* =========================
+       ارتباط با مدرس
+    ========================= */
+
+    .contact-section {
+      padding: 70px 0;
+      background: var(--light);
+    }
+
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      max-width: 830px;
+      margin: 0 auto;
+      padding: 45px 28px;
+      border: 1px solid rgba(244, 180, 0, 0.45);
+      border-radius: 21px;
+      background: linear-gradient(115deg, var(--navy), var(--navy-light));
+      color: var(--white);
       text-align: center;
-    }
-
-    .contact-box {
-      max-width: 750px;
-      margin: auto;
-      background: linear-gradient(120deg, #10243e, #185b83);
-      color: white;
-      border-radius: 20px;
-      padding: 40px 25px;
       box-shadow: var(--shadow);
     }
 
-    .contact-box h2 {
-      font-size: 25px;
+    .contact-panel::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      left: -75px;
+      top: -90px;
+      border: 1px solid rgba(244, 180, 0, 0.28);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(244, 180, 0, 0.04);
+    }
+
+    .contact-panel h2 {
+      position: relative;
+      z-index: 1;
       margin-bottom: 10px;
+      color: var(--white);
+      font-size: 27px;
+      font-weight: 900;
     }
 
-    .contact-box p {
-      color: #d2e3ed;
-      font-size: 14px;
-      margin-bottom: 22px;
+    .contact-panel p {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      margin: 0 auto 23px;
+      color: #E5EBF2;
+      font-size: 16px;
+      line-height: 2.2;
     }
 
-    .telegram {
+    .telegram-button {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      background: #27a9e0;
-      color: white;
-      padding: 10px 22px;
+      min-height: 49px;
+      padding: 10px 23px;
       border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      transition: .2s;
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 900;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .telegram:hover {
-      background: #168fc4;
+    .telegram-button:hover {
+      background: #FFD04A;
       transform: translateY(-2px);
     }
 
-    /* Footer */
+    /* =========================
+       پابرگ
+    ========================= */
 
-    footer {
-      background: #0c1d32;
-      color: #aab9c8;
-      padding: 28px 0;
+    .site-footer {
+      padding: 34px 0 25px;
+      background: #0B192A;
+      color: #DCE4ED;
       text-align: center;
-      font-size: 12px;
-    }
-
-    footer strong {
-      color: white;
-    }
-
-    footer a {
-      color: #71d5df;
     }
 
     .footer-logo {
-      width: 48px;
-      height: 48px;
+      width: 57px;
+      height: 57px;
+      margin: 0 auto 12px;
+      padding: 5px;
+      border-radius: 12px;
+      background: var(--white);
       object-fit: contain;
-      background: white;
-      border-radius: 10px;
-      padding: 4px;
-      margin-bottom: 8px;
     }
 
-    @media (max-width: 800px) {
-      .menu {
-        gap: 12px;
-        font-size: 11px;
+    .footer-title {
+      margin-bottom: 5px;
+      color: var(--yellow);
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .footer-description {
+      margin-bottom: 13px;
+      color: #DCE4ED;
+      font-size: 14px;
+    }
+
+    .footer-copy {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      color: #C4CFDB;
+      font-size: 13px;
+    }
+
+    /* =========================
+       سازگاری با موبایل و تبلت
+    ========================= */
+
+    @media (max-width: 850px) {
+      .hero-layout {
+        grid-template-columns: 1fr 0.65fr;
+        gap: 30px;
       }
 
-      .cards {
-        grid-template-columns: repeat(2, 1fr);
+      .learning-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .philosophy-box {
-        grid-template-columns: 1fr;
-        gap: 25px;
+      .philosophy-layout {
+        gap: 28px;
       }
     }
 
-    @media (max-width: 560px) {
-      .nav {
-        min-height: 72px;
+    @media (max-width: 650px) {
+      body {
+        font-size: 15px;
       }
 
-      .brand img {
-        width: 53px;
-        height: 53px;
+      .container {
+        width: min(100% - 32px, 540px);
       }
 
-      .brand-title {
+      .header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px;
+        padding: 10px 0 12px;
+      }
+
+      .brand {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .brand-logo {
+        width: 56px;
+        height: 56px;
+      }
+
+      .brand-name {
+        font-size: 15px;
+      }
+
+      .brand-caption {
+        font-size: 12px;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 13px;
         font-size: 13px;
       }
 
-      .brand-subtitle {
-        font-size: 9px;
-      }
-
-      .menu {
-        gap: 10px;
-      }
-
-      .menu a:not(.contact-link) {
-        display: none;
-      }
-
-      .menu .contact-link {
-        padding: 7px 12px;
+      .nav-contact {
+        min-height: 37px;
+        padding: 5px 13px;
       }
 
       .hero {
-        padding: 60px 0 65px;
+        padding: 48px 0 55px;
       }
 
-      .hero-logo {
-        width: 90px;
-        height: 90px;
+      .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
       }
 
-      .hero p {
+      .hero-content {
+        text-align: center;
+      }
+
+      .hero-label {
+        font-size: 13px;
+      }
+
+      .hero h1 {
+        font-size: clamp(29px, 8vw, 38px);
+      }
+
+      .hero-description {
+        font-size: 15px;
+        line-height: 2.15;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .button {
+        width: 100%;
+        max-width: 340px;
         font-size: 14px;
       }
 
-      .cards {
+      .logo-frame {
+        width: 220px;
+        padding: 17px;
+      }
+
+      .section {
+        padding: 55px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 28px;
+      }
+
+      .section-description {
+        font-size: 15px;
+      }
+
+      .learning-cards {
         grid-template-columns: 1fr;
+        gap: 17px;
       }
 
-      .intro {
-        padding-top: 55px;
+      .learning-card {
+        min-height: 0;
+        padding: 23px 20px;
       }
 
-      .contact-box {
-        padding: 30px 18px;
+      .learning-card h3 {
+        font-size: 18px;
+      }
+
+      .learning-card p {
+        font-size: 15px;
+      }
+
+      .philosophy-layout {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .philosophy-text h2 {
+        font-size: 25px;
+      }
+
+      .philosophy-text p {
+        font-size: 15px;
+      }
+
+      .principle {
+        font-size: 14px;
+      }
+
+      .contact-section {
+        padding: 50px 0;
+      }
+
+      .contact-panel {
+        padding: 34px 19px;
+      }
+
+      .contact-panel h2 {
+        font-size: 23px;
+      }
+
+      .contact-panel p {
+        font-size: 15px;
+      }
+
+      .footer-title {
+        font-size: 15px;
       }
     }
 
+    /* کاهش حرکت برای افرادی که این ترجیح را دارند */
+
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        transition: none !important;
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
       }
     }
   </style>
@@ -547,90 +836,137 @@
 
 <body>
 
-  <header>
-    <div class="container nav">
+  <!-- سربرگ و لوگوی رسمی دوره -->
 
-      <a class="brand" href="index.html">
-        <img src="course-logo.png" alt="آرم دوره هوش مصنوعی">
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand" href="index.html" aria-label="صفحه اصلی">
+        <img
+          class="brand-logo"
+          src="course-logo.png"
+          alt="آرم دوره هوش مصنوعی از افسانه تا واقعیت"
+        >
+
         <div>
-          <div class="brand-title">هوش مصنوعی؛ از افسانه تا واقعیت</div>
-          <div class="brand-subtitle">آموزش، شناخت و کاربرد آگاهانه</div>
+          <div class="brand-name">
+            هوش مصنوعی؛ از افسانه تا واقعیت
+          </div>
+          <div class="brand-caption">
+            آموزش، شناخت و کاربرد آگاهانه
+          </div>
         </div>
       </a>
 
-      <nav class="menu">
+      <nav class="nav-links" aria-label="منوی اصلی">
         <a href="#learning">مسیرهای یادگیری</a>
         <a href="#philosophy">رویکرد آموزشی</a>
-        <a class="contact-link" href="#contact">ارتباط با ما</a>
+        <a class="nav-contact" href="#contact">ارتباط با مدرس</a>
       </nav>
 
     </div>
   </header>
 
+
   <main>
 
+    <!-- معرفی اصلی -->
+
     <section class="hero">
-      <div class="container">
+      <div class="container hero-layout">
+
         <div class="hero-content">
 
-          <img class="hero-logo"
-               src="course-logo.png"
-               alt="لوگوی رسمی دوره">
-
-          <div class="eyebrow">فراتر از هیاهوی فناوری</div>
+          <div class="hero-label">
+            فراتر از هیاهوی فناوری
+          </div>
 
           <h1>
-            هوش مصنوعی؛<br>
+            هوش مصنوعی؛
+            <br>
             <span>از افسانه تا واقعیت</span>
           </h1>
 
-          <p>
-            هوش مصنوعی فقط مجموعه‌ای از ابزارهای جذاب و پاسخ‌های شگفت‌انگیز نیست.
-            برای استفاده درست از آن، باید سازوکارش را بشناسیم،
-            توانایی‌ها و محدودیت‌هایش را درک کنیم و قدرت تفکر و قضاوت
-            انسانی خود را حفظ کنیم.
+          <p class="hero-description">
+            هوش مصنوعی فقط مجموعه‌ای از ابزارهای جذاب و پاسخ‌های
+            شگفت‌انگیز نیست. برای استفاده درست از آن، باید سازوکارش
+            را بشناسیم، توانایی‌ها و محدودیت‌هایش را درک کنیم و
+            قدرت تفکر و قضاوت انسانی خود را حفظ کنیم.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#learning">
+
+            <a class="button button-yellow" href="#learning">
               شروع مسیر یادگیری
             </a>
 
-            <a class="btn btn-outline" href="projects/index.html">
+            <a class="button button-outline" href="projects/index.html">
               ورود به آزمایشگاه دستیارهای هوشمند
             </a>
+
+          </div>
+        </div>
+
+
+        <!-- نمایش برجسته آرم دوره -->
+
+        <div class="hero-visual">
+
+          <div class="logo-frame">
+
+            <img
+              class="hero-logo"
+              src="course-logo.png"
+              alt="لوگوی اصلی دوره"
+            >
+
+            <div class="logo-caption">
+              هوش مصنوعی؛ از افسانه تا واقعیت
+            </div>
+
+            <span class="logo-accent"></span>
+
           </div>
 
         </div>
-      </div>
-    </section>
-
-    <section class="intro">
-      <div class="container">
-
-        <div class="section-label">مسیر یادگیری</div>
-
-        <h2 class="section-title">
-          از شناخت تا توانمندی
-        </h2>
-
-        <p class="section-description">
-          هدف این مجموعه، آموزش چند ابزار یا حفظ‌کردن چند دستور نیست؛
-          هدف، پرورش کاربری است که بتواند فناوری را بفهمد،
-          درباره آن سؤال کند، آن را به‌درستی به کار بگیرد
-          و خروجی‌هایش را نقادانه ارزیابی کند.
-        </p>
 
       </div>
     </section>
 
-    <section class="learning" id="learning">
+
+    <!-- معرفی مسیرهای یادگیری -->
+
+    <section class="section learning-section" id="learning">
+
       <div class="container">
 
-        <div class="cards">
+        <div class="section-heading">
 
-          <article class="card">
-            <div class="card-icon">🧠</div>
+          <div class="section-kicker">
+            مسیر یادگیری
+          </div>
+
+          <h2 class="section-title">
+            از شناخت تا توانمندی
+          </h2>
+
+          <p class="section-description">
+            هدف این مجموعه، آموزش چند ابزار یا حفظ‌کردن چند دستور نیست؛
+            هدف، پرورش کاربری است که بتواند فناوری را بفهمد،
+            درباره آن سؤال کند، آن را به‌درستی به کار بگیرد
+            و خروجی‌هایش را نقادانه ارزیابی کند.
+          </p>
+
+        </div>
+
+
+        <div class="learning-cards">
+
+          <!-- مسیر اول -->
+
+          <article class="learning-card">
+
+            <div class="card-number">۰۱</div>
 
             <h3>شناخت هوش مصنوعی</h3>
 
@@ -639,13 +975,22 @@
               یادگیری ماشین، شبکه‌های عصبی و سازوکار ابزارهای امروزی.
             </p>
 
-            <span class="card-link">مسیر آموزشی به‌زودی</span>
+            <div class="card-upcoming">
+              مسیر آموزشی در حال آماده‌سازی
+            </div>
+
           </article>
 
-          <article class="card featured">
-            <div class="featured-tag">مسیر فعال آموزشی</div>
 
-            <div class="card-icon">⚙️</div>
+          <!-- مسیر دوم: آزمایشگاه فعال -->
+
+          <article class="learning-card featured">
+
+            <div class="card-status">
+              مسیر فعال آموزشی
+            </div>
+
+            <div class="card-number">۰۲</div>
 
             <h3>آزمایشگاه دستیارهای هوشمند</h3>
 
@@ -656,12 +1001,18 @@
             </p>
 
             <a class="card-link" href="projects/index.html">
-              ورود به آزمایشگاه ←
+              ورود به آزمایشگاه
+              <span aria-hidden="true">←</span>
             </a>
+
           </article>
 
-          <article class="card">
-            <div class="card-icon">💡</div>
+
+          <!-- مسیر سوم -->
+
+          <article class="learning-card">
+
+            <div class="card-number">۰۳</div>
 
             <h3>کاربردهای عملی هوش مصنوعی</h3>
 
@@ -671,52 +1022,66 @@
               همراه با مثال‌ها و تجربه‌های واقعی.
             </p>
 
-            <span class="card-link">مسیر آموزشی به‌زودی</span>
+            <div class="card-upcoming">
+              مسیر آموزشی در حال آماده‌سازی
+            </div>
+
           </article>
 
         </div>
+
       </div>
     </section>
 
-    <section class="philosophy" id="philosophy">
-      <div class="container philosophy-box">
 
-        <div>
-          <div class="section-label">فلسفه آموزشی ما</div>
+    <!-- فلسفه و رویکرد آموزشی -->
+
+    <section class="section philosophy-section" id="philosophy">
+
+      <div class="container philosophy-layout">
+
+        <div class="philosophy-text">
+
+          <div class="section-kicker">
+            فلسفه آموزشی ما
+          </div>
 
           <h2>
             قرار نیست فقط مصرف‌کننده هوش مصنوعی باشیم؛
-            باید آن را بفهمیم.
+            <span>باید آن را بفهمیم.</span>
           </h2>
 
           <p>
-            فناوری هر روز تغییر می‌کند و ابزارهای تازه‌ای وارد میدان می‌شوند.
-            اما آنچه ماندگار است، توانایی درست اندیشیدن،
+            فناوری هر روز تغییر می‌کند و ابزارهای تازه‌ای وارد میدان
+            می‌شوند. اما آنچه ماندگار است، توانایی درست اندیشیدن،
             تشخیص مسئله، ارزیابی اطلاعات و تصمیم‌گیری مسئولانه است.
+            <br><br>
             ما می‌خواهیم به‌جای شیفتگی یا ترس بی‌دلیل از هوش مصنوعی،
             نگاهی واقع‌بینانه و نقادانه به آن داشته باشیم.
           </p>
+
         </div>
+
 
         <div class="principles">
 
           <div class="principle">
-            <span>◆</span>
+            <span class="principle-mark">۱</span>
             شناخت سازوکارها، نه فقط کار با ابزارها
           </div>
 
           <div class="principle">
-            <span>◆</span>
+            <span class="principle-mark">۲</span>
             تفکر انتقادی و ارزیابی پاسخ‌ها
           </div>
 
           <div class="principle">
-            <span>◆</span>
+            <span class="principle-mark">۳</span>
             تجربه عملی و حل مسئله واقعی
           </div>
 
           <div class="principle">
-            <span>◆</span>
+            <span class="principle-mark">۴</span>
             استفاده مسئولانه و حفظ قضاوت انسانی
           </div>
 
@@ -725,23 +1090,30 @@
       </div>
     </section>
 
-    <section class="contact" id="contact">
+
+    <!-- ارتباط با مدرس -->
+
+    <section class="contact-section" id="contact">
+
       <div class="container">
 
-        <div class="contact-box">
+        <div class="contact-panel">
 
           <h2>ارتباط با مدرس</h2>
 
           <p>
-            برای طرح پرسش، دریافت اطلاعات دوره‌ها
-            و ارتباط مستقیم می‌توانید از طریق تلگرام پیام دهید.
+            برای طرح پرسش، دریافت اطلاعات دوره‌ها و ارتباط مستقیم،
+            می‌توانید از طریق تلگرام پیام دهید.
           </p>
 
-          <a class="telegram"
-             href="https://t.me/M_Farnood"
-             target="_blank"
-             rel="noopener noreferrer">
-            ✈ ارتباط در تلگرام
+          <a
+            class="telegram-button"
+            href="https://t.me/M_Farnood"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span aria-hidden="true">✈</span>
+            ارتباط در تلگرام
           </a>
 
         </div>
@@ -751,26 +1123,33 @@
 
   </main>
 
-  <footer>
+
+  <!-- پابرگ -->
+
+  <footer class="site-footer">
+
     <div class="container">
 
-      <img class="footer-logo"
-           src="course-logo.png"
-           alt="لوگوی دوره">
+      <img
+        class="footer-logo"
+        src="course-logo.png"
+        alt="لوگوی دوره"
+      >
 
-      <p>
-        <strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong>
+      <div class="footer-title">
+        هوش مصنوعی؛ از افسانه تا واقعیت
+      </div>
+
+      <p class="footer-description">
+        برای شناخت بهتر، اندیشیدن مستقل‌تر و استفاده آگاهانه‌تر
       </p>
 
-      <p>
-        آموزش برای شناخت بهتر، اندیشیدن مستقل‌تر و استفاده آگاهانه‌تر
-      </p>
-
-      <p style="margin-top:12px">
-        © 2026 | تمامی حقوق این مجموعه محفوظ است.
-      </p>
+      <div class="footer-copy">
+        © 2026 | هوش مصنوعی؛ از افسانه تا واقعیت
+      </div>
 
     </div>
+
   </footer>
 
 </body>
