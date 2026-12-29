@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تفاوت پروژه‌های مبتنی بر هوش مصنوعی، دستیارهای تخصصی و ایجنت‌های هوشمند به زبان ساده و با مثال‌های کاربردی">
+  <meta name="theme-color" content="#eaf2fb">
+  <title>پروژه، دستیار یا ایجنت؟ | آزمایشگاه دستیارهای هوشمند</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; max-width: 100%; overflow-x: hidden; }
+    body {
+      font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+      color: #263648;
+      line-height: 2;
+      background: linear-gradient(135deg, rgba(239,245,252,.96), rgba(221,235,248,.94)), url('../ai-background.png') center/cover fixed;
+      padding: 22px 14px 40px;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    .page {
+      background: rgba(255,255,255,.96);
+      border: 1px solid #e3eaf2;
+      border-radius: 24px;
+      padding: 28px clamp(18px, 4vw, 42px);
+      box-shadow: 0 12px 36px rgba(34,66,100,.08);
+    }
+    .brand { text-align: center; margin-bottom: 12px; }
+    .brand img { width: 86px; max-width: 30%; height: auto; object-fit: contain; }
+    h1 { color: #183c5b; font-size: clamp(25px, 5vw, 35px); line-height: 1.6; margin: 8px 0; text-align: center; }
+    .subtitle { text-align: center; color: #607286; margin: 0 0 28px; font-size: 15px; }
+    h2 { color: #19486b; font-size: 21px; margin: 30px 0 10px; }
+    h3 { color: #244b6a; font-size: 17px; margin: 0 0 7px; }
+    p { margin: 8px 0 14px; }
+    .lead { font-size: 17px; color: #344b60; }
+    .key {
+      background: #edf5fc; border-right: 4px solid #3b78a8;
+      border-radius: 14px; padding: 16px 18px; margin: 22px 0;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin: 16px 0; }
+    .card { background: #f5f8fc; border: 1px solid #e2eaf2; border-radius: 16px; padding: 17px; }
+    .label { display: inline-block; font-size: 13px; font-weight: bold; color: #416783; background: #e6eff7; padding: 2px 10px; border-radius: 20px; margin-bottom: 7px; }
+    .steps { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; margin: 16px 0; }
+    .step { text-align: center; background: #f2f7fb; border: 1px solid #e0eaf2; border-radius: 12px; padding: 12px 7px; font-size: 14px; }
+    .step b { display: block; color: #2f648a; font-size: 19px; }
+    .example { border: 1px solid #dfe8ef; border-radius: 16px; padding: 17px; margin: 13px 0; }
+    .example.project { background: #f5f8fc; }
+    .example.agent { background: #f2f8f5; }
+    .note { color: #637487; font-size: 14px; }
+    .warning { background: #fff8e9; border-right: 4px solid #d5a348; border-radius: 13px; padding: 14px 17px; margin: 20px 0; }
+    .rule { background: #edf5f2; border: 1px solid #d8e9e1; border-radius: 15px; padding: 16px 18px; margin: 20px 0; }
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 30px; }
+    .nav a { display: inline-block; text-decoration: none; background: #245c83; color: white; padding: 9px 16px; border-radius: 10px; font-weight: bold; }
+    .nav a.secondary { background: #eaf1f7; color: #24506f; }
+    ul { padding-right: 22px; margin-top: 7px; }
+    li { margin: 5px 0; }
+    @media (max-width: 650px) {
+      body { padding: 12px 9px 28px; background-attachment: scroll; }
+      .page { padding: 20px 16px; border-radius: 18px; }
+      .grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+      .step { text-align: right; display: flex; gap: 12px; align-items: center; }
+      .step b { min-width: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <article class="page">
+      <div class="brand"><img src="../course-logo.png" alt="لوگوی دوره هوش مصنوعی؛ از افسانه تا واقعیت"></div>
+      <h1>پروژه، دستیار یا ایجنت؟</h1>
+      <p class="subtitle">سه مفهوم نزدیک به هم، اما با نقش‌ها و سطح اختیار متفاوت</p>
+
+      <p class="lead">در گفت‌وگوهای مربوط به هوش مصنوعی، واژه‌های «پروژه»، «دستیار تخصصی» و «ایجنت» گاهی به جای یکدیگر به کار می‌روند؛ در حالی که یکسان نیستند. شناخت تفاوت آن‌ها کمک می‌کند برای هر مسئله، ابزار و سطح پیچیدگی مناسبی انتخاب کنیم.</p>
+      <div class="key"><strong>یک نکته برای شروع:</strong> پروژه، محیطی برای جمع‌آوری منابع، دستورالعمل‌ها و گفتگوهای مرتبط است. دستیار تخصصی، با تکیه بر این زمینه به ما کمک می‌کند. ایجنت، علاوه بر پاسخ‌گویی، می‌تواند برای رسیدن به یک هدف، کارهای چندمرحله‌ای را با استفاده از ابزارها انجام دهد.</div>
+
+      <h2>۱. پروژه مبتنی بر هوش مصنوعی چیست؟</h2>
+      <p>منظور ما در این آزمایشگاه از «پروژه»، محیطی مانند Projects در ChatGPT است؛ جایی که گفتگوها، فایل‌ها و دستورالعمل‌های مربوط به یک موضوع را کنار هم نگه می‌داریم. به این ترتیب لازم نیست در هر گفت‌وگوی تازه، تمام زمینه کار را از ابتدا توضیح بدهیم.</p>
+      <div class="grid">
+        <section class="card"><span class="label">پروژه</span><h3>محیط کار منظم</h3><p>منابع، فایل‌ها، دستورالعمل‌ها و گفتگوهای یک کار مشخص را در یک فضای مشترک سازمان‌دهی می‌کند.</p></section>
+        <section class="card"><span class="label">دستیار تخصصی</span><h3>همکار دانشی</h3><p>با شناخت موضوع، منابع و شیوه کار تعریف‌شده، در تحلیل، نگارش، آموزش یا تصمیم‌سازی به انسان کمک می‌کند.</p></section>
+      </div>
+      <p>در این حالت معمولاً انسان مسئله را مطرح می‌کند، کار را هدایت می‌کند و خروجی را بررسی و تأیید می‌کند. پروژه به خودی خود به معنی داشتن یک عامل خودمختار نیست.</p>
+
+      <h2>۲. ایجنت هوشمند چیست؟</h2>
+      <p>ایجنت یا عامل هوشمند، سامانه‌ای است که برای رسیدن به یک هدف، فقط منتظر یک پرسش و تولید یک پاسخ نمی‌ماند. می‌تواند مسئله را به گام‌های کوچک‌تر تقسیم کند، تصمیم بگیرد از کدام ابزار استفاده کند، نتیجه هر گام را بررسی کند و در صورت نیاز گام بعدی را انجام دهد.</p>
+      <div class="steps">
+        <div class="step"><b>۱</b>دریافت هدف</div>
+        <div class="step"><b>۲</b>برنامه‌ریزی</div>
+        <div class="step"><b>۳</b>استفاده از ابزار</div>
+        <div class="step"><b>۴</b>بررسی نتیجه</div>
+        <div class="step"><b>۵</b>اصلاح یا ادامه کار</div>
+      </div>
+      <p class="note">این چرخه می‌تواند چند بار تکرار شود؛ البته فقط در محدوده ابزارها، دسترسی‌ها و مجوزهایی که برای ایجنت تعریف شده است.</p>
+
+      <h2>۳. تفاوت را با یک مثال ببینیم</h2>
+      <div class="example project">
+        <span class="label">دستیار مبتنی بر پروژه</span>
+        <h3>دستیار دبیر فیزیک</h3>
+        <p>دبیر، کتاب درسی و جزوه را در پروژه قرار می‌دهد و از دستیار می‌خواهد برای مبحث قانون اهم طرح درس تهیه کند، چند سؤال بسازد یا پاسخ یک دانش‌آموز را تحلیل کند. دبیر درخواست‌ها را مطرح می‌کند و نتیجه را بررسی و استفاده می‌کند.</p>
+      </div>
+      <div class="example agent">
+        <span class="label">ایجنت آموزشی</span>
+        <h3>پیگیری یک فرایند آموزشی</h3>
+        <p>یک ایجنتِ مجهز به ابزارهای لازم می‌تواند طبق برنامه و مجوز مشخص، تکالیف ثبت‌شده را دریافت کند، پاسخ‌ها را بر اساس معیارهای تعیین‌شده بررسی کند، موارد نیازمند توجه دبیر را جدا کند و گزارشی برای او آماده سازد. اگر اجازه داشته باشد، ممکن است برخی مراحل ثبت یا اطلاع‌رسانی را هم انجام دهد.</p>
+      </div>
+      <p>پس تفاوت فقط در «باهوش‌تر بودن» نیست؛ تفاوت مهم در میزان اقدام، استفاده از ابزار، تداوم اجرای مراحل و سطح اختیاری است که به سامانه می‌دهیم.</p>
+
+      <h2>۴. چرا ساخت و نگهداری ایجنت دشوارتر است؟</h2>
+      <p>یک دستیار پروژه‌محور خوب هم به طراحی و ارزیابی نیاز دارد؛ اما وقتی قرار است ایجنت در چند سامانه اقدام کند، پیچیدگی بیشتر می‌شود. باید از ابتدا برای این موارد فکری کرد:</p>
+      <ul>
+        <li><strong>ابزارها و اتصال‌ها:</strong> ایجنت به چه فایل‌ها، نرم‌افزارها، پایگاه‌های داده یا سرویس‌هایی دسترسی دارد؟</li>
+        <li><strong>مجوز و امنیت:</strong> چه کاری را می‌تواند انجام دهد و برای چه کاری باید از انسان اجازه بگیرد؟</li>
+        <li><strong>خطا و وضعیت‌های غیرمنتظره:</strong> اگر داده ناقص بود، ابزار از کار افتاد یا نتیجه اشتباه شد، چه باید بکند؟</li>
+        <li><strong>آزمون و نظارت:</strong> چگونه مطمئن می‌شویم در موقعیت‌های مختلف قابل اعتماد عمل می‌کند؟</li>
+        <li><strong>نگهداری:</strong> با تغییر نرم‌افزارها، داده‌ها، مقررات و نیازهای سازمان، چه کسی آن را به‌روز و کنترل می‌کند؟</li>
+      </ul>
+      <div class="warning"><strong>نکته مهم:</strong> هرچه اختیار ایجنت و دسترسی آن به ابزارها بیشتر باشد، پیامد خطا هم می‌تواند جدی‌تر باشد. در کارهای مالی، حقوقی، درمانی، آموزشی حساس یا عملیات صنعتی، نظارت انسانی و تأیید اقدامات مهم ضروری است. خودمختاری بیشتر، به معنی اعتماد بی‌قیدوشرط نیست.</div>
+
+      <h2>۵. آیا پروژه و ایجنت جای یکدیگر را می‌گیرند؟</h2>
+      <p>خیر. این دو لزوماً رقیب هم نیستند. پروژه می‌تواند دانش، منابع و قواعد یک کار را سامان بدهد؛ یک ایجنت نیز می‌تواند در چارچوب همان دانش و قواعد، بخشی از کار را با ابزارهای مجاز اجرا کند. البته داشتن یک پروژه به‌تنهایی به معنی داشتن ایجنت نیست و ساخت ایجنت نیز الزاماً به یک محیط پروژه‌ای وابسته نیست.</p>
+      <div class="rule"><strong>قاعده ساده برای انتخاب:</strong><br>اگر می‌خواهیم با تکیه بر منابع و دستورالعمل‌های مشخص، تحلیل و تولید محتوا انجام دهیم، معمولاً یک پروژه همراه با دستیار تخصصی کافی است. اگر می‌خواهیم سامانه خودش چند مرحله را برنامه‌ریزی و با ابزارهای بیرونی اجرا کند و نتیجه را پیگیری کند، وارد قلمرو ایجنت‌ها شده‌ایم.</div>
+
+      <h2>جمع‌بندی</h2>
+      <p>در این آزمایشگاه ابتدا یاد می‌گیریم چگونه یک محیط کاری منظم و یک دستیار تخصصی قابل‌کنترل بسازیم. این کار ساده‌تر و برای بسیاری از نیازهای واقعی کافی است. آشنایی با ایجنت‌ها گام بعدی است؛ گامی قدرتمندتر، اما پیچیده‌تر که به طراحی فنی، آزمون، کنترل دسترسی و نگهداری جدی‌تری نیاز دارد.</p>
+      <p class="note">این صفحه یک پیوست مفهومی است، نه آموزش ساخت ایجنت. هدف آن روشن کردن تفاوت‌ها و انتخاب درست سطح ابزار برای هر مسئله است.</p>
+
+      <nav class="nav">
+        <a href="index.html">بازگشت به آزمایشگاه</a>
+        <a class="secondary" href="lesson-4.html">بازگشت به درس چهارم</a>
+        <a class="secondary" href="../index.html">صفحه اصلی دوره</a>
+      </nav>
+    </article>
+  </main>
+</body>
+</html>
