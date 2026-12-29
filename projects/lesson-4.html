@@ -1,693 +1,637 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>درس چهارم | دستیارهای هوشمند</title>
+<title>درس چهارم | آزمایشگاه دستیارهای هوشمند</title>
 
 <style>
-:root {
-    --navy: #102b50;
-    --blue: #1769aa;
-    --gold: #f2bd39;
-    --ink: #17263a;
-    --muted: #526174;
-    --paper: #f4f8fc;
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden}
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:#f3f6fb;
+color:#263445;
+line-height:2;
 }
-
-* {
-    box-sizing: border-box;
+.container{width:92%;max-width:950px;margin:25px auto}
+header{
+background:linear-gradient(135deg,#102b50,#176b87);
+color:white;padding:30px 22px;border-radius:18px;
+text-align:center;margin-bottom:22px
 }
-
-html {
-    scroll-behavior: smooth;
-    max-width: 100%;
+header h1{font-size:25px;margin:8px 0}
+header p{margin:5px 0;color:#e3edf7}
+.hero-image{
+width:100%;height:auto;max-height:430px;object-fit:contain;
+border-radius:14px;margin:15px 0;background:#e8eef5
 }
-
-body {
-    margin: 0;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: Tahoma, "Vazirmatn", sans-serif;
-    line-height: 2;
+.section{
+background:white;padding:22px;margin:18px 0;
+border-radius:14px;box-shadow:0 3px 14px rgba(0,0,0,.05)
 }
-
-.wrap {
-    width: min(1080px, 94%);
-    margin: auto;
+h2{font-size:21px;color:#145477;border-bottom:2px solid #dceaf2;padding-bottom:9px}
+h3{font-size:17px;color:#176b87;margin-top:22px}
+p{margin:10px 0}
+ul,ol{padding-right:25px}
+li{margin:7px 0}
+.note{
+background:#eef6fa;border-right:4px solid #2684a8;
+padding:14px;border-radius:8px;margin:15px 0
 }
-
-.top {
-    background: linear-gradient(125deg, #0b203b, #174d7b);
-    color: white;
-    padding: 28px 0 34px;
+.warning{
+background:#fff5e8;border-right:4px solid #d58a27;
+padding:14px;border-radius:8px;margin:15px 0
 }
-
-.tag {
-    display: inline-block;
-    background: var(--gold);
-    color: #18263a;
-    padding: 3px 15px;
-    border-radius: 20px;
-    font-weight: bold;
+.example{
+background:#f5f7fb;border:1px solid #dce3ed;
+padding:15px;border-radius:10px;margin:15px 0
 }
-
-.top h1 {
-    font-size: clamp(25px, 4vw, 42px);
-    line-height: 1.55;
-    margin: 12px 0;
+.prompt{
+background:#f7f8fa;border:1px solid #d5dce5;
+padding:16px;border-radius:10px;white-space:pre-wrap;
+font-size:14px;direction:rtl
 }
-
-.top p {
-    font-size: 17px;
-    color: #e5effb;
-    margin: 0;
+button{
+border:0;border-radius:8px;padding:11px 18px;
+font-family:inherit;font-size:14px;cursor:pointer;
+background:#176b87;color:white;margin:8px 4px
 }
-
-main {
-    padding: 28px 0 50px;
+button:hover{background:#104c65}
+.copy-btn{background:#25845f}
+.question{
+border:1px solid #e0e5ec;padding:14px;
+border-radius:10px;margin:15px 0
 }
-
-.intro,
-.section {
-    background: white;
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: 0 5px 20px #16395b12;
-    margin-bottom: 24px;
+.question label{display:block;margin:7px 0;cursor:pointer}
+.result{
+display:none;padding:16px;margin-top:18px;
+border-radius:10px;background:#edf7f0
 }
-
-.section {
-    margin: 22px 0;
-}
-
-.section h2 {
-    color: var(--navy);
-    font-size: 24px;
-    margin: 0 0 12px;
-}
-
-.section h3 {
-    margin: 10px 0 4px;
-    color: #145b91;
-}
-
-.section p {
-    margin: 8px 0;
-}
-
-.section ul {
-    padding-right: 23px;
-    margin: 8px 0;
-}
-
-.section li {
-    margin: 3px 0;
-}
-
-.feature {
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 22px;
-    align-items: center;
-}
-
-.profession-img {
-    width: 100%;
-    height: auto;
-    border-radius: 13px;
-    display: block;
-    margin: 18px 0;
-}
-
-.note {
-    background: #fff7dc;
-    border-right: 5px solid var(--gold);
-    padding: 14px 18px;
-    border-radius: 10px;
-    margin-top: 16px;
-}
-
-.teacher-box {
-    background: linear-gradient(135deg, #eaf4ff, #f7fbff);
-    border: 1px solid #d5e5f3;
-    border-radius: 14px;
-    padding: 18px;
-}
-
-.teacher-box h3 {
-    margin-top: 0;
-}
-
-.tasks {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-}
-
-.task {
-    background: white;
-    border: 1px solid #dce8f4;
-    border-radius: 10px;
-    padding: 12px;
-}
-
-.task b {
-    color: #145b91;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-}
-
-.card {
-    background: #f7faff;
-    border: 1px solid #dce8f4;
-    border-radius: 13px;
-    overflow: hidden;
-}
-
-.card .body {
-    padding: 14px;
-}
-
-.card h3 {
-    margin: 0 0 6px;
-}
-
-.pillars {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-}
-
-.pillar {
-    background: #edf5fc;
-    border-radius: 12px;
-    padding: 15px;
-    text-align: center;
-    border: 1px solid #d5e5f3;
-}
-
-.pillar b {
-    display: block;
-    color: #12588b;
-}
-
-.steps {
-    counter-reset: step;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-}
-
-.step {
-    background: #edf5fc;
-    padding: 13px;
-    border-radius: 11px;
-    text-align: center;
-}
-
-.step:before {
-    counter-increment: step;
-    content: counter(step);
-    display: block;
-    margin: auto auto 6px;
-    background: var(--blue);
-    color: white;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    line-height: 30px;
-    font-weight: bold;
-}
-
-.closing {
-    background: linear-gradient(120deg, #0e3157, #1769aa);
-    color: white;
-    text-align: center;
-    padding: 25px;
-    border-radius: 16px;
-}
-
-.closing strong {
-    color: #ffdc72;
-    font-size: 22px;
-}
-
-.quiz-question {
-    background: #f7faff;
-    border: 1px solid #dce8f4;
-    padding: 15px;
-    border-radius: 12px;
-    margin: 14px 0;
-}
-
-.quiz-question label {
-    display: block;
-    cursor: pointer;
-    padding: 3px 0;
-}
-
-.quiz-question input {
-    margin-left: 7px;
-}
-
-.quiz-result {
-    background: #eaf4ff;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 15px;
-    display: none;
-}
-
-button {
-    background: #1769aa;
-    color: white;
-    border: 0;
-    border-radius: 9px;
-    padding: 12px 22px;
-    font-family: inherit;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #0e4e85;
-}
-
-.back {
-    display: inline-block;
-    margin-top: 20px;
-    color: #1769aa;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-@media (max-width: 760px) {
-    .feature {
-        grid-template-columns: 1fr;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .pillars {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .steps {
-        grid-template-columns: 1fr;
-    }
-
-    .tasks {
-        grid-template-columns: 1fr;
-    }
-
-    .section {
-        padding: 18px;
-    }
-
-    .top {
-        padding: 22px 0;
-    }
-
-    .section h2 {
-        font-size: 21px;
-    }
+footer{text-align:center;color:#718096;padding:20px}
+a{color:#176b87}
+@media(max-width:600px){
+.container{width:94%;margin:12px auto}
+header{padding:22px 14px}
+header h1{font-size:21px}
+.section{padding:16px}
+h2{font-size:18px}
 }
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<header class="top">
-<div class="wrap">
-
-<span class="tag">
-آزمایشگاه دستیارهای هوشمند | درس چهارم
-</span>
-
-<h1>
-دستیارهای هوشمند؛<br>
-از کمک به معلم تا پشتیبانی از متخصصان
-</h1>
-
-<p>
-چگونه هوش مصنوعی می‌تواند ظرفیت کاری و کیفیت عملکرد متخصصان را افزایش دهد؟
-</p>
-
-</div>
+<header>
+<div>آزمایشگاه دستیارهای هوشمند</div>
+<h1>درس چهارم: دستیارهای هوشمند</h1>
+<p>از کمک به معلم تا پشتیبانی از متخصصان</p>
+<p>از گفت‌وگوی ساده تا همکاری تخصصی انسان و هوش مصنوعی</p>
 </header>
 
-<main class="wrap">
+<img class="hero-image" src="assistant-professions.png"
+alt="کاربرد دستیارهای هوشمند در حرفه‌های مختلف">
 
-<div class="intro">
-<b>هدف این درس</b>
+<div class="section">
+<h2>۱. از ابزار پاسخ‌گو تا دستیار تخصصی</h2>
+
 <p>
-قرار نیست وارد جزئیات فنی ساخت دستیار شویم.
-هدف این است که ببینیم چگونه می‌توان بخشی از کارهای وقت‌گیر و تکراری را به یک دستیار هوشمند سپرد تا متخصص زمان و تمرکز بیشتری برای کارهای مهم و تخصصی خود داشته باشد.
-</p>
-</div>
-
-<section class="section">
-
-<h2>۱. مثال محوری: دستیار هوشمند دبیر</h2>
-
-<div class="feature">
-
-<div>
-<p>
-فرض کنیم یک دبیر فیزیک می‌خواهد مبحث مدارهای الکتریکی را تدریس کند. او می‌تواند از دستیار خود بخواهد:
+تا اینجا یاد گرفتیم که یک پروژه در ChatGPT فقط یک محل برای نگهداری گفتگوها نیست؛
+بلکه می‌تواند محیط کاری مشخصی باشد که در آن هدف، دستورالعمل‌ها، منابع و گفتگوهای مرتبط
+در کنار هم قرار می‌گیرند.
 </p>
 
-<ul>
-<li>برای یک جلسه ۴۵ دقیقه‌ای طرح درس تهیه کند.</li>
-<li>مفاهیم دشوار را ساده و مرحله‌به‌مرحله توضیح دهد.</li>
-<li>مثال، تمرین و سؤال امتحانی طراحی کند.</li>
-<li>پاسخ‌های دانش‌آموزان را بررسی کند.</li>
-<li>اشتباهات مفهومی و نقاط ضعف یادگیری را تشخیص دهد.</li>
-<li>تمرین جبرانی و پیشنهاد آموزشی ارائه کند.</li>
-</ul>
-</div>
+<p>
+اما یک سؤال مهم باقی می‌ماند: آیا می‌توانیم این محیط را طوری طراحی کنیم که فقط
+به پرسش‌های ما پاسخ ندهد، بلکه در انجام یک کار تخصصی به ما کمک کند؟
+</p>
 
-<div class="teacher-box">
-<h3>دستیار دبیر در عمل چه می‌کند؟</h3>
+<p>
+فرض کنید یک دبیر فیزیک هستید. برای آماده‌کردن یک جلسه تدریس باید کتاب را بررسی کنید،
+محتوای آموزشی را تنظیم کنید، سؤال طراحی کنید، پاسخ دانش‌آموزان را تحلیل کنید و
+برای دانش‌آموزان ضعیف‌تر تمرین مناسب بسازید.
+</p>
 
-<div class="tasks">
-
-<div class="task">
-<b>📘 طرح درس</b><br>
-برنامه‌ریزی جلسه آموزشی
-</div>
-
-<div class="task">
-<b>💡 توضیح مفاهیم</b><br>
-ساده‌سازی مطالب دشوار
-</div>
-
-<div class="task">
-<b>✏️ طراحی سؤال</b><br>
-تمرین و آزمون متناسب
-</div>
-
-<div class="task">
-<b>🔍 تحلیل پاسخ</b><br>
-شناسایی اشتباهات
-</div>
-
-<div class="task">
-<b>🎯 آموزش جبرانی</b><br>
-تمرین برای رفع ضعف
-</div>
-
-<div class="task">
-<b>📊 گزارش آموزشی</b><br>
-جمع‌بندی وضعیت یادگیری
-</div>
-
-</div>
-</div>
-
-</div>
+<p>
+اگر هر بار همه این مراحل را از ابتدا به ChatGPT توضیح بدهید، وقت زیادی از شما گرفته
+می‌شود. اما اگر یک محیط کاری با منابع و دستورالعمل‌های مشخص بسازید، می‌توانید
+از آن به‌عنوان دستیار تخصصی خود استفاده کنید.
+</p>
 
 <div class="note">
-<b>دستاورد:</b>
-معلم زمان کمتری صرف آماده‌سازی و کارهای تکراری می‌کند و فرصت بیشتری برای تدریس خلاقانه و توجه به دانش‌آموزان به دست می‌آورد.
+<strong>نکته اصلی:</strong>
+دستیار تخصصی، صرفاً یک مدل هوش مصنوعی نیست؛ ترکیبی از مدل، دستورالعمل،
+منابع معتبر، گردش کار و نظارت انسانی است.
+</div>
 </div>
 
-</section>
-
-<section class="section">
-
-<h2>۲. همین ایده در حرفه‌های دیگر</h2>
+<div class="section">
+<h2>۲. مطالعه موردی: دستیار دبیر فیزیک</h2>
 
 <p>
-الگوی دستیار تخصصی محدود به آموزش نیست. در هر حرفه‌ای که با اطلاعات، اسناد، تحلیل و تصمیم‌گیری سروکار دارد، می‌توان از آن بهره گرفت.
+می‌خواهیم یک دستیار طراحی کنیم که به دبیر فیزیک در آماده‌سازی تدریس،
+طراحی آزمون و تحلیل عملکرد دانش‌آموزان کمک کند.
 </p>
 
-<img
-class="profession-img"
-src="assistant-professions.png"
-alt="دستیار حقوقی، روان‌شناس و کنترل پروژه صنعتی"
->
-
-<div class="cards" style="margin-top:16px">
-
-<article class="card">
-<div class="body">
-<h3>دستیار حقوقی و وکیل</h3>
+<h3>مسئله چیست؟</h3>
+<p>
+دبیر هر روز با مجموعه‌ای از کارهای تکراری و زمان‌بر روبه‌روست:
+</p>
 <ul>
-<li>بررسی و خلاصه‌سازی اسناد</li>
-<li>جست‌وجو در قوانین و مقررات</li>
-<li>آماده‌سازی پیش‌نویس‌ها</li>
-<li>شناسایی نکات کلیدی و تناقض‌ها</li>
+<li>مطالعه و استخراج نکات کتاب درسی</li>
+<li>تهیه طرح درس متناسب با زمان کلاس</li>
+<li>طراحی مثال‌ها و تمرین‌های متنوع</li>
+<li>تهیه سؤال‌های امتحانی و پاسخ‌نامه</li>
+<li>بررسی پاسخ‌های دانش‌آموزان</li>
+<li>تشخیص اشتباهات مفهومی و محاسباتی</li>
+<li>پیشنهاد تمرین متناسب با سطح هر دانش‌آموز</li>
 </ul>
+
 <p>
-<b>مرز مسئولیت:</b>
-تصمیم حقوقی نهایی با وکیل است.
+هدف ما این نیست که هوش مصنوعی جای دبیر را بگیرد؛ هدف این است که بخشی از کارهای
+تحلیلی و آماده‌سازی را سریع‌تر و منظم‌تر انجام دهد تا دبیر وقت بیشتری برای
+آموزش واقعی و ارتباط با دانش‌آموز داشته باشد.
 </p>
 </div>
-</article>
 
-<article class="card">
-<div class="body">
+<div class="section">
+<h2>۳. چه منابعی در اختیار دستیار قرار می‌دهیم؟</h2>
+
+<p>
+یک دستیار تخصصی بدون منابع مناسب، ممکن است پاسخ‌های عمومی و حتی اشتباه تولید کند.
+برای اینکه دستیار ما شناخت بهتری از درس و شیوه تدریس داشته باشد، باید منابع
+مرتبط را در اختیارش قرار دهیم.
+</p>
+
+<h3>منابع آموزشی اصلی</h3>
+<ul>
+<li>فایل PDF کتاب درسی فیزیک</li>
+<li>برنامه آموزشی و سرفصل‌های مصوب</li>
+<li>جزوه‌ها و یادداشت‌های دبیر</li>
+<li>اسلایدهای آموزشی و فایل‌های ارائه</li>
+<li>تصاویر، نمودارها و آزمایش‌های مرتبط</li>
+</ul>
+
+<h3>منابع تکمیلی</h3>
+<ul>
+<li>فیلم‌های آموزشی یا لینک ویدئوهای معتبر</li>
+<li>نمونه سؤال‌های امتحانات سال‌های گذشته</li>
+<li>پاسخ‌نامه آزمون‌ها</li>
+<li>بارم‌بندی و معیارهای تصحیح</li>
+<li>نمونه پاسخ‌های واقعی دانش‌آموزان</li>
+<li>فهرست اشتباهات رایج دانش‌آموزان</li>
+</ul>
+
+<div class="warning">
+<strong>توجه:</strong>
+صرفاً بارگذاری فایل به معنی آن نیست که دستیار همه مطالب را درست فهمیده است.
+باید خروجی آن را با منابع اصلی تطبیق دهیم و در صورت وجود ابهام، از آن بخواهیم
+به بخش مشخصی از منبع استناد کند.
+</div>
+
+<h3>چرا تنوع منابع اهمیت دارد؟</h3>
+<p>
+کتاب درسی مشخص می‌کند چه چیزی باید آموزش داده شود؛ جزوه دبیر نشان می‌دهد
+چه روشی برای تدریس ترجیح داده می‌شود؛ آزمون‌های گذشته سطح و سبک سؤال‌ها را
+نشان می‌دهند و پاسخ‌های دانش‌آموزان به ما کمک می‌کنند مشکلات یادگیری را بشناسیم.
+</p>
+
+<p>
+ترکیب این منابع می‌تواند دستیار را به یک همکار آموزشی مفیدتر تبدیل کند.
+</p>
+</div>
+
+<div class="section">
+<h2>۴. گردش کار دستیار دبیر فیزیک</h2>
+
+<p>
+دستیار تخصصی باید یک روند کاری مشخص داشته باشد. به‌عنوان مثال:
+</p>
+
+<ol>
+<li><strong>دریافت درخواست:</strong> دبیر موضوع، پایه تحصیلی و زمان کلاس را مشخص می‌کند.</li>
+<li><strong>بررسی منابع:</strong> دستیار کتاب، جزوه و منابع مرتبط را بررسی می‌کند.</li>
+<li><strong>طراحی برنامه:</strong> طرح درس و ترتیب ارائه مطالب را پیشنهاد می‌دهد.</li>
+<li><strong>تولید محتوا:</strong> مثال، تمرین، سؤال و فعالیت آموزشی تهیه می‌کند.</li>
+<li><strong>ارزیابی:</strong> خروجی با اهداف آموزشی و منابع اصلی تطبیق داده می‌شود.</li>
+<li><strong>اصلاح:</strong> دبیر بازخورد می‌دهد و دستیار خروجی را اصلاح می‌کند.</li>
+</ol>
+
+<div class="note">
+این گردش کار یک نکته مهم دارد: دستیار قرار نیست بدون بررسی و تأیید انسان،
+هر خروجی را به‌عنوان نتیجه نهایی تحویل دهد.
+</div>
+</div>
+
+<div class="section">
+<h2>۵. نمونه عملی: طراحی یک جلسه تدریس قانون اهم</h2>
+
+<p>
+فرض کنید دبیر می‌خواهد در یک جلسه ۴۵ دقیقه‌ای، قانون اهم را آموزش دهد.
+از دستیار می‌خواهد یک طرح درس متناسب با سطح دانش‌آموزان تهیه کند.
+</p>
+
+<div class="example">
+<strong>نمونه طرح درس پیشنهادی</strong>
+<ul>
+<li>۵ دقیقه: طرح یک مسئله روزمره درباره جریان برق</li>
+<li>۱۰ دقیقه: معرفی ولتاژ، جریان و مقاومت</li>
+<li>۱۰ دقیقه: توضیح رابطه قانون اهم و فرمول آن</li>
+<li>۱۰ دقیقه: حل مثال عددی روی تخته</li>
+<li>۵ دقیقه: تمرین گروهی دانش‌آموزان</li>
+<li>۵ دقیقه: پرسش پایانی و ارزیابی یادگیری</li>
+</ul>
+</div>
+
+<p>
+دبیر می‌تواند از دستیار بخواهد برای هر بخش، مثال و سؤال متناسب تولید کند.
+همچنین می‌تواند از آن بخواهد مفاهیم دشوار را با زبان ساده‌تر توضیح دهد.
+</p>
+
+<h3>یک مثال عددی</h3>
+<p>
+اگر اختلاف پتانسیل دو سر یک مقاومت ۱۲ ولت و مقدار مقاومت ۶ اهم باشد،
+جریان عبوری از آن چقدر است؟
+</p>
+
+<p>
+طبق قانون اهم:
+</p>
+
+<div class="example">
+<strong>V = I × R</strong>
+<br>
+<strong>I = V / R = 12 / 6 = 2 A</strong>
+</div>
+
+<p>
+بنابراین جریان برابر ۲ آمپر است.
+</p>
+</div>
+
+<div class="section">
+<h2>۶. دستیار چگونه اشتباه دانش‌آموز را تحلیل می‌کند؟</h2>
+
+<p>
+فرض کنید دانش‌آموز در مسئله بالا پاسخ داده است: ۷۲ آمپر.
+دستیار نباید فقط جواب صحیح را اعلام کند؛ باید تلاش کند منشأ اشتباه را پیدا کند.
+</p>
+
+<div class="example">
+<strong>پاسخ دانش‌آموز:</strong> ۷۲ آمپر
+<br>
+<strong>پاسخ صحیح:</strong> ۲ آمپر
+<br>
+<strong>احتمال خطا:</strong> دانش‌آموز به جای تقسیم ولتاژ بر مقاومت،
+آن دو را در هم ضرب کرده است.
+</div>
+
+<p>
+یک دستیار خوب می‌تواند به دبیر پیشنهاد کند که دانش‌آموز را با این سؤال راهنمایی کند:
+</p>
+
+<p>
+«وقتی مقاومت بیشتر می‌شود و ولتاژ ثابت می‌ماند، جریان چه تغییری می‌کند؟»
+</p>
+
+<p>
+این سؤال کمک می‌کند دانش‌آموز رابطه بین کمیت‌ها را بفهمد، نه اینکه صرفاً
+فرمول را حفظ کند.
+</p>
+
+<div class="note">
+<strong>تفاوت مهم:</strong>
+ارائه جواب صحیح، حل مسئله است؛ اما تشخیص علت اشتباه و پیشنهاد روش اصلاح،
+کمک به یادگیری است.
+</div>
+</div>
+
+<div class="section">
+<h2>۷. دستورالعمل اصلی دستیار دبیر فیزیک</h2>
+
+<p>
+اکنون می‌خواهیم برای دستیار خود یک دستورالعمل اصلی بنویسیم.
+این دستورالعمل مشخص می‌کند دستیار چه نقشی دارد، چه هدفی را دنبال می‌کند،
+از چه منابعی استفاده می‌کند و چگونه باید پاسخ دهد.
+</p>
+
+<div class="prompt" id="mainPrompt">نقش:
+تو دستیار تخصصی یک دبیر فیزیک هستی. وظیفه تو کمک به طراحی تدریس،
+تولید محتوای آموزشی، طراحی آزمون و تحلیل پاسخ‌های دانش‌آموزان است.
+
+هدف:
+کمک به دبیر برای افزایش کیفیت آموزش، صرفه‌جویی در زمان و شناسایی
+بهتر مشکلات یادگیری دانش‌آموزان.
+
+منابع:
+در درجه اول از کتاب درسی، جزوه‌ها، فایل‌ها و منابعی استفاده کن
+که دبیر در اختیار پروژه قرار داده است.
+اگر اطلاعات لازم در منابع وجود ندارد، صریحاً اعلام کن.
+
+روش کار:
+۱. پیش از تهیه محتوا، پایه تحصیلی، موضوع و هدف آموزشی را مشخص کن.
+۲. مطالب را متناسب با سطح دانش‌آموزان توضیح بده.
+۳. برای مفاهیم دشوار از مثال‌های ساده و کاربردی استفاده کن.
+۴. در مسائل محاسباتی، مراحل حل را به‌صورت روشن نشان بده.
+۵. هنگام تحلیل پاسخ اشتباه، فقط جواب درست را اعلام نکن؛ علت احتمالی خطا را بررسی کن.
+۶. اگر چند تفسیر ممکن وجود دارد، ابهام را مشخص کن و سؤال بپرس.
+۷. اطلاعاتی را که در منابع وجود ندارد، به‌عنوان محتوای کتاب یا نظر رسمی دبیر معرفی نکن.
+
+محدودیت‌ها:
+تو جایگزین دبیر نیستی. صحت علمی مطالب، تناسب آموزشی و تصمیم نهایی
+درباره تدریس و ارزیابی بر عهده دبیر است.
+
+قالب خروجی:
+پاسخ‌ها را منظم، مرحله‌بندی‌شده و به زبان فارسی ارائه کن.
+در صورت نیاز از جدول، مثال، تمرین و پرسش استفاده کن.
+در پایان هر طرح درس، هدف یادگیری و روش ارزیابی را مشخص کن.</div>
+
+<button class="copy-btn" onclick="copyPrompt('mainPrompt',this)">کپی دستورالعمل</button>
+
+<h3>درخواست آزمایشی برای دستیار</h3>
+<div class="prompt" id="testPrompt">با استفاده از منابع موجود در پروژه، یک طرح درس ۴۵ دقیقه‌ای
+برای آموزش قانون اهم به دانش‌آموزان تهیه کن.
+
+طرح درس باید شامل این موارد باشد:
+۱. هدف‌های آموزشی
+۲. پیش‌نیازهای یادگیری
+۳. توضیح ساده مفاهیم
+۴. یک مثال عددی حل‌شده
+۵. دو تمرین برای دانش‌آموزان
+۶. سه سؤال برای ارزیابی پایان کلاس
+۷. اشتباهات رایج دانش‌آموزان
+
+اگر اطلاعات مربوط به پایه تحصیلی یا سطح دانش‌آموزان در منابع موجود نیست،
+ابتدا آن را مشخص کن و فرضیات خودت را پنهان نکن.</div>
+
+<button class="copy-btn" onclick="copyPrompt('testPrompt',this)">کپی درخواست آزمایشی</button>
+</div>
+
+<div class="section">
+<h2>۸. همین الگو در حرفه‌های دیگر</h2>
+
+<p>
+آنچه برای دبیر فیزیک طراحی کردیم، فقط یک کاربرد آموزشی است.
+همین منطق را می‌توان برای بسیاری از حرفه‌ها به کار برد.
+</p>
+
+<h3>دستیار حقوقی</h3>
+<ul>
+<li>دریافت و دسته‌بندی قراردادها و اسناد</li>
+<li>استخراج بندهای مهم و تعهدات طرفین</li>
+<li>مقایسه نسخه‌های مختلف قرارداد</li>
+<li>تهیه پیش‌نویس مکاتبات و گزارش‌ها</li>
+<li>مشخص‌کردن مواردی که نیازمند بررسی وکیل هستند</li>
+</ul>
+
 <h3>دستیار روان‌شناس</h3>
 <ul>
-<li>سازمان‌دهی اطلاعات مراجعان</li>
-<li>خلاصه‌سازی یادداشت جلسات</li>
-<li>شناسایی موضوعات تکرارشونده</li>
-<li>آماده‌سازی پرسش‌های ارزیابی</li>
+<li>کمک به تنظیم پرسش‌های اولیه و ساختار مصاحبه</li>
+<li>مرتب‌سازی یادداشت‌های جلسات با رعایت محرمانگی</li>
+<li>کمک به تهیه محتوای آموزشی و تمرین‌های عمومی</li>
+<li>تهیه پیش‌نویس گزارش برای بازبینی متخصص</li>
 </ul>
-<p>
-<b>مرز مسئولیت:</b>
-تشخیص و تصمیم درمانی با متخصص است؛ محرمانگی اطلاعات ضروری است.
-</p>
-</div>
-</article>
 
-<article class="card">
-<div class="body">
-<h3>دستیار کنترل پروژه صنعتی</h3>
+<h3>دستیار مدیریت پروژه صنعتی</h3>
 <ul>
-<li>تحلیل گزارش‌های پیشرفت</li>
-<li>مقایسه برنامه و عملکرد واقعی</li>
-<li>شناسایی تأخیرها و ریسک‌ها</li>
-<li>تهیه گزارش مدیریتی</li>
+<li>تحلیل برنامه زمان‌بندی و گزارش پیشرفت</li>
+<li>شناسایی تأخیرها و انحراف از برنامه</li>
+<li>دسته‌بندی ریسک‌ها و مسائل اجرایی</li>
+<li>تهیه گزارش مدیریتی و صورت‌جلسه</li>
+<li>پیگیری اقدامات اصلاحی و مسئولیت‌ها</li>
 </ul>
-<p>
-<b>مرز مسئولیت:</b>
-داده‌ها و تصمیم‌های اجرایی باید بررسی و تأیید شوند.
-</p>
+
+<div class="warning">
+در حوزه‌های حقوقی و روان‌شناختی، دستیار نباید جای متخصص مسئول تصمیم بگیرد.
+اطلاعات محرمانه نیز نباید بدون مجوز و رعایت الزامات حفاظت از داده‌ها وارد سیستم شود.
 </div>
-</article>
-
 </div>
-</section>
 
-<section class="section">
-
-<h2>۳. چه چیزی یک دستیار را تخصصی می‌کند؟</h2>
+<div class="section">
+<h2>۹. چهار رکن یک دستورالعمل مؤثر</h2>
 
 <p>
-صرفاً نام‌گذاری یک گفت‌وگو به‌عنوان «دستیار حقوقی» یا «دستیار آموزشی» آن را تخصصی نمی‌کند. یک دستیار مؤثر چهار رکن دارد:
+در درس سوم با چهار رکن دستورالعمل حرفه‌ای آشنا شدیم.
+حالا می‌توانیم آن‌ها را در طراحی دستیار تخصصی به کار ببریم.
 </p>
 
-<div class="pillars">
-
-<div class="pillar">
-<b>۱. نقش و هویت</b>
-بداند در چه حوزه‌ای فعالیت می‌کند و به چه کسی کمک می‌کند.
+<div class="example">
+<strong>۱. Role — نقش</strong>
+<br>
+دستیار چه کسی است و از چه جایگاهی کار می‌کند؟
 </div>
 
-<div class="pillar">
-<b>۲. دانش و منابع</b>
-به اسناد و اطلاعات معتبر و مرتبط دسترسی داشته باشد.
+<div class="example">
+<strong>۲. Goal — هدف</strong>
+<br>
+قرار است چه مسئله‌ای را حل کند و چه نتیجه‌ای تحویل دهد؟
 </div>
 
-<div class="pillar">
-<b>۳. وظایف و روش کار</b>
-بداند چه کاری را، با چه ترتیبی و با چه خروجی‌ای انجام دهد.
+<div class="example">
+<strong>۳. Scope — محدوده</strong>
+<br>
+چه کارهایی در حوزه مسئولیت اوست و چه کارهایی خارج از اختیار اوست؟
 </div>
 
-<div class="pillar">
-<b>۴. حدود اختیار</b>
-بداند چه زمانی پاسخ دهد، سؤال کند یا کار را به متخصص واگذار کند.
+<div class="example">
+<strong>۴. Method & Output — روش و خروجی</strong>
+<br>
+چگونه کار می‌کند و نتیجه را با چه قالبی ارائه می‌دهد؟
 </div>
-
-</div>
-</section>
-
-<section class="section">
-
-<h2>۴. دستیار همیشه درست نمی‌گوید</h2>
 
 <p>
-ممکن است از اطلاعات قدیمی استفاده کند، سندی را اشتباه تفسیر کند، محاسبه نادرست انجام دهد یا اطلاعاتی را با اطمینان بیان کند که پشتوانه‌ای ندارد. بنابراین خروجی باید بررسی شود و دستیار باید در شرایط مبهم، ناقص یا حساس محدودیت خود را اعلام کند.
+دستورالعمل خوب فقط مجموعه‌ای از فرمان‌ها نیست؛ نقشه‌ای برای رفتار قابل پیش‌بینی
+دستیار در موقعیت‌های مختلف است.
+</p>
+</div>
+
+<div class="section">
+<h2>۱۰. محدودیت‌ها و خطاپذیری هوش مصنوعی</h2>
+
+<p>
+نباید تصور کنیم که با بارگذاری چند فایل و نوشتن یک دستورالعمل، یک متخصص واقعی
+ساخته‌ایم. مدل‌های هوش مصنوعی ممکن است پاسخ‌هایی تولید کنند که ظاهراً منطقی،
+اما از نظر علمی یا اجرایی نادرست باشند.
+</p>
+
+<p>در طراحی و استفاده از دستیار باید این موارد را جدی بگیریم:</p>
+
+<ul>
+<li><strong>خطای اطلاعاتی:</strong> ممکن است اطلاعات نادرست تولید کند.</li>
+<li><strong>برداشت اشتباه از منابع:</strong> ممکن است بخشی از سند را ناقص بفهمد.</li>
+<li><strong>اطلاعات قدیمی:</strong> ممکن است به داده‌های به‌روز دسترسی نداشته باشد.</li>
+<li><strong>تعارض منابع:</strong> ممکن است دو سند اطلاعات متفاوتی ارائه کنند.</li>
+<li><strong>محدودیت تخصص:</strong> ممکن است از موضوعی خارج از حوزه توانایی خود پاسخ دهد.</li>
+<li><strong>امنیت و محرمانگی:</strong> بارگذاری اطلاعات حساس بدون بررسی مجاز نیست.</li>
+</ul>
+
+<div class="note">
+یک اصل مهم در طراحی دستیار:
+اگر اطلاعات کافی نیست، باید سؤال بپرسد؛ اگر منابع متناقض‌اند، باید تعارض را
+گزارش کند؛ و اگر پاسخ خارج از محدوده تخصص اوست، باید این موضوع را اعلام کند.
+</div>
+</div>
+
+<div class="section">
+<h2>۱۱. تمرین پایانی: دستیار تخصصی خودتان را طراحی کنید</h2>
+
+<p>
+اکنون نوبت شماست. یک فعالیت واقعی از حوزه تخصصی خود انتخاب کنید.
+لازم نیست از ابتدا یک سیستم پیچیده بسازید.
+</p>
+
+<ol>
+<li>یک مسئله واقعی و تکرارشونده در کار خود انتخاب کنید.</li>
+<li>مشخص کنید دستیار برای حل آن به چه منابعی نیاز دارد.</li>
+<li>نقش و هدف دستیار را تعریف کنید.</li>
+<li>محدوده اختیار و محدودیت‌های آن را مشخص کنید.</li>
+<li>یک گردش کار ساده برای آن بنویسید.</li>
+<li>یک درخواست واقعی به آن بدهید و خروجی را ارزیابی کنید.</li>
+</ol>
+
+<p>
+مثلاً یک مهندس برق می‌تواند دستیار بررسی گزارش‌های تعمیر و نگهداری تجهیزات،
+یک مدیر می‌تواند دستیار تحلیل گزارش‌های سازمانی و یک مدرس می‌تواند دستیار
+طراحی محتوای آموزشی بسازد.
 </p>
 
 <div class="note">
-<b>اصل مهم:</b>
-هوش مصنوعی ابزار افزایش توان متخصص است، نه جایگزین مسئولیت تخصصی او.
+<strong>هدف تمرین:</strong>
+از مصرف‌کننده صرف پاسخ‌های هوش مصنوعی، به طراح و ارزیاب یک محیط کاری هوشمند تبدیل شوید.
+</div>
 </div>
 
-</section>
-
-<section class="section">
-
-<h2>۵. نمایش عملی در کلاس</h2>
-
-<p>
-از یک دستیار می‌خواهیم برای دبیر فیزیک یک طرح درس درباره مدارهای الکتریکی آماده کند؛ سپس از او می‌خواهیم همان مفهوم را برای دانش‌آموزی ضعیف‌تر ساده‌تر توضیح دهد، پنج سؤال طراحی کند و پاسخ اشتباه یک دانش‌آموز را تحلیل کند.
-</p>
-
-<div class="steps">
-
-<div class="step">درخواست طرح درس</div>
-<div class="step">توضیح در سطح‌های مختلف</div>
-<div class="step">طراحی تمرین و سؤال</div>
-<div class="step">تحلیل پاسخ اشتباه</div>
-<div class="step">نقد خروجی توسط معلم</div>
-
-</div>
-</section>
-
-<section class="section">
-
-<h2>۶. آزمون کوتاه درس چهارم</h2>
-
-<p>
-به هر سؤال یک پاسخ بده و در پایان نتیجه را مشاهده کن.
-</p>
+<div class="section">
+<h2>۱۲. آزمون پایانی درس چهارم</h2>
+<p>پاسخ درست هر سؤال را انتخاب کنید و در پایان نتیجه را ببینید.</p>
 
 <form id="quiz">
 
-<div class="quiz-question">
-<b>۱. مهم‌ترین هدف دستیار هوشمند دبیر چیست؟</b>
-<label><input type="radio" name="q1" value="a"> حذف کامل نقش معلم</label>
-<label><input type="radio" name="q1" value="b"> کاهش کارهای تکراری و افزایش فرصت آموزش</label>
-<label><input type="radio" name="q1" value="c"> جایگزینی کتاب درسی</label>
+<div class="question">
+<strong>۱. مهم‌ترین تفاوت دستیار تخصصی با یک گفت‌وگوی معمولی چیست؟</strong>
+<label><input type="radio" name="q1" value="0"> ظاهر حرفه‌ای‌تر پاسخ‌ها</label>
+<label><input type="radio" name="q1" value="1"> ترکیب هدف، دستورالعمل، منابع و گردش کار</label>
+<label><input type="radio" name="q1" value="0"> سرعت بیشتر اینترنت</label>
 </div>
 
-<div class="quiz-question">
-<b>۲. کدام مورد یکی از ارکان دستیار تخصصی است؟</b>
-<label><input type="radio" name="q2" value="a"> رنگ و ظاهر زیبا</label>
-<label><input type="radio" name="q2" value="b"> تعداد زیاد گفتگوها</label>
-<label><input type="radio" name="q2" value="c"> حدود اختیار و مسئولیت</label>
+<div class="question">
+<strong>۲. چرا باید منابع تخصصی در اختیار دستیار قرار دهیم؟</strong>
+<label><input type="radio" name="q2" value="0"> برای طولانی‌تر شدن پاسخ‌ها</label>
+<label><input type="radio" name="q2" value="0"> برای حذف کامل خطاها</label>
+<label><input type="radio" name="q2" value="1"> برای نزدیک‌شدن خروجی به نیاز و منابع واقعی کار</label>
 </div>
 
-<div class="quiz-question">
-<b>۳. در دستیار حقوقی، تصمیم نهایی با چه کسی است؟</b>
-<label><input type="radio" name="q3" value="a"> وکیل متخصص</label>
-<label><input type="radio" name="q3" value="b"> هوش مصنوعی</label>
-<label><input type="radio" name="q3" value="c"> نرم‌افزار جست‌وجو</label>
+<div class="question">
+<strong>۳. اگر دانش‌آموز پاسخ اشتباه داده باشد، دستیار خوب چه می‌کند؟</strong>
+<label><input type="radio" name="q3" value="1"> علت احتمالی اشتباه را تحلیل می‌کند</label>
+<label><input type="radio" name="q3" value="0"> فقط جواب صحیح را اعلام می‌کند</label>
+<label><input type="radio" name="q3" value="0"> پاسخ دانش‌آموز را بدون بررسی تأیید می‌کند</label>
 </div>
 
-<div class="quiz-question">
-<b>۴. در مواجهه با اطلاعات ناقص، دستیار باید چه کند؟</b>
-<label><input type="radio" name="q4" value="a"> حدس بزند و با اطمینان پاسخ دهد</label>
-<label><input type="radio" name="q4" value="b"> ابهام را اعلام کند و سؤال بپرسد</label>
-<label><input type="radio" name="q4" value="c"> اطلاعات ساختگی تولید کند</label>
+<div class="question">
+<strong>۴. در صورت وجود تعارض میان دو منبع، دستیار چه باید بکند؟</strong>
+<label><input type="radio" name="q4" value="0"> یکی را بدون توضیح انتخاب کند</label>
+<label><input type="radio" name="q4" value="1"> تعارض را مشخص و برای تصمیم‌گیری سؤال کند</label>
+<label><input type="radio" name="q4" value="0"> اطلاعات جدیدی از خودش بسازد</label>
 </div>
 
-<div class="quiz-question">
-<b>۵. رابطه درست متخصص و دستیار هوشمند کدام است؟</b>
-<label><input type="radio" name="q5" value="a"> واگذاری کامل مسئولیت به دستیار</label>
-<label><input type="radio" name="q5" value="b"> بی‌نیازی متخصص از بررسی خروجی</label>
-<label><input type="radio" name="q5" value="c"> افزایش توان متخصص همراه با حفظ مسئولیت انسانی</label>
+<div class="question">
+<strong>۵. مسئولیت تصمیم نهایی درباره استفاده از خروجی تخصصی با چه کسی است؟</strong>
+<label><input type="radio" name="q5" value="0"> همیشه هوش مصنوعی</label>
+<label><input type="radio" name="q5" value="0"> سازنده نرم‌افزار</label>
+<label><input type="radio" name="q5" value="1"> متخصص انسانی مسئول</label>
 </div>
 
-<button type="button" onclick="checkQuiz()">
-مشاهده نتیجه
-</button>
-
-<div id="result" class="quiz-result" aria-live="polite"></div>
-
+<button type="button" onclick="checkQuiz()">مشاهده نتیجه آزمون</button>
 </form>
-</section>
 
-<section class="closing">
+<div class="result" id="result"></div>
+</div>
 
-<strong>
-متخصص مجهز به دستیار هوشمند
-</strong>
+<div class="section">
+<h2>جمع‌بندی درس چهارم</h2>
 
 <p>
-آینده متعلق به کسی نیست که صرفاً از هوش مصنوعی استفاده می‌کند؛ بلکه متعلق به کسی است که می‌داند چگونه آن را در خدمت تخصص و تجربه خودش قرار دهد.
+در این درس دیدیم که چگونه می‌توان از یک مدل هوش مصنوعی برای طراحی دستیارهای
+تخصصی استفاده کرد. دستیار موفق، فقط پاسخ‌گوی سؤال نیست؛ بلکه با هدف مشخص،
+منابع مناسب، دستورالعمل دقیق و گردش کار تعریف‌شده فعالیت می‌کند.
 </p>
 
 <p>
-دستیار هوشمند قرار نیست متخصص را حذف کند؛ قرار است توان و ظرفیت کاری او را افزایش دهد.
+اما مهم‌تر از ساخت دستیار، توانایی ارزیابی آن است. باید بدانیم چه چیزی را
+به آن می‌سپاریم، چه چیزی را از آن انتظار داریم و کجا باید تصمیم نهایی را
+خودمان بگیریم.
 </p>
 
-</section>
+<div class="note">
+<strong>پیام نهایی:</strong>
+هوش مصنوعی زمانی ارزشمندتر می‌شود که به‌جای پرسیدن سؤال‌های پراکنده،
+آن را در یک فرایند واقعی و هدفمند به کار بگیریم.
+</div>
+</div>
 
-<!-- مسیر مستقیم و اصلاح‌شده بازگشت به فهرست درس‌ها -->
-<a class="back" href="https://mmfarnoodi-crypto.github.io/ai-learning/projects/">
-بازگشت به فهرست درس‌ها ←
-</a>
+<div class="section" style="text-align:center">
+<button onclick="location.href='index.html'">بازگشت به فهرست درس‌ها</button>
+<button onclick="location.href='../index.html'">صفحه اصلی سایت</button>
+</div>
 
-</main>
+<footer>
+آزمایشگاه دستیارهای هوشمند | از گفت‌وگوی ساده تا ساخت دستیار تخصصی
+</footer>
+
+</div>
 
 <script>
-function checkQuiz() {
+function copyPrompt(id,button){
+const content=document.getElementById(id).innerText;
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(content).then(function(){
+button.innerText='کپی شد ✓';
+setTimeout(function(){button.innerText='کپی دستورالعمل';},1800);
+}).catch(function(){fallbackCopy(content,button);});
+}else{
+fallbackCopy(content,button);
+}
+}
 
-    const answers = {
-        q1: "b",
-        q2: "c",
-        q3: "a",
-        q4: "b",
-        q5: "c"
-    };
+function fallbackCopy(content,button){
+const area=document.createElement('textarea');
+area.value=content;
+area.style.position='fixed';
+area.style.opacity='0';
+document.body.appendChild(area);
+area.select();
+try{
+document.execCommand('copy');
+button.innerText='کپی شد ✓';
+setTimeout(function(){button.innerText='کپی دستورالعمل';},1800);
+}catch(e){
+button.innerText='کپی ناموفق';
+}
+document.body.removeChild(area);
+}
 
-    let score = 0;
-    let unanswered = 0;
-
-    for (let q in answers) {
-
-        const selected = document.querySelector(
-            'input[name="' + q + '"]:checked'
-        );
-
-        if (!selected) {
-            unanswered++;
-        } else if (selected.value === answers[q]) {
-            score++;
-        }
-    }
-
-    const result = document.getElementById("result");
-
-    result.style.display = "block";
-
-    if (unanswered > 0) {
-
-        result.innerHTML =
-            "لطفاً به همه سؤال‌ها پاسخ بده. تعداد سؤال‌های بی‌پاسخ: " +
-            unanswered;
-
-    } else {
-
-        let message = "";
-
-        if (score === 5) {
-            message = "عالی! همه پاسخ‌ها درست است.";
-        } else if (score >= 3) {
-            message = "خوب است؛ چند نکته را دوباره مرور کن.";
-        } else {
-            message = "بهتر است محتوای درس را یک بار دیگر مرور کنی.";
-        }
-
-        result.innerHTML =
-            "<b>نتیجه شما: " + score + " از ۵</b><br>" +
-            message;
-    }
+function checkQuiz(){
+let score=0;
+let unanswered=[];
+for(let i=1;i<=5;i++){
+const answer=document.querySelector('input[name="q'+i+'"]:checked');
+if(!answer){unanswered.push(i);}
+else{score+=Number(answer.value);}
+}
+const result=document.getElementById('result');
+result.style.display='block';
+if(unanswered.length){
+result.innerHTML='لطفاً به سؤال‌های '+unanswered.join('، ')+' هم پاسخ بدهید.';
+return;
+}
+let message='';
+if(score===5){message='عالی! مفاهیم اصلی درس را به‌خوبی فهمیده‌اید.';}
+else if(score>=3){message='خوب است؛ اما پیشنهاد می‌کنیم بخش‌های مربوط به منابع و محدودیت‌ها را دوباره مرور کنید.';}
+else{message='بهتر است یک بار دیگر درس را مرور کنید و سپس آزمون را تکرار کنید.';}
+result.innerHTML='<strong>نتیجه شما: '+score+' از ۵</strong><br>'+message;
 }
 </script>
 
