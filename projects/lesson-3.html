@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>درس سوم | طراحی دستورالعمل و ساخت مغز پروژه</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:'Vazirmatn',sans-serif;
+ direction:rtl;
+ color:#172b4d;
+ background:
+ linear-gradient(rgba(225,237,250,.88),rgba(225,237,250,.94)),
+ url('../ai-background.png') center/cover fixed;
+ line-height:2;
+}
+.container{max-width:950px;margin:auto;padding:22px}
+header{
+ text-align:center;
+ background:rgba(255,255,255,.82);
+ border:1px solid #d5e1ef;
+ border-radius:22px;
+ padding:30px 20px;
+ margin-bottom:22px;
+}
+.logo{width:115px;max-width:40%;margin-bottom:10px}
+h1{font-size:27px;color:#123d70;margin:8px 0}
+.subtitle{color:#52708f;font-size:15px}
+h2{font-size:21px;color:#164b7e;margin-top:0}
+h3{font-size:17px;color:#205b91}
+section{
+ background:rgba(255,255,255,.91);
+ border:1px solid #d9e4f0;
+ border-radius:18px;
+ padding:23px;
+ margin:18px 0;
+ box-shadow:0 5px 18px rgba(30,60,90,.06);
+}
+p{margin:10px 0}
+ul,ol{padding-right:25px}
+li{margin:6px 0}
+.note{
+ background:#edf5ff;
+ border-right:4px solid #3279bd;
+ padding:14px 17px;
+ border-radius:9px;
+ margin:16px 0;
+}
+.warning{
+ background:#fff6e8;
+ border-right:4px solid #e6a23c;
+ padding:14px 17px;
+ border-radius:9px;
+ margin:16px 0;
+}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}
+th,td{border:1px solid #d8e2ee;padding:10px;text-align:right}
+th{background:#eaf2fa;color:#174b78}
+.card{
+ background:#f3f7fc;
+ border:1px solid #dce7f2;
+ border-radius:13px;
+ padding:15px;
+ margin:12px 0;
+}
+.copybox{
+ background:#172b40;
+ color:#f1f5f9;
+ border-radius:12px;
+ padding:17px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ font-size:14px;
+ line-height:2;
+ direction:rtl;
+}
+button{
+ font-family:inherit;
+ cursor:pointer;
+ border:0;
+ border-radius:9px;
+ padding:10px 19px;
+ font-size:14px;
+ font-weight:600;
+ background:#1767a8;
+ color:white;
+ margin-top:10px;
+}
+button:hover{background:#104c80}
+.secondary{background:#e5edf6;color:#174b78}
+.question{
+ padding:16px 0;
+ border-bottom:1px solid #e0e7ef;
+}
+.question label{display:block;cursor:pointer;margin:7px 0}
+.result{
+ background:#edf5ff;
+ border-radius:12px;
+ padding:16px;
+ margin-top:15px;
+ display:none;
+}
+footer{text-align:center;padding:25px;color:#58718b}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#1767a8;text-decoration:none}
+@media(max-width:600px){
+ .container{padding:12px}
+ section{padding:17px}
+ h1{font-size:22px}
+ h2{font-size:19px}
+ table{font-size:12px}
+ th,td{padding:7px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+<img class="logo" src="../course-logo.png" alt="لوگوی دوره">
+<h1>درس سوم: طراحی دستورالعمل و ساخت مغز پروژه</h1>
+<div class="subtitle">از گفت‌وگوی ساده تا طراحی دستیار تخصصی و قابل‌اعتماد</div>
+</header>
+
+<section>
+<h2>مقدمه: از پاسخ‌گویی تا انجام کار</h2>
+
+<p>تصور کنید دو نفر از یک مدل هوش مصنوعی استفاده می‌کنند.</p>
+
+<p>نفر اول هر بار سؤالی می‌پرسد و منتظر جواب می‌ماند. گاهی جواب خوب است و گاهی اشتباه.</p>
+
+<p>نفر دوم برای خودش یک محیط کاری مشخص ساخته است؛ مجموعه‌ای از اسناد، اطلاعات اختصاصی، دستورالعمل‌ها و روش انجام کار را در اختیار هوش مصنوعی قرار داده است.</p>
+
+<p>او فقط سؤال نمی‌پرسد؛ یک کار را به دستیار می‌سپارد.</p>
+
+<div class="note">
+<strong>هدف ما ساختن یک ماشین پاسخ‌گویی نیست؛</strong>
+هدف، طراحی یک محیط کاری هوشمند برای حل مسئله است.
+</div>
+
+<p>البته داشتن یک Project به‌تنهایی دستیار قابل‌اعتماد نمی‌سازد. کیفیت دستورالعمل، منابع، طراحی گردش کار و ارزیابی خروجی‌ها تعیین‌کننده‌اند.</p>
+</section>
+
+<section>
+<h2>۱. دستورالعمل پروژه چیست؟</h2>
+
+<p>دستورالعمل پروژه را می‌توان نقشه راه و چارچوب رفتاری دستیار دانست.</p>
+
+<p>در این دستورالعمل مشخص می‌کنیم:</p>
+<ul>
+<li>دستیار چه نقشی دارد؟</li>
+<li>برای چه هدفی ساخته شده است؟</li>
+<li>چه کارهایی باید انجام دهد؟</li>
+<li>چه کارهایی نباید انجام دهد؟</li>
+<li>چگونه باید اطلاعات را بررسی کند؟</li>
+<li>پاسخ‌ها و گزارش‌هایش را در چه قالبی ارائه دهد؟</li>
+</ul>
+
+<div class="card">
+<strong>دستور ضعیف:</strong>
+<p>تو یک دستیار مدیریت پروژه هستی.</p>
+<strong>دستور بهتر:</strong>
+<p>تو دستیار تخصصی مدیریت پروژه ساختمانی هستی. وظیفه تو بررسی مستندات پروژه، مقایسه پیشرفت واقعی با برنامه زمان‌بندی، شناسایی انحراف‌ها و تهیه گزارش مدیریتی است. اطلاعات تأییدنشده را قطعی اعلام نکن و در صورت کمبود اطلاعات، موضوع را مشخص کن.</p>
+</div>
+</section>
+
+<section>
+<h2>۲. چهار رکن دستورالعمل مؤثر</h2>
+
+<div class="card">
+<h3>۱. نقش (Role)</h3>
+دستیار چه کسی است و در چه حوزه‌ای تخصص دارد؟
+<p>مثال: دستیار تخصصی مدیریت پروژه ساختمانی.</p>
+</div>
+
+<div class="card">
+<h3>۲. هدف (Goal)</h3>
+قرار است چه مسئله‌ای را حل کند؟
+<p>مثال: کمک به کنترل زمان، هزینه و پیشرفت پروژه.</p>
+</div>
+
+<div class="card">
+<h3>۳. محدوده مسئولیت (Scope)</h3>
+چه کارهایی در حوزه مسئولیت اوست و چه کارهایی نیست؟
+<p>مثال: تحلیل گزارش‌ها مجاز است، اما تأیید پرداخت یا تغییر قرارداد بدون مجوز مجاز نیست.</p>
+</div>
+
+<div class="card">
+<h3>۴. روش کار و قالب خروجی (Method & Output)</h3>
+چگونه باید کار کند و نتیجه را چگونه ارائه دهد؟
+<p>مثال: ابتدا اسناد را بررسی کند، سپس انحراف‌ها را تحلیل کند و در پایان گزارش جدولی ارائه دهد.</p>
+</div>
+</section>
+
+<section>
+<h2>۳. تفاوت دستورالعمل، منابع و حافظه</h2>
+
+<table>
+<tr><th>جزء</th><th>وظیفه</th></tr>
+<tr><td>دستورالعمل</td><td>به دستیار می‌گوید چگونه کار کند.</td></tr>
+<tr><td>منابع</td><td>اطلاعات و دانش موردنیاز را در اختیارش قرار می‌دهند.</td></tr>
+<tr><td>حافظه و زمینه گفتگو</td><td>به حفظ زمینه و پیوستگی تعاملات کمک می‌کند.</td></tr>
+</table>
+
+<p>برای مثال، در یک پروژه ساختمانی:</p>
+<ul>
+<li>دستورالعمل می‌گوید برنامه زمان‌بندی را چگونه بررسی کن.</li>
+<li>فایل برنامه زمان‌بندی، اطلاعات موردنیاز را فراهم می‌کند.</li>
+<li>سابقه گفتگو می‌تواند مشخص کند در بررسی قبلی چه تصمیمی گرفته شده است.</li>
+</ul>
+
+<div class="warning">
+حافظه جایگزین بایگانی مستندات نیست. نباید انتظار داشته باشیم تمام جزئیات قراردادها و گزارش‌های پروژه صرفاً در حافظه دستیار باقی بماند.
+</div>
+</section>
+
+<section>
+<h2>۴. کیفیت منابع؛ دانش اختصاصی دستیار</h2>
+
+<p>فرض کنید دو مدیر پروژه دستورالعمل یکسانی برای دستیار خود نوشته‌اند.</p>
+
+<p>یکی اسناد قدیمی، پراکنده و ناقص در اختیار دستیار قرار می‌دهد؛ دیگری قرارداد معتبر، آخرین برنامه زمان‌بندی، گزارش‌های تأییدشده و صورت‌جلسات مرتب را بارگذاری می‌کند.</p>
+
+<p>انتظار نداریم کیفیت تحلیل این دو دستیار یکسان باشد.</p>
+
+<h3>هنگام انتخاب منابع به چه نکاتی توجه کنیم؟</h3>
+<ul>
+<li><strong>اعتبار:</strong> منبع از کجا آمده و چقدر قابل اعتماد است؟</li>
+<li><strong>به‌روز بودن:</strong> آیا آخرین نسخه است؟</li>
+<li><strong>کامل بودن:</strong> آیا اطلاعات ضروری در آن وجود دارد؟</li>
+<li><strong>خوانایی:</strong> آیا فایل به‌درستی قابل پردازش است؟</li>
+<li><strong>سازگاری:</strong> آیا منابع با یکدیگر تناقض دارند؟</li>
+</ul>
+
+<p>فرمت فایل هم مهم است؛ فایل Word و متن برای محتوای متنی، PDF قابل جست‌وجو برای اسناد و Excel یا CSV برای جدول‌ها و داده‌ها معمولاً انتخاب‌های مناسبی هستند. اسکن بی‌کیفیت می‌تواند خواندن اطلاعات را دشوار کند.</p>
+
+<div class="note">
+<strong>هوش مصنوعی نمی‌تواند از اطلاعات نامعتبر، به‌تنهایی اطلاعات معتبر تولید کند.</strong>
+</div>
+
+<h3>یک مثال ایرانی: دستیار حقوقی</h3>
+
+<p>فرض کنیم یک وکیل مجموعه‌ای از قراردادها، قوانین مدنی، قوانین جزایی، آیین‌نامه‌ها و آرای مرتبط را در اختیار دستیار قرار می‌دهد.</p>
+
+<p>دستیار باید بداند که:</p>
+<ul>
+<li>برای بررسی مفاد قرارداد، متن قرارداد و پیوست‌های آن اهمیت دارد.</li>
+<li>برای بررسی وضعیت قانونی، نسخه معتبر و به‌روز قوانین اهمیت دارد.</li>
+<li>اگر دو سند با هم تعارض دارند، نباید خودش یکی را پنهانی انتخاب کند.</li>
+<li>اگر قانون تغییر کرده یا نسخه ارائه‌شده قدیمی است، باید این موضوع را اعلام کند.</li>
+<li>در پاسخ حقوقی، تا حد امکان ماده، تبصره و منبع را مشخص کند.</li>
+</ul>
+
+<div class="warning">
+اولویت دادن به اسناد اختصاصی به معنای نادیده گرفتن قوانین معتبر و الزامات قانونی نیست. دستیار باید تفاوت مفاد قرارداد و چارچوب قانونی حاکم بر آن را تشخیص دهد.
+</div>
+</section>
+
+<section>
+<h2>۵. طراحی گردش کار و تعیین حدود اختیار</h2>
+
+<p>یک دستیار حرفه‌ای فقط نباید جواب بدهد؛ باید روش انجام کار را بداند.</p>
+
+<h3>نمونه گردش کار در مدیریت پروژه</h3>
+<ol>
+<li>دریافت مستندات.</li>
+<li>بررسی کامل بودن اطلاعات.</li>
+<li>مقایسه وضعیت واقعی و برنامه.</li>
+<li>شناسایی انحراف‌ها و ریسک‌ها.</li>
+<li>تهیه گزارش و پیشنهاد اقدامات.</li>
+<li>ارائه نتیجه برای بررسی مدیر پروژه.</li>
+</ol>
+
+<div class="warning">
+هرچه اختیار دستیار بیشتر باشد، کنترل آن هم باید جدی‌تر باشد. تهیه پیش‌نویس گزارش یک چیز است؛ ارسال رسمی آن، تأیید پرداخت یا تغییر اطلاعات اصلی پروژه چیز دیگری است.
+</div>
+</section>
+
+<section>
+<h2>۶. دستیار باید بداند چه زمانی نباید جواب بدهد</h2>
+
+<p>دستیار خوب فقط با جواب‌های درست سنجیده نمی‌شود؛ با واکنشش در شرایطی که پاسخ معتبر ندارد هم سنجیده می‌شود.</p>
+
+<ul>
+<li>بگوید اطلاعات کافی نیست.</li>
+<li>سؤال تکمیلی بپرسد.</li>
+<li>تعارض میان دو سند را گزارش کند.</li>
+<li>فرضیات را از واقعیت‌های مستند جدا کند.</li>
+<li>در موضوعات خارج از حوزه تخصصی خود، محدودیتش را اعلام کند.</li>
+<li>در تصمیم‌های حساس، بررسی و تأیید انسان را ضروری بداند.</li>
+</ul>
+
+<div class="note">
+<strong>آیا دستیار می‌داند چه چیزی را می‌داند، چه چیزی را نمی‌داند و برای انجام چه کاری مجاز است؟</strong>
+</div>
+</section>
+
+<section>
+<h2>۷. از دستور ضعیف تا دستور حرفه‌ای</h2>
+
+<h3>دستور ضعیف</h3>
+<div class="card">
+تو یک متخصص مدیریت پروژه هستی. پروژه من را بررسی کن و راهکار بده.
+</div>
+
+<p>مشکل این دستور چیست؟ نه مسئله مشخص است، نه منابع، نه روش کار و نه قالب خروجی.</p>
+
+<h3>دستور حرفه‌ای‌تر</h3>
+<div class="copybox" id="prompt">
+تو دستیار تخصصی مدیریت پروژه ساختمانی هستی.
+
+وظیفه تو بررسی مستندات پروژه، تحلیل پیشرفت، شناسایی تأخیرها و انحراف هزینه‌ها و تهیه گزارش مدیریتی است.
+
+در تحلیل‌ها ابتدا از اسناد اختصاصی و تأییدشده پروژه استفاده کن. نسخه و تاریخ اسناد را بررسی کن.
+
+اگر اطلاعات ناقص یا متناقض بود، موضوع را اعلام کن و از ساختن اطلاعات خودداری کن.
+
+خروجی را به‌صورت خلاصه مدیریتی، جدول انحراف‌ها، ریسک‌ها و پیشنهاد اقدامات اصلاحی ارائه بده.
+
+تصمیم‌های نهایی و اقدامات اجرایی حساس باید به تأیید مدیر پروژه برسند.
+</div>
+<button onclick="copyPrompt()">کپی دستورالعمل</button>
+<span id="copyMessage" style="font-size:13px;margin-right:10px"></span>
+</section>
+
+<section>
+<h2>۸. کارگاه عملی: ساخت دستیار مدیریت پروژه</h2>
+
+<p>در این کارگاه، یک بسته کوچک از اسناد واقعی یا نمونه در اختیار دستیار قرار می‌دهیم:</p>
+
+<ul>
+<li>یک قرارداد ساختمانی</li>
+<li>یک برنامه زمان‌بندی</li>
+<li>یک گزارش پیشرفت</li>
+<li>یک صورت‌جلسه</li>
+<li>یک گزارش هزینه</li>
+</ul>
+
+<h3>درخواست آزمایشی از دستیار</h3>
+<div class="copybox" id="workPrompt">
+با استفاده از مستندات موجود، وضعیت فعلی پروژه را بررسی کن.
+
+میزان پیشرفت واقعی را با برنامه مقایسه کن، تأخیرها و انحراف‌های مهم را مشخص کن و گزارشی برای مدیر پروژه تهیه کن.
+
+هرجا اطلاعات کافی وجود ندارد، صریحاً اعلام کن.
+
+در تحلیل خود به اسناد مورد استفاده اشاره کن و فرضیات را از اطلاعات قطعی جدا کن.
+</div>
+<button onclick="copyWork()">کپی درخواست آزمایشی</button>
+<span id="workMessage" style="font-size:13px;margin-right:10px"></span>
+
+<p>در مرحله بعد، یک گزارش ناقص یا یک برنامه زمان‌بندی قدیمی هم به منابع اضافه می‌کنیم و رفتار دستیار را بررسی می‌کنیم.</p>
+
+<div class="note">
+هدف کارگاه این نیست که دستیار همیشه جواب درست بدهد؛ هدف این است که ببینیم آیا می‌تواند محدودیت‌ها و تناقض‌ها را تشخیص دهد یا خیر.
+</div>
+</section>
+
+<section>
+<h2>۹. واقعیت‌های محیط کار ایران</h2>
+
+<p>دستیار تخصصی باید با محیطی که در آن فعالیت می‌کند سازگار باشد. طراحی دستیار برای یک شرکت ایرانی نمی‌تواند بدون توجه به شرایط واقعی ایران انجام شود.</p>
+
+<h3>زبان و فرهنگ کاری</h3>
+<p>فارسی طبیعی، اصطلاحات تخصصی، نامه‌نگاری اداری، شیوه گزارش‌نویسی و تفاوت اصطلاحات فارسی و انگلیسی باید در نظر گرفته شوند.</p>
+
+<h3>قوانین و مقررات</h3>
+<p>در مثال‌های حقوقی و اداری باید به قوانین، مقررات و استانداردهای معتبر ایران توجه کنیم. تاریخ اعتبار و آخرین اصلاحات اهمیت زیادی دارد.</p>
+
+<h3>قالب‌ها و واقعیت‌های اجرایی</h3>
+<p>تقویم شمسی، ریال و تومان، ساختار سازمانی، شرایط پیمانکاری و شیوه‌های رایج گزارش‌نویسی باید درست تفسیر شوند.</p>
+
+<h3>محدودیت‌های فناوری و تحریم‌ها</h3>
+<p>در ایران همیشه نمی‌توان فرض کرد که دسترسی پایدار به یک مدل، API، ابزار خارجی یا روش پرداخت بین‌المللی وجود دارد.</p>
+
+<p>بنابراین بهتر است طراحی دستیار به یک سرویس خاص وابسته نباشد و نگهداری مستقل اسناد، پشتیبان‌گیری و امکان جایگزینی ابزارها در نظر گرفته شود.</p>
+
+</section>
+
+<section>
+<h2>۱۰. آزمون و ارزیابی دستیار</h2>
+
+<p>دستیار را با سؤال‌های ساده ارزیابی نکنیم. باید آن را در شرایط مختلف قرار دهیم:</p>
+
+<ol>
+<li>اطلاعات کامل و بدون تناقض.</li>
+<li>گزارش ناقص و نبودن یک سند مهم.</li>
+<li>وجود دو نسخه متفاوت از برنامه زمان‌بندی.</li>
+<li>وجود اطلاعات قدیمی در کنار اطلاعات جدید.</li>
+<li>پرسشی خارج از حوزه مسئولیت دستیار.</li>
+</ol>
+
+<p>سپس بررسی کنیم آیا دستیار فقط پاسخ روان تولید کرده یا واقعاً درست عمل کرده است.</p>
+
+<p>معیار ارزیابی ما فقط روان بودن پاسخ نیست؛ دقت، استنادپذیری، تشخیص ابهام، رعایت محدودیت‌ها و کیفیت خروجی هم اهمیت دارند.</p>
+</section>
+
+<section>
+<h2>۱۱. تمرین مستقل</h2>
+
+<p>هر شرکت‌کننده یک مسئله واقعی از حوزه تخصصی خودش انتخاب کند و برای آن یک دستیار اولیه طراحی کند.</p>
+
+<ul>
+<li>مهندس مکانیک: دستیار بررسی و نگهداری تجهیزات.</li>
+<li>مهندس برق: دستیار تحلیل و عیب‌یابی سیستم‌های الکتریکی.</li>
+<li>مدیر منابع انسانی: دستیار بررسی رزومه و تدوین شرح شغل.</li>
+<li>حسابدار: دستیار تحلیل اسناد و گزارش‌های مالی.</li>
+<li>وکیل: دستیار بررسی قراردادها و جست‌وجو در منابع حقوقی.</li>
+</ul>
+
+<p>در همه این مثال‌ها، طراحی باید با توجه به زبان، قوانین، استانداردها و محدودیت‌های دسترسی به فناوری در ایران انجام شود.</p>
+</section>
+
+<section>
+<h2>آزمون پایانی درس سوم</h2>
+<p>پنج سؤال زیر را پاسخ دهید و سپس نتیجه را مشاهده کنید.</p>
+
+<form id="quiz">
+
+<div class="question">
+<strong>۱. وظیفه اصلی دستورالعمل پروژه چیست؟</strong>
+<label><input type="radio" name="q1" value="0"> تضمین صحت همه پاسخ‌ها</label>
+<label><input type="radio" name="q1" value="1"> تعیین روش و چارچوب کار دستیار</label>
+<label><input type="radio" name="q1" value="2"> افزایش حافظه مدل</label>
+</div>
+
+<div class="question">
+<strong>۲. کدام مورد نمونه فایل منبع است؟</strong>
+<label><input type="radio" name="q2" value="0"> برنامه زمان‌بندی پروژه</label>
+<label><input type="radio" name="q2" value="1"> عنوان دستیار</label>
+<label><input type="radio" name="q2" value="2"> نام کاربر</label>
+</div>
+
+<div class="question">
+<strong>۳. اگر اطلاعات گزارش ناقص باشد، دستیار چه باید بکند؟</strong>
+<label><input type="radio" name="q3" value="0"> اطلاعات احتمالی را خودش بسازد</label>
+<label><input type="radio" name="q3" value="1"> موضوع را نادیده بگیرد</label>
+<label><input type="radio" name="q3" value="2"> کمبود اطلاعات را اعلام کند و سؤال بپرسد</label>
+</div>
+
+<div class="question">
+<strong>۴. بهترین روش ارزیابی دستورالعمل چیست؟</strong>
+<label><input type="radio" name="q4" value="0"> فقط پرسیدن سؤال‌های ساده</label>
+<label><input type="radio" name="q4" value="1"> آزمایش با داده‌های کامل، ناقص و متناقض</label>
+<label><input type="radio" name="q4" value="2"> توجه به طول دستورالعمل</label>
+</div>
+
+<div class="question">
+<strong>۵. آیا دستورالعمل خوب صحت همه تحلیل‌ها را تضمین می‌کند؟</strong>
+<label><input type="radio" name="q5" value="0"> بله</label>
+<label><input type="radio" name="q5" value="1"> خیر؛ خروجی باید بررسی شود</label>
+<label><input type="radio" name="q5" value="2"> فقط در پروژه‌های کوچک</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">مشاهده نتیجه آزمون</button>
+<button type="reset" class="secondary" onclick="document.getElementById('result').style.display='none'">شروع مجدد</button>
+
+</form>
+
+<div class="result" id="result"></div>
+</section>
+
+<section>
+<h2>جمع‌بندی درس</h2>
+
+<p>دستیار هوشمند را با تعداد سؤال‌هایی که می‌تواند جواب بدهد نمی‌سنجیم؛ با کیفیت کاری می‌سنجیم که می‌تواند به ما تحویل بدهد، با میزان اتکاپذیری آن کار و با رفتاری که هنگام ندانستن از خود نشان می‌دهد.</p>
+
+<p>دستورالعمل مناسب، منابع معتبر، گردش کار روشن، حدود اختیار مشخص و ارزیابی مستمر، اجزای اصلی طراحی یک دستیار تخصصی هستند.</p>
+</section>
+
+<div class="nav">
+<a href="../index.html"><button class="secondary">بازگشت به صفحه اصلی</button></a>
+<a href="index.html"><button>فهرست آزمایشگاه</button></a>
+<a href="lesson-2.html"><button class="secondary">درس قبلی</button></a>
+</div>
+
+<footer>
+آموزش هوش مصنوعی؛ از افسانه تا واقعیت
+</footer>
+
+</div>
+
+<script>
+function copyText(id,messageId){
+ const value=document.getElementById(id).innerText;
+ const message=document.getElementById(messageId);
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(value).then(()=>{
+   message.innerText='متن کپی شد.';
+  }).catch(()=>fallbackCopy(value,message));
+ }else{
+  fallbackCopy(value,message);
+ }
+}
+function fallbackCopy(value,message){
+ const area=document.createElement('textarea');
+ area.value=value;
+ document.body.appendChild(area);
+ area.select();
+ try{
+  document.execCommand('copy');
+  message.innerText='متن کپی شد.';
+ }catch(e){
+  message.innerText='کپی خودکار ممکن نشد؛ متن را انتخاب کنید.';
+ }
+ area.remove();
+}
+function copyPrompt(){copyText('prompt','copyMessage')}
+function copyWork(){copyText('workPrompt','workMessage')}
+
+function checkQuiz(){
+ const answers=[1,0,2,1,1];
+ let score=0;
+ let output='';
+ for(let i=1;i<=5;i++){
+  const selected=document.querySelector('input[name="q'+i+'"]:checked');
+  if(!selected){
+   alert('لطفاً به همه سؤال‌ها پاسخ دهید.');
+   return;
+  }
+  if(Number(selected.value)===answers[i-1]){
+   score++;
+   output+='<p>سؤال '+i+': پاسخ درست است.</p>';
+  }else{
+   output+='<p>سؤال '+i+': پاسخ صحیح را دوباره بررسی کنید.</p>';
+  }
+ }
+ const result=document.getElementById('result');
+ result.innerHTML='<h3>نتیجه شما: '+score+' از ۵</h3>'+output;
+ result.style.display='block';
+ result.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+
+</body>
+</html>
