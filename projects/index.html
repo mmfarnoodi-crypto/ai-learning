@@ -9,7 +9,8 @@
 <title>آزمایشگاه دستیارهای هوشمند | هوش مصنوعی؛ از افسانه تا واقعیت</title>
 
 <meta name="description" content="آزمایشگاه دستیارهای هوشمند؛ آموزش طراحی پروژه، ساخت دستورالعمل و استفاده از دستیارهای تخصصی و آشنایی با ایجنت‌های هوش مصنوعی.">
-<meta name="theme-color" content="#173b68">
+<meta name="theme-color" content="#10243E">
+<meta name="color-scheme" content="light">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,42 +18,40 @@
 
 <style>
 :root {
-  --primary: #173b68;
-  --secondary: #2863a5;
-  --accent: #287b91;
+  --primary: #10243E;
+  --primary-light: #193A5A;
+  --secondary: #2863A5;
+  --accent: #F4B400;
+  --orange: #F07824;
   --text: #263449;
   --muted: #64748b;
   --border: #e2e9f2;
-  --surface: rgba(255,255,255,0.95);
+  --surface: rgba(255,255,255,0.96);
   --light-blue: #eaf2fc;
   --shadow: 0 8px 28px rgba(30,65,110,0.08);
 }
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
   width: 100%;
-  max-width: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 20px;
 }
 
 body {
   width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
+  margin: 0;
   font-family: 'Vazirmatn', Tahoma, sans-serif;
   color: var(--text);
   line-height: 1.9;
   background-color: #f5f8fc;
   background-image:
     linear-gradient(
-      rgba(247,249,252,0.76),
-      rgba(247,249,252,0.76)
+      rgba(247,249,252,0.78),
+      rgba(247,249,252,0.78)
     ),
     url("../ai-background.png");
   background-size: cover;
@@ -65,14 +64,31 @@ a {
 }
 
 a:focus-visible {
-  outline: 3px solid var(--secondary);
+  outline: 3px solid var(--orange);
   outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* سربرگ */
 
 header {
-  background: rgba(255,255,255,0.96);
+  background: rgba(255,255,255,0.97);
   border-bottom: 1px solid var(--border);
   padding: 16px 6%;
   display: flex;
@@ -96,12 +112,14 @@ header {
 }
 
 .brand h2 {
+  margin: 0;
   color: var(--primary);
   font-size: 17px;
   font-weight: 800;
 }
 
 .brand p {
+  margin: 0;
   color: var(--muted);
   font-size: 12px;
 }
@@ -152,7 +170,7 @@ header {
   font-size: clamp(27px, 5vw, 42px);
   font-weight: 800;
   line-height: 1.6;
-  margin-bottom: 15px;
+  margin: 0 0 15px;
 }
 
 .hero p {
@@ -168,7 +186,7 @@ header {
   max-width: 800px;
   margin: 0 auto 34px;
   padding: 16px 20px;
-  background: rgba(234,242,252,0.94);
+  background: rgba(234,242,252,0.96);
   border-right: 4px solid var(--secondary);
   border-radius: 12px;
   color: #405570;
@@ -190,12 +208,13 @@ header {
   color: var(--primary);
   font-size: 25px;
   font-weight: 800;
-  margin-bottom: 6px;
+  margin: 0 0 6px;
 }
 
 .section-title p {
   color: var(--muted);
   font-size: 14px;
+  margin: 0;
 }
 
 /* کارت‌های درس */
@@ -233,12 +252,13 @@ header {
   color: var(--primary);
   font-size: 18px;
   font-weight: 700;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
 }
 
 .card p {
   color: var(--muted);
   font-size: 14px;
+  margin: 0;
 }
 
 .card .card-link {
@@ -253,7 +273,7 @@ header {
 
 .lesson-label {
   display: inline-block;
-  color: var(--accent);
+  color: #287b91;
   font-size: 12px;
   font-weight: 700;
   margin-bottom: 7px;
@@ -274,13 +294,19 @@ header {
 .info-section h2 {
   color: var(--primary);
   font-size: 21px;
-  margin-bottom: 12px;
+  margin: 0 0 12px;
+}
+
+.info-section h3 {
+  color: var(--primary);
+  margin: 22px 0 10px;
+  font-size: 17px;
 }
 
 .info-section p {
   color: #52647a;
   font-size: 14px;
-  margin-bottom: 10px;
+  margin: 0 0 10px;
 }
 
 /* مقایسه پروژه و ایجنت */
@@ -302,17 +328,17 @@ header {
 .comparison-item h3 {
   color: var(--primary);
   font-size: 16px;
-  margin-bottom: 9px;
+  margin: 0 0 9px;
 }
 
 .comparison-item p {
   font-size: 13px;
-  margin-bottom: 0;
+  margin: 0;
 }
 
 .example-box {
   background: #eef5f8;
-  border-right: 4px solid var(--accent);
+  border-right: 4px solid #287b91;
   border-radius: 11px;
   padding: 17px 20px;
   margin-top: 20px;
@@ -337,7 +363,7 @@ header {
 }
 
 .detail-link:hover {
-  background: var(--secondary);
+  background: var(--primary-light);
 }
 
 /* مراحل کارگاه */
@@ -381,7 +407,7 @@ header {
 
 .principle {
   background: #eef5f8;
-  border-right: 4px solid var(--accent);
+  border-right: 4px solid #287b91;
   border-radius: 11px;
   padding: 17px 20px;
   margin-top: 22px;
@@ -402,7 +428,7 @@ footer {
   font-size: 13px;
   line-height: 2;
   border-top: 1px solid var(--border);
-  background: rgba(255,255,255,0.65);
+  background: rgba(255,255,255,0.75);
 }
 
 /* نمایشگرهای کوچک */
@@ -488,10 +514,17 @@ footer {
 
 <body>
 
+<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+
 <header>
 
   <div class="brand">
-    <img src="../course-logo.png" alt="لوگوی دوره هوش مصنوعی">
+    <img
+      src="../course-logo.png"
+      alt="لوگوی دوره هوش مصنوعی"
+      width="64"
+      height="64"
+    >
 
     <div>
       <h2>آزمایشگاه دستیارهای هوشمند</h2>
@@ -505,16 +538,13 @@ footer {
 
 </header>
 
+<main class="container" id="main-content">
 
-<main class="container">
-
-  <!-- معرفی آزمایشگاه -->
-
-  <section class="hero">
+  <section class="hero" aria-labelledby="page-title">
 
     <span class="tag">یادگیری، طراحی و تجربه عملی</span>
 
-    <h1>آزمایشگاه دستیارهای هوشمند</h1>
+    <h1 id="page-title">آزمایشگاه دستیارهای هوشمند</h1>
 
     <p>
       اینجا فقط یاد نمی‌گیریم با هوش مصنوعی گفت‌وگو کنیم؛
@@ -524,9 +554,6 @@ footer {
 
   </section>
 
-
-  <!-- مسیر پیشنهادی یادگیری -->
-
   <div class="learning-note">
 
     <strong>مسیر پیشنهادی یادگیری:</strong>
@@ -535,9 +562,6 @@ footer {
     و با استفاده از آموخته‌ها، دستیار تخصصی خود را طراحی و آزمایش کنید.
 
   </div>
-
-
-  <!-- درس‌های آموزشی -->
 
   <section aria-labelledby="lessons-title">
 
@@ -551,12 +575,11 @@ footer {
 
     </div>
 
-
     <div class="cards">
 
       <a class="card" href="lesson-1.html">
 
-        <div class="icon">📁</div>
+        <div class="icon" aria-hidden="true">📁</div>
 
         <span class="lesson-label">درس اول</span>
 
@@ -572,10 +595,9 @@ footer {
 
       </a>
 
-
       <a class="card" href="lesson-2.html">
 
-        <div class="icon">🧩</div>
+        <div class="icon" aria-hidden="true">🧩</div>
 
         <span class="lesson-label">درس دوم</span>
 
@@ -591,10 +613,9 @@ footer {
 
       </a>
 
-
       <a class="card" href="lesson-3.html">
 
-        <div class="icon">🧠</div>
+        <div class="icon" aria-hidden="true">🧠</div>
 
         <span class="lesson-label">درس سوم</span>
 
@@ -610,10 +631,9 @@ footer {
 
       </a>
 
-
       <a class="card" href="lesson-4.html">
 
-        <div class="icon">🎓</div>
+        <div class="icon" aria-hidden="true">🎓</div>
 
         <span class="lesson-label">درس چهارم</span>
 
@@ -633,19 +653,16 @@ footer {
 
   </section>
 
+  <section class="info-section" id="assistants" aria-labelledby="assistants-title">
 
-  <!-- تفاوت پروژه و ایجنت -->
-
-  <section class="info-section" id="assistants">
-
-    <h2>پروژه، دستیار یا ایجنت؟</h2>
+    <h2 id="assistants-title">پروژه، دستیار یا ایجنت؟</h2>
 
     <p>
       تا اینجا یاد گرفتیم چگونه در محیط Projects،
       اطلاعات و منابع را سازمان‌دهی کنیم، دستورالعمل بنویسیم
       و با کمک هوش مصنوعی یک دستیار تخصصی بسازیم.
       اما آیا این همان ایجنت هوش مصنوعی است؟
-      پاسخ کوتاه: خیر.
+      پاسخ کوتاه: لزوماً خیر.
     </p>
 
     <div class="comparison-grid">
@@ -664,23 +681,22 @@ footer {
 
       </div>
 
-
       <div class="comparison-item">
 
         <h3>🤖 ایجنت (Agent)</h3>
 
         <p>
-          ایجنت سامانه‌ای است که برای رسیدن به یک هدف،
-          می‌تواند چند مرحله را برنامه‌ریزی کند،
-          از ابزارها و منابع مختلف استفاده کند،
+          ایجنت سامانه‌ای هدف‌محور است که می‌تواند با توجه
+          به هدف و شرایط محیط، گام بعدی را انتخاب کند،
+          از ابزارها و منابع مجاز استفاده کند،
           نتیجه اقدامات را بررسی کند و در صورت نیاز
           مسیر خود را تغییر دهد.
+          میزان استقلال و اختیار آن به طراحی سامانه بستگی دارد.
         </p>
 
       </div>
 
     </div>
-
 
     <div class="example-box">
 
@@ -699,22 +715,17 @@ footer {
 
     </div>
 
-
-    <h3 style="color:var(--primary); margin-top:22px; font-size:17px;">
-      آیا پروژه‌ها جای ایجنت‌ها را می‌گیرند؟
-    </h3>
+    <h3>آیا پروژه‌ها جای ایجنت‌ها را می‌گیرند؟</h3>
 
     <p>
       خیر. این دو مفهوم قرار نیست جای یکدیگر را بگیرند.
       پروژه بیشتر محیطی برای سازمان‌دهی دانش و همکاری با هوش مصنوعی است؛
-      ایجنت بیشتر بر اجرای هدفمند و چندمرحله‌ای کارها تمرکز دارد.
+      ایجنت بیشتر بر انتخاب و اجرای اقدامات هدفمند تمرکز دارد.
       حتی می‌توان از پروژه برای طراحی، مستندسازی و مدیریت
       دانش موردنیاز یک ایجنت استفاده کرد.
     </p>
 
-    <h3 style="color:var(--primary); margin-top:18px; font-size:17px;">
-      چرا ساخت ایجنت دشوارتر است؟
-    </h3>
+    <h3>چرا ساخت ایجنت دشوارتر است؟</h3>
 
     <p>
       ساخت یک ایجنت قابل اتکا فقط نوشتن چند دستور نیست.
@@ -737,12 +748,9 @@ footer {
 
   </section>
 
+  <section class="info-section" id="workshops" aria-labelledby="workshops-title">
 
-  <!-- کارگاه‌های عملی -->
-
-  <section class="info-section" id="workshops">
-
-    <h2>کارگاه‌های عملی؛ از یادگیری تا ساخت</h2>
+    <h2 id="workshops-title">کارگاه‌های عملی؛ از یادگیری تا ساخت</h2>
 
     <p>
       هدف نهایی آزمایشگاه، ساخت دستیارهایی است که بتوانند
@@ -754,7 +762,7 @@ footer {
     <div class="steps">
 
       <div class="step">
-        <span class="step-number">۱</span>
+        <span class="step-number" aria-hidden="true">۱</span>
         <p>
           <strong>انتخاب مسئله</strong><br>
           شناسایی یک فعالیت واقعی و تکرارشونده.
@@ -762,7 +770,7 @@ footer {
       </div>
 
       <div class="step">
-        <span class="step-number">۲</span>
+        <span class="step-number" aria-hidden="true">۲</span>
         <p>
           <strong>آماده‌سازی منابع</strong><br>
           گردآوری فایل‌ها، اسناد و اطلاعات موردنیاز.
@@ -770,7 +778,7 @@ footer {
       </div>
 
       <div class="step">
-        <span class="step-number">۳</span>
+        <span class="step-number" aria-hidden="true">۳</span>
         <p>
           <strong>طراحی دستورالعمل</strong><br>
           تعیین نقش، هدف، محدوده و روش کار دستیار.
@@ -778,7 +786,7 @@ footer {
       </div>
 
       <div class="step">
-        <span class="step-number">۴</span>
+        <span class="step-number" aria-hidden="true">۴</span>
         <p>
           <strong>آزمون و ارزیابی</strong><br>
           بررسی پاسخ‌ها، شناسایی خطاها و اصلاح عملکرد.
@@ -789,12 +797,9 @@ footer {
 
   </section>
 
+  <section class="info-section" aria-labelledby="responsibility-title">
 
-  <!-- اصول استفاده مسئولانه -->
-
-  <section class="info-section">
-
-    <h2>یک اصل مهم در استفاده از دستیارهای هوشمند</h2>
+    <h2 id="responsibility-title">یک اصل مهم در استفاده از دستیارهای هوشمند</h2>
 
     <p>
       دستیار هوش مصنوعی ممکن است اشتباه کند،
@@ -819,7 +824,6 @@ footer {
   </section>
 
 </main>
-
 
 <footer>
 
