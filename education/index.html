@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
 
   <title>آموزش هوش مصنوعی | از افسانه تا واقعیت</title>
 
@@ -20,7 +21,7 @@
   <style>
     :root {
       --navy: #10243E;
-      --navy-light: #193858;
+      --navy-light: #193A5A;
       --gold: #F4B400;
       --orange: #F07824;
       --white: #FFFFFF;
@@ -38,7 +39,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 110px;
     }
 
     body {
@@ -47,7 +48,6 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.9;
-      overflow-x: hidden;
     }
 
     a {
@@ -58,12 +58,31 @@
     a:focus-visible {
       outline: 3px solid var(--orange);
       outline-offset: 4px;
+      border-radius: 5px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      right: 12px;
+      z-index: 100;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      top: 12px;
     }
 
     .container {
       width: min(1120px, 92%);
-      margin: auto;
+      margin-inline: auto;
     }
+
+    /* Header and navigation */
 
     .topbar {
       background: var(--white);
@@ -78,7 +97,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-block: 8px;
     }
 
     .brand {
@@ -87,12 +108,14 @@
       gap: 12px;
       font-weight: 800;
       color: var(--navy);
+      min-width: 0;
     }
 
     .brand img {
       width: 52px;
       height: 52px;
       object-fit: contain;
+      flex-shrink: 0;
     }
 
     .brand small {
@@ -104,10 +127,16 @@
 
     .nav-links {
       display: flex;
-      gap: 22px;
+      gap: 20px;
       align-items: center;
+      flex-wrap: wrap;
       font-size: 13px;
       font-weight: 600;
+    }
+
+    .nav-links a {
+      padding: 5px 0;
+      transition: color .2s ease;
     }
 
     .nav-links a:hover {
@@ -121,7 +150,15 @@
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
+      transition: background-color .2s ease;
     }
+
+    .back-link:hover {
+      background: var(--navy-light);
+    }
+
+    /* Hero */
 
     .hero {
       background:
@@ -130,7 +167,7 @@
       color: white;
       padding: 76px 0 72px;
       position: relative;
-      overflow: hidden;
+      isolation: isolate;
     }
 
     .hero::after {
@@ -142,6 +179,8 @@
       border-radius: 50%;
       left: -90px;
       bottom: -150px;
+      z-index: -1;
+      pointer-events: none;
     }
 
     .hero-content {
@@ -188,7 +227,7 @@
       border-radius: 10px;
       font-weight: 700;
       font-size: 13px;
-      transition: .2s ease;
+      transition: background-color .2s ease, transform .2s ease;
     }
 
     .btn-gold {
@@ -196,18 +235,24 @@
       color: var(--navy);
     }
 
+    .btn-gold:hover {
+      background: #FFD04A;
+    }
+
     .btn-outline {
       border: 1px solid rgba(255,255,255,.55);
       color: white;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,.1);
     }
 
     .btn:hover {
       transform: translateY(-2px);
     }
 
-    .intro {
-      padding: 48px 0 22px;
-    }
+    /* Shared section styles */
 
     .section-heading {
       margin-bottom: 22px;
@@ -223,6 +268,12 @@
       color: var(--muted);
       font-size: 14px;
       margin: 0;
+    }
+
+    /* Introduction */
+
+    .intro {
+      padding: 48px 0 22px;
     }
 
     .intro-box {
@@ -262,6 +313,8 @@
       color: var(--muted);
       font-size: 12px;
     }
+
+    /* Main course */
 
     .learning {
       padding: 48px 0;
@@ -321,6 +374,8 @@
       color: #5D4A16;
     }
 
+    /* Encyclopedia */
+
     .encyclopedia {
       padding: 48px 0;
       background: white;
@@ -336,8 +391,8 @@
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 22px;
-      background: #FFFFFF;
-      transition: .2s ease;
+      background: white;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
 
     .knowledge-card:hover {
@@ -369,6 +424,15 @@
       font-size: 13px;
       margin: 0;
     }
+
+    .encyclopedia-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 22px;
+    }
+
+    /* Workshop */
 
     .workshop {
       padding: 48px 0;
@@ -404,6 +468,12 @@
       white-space: nowrap;
     }
 
+    .workshop-box .btn:hover {
+      background: #FFD04A;
+    }
+
+    /* Principles */
+
     .principles {
       padding: 35px 0 55px;
     }
@@ -433,6 +503,8 @@
       margin: 0;
     }
 
+    /* Footer */
+
     footer {
       background: #0B192B;
       color: white;
@@ -457,13 +529,33 @@
       color: var(--gold);
     }
 
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Tablet and mobile */
+
     @media (max-width: 760px) {
+      html {
+        scroll-padding-top: 125px;
+      }
+
       .nav {
         min-height: 68px;
+        justify-content: center;
+      }
+
+      .brand {
+        margin-left: auto;
       }
 
       .nav-links {
-        display: none;
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+        padding: 4px 0 8px;
+        font-size: 12px;
       }
 
       .hero {
@@ -479,7 +571,7 @@
       }
 
       .knowledge-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .principle-grid {
@@ -502,7 +594,8 @@
       }
 
       .brand {
-        font-size: 13px;
+        font-size: 12px;
+        gap: 8px;
       }
 
       .brand img {
@@ -515,19 +608,41 @@
         font-size: 11px;
       }
 
+      .nav-links {
+        gap: 13px;
+        font-size: 11px;
+      }
+
       .intro-box,
       .course-body {
         padding: 17px;
       }
+
+      .workshop-box {
+        padding: 22px;
+      }
+
+      .workshop-box .btn {
+        white-space: normal;
+      }
+
+      .section-heading h2 {
+        font-size: 22px;
+      }
     }
+
+    /* Reduced motion accessibility */
 
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
       }
 
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         transition: none !important;
+        animation: none !important;
       }
     }
   </style>
@@ -535,11 +650,18 @@
 
 <body>
 
+<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+
 <header class="topbar">
   <div class="container nav">
 
-    <a class="brand" href="../index.html">
-      <img src="../course-logo.png" alt="لوگوی دوره هوش مصنوعی">
+    <a class="brand" href="../index.html" aria-label="بازگشت به صفحه اصلی">
+      <img
+        src="../course-logo.png"
+        alt="لوگوی دوره هوش مصنوعی"
+        width="52"
+        height="52"
+      >
       <div>
         هوش مصنوعی؛ از افسانه تا واقعیت
         <small>مرکز آموزش و یادگیری</small>
@@ -557,282 +679,290 @@
   </div>
 </header>
 
-<main>
+<main id="main-content">
 
-<section class="hero">
-  <div class="container hero-content">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-content">
 
-    <span class="eyebrow">مرکز آموزش هوش مصنوعی</span>
+      <span class="eyebrow">مرکز آموزش هوش مصنوعی</span>
 
-    <h1>
-      هوش مصنوعی؛
-      <span>از افسانه تا واقعیت</span>
-    </h1>
-
-    <p>
-      از شناخت مبانی و سازوکارهای هوش مصنوعی تا استفاده آگاهانه،
-      تفکر نقادانه و حل مسائل واقعی؛
-      مسیری برای فهم فناوری‌ای که آینده ما را شکل می‌دهد.
-    </p>
-
-    <div class="hero-actions">
-      <a class="btn btn-gold" href="#course">شروع مسیر یادگیری</a>
-      <a class="btn btn-outline" href="#encyclopedia">ورود به دانشنامه</a>
-    </div>
-
-  </div>
-</section>
-
-<section class="intro">
-  <div class="container">
-
-    <div class="section-heading">
-      <h2>چرا این بخش آموزشی؟</h2>
-      <p>هدف ما فراتر از یادگیری چند ابزار و دستور ساده است.</p>
-    </div>
-
-    <div class="intro-box">
+      <h1 id="hero-title">
+        هوش مصنوعی؛
+        <span>از افسانه تا واقعیت</span>
+      </h1>
 
       <p>
-        هوش مصنوعی فقط مجموعه‌ای از نرم‌افزارها و ابزارهای جذاب نیست.
-        پشت این فناوری، دهه‌ها پژوهش علمی، ریاضیات، علوم رایانه،
-        علوم شناختی و مهندسی قرار دارد.
-        برای استفاده درست از آن، باید تا اندازه‌ای سازوکار،
-        توانایی‌ها و محدودیت‌هایش را بشناسیم.
-        این مجموعه با هدف تبدیل کاربران عادی به کاربران آگاه،
-        نقاد و مستقل طراحی شده است.
+        از شناخت مبانی و سازوکارهای هوش مصنوعی تا استفاده آگاهانه،
+        تفکر نقادانه و حل مسائل واقعی؛
+        مسیری برای فهم فناوری‌ای که آینده ما را شکل می‌دهد.
       </p>
 
-      <div class="stats">
-        <div class="stat">
-          <strong>۱۶ ساعت</strong>
-          <span>دوره آموزشی اصلی</span>
-        </div>
-
-        <div class="stat">
-          <strong>۸ جلسه</strong>
-          <span>مسیر منظم یادگیری</span>
-        </div>
-
-        <div class="stat">
-          <strong>۳ مسیر</strong>
-          <span>دوره، دانشنامه و کارگاه</span>
-        </div>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#course">شروع مسیر یادگیری</a>
+        <a class="btn btn-outline" href="#encyclopedia">ورود به دانشنامه</a>
       </div>
 
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="learning" id="course">
-  <div class="container">
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="container">
 
-    <div class="section-heading">
-      <h2>مسیر اول: دوره آموزشی</h2>
-      <p>یادگیری مرحله‌به‌مرحله از مبانی تا کاربردهای هوش مصنوعی</p>
-    </div>
+      <div class="section-heading">
+        <h2 id="intro-title">چرا این بخش آموزشی؟</h2>
+        <p>هدف ما فراتر از یادگیری چند ابزار و دستور ساده است.</p>
+      </div>
 
-    <div class="course-card">
+      <div class="intro-box">
 
-      <div class="course-header">
-        <h3>دوره جامع هوش مصنوعی؛ از افسانه تا واقعیت</h3>
         <p>
-          یک مسیر آموزشی منسجم برای شناخت فناوری،
-          درک سازوکارها و استفاده آگاهانه از ابزارهای هوشمند.
+          هوش مصنوعی فقط مجموعه‌ای از نرم‌افزارها و ابزارهای جذاب نیست.
+          پشت این فناوری، دهه‌ها پژوهش علمی، ریاضیات، علوم رایانه،
+          علوم شناختی و مهندسی قرار دارد.
+          برای استفاده درست از آن، باید تا اندازه‌ای سازوکار،
+          توانایی‌ها و محدودیت‌هایش را بشناسیم.
+          این مجموعه با هدف تبدیل کاربران عادی به کاربران آگاه،
+          نقاد و مستقل طراحی شده است.
+        </p>
+
+        <div class="stats">
+
+          <div class="stat">
+            <strong>۱۶ ساعت</strong>
+            <span>دوره آموزشی اصلی</span>
+          </div>
+
+          <div class="stat">
+            <strong>۸ جلسه</strong>
+            <span>مسیر منظم یادگیری</span>
+          </div>
+
+          <div class="stat">
+            <strong>۳ مسیر</strong>
+            <span>دوره، دانشنامه و کارگاه</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="learning" id="course" aria-labelledby="course-title">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2 id="course-title">مسیر اول: دوره آموزشی</h2>
+        <p>یادگیری مرحله‌به‌مرحله از مبانی تا کاربردهای هوش مصنوعی</p>
+      </div>
+
+      <article class="course-card">
+
+        <div class="course-header">
+          <h3>دوره جامع هوش مصنوعی؛ از افسانه تا واقعیت</h3>
+          <p>
+            یک مسیر آموزشی منسجم برای شناخت فناوری،
+            درک سازوکارها و استفاده آگاهانه از ابزارهای هوشمند.
+          </p>
+        </div>
+
+        <div class="course-body">
+
+          <div class="course-points">
+
+            <div class="course-point">
+              شناخت مفهوم هوش و هوش مصنوعی
+            </div>
+
+            <div class="course-point">
+              تاریخچه و سیر تحول هوش مصنوعی
+            </div>
+
+            <div class="course-point">
+              یادگیری ماشین و شبکه‌های عصبی
+            </div>
+
+            <div class="course-point">
+              مدل‌های زبانی بزرگ و سازوکار GPT
+            </div>
+
+            <div class="course-point">
+              شناخت قابلیت‌ها و محدودیت‌های هوش مصنوعی
+            </div>
+
+            <div class="course-point">
+              کاربری حرفه‌ای و تعامل مؤثر با AI
+            </div>
+
+            <div class="course-point">
+              پروژه‌ها، دستیارهای هوشمند و ایجنت‌ها
+            </div>
+
+            <div class="course-point">
+              اخلاق، آینده و مسئولیت انسان
+            </div>
+
+          </div>
+
+          <div class="course-note">
+            <strong>نکته:</strong>
+            سرفصل‌ها و محتوای تفصیلی جلسات بر اساس برنامه آموزشی
+            دوره تدوین و به‌تدریج در این بخش منتشر خواهند شد.
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="encyclopedia" id="encyclopedia" aria-labelledby="encyclopedia-title">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2 id="encyclopedia-title">مسیر دوم: دانشنامه هوش مصنوعی</h2>
+        <p>
+          مرجعی برای مطالعه مستقل، شناخت مفاهیم و عمیق‌تر شدن در موضوعات تخصصی
         </p>
       </div>
 
-      <div class="course-body">
+      <div class="knowledge-grid">
 
-        <div class="course-points">
+        <article class="knowledge-card">
+          <div class="knowledge-icon" aria-hidden="true">🧠</div>
+          <h3>مفاهیم و اصطلاحات پایه</h3>
+          <p>
+            هوش، یادگیری، الگوریتم، داده، مدل،
+            پارامتر، توکن و سایر مفاهیم بنیادی.
+          </p>
+        </article>
 
-          <div class="course-point">
-            شناخت مفهوم هوش و هوش مصنوعی
-          </div>
+        <article class="knowledge-card">
+          <div class="knowledge-icon" aria-hidden="true">⚙️</div>
+          <h3>فناوری‌ها و معماری‌ها</h3>
+          <p>
+            شبکه‌های عصبی، یادگیری عمیق،
+            Transformer، CNN، RNN و معماری‌های نوین.
+          </p>
+        </article>
 
-          <div class="course-point">
-            تاریخچه و سیر تحول هوش مصنوعی
-          </div>
+        <article class="knowledge-card">
+          <div class="knowledge-icon" aria-hidden="true">💬</div>
+          <h3>مدل‌ها و ابزارهای هوشمند</h3>
+          <p>
+            مدل‌های زبانی، دستیارهای هوشمند،
+            ابزارهای تولید محتوا و سامانه‌های تخصصی.
+          </p>
+        </article>
 
-          <div class="course-point">
-            یادگیری ماشین و شبکه‌های عصبی
-          </div>
+        <article class="knowledge-card">
+          <div class="knowledge-icon" aria-hidden="true">📚</div>
+          <h3>تاریخچه و چهره‌های تأثیرگذار</h3>
+          <p>
+            رویدادهای مهم، پژوهشگران،
+            نظریه‌ها و نقاط عطف تاریخ هوش مصنوعی.
+          </p>
+        </article>
 
-          <div class="course-point">
-            مدل‌های زبانی بزرگ و سازوکار GPT
-          </div>
+        <article class="knowledge-card">
+          <div class="knowledge-icon" aria-hidden="true">⚖️</div>
+          <h3>اخلاق و جامعه</h3>
+          <p>
+            حریم خصوصی، سوگیری الگوریتمی،
+            مسئولیت‌پذیری و تأثیر AI بر جامعه.
+          </p>
+        </article>
 
-          <div class="course-point">
-            شناخت قابلیت‌ها و محدودیت‌های هوش مصنوعی
-          </div>
-
-          <div class="course-point">
-            کاربری حرفه‌ای و تعامل مؤثر با AI
-          </div>
-
-          <div class="course-point">
-            پروژه‌ها، دستیارهای هوشمند و ایجنت‌ها
-          </div>
-
-          <div class="course-point">
-            اخلاق، آینده و مسئولیت انسان
-          </div>
-
-        </div>
-
-        <div class="course-note">
-          <strong>نکته:</strong>
-          سرفصل‌ها و محتوای تفصیلی جلسات بر اساس برنامه آموزشی
-          دوره تدوین و به‌تدریج در این بخش منتشر خواهند شد.
-        </div>
+        <article class="knowledge-card">
+          <div class="knowledge-icon" aria-hidden="true">🔬</div>
+          <h3>مطالعات موردی و پژوهش‌ها</h3>
+          <p>
+            بررسی نمونه‌های واقعی،
+            دستاوردهای علمی و کاربردهای تخصصی.
+          </p>
+        </article>
 
       </div>
-    </div>
 
-  </div>
-</section>
-
-<section class="encyclopedia" id="encyclopedia">
-  <div class="container">
-
-    <div class="section-heading">
-      <h2>مسیر دوم: دانشنامه هوش مصنوعی</h2>
-      <p>
-        مرجعی برای مطالعه مستقل، شناخت مفاهیم و عمیق‌تر شدن در موضوعات تخصصی
+      <p class="encyclopedia-note">
+        مدخل‌های دانشنامه به‌تدریج تدوین و منتشر خواهند شد.
       </p>
-    </div>
-
-    <div class="knowledge-grid">
-
-      <article class="knowledge-card">
-        <div class="knowledge-icon">🧠</div>
-        <h3>مفاهیم و اصطلاحات پایه</h3>
-        <p>
-          هوش، یادگیری، الگوریتم، داده، مدل،
-          پارامتر، توکن و سایر مفاهیم بنیادی.
-        </p>
-      </article>
-
-      <article class="knowledge-card">
-        <div class="knowledge-icon">⚙️</div>
-        <h3>فناوری‌ها و معماری‌ها</h3>
-        <p>
-          شبکه‌های عصبی، یادگیری عمیق،
-          Transformer، CNN، RNN و معماری‌های نوین.
-        </p>
-      </article>
-
-      <article class="knowledge-card">
-        <div class="knowledge-icon">💬</div>
-        <h3>مدل‌ها و ابزارهای هوشمند</h3>
-        <p>
-          مدل‌های زبانی، دستیارهای هوشمند،
-          ابزارهای تولید محتوا و سامانه‌های تخصصی.
-        </p>
-      </article>
-
-      <article class="knowledge-card">
-        <div class="knowledge-icon">📚</div>
-        <h3>تاریخچه و چهره‌های تأثیرگذار</h3>
-        <p>
-          رویدادهای مهم، پژوهشگران،
-          نظریه‌ها و نقاط عطف تاریخ هوش مصنوعی.
-        </p>
-      </article>
-
-      <article class="knowledge-card">
-        <div class="knowledge-icon">⚖️</div>
-        <h3>اخلاق و جامعه</h3>
-        <p>
-          حریم خصوصی، سوگیری الگوریتمی،
-          مسئولیت‌پذیری و تأثیر AI بر جامعه.
-        </p>
-      </article>
-
-      <article class="knowledge-card">
-        <div class="knowledge-icon">🔬</div>
-        <h3>مطالعات موردی و پژوهش‌ها</h3>
-        <p>
-          بررسی نمونه‌های واقعی،
-          دستاوردهای علمی و کاربردهای تخصصی.
-        </p>
-      </article>
 
     </div>
+  </section>
 
-    <p style="text-align:center;color:#647184;font-size:12px;margin-top:22px;">
-      مدخل‌های دانشنامه به‌تدریج تدوین و منتشر خواهند شد.
-    </p>
+  <section class="workshop" id="workshop" aria-labelledby="workshop-title">
+    <div class="container">
 
-  </div>
-</section>
+      <div class="workshop-box">
 
-<section class="workshop" id="workshop">
-  <div class="container">
+        <div>
+          <h2 id="workshop-title">مسیر سوم: کارگاه‌ها و تجربه عملی</h2>
+          <p>
+            یادگیری زمانی ارزشمندتر می‌شود که بتوانیم دانسته‌ها را
+            در یک مسئله واقعی به کار بگیریم.
+            در کارگاه‌ها با طراحی پروژه، ساخت دستیارهای تخصصی
+            و ارزیابی خروجی‌های هوش مصنوعی آشنا می‌شویم.
+          </p>
+        </div>
 
-    <div class="workshop-box">
+        <a class="btn" href="../projects/index.html">
+          ورود به آزمایشگاه دستیارهای هوشمند ←
+        </a>
 
-      <div>
-        <h2>مسیر سوم: کارگاه‌ها و تجربه عملی</h2>
-        <p>
-          یادگیری زمانی ارزشمندتر می‌شود که بتوانیم دانسته‌ها را
-          در یک مسئله واقعی به کار بگیریم.
-          در کارگاه‌ها با طراحی پروژه، ساخت دستیارهای تخصصی
-          و ارزیابی خروجی‌های هوش مصنوعی آشنا می‌شویم.
-        </p>
-      </div>
-
-      <a class="btn" href="../projects/index.html">
-        ورود به آزمایشگاه دستیارهای هوشمند ←
-      </a>
-
-    </div>
-
-  </div>
-</section>
-
-<section class="principles">
-  <div class="container">
-
-    <div class="section-heading">
-      <h2>اصول یادگیری در این مجموعه</h2>
-      <p>سه اصل راهنمای ما در آموزش هوش مصنوعی</p>
-    </div>
-
-    <div class="principle-grid">
-
-      <div class="principle">
-        <strong>فهمیدن پیش از استفاده</strong>
-        <p>
-          به جای حفظ کردن دستورها، منطق و سازوکار فناوری را بشناسیم.
-        </p>
-      </div>
-
-      <div class="principle">
-        <strong>تفکر نقادانه</strong>
-        <p>
-          خروجی هوش مصنوعی را حقیقت قطعی ندانیم و آن را ارزیابی کنیم.
-        </p>
-      </div>
-
-      <div class="principle">
-        <strong>یادگیری از طریق تجربه</strong>
-        <p>
-          آموخته‌ها را در مسائل واقعی آزمایش کنیم و از خطاها بیاموزیم.
-        </p>
       </div>
 
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="principles" aria-labelledby="principles-title">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2 id="principles-title">اصول یادگیری در این مجموعه</h2>
+        <p>سه اصل راهنمای ما در آموزش هوش مصنوعی</p>
+      </div>
+
+      <div class="principle-grid">
+
+        <article class="principle">
+          <strong>فهمیدن پیش از استفاده</strong>
+          <p>
+            به جای حفظ کردن دستورها، منطق و سازوکار فناوری را بشناسیم.
+          </p>
+        </article>
+
+        <article class="principle">
+          <strong>تفکر نقادانه</strong>
+          <p>
+            خروجی هوش مصنوعی را حقیقت قطعی ندانیم و آن را ارزیابی کنیم.
+          </p>
+        </article>
+
+        <article class="principle">
+          <strong>یادگیری از طریق تجربه</strong>
+          <p>
+            آموخته‌ها را در مسائل واقعی آزمایش کنیم و از خطاها بیاموزیم.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
 
 </main>
 
 <footer>
   <div class="container">
 
-    <a href="../index.html">
-      <img src="../course-logo.png" alt="لوگوی دوره">
+    <a href="../index.html" aria-label="بازگشت به صفحه اصلی">
+      <img
+        src="../course-logo.png"
+        alt="لوگوی دوره هوش مصنوعی"
+        width="55"
+        height="55"
+        loading="lazy"
+      >
     </a>
 
     <p><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong></p>
