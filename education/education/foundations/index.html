@@ -1,0 +1,973 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="قلمرو مبانی و مفاهیم پایه هوش مصنوعی؛ مسیر یادگیری هوش، الگوریتم، داده، مدل و عامل هوشمند.">
+  <meta name="theme-color" content="#10243E">
+  <title>مبانی و مفاهیم پایه | هوش مصنوعی؛ از افسانه تا واقعیت</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #10243E;
+      --navy-light: #193A5A;
+      --gold: #F4B400;
+      --orange: #F07824;
+      --white: #FFFFFF;
+      --ink: #17191D;
+      --muted: #596575;
+      --surface: #F5F7FA;
+      --border: #DCE3EA;
+      --success-bg: #FFF5DF;
+      --radius: 18px;
+      --shadow: 0 8px 26px rgba(16, 36, 62, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      line-height: 1.9;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      right: 12px;
+      z-index: 1000;
+      background: var(--white);
+      color: var(--navy);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 36px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .topbar-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-block: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .brand-name {
+      font-size: .96rem;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .brand-name small {
+      display: block;
+      color: #D9E2EC;
+      font-size: .76rem;
+      font-weight: 400;
+    }
+
+    .top-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .top-links a {
+      color: var(--white);
+      text-decoration: none;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 9px;
+      font-size: .83rem;
+    }
+
+    .top-links a:hover {
+      background: rgba(255,255,255,.12);
+    }
+
+    .hero {
+      color: var(--white);
+      background:
+        linear-gradient(110deg, rgba(16,36,62,.97), rgba(25,58,90,.93)),
+        url("../../ai-background.png") center/cover;
+      padding: 58px 0 52px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(244,180,0,.24);
+      border-radius: 50%;
+      left: -90px;
+      bottom: -150px;
+      box-shadow: 0 0 0 35px rgba(244,180,0,.035),
+                  0 0 0 70px rgba(244,180,0,.025);
+      pointer-events: none;
+    }
+
+    .breadcrumb {
+      color: #D7E1EC;
+      font-size: .85rem;
+      margin-bottom: 22px;
+    }
+
+    .breadcrumb a {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold);
+      font-size: .85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      line-height: 1.5;
+      margin: 0 0 14px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 760px;
+      color: #E5ECF3;
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    .hero-note {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 12px;
+      padding: 9px 14px;
+      color: #FFFFFF;
+      font-size: .86rem;
+    }
+
+    main {
+      padding-block: 34px 60px;
+    }
+
+    .section {
+      margin-bottom: 42px;
+    }
+
+    .section-heading {
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: 1.42rem;
+      margin: 0 0 5px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+      font-size: .94rem;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+    }
+
+    .info-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-panel h3 {
+      color: var(--navy);
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+    }
+
+    .info-panel p {
+      margin: 0;
+      color: #354052;
+    }
+
+    .principles {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .principles li {
+      padding-right: 22px;
+      position: relative;
+      color: #354052;
+    }
+
+    .principles li::before {
+      content: "◆";
+      position: absolute;
+      right: 0;
+      top: 1px;
+      color: var(--orange);
+      font-size: .75rem;
+    }
+
+    .route-box {
+      background: #EAF0F6;
+      border: 1px solid #D5E0EA;
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .route-box h3 {
+      margin: 0 0 8px;
+      color: var(--navy);
+    }
+
+    .route-box p {
+      margin: 0 0 12px;
+      color: #354052;
+    }
+
+    .route-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .route-steps span {
+      background: var(--white);
+      border: 1px solid #D5E0EA;
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: .83rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .route-steps b {
+      color: var(--orange);
+      font-size: .9rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-wrap {
+      flex: 1 1 260px;
+      max-width: 440px;
+    }
+
+    .search-wrap label {
+      display: block;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: .86rem;
+      margin-bottom: 5px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      border: 1px solid #AEBBC9;
+      border-radius: 10px;
+      background: var(--white);
+      padding: 11px 13px;
+      font: inherit;
+      font-size: .92rem;
+      color: var(--ink);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-btn {
+      font: inherit;
+      font-size: .82rem;
+      color: var(--navy);
+      background: var(--white);
+      border: 1px solid #AEBBC9;
+      border-radius: 9px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .topic-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topic-card[hidden] {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .topic-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      background: #EAF0F6;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .level {
+      display: inline-block;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: .75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .level.beginner {
+      background: #E8F3EC;
+      color: #245B39;
+    }
+
+    .level.medium {
+      background: #FFF2D6;
+      color: #704900;
+    }
+
+    .topic-card h3 {
+      color: var(--navy);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      margin: 0 0 7px;
+    }
+
+    .topic-card > p {
+      color: #465365;
+      font-size: .9rem;
+      margin: 0 0 15px;
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 6px;
+      border-top: 1px solid #E8EDF2;
+      padding-top: 12px;
+      margin-top: auto;
+      font-size: .82rem;
+    }
+
+    .meta-list div {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .meta-list strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .status-row {
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px solid #E8EDF2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status {
+      color: #6C4A00;
+      background: var(--success-bg);
+      border: 1px solid #F0D99E;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .status-note {
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .empty-message {
+      display: none;
+      background: var(--white);
+      border: 1px dashed #AEBBC9;
+      border-radius: 12px;
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-message.visible {
+      display: block;
+    }
+
+    .depth-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .depth-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .depth-card h3 {
+      color: var(--navy);
+      margin: 0 0 8px;
+      font-size: 1.03rem;
+    }
+
+    .depth-card p {
+      color: #465365;
+      margin: 0;
+      font-size: .9rem;
+    }
+
+    .notice {
+      border-right: 4px solid var(--orange);
+      background: #FFF8F1;
+      padding: 15px 17px;
+      border-radius: 10px;
+      color: #49351F;
+      font-size: .88rem;
+    }
+
+    .footer {
+      background: var(--navy);
+      color: #E5ECF3;
+      padding: 26px 0;
+      text-align: center;
+      font-size: .84rem;
+    }
+
+    .footer a {
+      color: var(--white);
+      text-underline-offset: 4px;
+    }
+
+    .footer p {
+      margin: 5px 0;
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .top-links {
+        width: 100%;
+      }
+
+      .top-links a {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+
+      .hero {
+        padding: 40px 0 36px;
+      }
+
+      .intro-grid,
+      .topic-grid,
+      .depth-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        align-items: stretch;
+      }
+
+      .search-wrap {
+        max-width: none;
+      }
+
+      .filters {
+        width: 100%;
+      }
+
+      .filter-btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="صفحه اصلی وب‌سایت">
+        <img src="../../course-logo.png" alt="نشان دوره هوش مصنوعی؛ از افسانه تا واقعیت">
+        <span class="brand-name">
+          هوش مصنوعی؛ از افسانه تا واقعیت
+          <small>دانشنامه و مسیر یادگیری</small>
+        </span>
+      </a>
+
+      <nav class="top-links" aria-label="ناوبری اصلی">
+        <a href="../index.html">بخش آموزش</a>
+        <a href="../../index.html">صفحه اصلی سایت</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../../index.html">خانه</a>
+        <span aria-hidden="true"> ← </span>
+        <a href="../index.html">آموزش</a>
+        <span aria-hidden="true"> ← </span>
+        مبانی و مفاهیم پایه
+      </div>
+
+      <span class="eyebrow">قلمرو اول از پنج قلمرو آموزشی</span>
+      <h1 id="page-title">مبانی و مفاهیم پایه هوش مصنوعی</h1>
+      <p>
+        پیش از ورود به الگوریتم‌ها، شبکه‌های عصبی و مدل‌های هوشمند،
+        باید بدانیم هوش چیست، مسئله چگونه حل می‌شود، داده چه نقشی دارد
+        و یک سامانه هوشمند چگونه با محیط خود تعامل می‌کند.
+      </p>
+
+      <div class="hero-note">
+        <span aria-hidden="true">◎</span>
+        <span>نقطه شروع مسیر یادگیری علمی هوش مصنوعی</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="container">
+
+    <section class="section" aria-labelledby="intro-title">
+      <div class="section-heading">
+        <h2 id="intro-title">در این قلمرو چه می‌آموزیم؟</h2>
+        <p>ساختن یک پایه مفهومی محکم برای فهم روش‌ها و فناوری‌های هوش مصنوعی.</p>
+      </div>
+
+      <div class="intro-grid">
+        <article class="info-panel">
+          <h3>هدف آموزشی</h3>
+          <p>
+            در این بخش با مفاهیم بنیادی آشنا می‌شویم که فهم سایر حوزه‌های
+            هوش مصنوعی به آن‌ها وابسته است. هدف فقط حفظ چند تعریف نیست؛
+            بلکه یادگیری شیوه درست پرسیدن، تحلیل مسئله و تشخیص تفاوت
+            میان مفاهیم نزدیک به یکدیگر است.
+          </p>
+        </article>
+
+        <article class="info-panel">
+          <h3>رویکرد یادگیری</h3>
+          <ul class="principles">
+            <li>شروع از زبان ساده و مثال‌های ملموس</li>
+            <li>حرکت تدریجی به سوی سازوکار علمی</li>
+            <li>توجه به کاربردهای واقعی و محدودیت‌ها</li>
+            <li>تفکیک دانسته‌ها از برداشت‌ها و ادعاها</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="path-title">
+      <div class="route-box">
+        <h3 id="path-title">مسیر پیشنهادی مطالعه</h3>
+        <p>
+          پیشنهاد می‌شود موضوعات را به ترتیب زیر بخوانید؛ زیرا هر موضوع
+          بخشی از پیش‌زمینه موضوع بعدی را فراهم می‌کند.
+        </p>
+        <div class="route-steps" aria-label="ترتیب پیشنهادی موضوعات">
+          <span>هوش و یادگیری</span><b aria-hidden="true">←</b>
+          <span>تعریف هوش مصنوعی</span><b aria-hidden="true">←</b>
+          <span>AI، ML و DL</span><b aria-hidden="true">←</b>
+          <span>الگوریتم و حل مسئله</span><b aria-hidden="true">←</b>
+          <span>داده و مدل</span><b aria-hidden="true">←</b>
+          <span>عامل هوشمند</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="topics-title">
+      <div class="section-heading">
+        <h2 id="topics-title">موضوعات این قلمرو</h2>
+        <p>
+          هر موضوع در آینده صفحه آموزشی مستقل خواهد داشت. سطح و زمان مطالعه
+          فعلی، برآورد اولیه برای برنامه‌ریزی آموزشی است.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <label for="topic-search">جست‌وجو در موضوعات</label>
+          <input
+            id="topic-search"
+            type="search"
+            placeholder="مثلاً داده، هوش یا الگوریتم..."
+            autocomplete="off">
+        </div>
+
+        <div class="filters" role="group" aria-label="فیلتر سطح موضوعات">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">همه موضوعات</button>
+          <button class="filter-btn" type="button" data-filter="beginner" aria-pressed="false">مبتدی</button>
+          <button class="filter-btn" type="button" data-filter="medium" aria-pressed="false">متوسط</button>
+        </div>
+      </div>
+
+      <div class="topic-grid" id="topic-grid">
+
+        <article class="topic-card" data-level="beginner" data-search="هوش تفکر یادگیری intelligence thinking learning">
+          <div class="card-top">
+            <span class="topic-number">۱</span>
+            <span class="level beginner">مبتدی</span>
+          </div>
+          <h3>هوش، تفکر و یادگیری</h3>
+          <p>
+            آشنایی با مفهوم هوش، توانایی حل مسئله، یادگیری از تجربه
+            و تفاوت میان رفتار هوشمندانه و اجرای دستورهای از پیش تعیین‌شده.
+          </p>
+          <div class="meta-list">
+            <div><strong>پیش‌نیاز:</strong><span>ندارد</span></div>
+            <div><strong>زمان تقریبی:</strong><span>۳۰ تا ۴۰ دقیقه</span></div>
+            <div><strong>نوع محتوا:</strong><span>متن، مثال و پرسش مفهومی</span></div>
+          </div>
+          <div class="status-row">
+            <span class="status">در حال تدوین</span>
+            <span class="status-note">صفحه درس هنوز منتشر نشده است</span>
+          </div>
+        </article>
+
+        <article class="topic-card" data-level="beginner" data-search="هوش مصنوعی چیست تعریف artificial intelligence ai">
+          <div class="card-top">
+            <span class="topic-number">۲</span>
+            <span class="level beginner">مبتدی</span>
+          </div>
+          <h3>هوش مصنوعی چیست؟</h3>
+          <p>
+            تعریف هوش مصنوعی، هدف ساخت سامانه‌های هوشمند،
+            توانایی‌ها و محدودیت‌های آن‌ها و تفاوت میان تصور عمومی و واقعیت علمی.
+          </p>
+          <div class="meta-list">
+            <div><strong>پیش‌نیاز:</strong><span>موضوع اول، به‌صورت پیشنهادی</span></div>
+            <div><strong>زمان تقریبی:</strong><span>۳۰ تا ۴۵ دقیقه</span></div>
+            <div><strong>نوع محتوا:</strong><span>متن، مثال و نمودار مفهومی</span></div>
+          </div>
+          <div class="status-row">
+            <span class="status">در حال تدوین</span>
+            <span class="status-note">صفحه درس هنوز منتشر نشده است</span>
+          </div>
+        </article>
+
+        <article class="topic-card" data-level="beginner" data-search="تفاوت هوش مصنوعی یادگیری ماشین یادگیری عمیق ai ml dl">
+          <div class="card-top">
+            <span class="topic-number">۳</span>
+            <span class="level beginner">مبتدی</span>
+          </div>
+          <h3>تفاوت هوش مصنوعی، یادگیری ماشین و یادگیری عمیق</h3>
+          <p>
+            شناخت رابطه میان هوش مصنوعی، یادگیری ماشین و یادگیری عمیق
+            و درک جایگاه هرکدام در خانواده فناوری‌های هوشمند.
+          </p>
+          <div class="meta-list">
+            <div><strong>پیش‌نیاز:</strong><span>موضوع دوم</span></div>
+            <div><strong>زمان تقریبی:</strong><span>۳۵ تا ۴۵ دقیقه</span></div>
+            <div><strong>نوع محتوا:</strong><span>متن، نمودار مقایسه‌ای و مثال</span></div>
+          </div>
+          <div class="status-row">
+            <span class="status">در حال تدوین</span>
+            <span class="status-note">صفحه درس هنوز منتشر نشده است</span>
+          </div>
+        </article>
+
+        <article class="topic-card" data-level="beginner" data-search="الگوریتم حل مسئله algorithm problem solving">
+          <div class="card-top">
+            <span class="topic-number">۴</span>
+            <span class="level beginner">مبتدی</span>
+          </div>
+          <h3>الگوریتم و حل مسئله</h3>
+          <p>
+            آشنایی با الگوریتم به‌عنوان مجموعه‌ای از گام‌های مشخص
+            برای حل مسئله و شناخت نقش آن در سامانه‌های هوشمند.
+          </p>
+          <div class="meta-list">
+            <div><strong>پیش‌نیاز:</strong><span>ندارد</span></div>
+            <div><strong>زمان تقریبی:</strong><span>۴۰ تا ۵۰ دقیقه</span></div>
+            <div><strong>نوع محتوا:</strong><span>متن، مثال مرحله‌ای و تمرین</span></div>
+          </div>
+          <div class="status-row">
+            <span class="status">در حال تدوین</span>
+            <span class="status-note">صفحه درس هنوز منتشر نشده است</span>
+          </div>
+        </article>
+
+        <article class="topic-card" data-level="medium" data-search="داده مدل ویژگی پارامتر data model feature parameter">
+          <div class="card-top">
+            <span class="topic-number">۵</span>
+            <span class="level medium">متوسط</span>
+          </div>
+          <h3>داده، مدل، ویژگی و پارامتر</h3>
+          <p>
+            شناخت اجزای پایه در بسیاری از سامانه‌های یادگیری ماشین؛
+            از داده‌های ورودی و ویژگی‌ها تا مدل و پارامترهای آن.
+          </p>
+          <div class="meta-list">
+            <div><strong>پیش‌نیاز:</strong><span>موضوعات دوم و سوم</span></div>
+            <div><strong>زمان تقریبی:</strong><span>۴۵ تا ۶۰ دقیقه</span></div>
+            <div><strong>نوع محتوا:</strong><span>متن، نمودار و مثال کاربردی</span></div>
+          </div>
+          <div class="status-row">
+            <span class="status">در حال تدوین</span>
+            <span class="status-note">صفحه درس هنوز منتشر نشده است</span>
+          </div>
+        </article>
+
+        <article class="topic-card" data-level="medium" data-search="عامل هوشمند محیط عقلانیت intelligent agent environment rationality">
+          <div class="card-top">
+            <span class="topic-number">۶</span>
+            <span class="level medium">متوسط</span>
+          </div>
+          <h3>عامل هوشمند، محیط و عقلانیت</h3>
+          <p>
+            درک مفهوم عامل هوشمند، دریافت اطلاعات از محیط،
+            انتخاب عمل و ارزیابی رفتار بر اساس معیارهای عملکرد.
+          </p>
+          <div class="meta-list">
+            <div><strong>پیش‌نیاز:</strong><span>موضوعات دوم و چهارم</span></div>
+            <div><strong>زمان تقریبی:</strong><span>۴۵ تا ۶۰ دقیقه</span></div>
+            <div><strong>نوع محتوا:</strong><span>متن، نمودار مفهومی و تمرین</span></div>
+          </div>
+          <div class="status-row">
+            <span class="status">در حال تدوین</span>
+            <span class="status-note">صفحه درس هنوز منتشر نشده است</span>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="empty-message" id="empty-message" role="status">
+        موضوعی با این عبارت یا سطح پیدا نشد. عبارت جست‌وجو یا فیلتر را تغییر دهید.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="depth-title">
+      <div class="section-heading">
+        <h2 id="depth-title">دو لایه برای یادگیری هر موضوع</h2>
+        <p>هدف این است که مخاطب عمومی و مخاطب تخصصی هر دو بتوانند از محتوا استفاده کنند.</p>
+      </div>
+
+      <div class="depth-grid">
+        <article class="depth-card">
+          <h3>۱. آشنایی و درک عمومی</h3>
+          <p>
+            توضیح ساده و روشن مفهوم، معرفی واژگان اصلی و استفاده از مثال‌های
+            ملموس؛ بدون پیش‌فرض گرفتن دانش تخصصی یا ریاضی.
+          </p>
+        </article>
+
+        <article class="depth-card">
+          <h3>۲. مطالعه عمیق‌تر</h3>
+          <p>
+            بررسی سازوکار علمی و فنی، اصطلاحات دقیق، ساختارها،
+            محدودیت‌ها و در صورت نیاز مبانی ریاضی و منابع معتبر.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-title">
+      <div class="notice">
+        <strong id="next-title">وضعیت توسعه این قلمرو:</strong>
+        این صفحه، نقشه راه و فهرست اولیه موضوعات را ارائه می‌کند.
+        محتوای کامل هر درس پس از تدوین علمی و کنترل کیفیت،
+        در صفحه‌ای مستقل منتشر خواهد شد.
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong></p>
+      <p>آموزش علمی، نگاه نقادانه و شناخت واقع‌گرایانه فناوری</p>
+      <p><a href="../index.html">بازگشت به صفحه آموزش</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("topic-search");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const cards = Array.from(document.querySelectorAll(".topic-card"));
+      const emptyMessage = document.getElementById("empty-message");
+
+      let activeFilter = "all";
+
+      function updateTopics() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+          const level = card.dataset.level;
+          const searchableText = (
+            card.dataset.search + " " + card.textContent
+          ).toLowerCase();
+
+          const matchesFilter =
+            activeFilter === "all" || level === activeFilter;
+
+          const matchesSearch =
+            query === "" || searchableText.includes(query);
+
+          const visible = matchesFilter && matchesSearch;
+          card.hidden = !visible;
+
+          if (visible) visibleCount++;
+        });
+
+        emptyMessage.classList.toggle("visible", visibleCount === 0);
+      }
+
+      searchInput.addEventListener("input", updateTopics);
+
+      filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          activeFilter = button.dataset.filter;
+
+          filterButtons.forEach(function (item) {
+            item.setAttribute(
+              "aria-pressed",
+              item === button ? "true" : "false"
+            );
+          });
+
+          updateTopics();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
