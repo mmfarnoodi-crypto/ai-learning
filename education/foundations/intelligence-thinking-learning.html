@@ -127,12 +127,47 @@
     }
     .concept strong {display:block;color:var(--navy);font-size:14px;margin-bottom:4px}
     .concept p {font-size:12px;color:var(--muted);margin:0}
-    .process {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
-    .process-step {position:relative;background:var(--soft-blue);border:1px solid #D6E2EC;border-radius:10px;padding:12px 9px;text-align:center;min-height:100px}
-    .process-step strong {display:block;color:var(--navy);font-size:13px;margin-bottom:4px}
-    .process-step span {display:block;color:#405368;font-size:11px;line-height:1.7}
-    .process-step:not(:last-child)::after {content:"←";position:absolute;left:-12px;top:36%;font-size:19px;color:#8A6500;font-weight:800;z-index:2}
-    .diagram-caption {font-size:11px;color:var(--muted);margin-top:7px}
+    .process-figure {
+      margin:22px 0;padding:18px;background:#F7FAFC;
+      border:1px solid #D6E2EC;border-radius:15px;
+    }
+    .process-heading {margin-bottom:16px}
+    .process-kicker {
+      display:inline-block;color:#795600;background:var(--soft-gold);
+      border:1px solid #EAD58A;border-radius:6px;padding:3px 9px;
+      font-size:11px;font-weight:800;margin-bottom:7px;
+    }
+    .process-heading h4 {font-size:16px;margin:0 0 4px;color:var(--navy)}
+    .process-heading p {font-size:12px;color:var(--muted);margin:0}
+    .process {
+      display:flex;flex-direction:column;gap:0;list-style:none;
+      margin:0 auto;padding:0;max-width:720px;
+    }
+    .process-item {display:flex;flex-direction:column;align-items:center;width:100%}
+    .process-step {
+      display:flex;align-items:center;gap:13px;width:100%;
+      background:#FFFFFF;border:1px solid #C9D8E5;border-right:5px solid #D9A300;
+      border-radius:12px;padding:12px 15px;text-align:right;min-height:76px;
+      box-shadow:0 3px 10px rgba(16,36,62,.06);
+    }
+    .process-number {
+      display:flex;align-items:center;justify-content:center;flex:0 0 40px;
+      width:40px;height:40px;border-radius:50%;background:var(--navy);
+      color:#FFFFFF;font-size:15px;font-weight:800;line-height:1;
+    }
+    .process-copy {display:block;min-width:0}
+    .process-step strong {display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
+    .process-desc {display:block;color:#405368;font-size:12px;line-height:1.75}
+    .process-arrow {
+      display:block;height:34px;line-height:30px;color:#8A6500;
+      font-size:25px;font-weight:900;text-align:center;
+    }
+    .process-caption {
+      margin:14px 0 0;padding:11px 13px;background:#FFF7DF;
+      border-right:3px solid #D9A300;border-radius:8px;
+      color:#594719;font-size:12px;line-height:1.9;
+    }
+    .diagram-device-note {margin:9px 0 0;color:#596779;font-size:11px;line-height:1.8}
     .table-wrap {overflow-x:auto;margin:15px 0}
     table {width:100%;border-collapse:collapse;min-width:560px;font-size:12px}
     th,td {border:1px solid var(--border);padding:10px 12px;text-align:right;vertical-align:top}
@@ -173,8 +208,6 @@
       .nav-links {width:100%;justify-content:center}
       .intro-grid {grid-template-columns:1fr}
       .concept-grid {grid-template-columns:1fr}
-      .process {grid-template-columns:repeat(2,minmax(0,1fr))}
-      .process-step:nth-child(2)::after {display:none}
       .objective-list {grid-template-columns:1fr}
     }
     @media(max-width:460px) {
@@ -184,10 +217,9 @@
       .card,.lesson-section {padding:17px}
       h2 {font-size:20px}
       .toc {grid-template-columns:1fr}
-      .process {grid-template-columns:1fr}
-      .process-step {min-height:auto;text-align:right;padding:11px 14px}
-      .process-step:not(:last-child)::after {content:"↓";left:50%;top:auto;bottom:-17px}
-      .process-step:nth-child(2)::after {display:block}
+      .process-figure {padding:14px}
+      .process-step {gap:10px;padding:11px 12px}
+      .process-number {flex-basis:36px;width:36px;height:36px;font-size:14px}
       .lesson-nav {grid-template-columns:1fr}
     }
     @media(prefers-reduced-motion:reduce) {
@@ -411,16 +443,44 @@
       توجه بر آنچه ادراک می‌کنیم اثر می‌گذارد؛ حافظه دانش قبلی را در دسترس قرار می‌دهد؛ استدلال
       اطلاعات را مقایسه می‌کند؛ و نتیجه عمل، تجربه تازه‌ای برای یادگیری فراهم می‌آورد.
     </p>
-    <div class="process" role="img" aria-label="نقشه ساده‌شده تعامل تجربه، توجه، پردازش، استدلال، عمل و بازخورد در یادگیری">
-      <div class="process-step"><strong>تجربه و محیط</strong><span>مسئله، مشاهده و اطلاعات تازه</span></div>
-      <div class="process-step"><strong>ادراک و توجه</strong><span>تشخیص و انتخاب نشانه‌های مهم</span></div>
-      <div class="process-step"><strong>حافظه و پردازش</strong><span>پیوند اطلاعات تازه با دانش قبلی</span></div>
-      <div class="process-step"><strong>استدلال و تصمیم</strong><span>ساخت فرضیه و انتخاب اقدام</span></div>
-      <div class="process-step"><strong>اقدام</strong><span>اجرای راه‌حل یا پاسخ</span></div>
-      <div class="process-step"><strong>بازخورد</strong><span>مقایسه نتیجه با انتظار</span></div>
-      <div class="process-step"><strong>یادگیری و اصلاح</strong><span>به‌روزرسانی دانش، مهارت یا راهبرد</span></div>
-    </div>
-    <p class="diagram-caption">این نمودار یک نقشه آموزشی ساده‌شده است؛ فرایندهای شناختی در مغز الزاماً به همین ترتیب ثابت و خطی رخ نمی‌دهند و می‌توانند هم‌زمان بر یکدیگر اثر بگذارند.</p>
+    <figure class="process-figure" aria-labelledby="process-title process-caption">
+      <div class="process-heading">
+        <span class="process-kicker">نمودار مفهومی</span>
+        <h4 id="process-title">نقشه ساده‌شده فرایند شناخت و یادگیری</h4>
+        <p>از تجربه و دریافت اطلاعات تا اقدام، بازخورد و اصلاح آموخته‌ها</p>
+      </div>
+      <ol class="process" aria-label="هفت مرحله در نقشه ساده‌شده شناخت و یادگیری">
+        <li class="process-item">
+          <div class="process-step"><span class="process-number" aria-hidden="true">۱</span><span class="process-copy"><strong>تجربه و محیط</strong><span class="process-desc">مسئله، مشاهده و اطلاعات تازه</span></span></div>
+          <span class="process-arrow" aria-hidden="true">↓</span>
+        </li>
+        <li class="process-item">
+          <div class="process-step"><span class="process-number" aria-hidden="true">۲</span><span class="process-copy"><strong>ادراک و توجه</strong><span class="process-desc">تشخیص و انتخاب نشانه‌های مهم</span></span></div>
+          <span class="process-arrow" aria-hidden="true">↓</span>
+        </li>
+        <li class="process-item">
+          <div class="process-step"><span class="process-number" aria-hidden="true">۳</span><span class="process-copy"><strong>حافظه و پردازش</strong><span class="process-desc">پیوند اطلاعات تازه با دانش قبلی</span></span></div>
+          <span class="process-arrow" aria-hidden="true">↓</span>
+        </li>
+        <li class="process-item">
+          <div class="process-step"><span class="process-number" aria-hidden="true">۴</span><span class="process-copy"><strong>استدلال و تصمیم</strong><span class="process-desc">ساخت فرضیه و انتخاب اقدام</span></span></div>
+          <span class="process-arrow" aria-hidden="true">↓</span>
+        </li>
+        <li class="process-item">
+          <div class="process-step"><span class="process-number" aria-hidden="true">۵</span><span class="process-copy"><strong>اقدام</strong><span class="process-desc">اجرای راه‌حل یا پاسخ</span></span></div>
+          <span class="process-arrow" aria-hidden="true">↓</span>
+        </li>
+        <li class="process-item">
+          <div class="process-step"><span class="process-number" aria-hidden="true">۶</span><span class="process-copy"><strong>بازخورد</strong><span class="process-desc">مقایسه نتیجه با انتظار</span></span></div>
+          <span class="process-arrow" aria-hidden="true">↓</span>
+        </li>
+        <li class="process-item">
+          <div class="process-step"><span class="process-number" aria-hidden="true">۷</span><span class="process-copy"><strong>یادگیری و اصلاح</strong><span class="process-desc">به‌روزرسانی دانش، مهارت یا راهبرد</span></span></div>
+        </li>
+      </ol>
+      <figcaption class="process-caption" id="process-caption">این نمودار یک نقشه آموزشی ساده‌شده است؛ فرایندهای شناختی در مغز الزاماً به همین ترتیب ثابت و خطی رخ نمی‌دهند و می‌توانند هم‌زمان بر یکدیگر اثر بگذارند.</figcaption>
+      <p class="diagram-device-note">نمودار در گوشی نیز با چیدمان عمودی نمایش داده می‌شود. برای بررسی نمودارهای پیچیده یا جدول‌های عریض، صفحه‌نمایش بزرگ‌تر معمولاً خوانایی بیشتری فراهم می‌کند؛ نحوه نمایش جزئیات ممکن است با توجه به مرورگر و اندازه صفحه کمی متفاوت باشد.</p>
+    </figure>
 
     <h4>چه عواملی بر یادگیری اثر می‌گذارند؟</h4>
     <p>
