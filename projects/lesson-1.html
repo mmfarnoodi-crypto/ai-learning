@@ -2,451 +2,1295 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>درس اول | آشنایی با Projects</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243E">
+  <meta name="description" content="درس اول آزمایشگاه دستیارهای هوشمند؛ آشنایی با Projects در ChatGPT، تفاوت آن با گفت‌وگوی معمولی و عامل‌های هوشمند، مدیریت فایل‌ها و دستورالعمل‌ها.">
 
-<style>
-*  {
-  box-sizing: border-box;
-}
+  <title>درس اول | آشنایی با Projects در ChatGPT</title>
 
-html, body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-img, table {
-  max-width: 100%;
-}
+  <style>
+    :root {
+      --navy: #10243E;
+      --navy-light: #193A5A;
+      --gold: #F4B400;
+      --orange: #F07824;
+      --white: #FFFFFF;
+      --black: #17191D;
+      --text: #263445;
+      --muted: #64748B;
+      --border: #DCE3EA;
+      --soft-blue: #EDF4FA;
+      --soft-gold: #FFF8DF;
+      --soft-orange: #FFF1E7;
+      --soft-gray: #F5F7F9;
+      --success: #176B45;
+      --success-bg: #EAF7F0;
+      --danger: #A33131;
+      --danger-bg: #FFF0F0;
+      --radius: 16px;
+      --shadow: 0 5px 22px rgba(16, 36, 62, .07);
+    }
 
-body {
-  margin: 0;
-  font-family: Vazirmatn, sans-serif;
-  color: #233d5b;
-  line-height: 2;
-  background:
-    linear-gradient(rgba(239,247,255,.88),rgba(239,247,255,.94)),
-    url("../ai-background.png") center/cover fixed;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-header {
-  padding: 22px 6%;
-  background: rgba(255,255,255,.85);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-header img { width: 65px; }
+    body {
+      margin: 0;
+      background: #F5F7FA;
+      color: var(--text);
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      font-size: 16px;
+      line-height: 2;
+    }
 
-a { color: #1766a5; text-decoration: none; }
+    a {
+      color: var(--navy-light);
+    }
 
-main {
-  max-width: 900px;
-  margin: 35px auto;
-  padding: 0 18px;
-}
+    a:hover {
+      color: #B45B16;
+    }
 
-.hero, .lesson, .exercise {
-  background: rgba(255,255,255,.91);
-  border: 1px solid #dce8f3;
-  border-radius: 22px;
-  padding: 28px;
-  margin-bottom: 24px;
-  box-shadow: 0 8px 25px rgba(30,70,110,.07);
-}
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 3px;
+    }
 
-.hero { text-align: center; padding: 42px 25px; }
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      right: 12px;
+      z-index: 1000;
+      padding: 8px 14px;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 8px;
+      font-weight: 700;
+    }
 
-h1 { font-size: 30px; line-height: 1.7; }
-h2 { font-size: 23px; color: #174b78; }
-h3 { font-size: 19px; }
+    .skip-link:focus {
+      top: 12px;
+    }
 
-.lead { font-size: 19px; color: #657587; }
+    .site-header {
+      background: var(--navy);
+      color: var(--white);
+      border-bottom: 4px solid var(--gold);
+    }
 
-.note {
-  background: #edf5fc;
-  border-right: 4px solid #3985bd;
-  padding: 14px 18px;
-  border-radius: 10px;
-  margin: 18px 0;
-}
+    .header-inner {
+      max-width: 1050px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
 
-.example {
-  background: #f5f8fb;
-  border-radius: 14px;
-  padding: 18px;
-  margin: 16px 0;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+    }
 
-ul { padding-right: 24px; }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: white;
+      border-radius: 10px;
+      padding: 3px;
+    }
 
-li { margin-bottom: 8px; }
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
 
-.button {
-  display: inline-block;
-  background: #205e91;
-  color: white;
-  padding: 10px 22px;
-  border-radius: 12px;
-  margin: 8px 5px;
-}
+    .header-links a {
+      color: white;
+      text-decoration: none;
+      font-size: .9rem;
+    }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 15px 0;
-  background: white;
-}
+    .header-links a:hover {
+      color: var(--gold);
+    }
 
-td, th {
-  border: 1px solid #dce5ed;
-  padding: 10px;
-  text-align: right;
-}
+    main {
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 0 18px 40px;
+    }
 
-th { background: #eaf2f9; }
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: white;
+      padding: 30px 28px;
+      border-radius: var(--radius);
+      border-bottom: 5px solid var(--gold);
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #718096;
-}
+    .hero .eyebrow {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 3px 12px;
+      border-radius: 30px;
+      font-size: .82rem;
+      font-weight: 800;
+    }
 
-@media(max-width:600px) {
-  h1 { font-size: 25px; }
-  h2 { font-size: 21px; }
-  .hero, .lesson, .exercise { padding: 21px; }
-  table { font-size: 13px; }
-}
-.navigation {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  margin: 35px auto;
-  padding: 0 20px;
-}
+    .hero h1 {
+      margin: 14px 0 8px;
+      color: white;
+      font-size: clamp(1.55rem, 4vw, 2.2rem);
+      line-height: 1.6;
+    }
 
-.navigation a {
-  display: block;
-  width: 100%;
-  max-width: 320px;
-  padding: 13px 20px;
-  text-align: center;
-  background: #1766a5;
-  color: white;
-  border-radius: 12px;
-  font-weight: bold;
-  text-decoration: none;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
-}
-</style>
+    .hero p {
+      margin: 0;
+      color: #E8EEF5;
+      max-width: 780px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .meta span {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 30px;
+      padding: 3px 12px;
+      font-size: .82rem;
+    }
+
+    .toc,
+    .content-card,
+    .exercise-card,
+    .quiz-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .toc {
+      border-top: 4px solid var(--gold);
+    }
+
+    .toc h2 {
+      margin-top: 0;
+      color: var(--navy);
+      font-size: 1.15rem;
+    }
+
+    .toc ol {
+      margin-bottom: 0;
+      padding-right: 22px;
+    }
+
+    .toc a {
+      text-decoration: none;
+    }
+
+    .section-title {
+      color: var(--navy);
+      font-size: 1.35rem;
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--gold);
+      line-height: 1.7;
+    }
+
+    h3 {
+      color: var(--navy-light);
+      font-size: 1.1rem;
+      margin: 22px 0 8px;
+    }
+
+    p {
+      margin: 9px 0 14px;
+    }
+
+    ul, ol {
+      padding-right: 25px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    .note,
+    .example,
+    .deep-dive,
+    .warning,
+    .key-point {
+      padding: 15px 18px;
+      border-radius: 12px;
+      margin: 18px 0;
+    }
+
+    .note {
+      background: var(--soft-blue);
+      border-right: 4px solid var(--navy-light);
+    }
+
+    .example {
+      background: var(--soft-orange);
+      border-right: 4px solid var(--orange);
+    }
+
+    .deep-dive {
+      background: var(--soft-gray);
+      border-right: 4px solid var(--navy);
+    }
+
+    .warning {
+      background: var(--danger-bg);
+      border-right: 4px solid var(--danger);
+    }
+
+    .key-point {
+      background: var(--soft-gold);
+      border-right: 4px solid var(--gold);
+    }
+
+    .box-title {
+      display: block;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 590px;
+      border-collapse: collapse;
+      background: white;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--navy);
+      color: white;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+    }
+
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 12px 58px 12px 12px;
+      background: var(--soft-blue);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      right: 12px;
+      top: 13px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      color: var(--gold);
+      border-radius: 50%;
+      font-weight: 800;
+    }
+
+    .exercise-card {
+      border-top: 4px solid var(--orange);
+    }
+
+    .quiz-card {
+      border-top: 4px solid var(--navy);
+    }
+
+    .question {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .question:last-of-type {
+      border-bottom: 0;
+    }
+
+    .question legend {
+      color: var(--navy);
+      font-weight: 700;
+      padding: 0 0 8px;
+    }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      min-width: 0;
+    }
+
+    .option {
+      display: block;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      background: var(--soft-blue);
+    }
+
+    .option input {
+      margin-left: 8px;
+      accent-color: var(--navy);
+    }
+
+    .button {
+      display: inline-block;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 22px;
+      margin-top: 14px;
+      background: var(--navy);
+      color: white;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: var(--navy-light);
+    }
+
+    .button.secondary {
+      background: #E8EDF2;
+      color: var(--navy);
+      margin-right: 8px;
+    }
+
+    .feedback {
+      display: none;
+      padding: 14px;
+      margin-top: 18px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .feedback.success {
+      display: block;
+      color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .feedback.error {
+      display: block;
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .resources a {
+      overflow-wrap: anywhere;
+    }
+
+    .site-footer {
+      background: var(--navy);
+      color: #E8EEF5;
+      border-top: 4px solid var(--gold);
+      text-align: center;
+      padding: 22px 16px;
+      font-size: .9rem;
+    }
+
+    .site-footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .back-links {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 25px 0 0;
+    }
+
+    .back-links a {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--soft-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        font-size: 15px;
+      }
+
+      main {
+        margin-top: 18px;
+        padding: 0 12px 28px;
+      }
+
+      .header-inner {
+        padding: 10px 12px;
+      }
+
+      .hero {
+        padding: 22px 17px;
+      }
+
+      .content-card,
+      .toc,
+      .exercise-card,
+      .quiz-card {
+        padding: 17px;
+      }
+
+      .section-title {
+        font-size: 1.2rem;
+      }
+
+      .back-links {
+        flex-direction: column;
+      }
+
+      .back-links a {
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <a href="../">صفحه اصلی</a>
-  <img src="../course-logo.png" alt="لوگوی دوره">
+<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <img src="../course-logo.png" alt="لوگوی دوره هوش مصنوعی؛ از افسانه تا واقعیت" width="48" height="48">
+      <span>آزمایشگاه دستیارهای هوشمند</span>
+    </a>
+
+    <nav class="header-links" aria-label="پیوندهای اصلی">
+      <a href="../index.html">صفحه اصلی</a>
+      <a href="../education/index.html">مرکز آموزش</a>
+      <a href="index.html">فهرست آزمایشگاه</a>
+    </nav>
+  </div>
 </header>
 
-<main>
+<main id="main-content">
 
-<section class="hero">
-  <p>آزمایشگاه دستیارهای هوشمند</p>
-  <h1>درس اول: آشنایی با Projects</h1>
-  <p class="lead">
-    چگونه از گفت‌وگوهای پراکنده به یک محیط کاری منظم و هدفمند برسیم؟
-  </p>
-</section>
+  <section class="hero" aria-labelledby="page-title">
+    <span class="eyebrow">درس اول از مجموعه آزمایشگاه</span>
+    <h1 id="page-title">آشنایی با Projects در ChatGPT</h1>
+    <p>
+      چگونه گفت‌وگوها، فایل‌ها و دستورالعمل‌های مرتبط را در یک محیط منظم
+      کنار هم قرار دهیم و برای یک کار مستمر از ChatGPT کمک بگیریم؟
+    </p>
+    <div class="meta">
+      <span>موضوع: مدیریت زمینه و اطلاعات</span>
+      <span>سطح: مقدماتی تا متوسط</span>
+      <span>همراه با تمرین و آزمون</span>
+    </div>
+  </section>
 
-<section class="lesson">
-  <h2>۱. مسئله از کجا شروع می‌شود؟</h2>
+  <nav class="toc" aria-label="فهرست مطالب">
+    <h2>در این درس چه می‌آموزیم؟</h2>
+    <ol>
+      <li><a href="#problem">مسئله از کجا شروع می‌شود؟</a></li>
+      <li><a href="#projects">Projects چیست؟</a></li>
+      <li><a href="#comparison">تفاوت گفت‌وگو، پروژه و عامل هوشمند</a></li>
+      <li><a href="#components">اجزای اصلی یک پروژه</a></li>
+      <li><a href="#memory">دستورالعمل، فایل و حافظه</a></li>
+      <li><a href="#ai-scope">یک نکته علمی درباره خود هوش مصنوعی</a></li>
+      <li><a href="#solar-example">مثال کاربردی: پروژه نیروگاه خورشیدی</a></li>
+      <li><a href="#practice">تمرین عملی</a></li>
+      <li><a href="#quiz">آزمون یادگیری</a></li>
+      <li><a href="#resources">منابع و مطالعه بیشتر</a></li>
+    </ol>
+  </nav>
 
-  <p>
-    فرض کنید می‌خواهید یک نیروگاه خورشیدی طراحی کنید.
-    برای این کار باید درباره میزان مصرف برق، تجهیزات،
-    هزینه‌ها، شرایط محل اجرا و محاسبات فنی گفت‌وگو کنید.
-  </p>
+  <article class="content-card" id="problem" aria-labelledby="problem-title">
+    <h2 class="section-title" id="problem-title">۱. مسئله از کجا شروع می‌شود؟</h2>
 
-  <p>
-    اگر هر بار یک گفت‌وگوی جداگانه باز کنید، به‌تدریج
-    اطلاعات شما در گفتگوهای مختلف پراکنده می‌شود.
-    بخشی از اطلاعات را باید دوباره توضیح دهید و پیدا کردن
-    مطالب قبلی هم دشوار می‌شود.
-  </p>
+    <p>
+      فرض کنید مدتی است با ChatGPT روی یک موضوع مشخص کار می‌کنید؛
+      مثلاً طراحی یک نیروگاه خورشیدی برای یک مجموعه کشاورزی و صنعتی.
+    </p>
 
-  <div class="note">
-    مسئله اصلی کمبود هوش مصنوعی نیست؛ مسئله، پراکندگی
-    اطلاعات و نبود یک محیط کاری سازمان‌یافته است.
-  </div>
-</section>
+    <p>
+      در گفت‌وگوهای مختلف درباره ظرفیت نیروگاه، مصرف برق، باتری‌ها،
+      هزینه تجهیزات، طراحی فنی و مسائل اقتصادی صحبت کرده‌اید.
+      چند فایل و جدول هم در اختیار ChatGPT گذاشته‌اید.
+    </p>
 
-<section class="lesson">
-  <h2>۲. Projects چیست؟</h2>
-
-  <p>
-    Projects در ChatGPT محیطی برای سازمان‌دهی کارهای
-    مستمر و چندمرحله‌ای است. در یک پروژه می‌توان
-    گفت‌وگوهای مرتبط، فایل‌های مرجع و دستورالعمل‌های
-    اختصاصی را کنار هم قرار داد.
-  </p>
-
-  <p>در یک پروژه می‌توانید:</p>
-  <ul>
-    <li>گفت‌وگوهای مرتبط با یک هدف را سازمان‌دهی کنید.</li>
-    <li>فایل‌هایی مانند PDF، اسناد، صفحات گسترده و تصاویر را اضافه کنید.</li>
-    <li>دستورالعمل‌های اختصاصی برای نحوه پاسخ‌گویی تعریف کنید.</li>
-    <li>کار را در چند گفت‌وگوی مرتبط ادامه دهید.</li>
-    <li>از ابزارهای در دسترس ChatGPT در گفت‌وگوهای پروژه استفاده کنید.</li>
-  </ul>
-</section>
-
-<section class="lesson">
-  <h2>۳. تفاوت گفت‌وگوی معمولی و Project</h2>
-
-  <table>
-    <tr>
-      <th>گفت‌وگوی معمولی</th>
-      <th>پروژه</th>
-    </tr>
-    <tr>
-      <td>مناسب یک درخواست یا موضوع مشخص</td>
-      <td>مناسب یک هدف مستمر</td>
-    </tr>
-    <tr>
-      <td>تمرکز بر همان گفت‌وگو</td>
-      <td>امکان سازمان‌دهی چند گفت‌وگوی مرتبط</td>
-    </tr>
-    <tr>
-      <td>بدون منابع اختصاصی در سطح پروژه</td>
-      <td>امکان افزودن فایل و منابع پروژه</td>
-    </tr>
-    <tr>
-      <td>بدون دستورالعمل اختصاصی پروژه</td>
-      <td>امکان تعریف دستورالعمل اختصاصی</td>
-    </tr>
-  </table>
-
-  <div class="note">
-    Project جایگزین همه گفت‌وگوهای معمولی نیست.
-    برای پرسش‌های کوتاه و مستقل، گفت‌وگوی معمولی همچنان
-    انتخاب مناسبی است.
-  </div>
-</section>
-
-<section class="lesson">
-  <h2>۴. یک مثال کاربردی</h2>
-
-  <div class="example">
-    <h3>پروژه: طراحی نیروگاه خورشیدی</h3>
-    <p>هدف: طراحی و ارزیابی یک سامانه خورشیدی برای یک مجموعه کشاورزی و صنعتی.</p>
-    <p><strong>فایل‌ها:</strong> قبض‌های برق، مشخصات تجهیزات، نقشه محل و گزارش مصرف انرژی.</p>
-    <p><strong>گفت‌وگوها:</strong> تحلیل مصرف، انتخاب تجهیزات، برآورد هزینه و بررسی اقتصادی.</p>
-    <p><strong>دستورالعمل:</strong> پاسخ‌ها فنی، مستند و همراه با ذکر فرضیات و محدودیت‌ها باشند.</p>
-  </div>
-
-  <p>
-    به این ترتیب، به جای شروع مکرر از نقطه صفر،
-    یک محیط کاری مشخص برای پیشبرد پروژه خواهیم داشت.
-  </p>
-</section>
-
-<section class="lesson">
-  <h2>۵. نقش حافظه در Projects</h2>
-
-  <p>
-    پروژه می‌تواند از گفت‌وگوها و فایل‌های مرتبط با خود
-    برای فراهم کردن زمینه پاسخ‌های بعدی استفاده کند.
-    اما نباید تصور کنیم که تمام جزئیات همیشه و بدون محدودیت
-    به خاطر سپرده می‌شوند.
-  </p>
-
-  <p>
-    در تنظیمات حافظه پروژه، بسته به امکانات حساب و فضای کاری،
-    ممکن است دو حالت وجود داشته باشد:
-  </p>
-
-  <ul>
-    <li>
-      <strong>حافظه پیش‌فرض:</strong>
-      امکان استفاده از زمینه پروژه و در شرایط مجاز،
-      اطلاعات خارج از پروژه نیز وجود دارد.
-    </li>
-    <li>
-      <strong>حافظه فقط پروژه:</strong>
-      زمینه گفت‌وگوها به همان پروژه محدود می‌شود و
-      گفت‌وگوهای خارج از آن مرجع قرار نمی‌گیرند.
-    </li>
-  </ul>
-
-  <div class="note">
-    دسترسی به این تنظیمات و رفتار حافظه به تنظیمات حساب
-    و نوع فضای کاری بستگی دارد.
-  </div>
-</section>
-
-<section class="exercise">
-  <h2>۶. تمرین عملی: اولین پروژه خود را بسازید</h2>
-
-  <p>
-    حالا نوبت تجربه عملی است. در ChatGPT یک پروژه جدید
-    با عنوان «دستیار مدیریت پروژه» ایجاد کنید.
-  </p>
-
-  <ol>
-    <li>وارد محیط ChatGPT شوید.</li>
-    <li>بخش Projects را باز کنید.</li>
-    <li>گزینه ایجاد پروژه جدید یا علامت + را انتخاب کنید.</li>
-    <li>نام «دستیار مدیریت پروژه» را وارد کنید.</li>
-    <li>در صورت تمایل، برای آن نماد و رنگ انتخاب کنید.</li>
-    <li>پروژه را ایجاد کنید.</li>
-  </ol>
-
-  <div class="note">
-    فعلاً فایل یا دستورالعملی اضافه نکنید.
-    هدف این مرحله فقط شناخت محیط و ساخت اولین پروژه است.
-  </div>
-
-  <h3>پرسش پایانی</h3>
-  <p>
-    به نظر شما برای مدیریت یک پروژه واقعی،
-    چه اطلاعاتی باید از همان ابتدا در اختیار دستیار قرار گیرد؟
-  </p>
-</section>
-
-<section class="lesson">
-  <h2>منبع رسمی برای مطالعه بیشتر</h2>
-  <p>
-    برای مشاهده راهنمای به‌روز قابلیت Projects به مستندات رسمی OpenAI مراجعه کنید:
-  </p>
-  <a class="button"
-     href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt"
-     target="_blank">
-    راهنمای رسمی Projects
-  </a>
-</section>
-
- 
-<section class="exercise" id="quiz">
-  <h2>۷. آزمون سنجش یادگیری</h2>
-  <p>به پنج سؤال زیر پاسخ دهید و در پایان نتیجه خود را مشاهده کنید.</p>
-
-  <form id="quizForm">
+    <p>
+      حالا پس از چند هفته می‌خواهید کار را ادامه دهید.
+      اطلاعات در چند گفت‌وگو پراکنده شده‌اند و ممکن است مجبور شوید
+      بخشی از توضیحات را دوباره ارائه کنید.
+    </p>
 
     <div class="example">
-      <h3>سؤال ۱: هدف اصلی Projects چیست؟</h3>
-      <label><input type="radio" name="q1" value="a"> افزایش سرعت اینترنت</label><br>
-      <label><input type="radio" name="q1" value="b"> سازمان‌دهی کارهای مستمر و مرتبط</label><br>
-      <label><input type="radio" name="q1" value="c"> جایگزینی کامل انسان</label>
+      <span class="box-title">یک مثال ساده</span>
+      تصور کنید برای یک پروژه مهندسی، نقشه‌ها، محاسبات، صورت‌جلسه‌ها
+      و مکاتبات را در چند پوشه نامرتبط نگهداری کنید.
+      مشکل اصلی کمبود اطلاعات نیست؛ مشکل، پراکندگی و دشواری دسترسی
+      به اطلاعات مرتبط است.
     </div>
+
+    <p>
+      Projects برای کمک به حل همین مسئله طراحی شده است:
+      ایجاد یک فضای مشخص برای نگهداری و استفاده از اطلاعات مرتبط با
+      یک فعالیت مستمر.
+    </p>
+
+    <div class="key-point">
+      <span class="box-title">اصل مطلب</span>
+      وقتی کار شما یک پرسش ساده و مستقل نیست، بلکه یک فعالیت ادامه‌دار
+      با اطلاعات و گفت‌وگوهای متعدد است، به سازمان‌دهی زمینه کار نیاز دارید.
+    </div>
+  </article>
+
+  <article class="content-card" id="projects" aria-labelledby="projects-title">
+    <h2 class="section-title" id="projects-title">۲. Projects چیست؟</h2>
+
+    <p>
+      Projects یا «پروژه‌ها» قابلیتی در ChatGPT است که امکان می‌دهد
+      گفت‌وگوها، فایل‌های مرجع و دستورالعمل‌های مرتبط با یک کار را
+      در یک فضای مشترک سازمان‌دهی کنید.
+    </p>
+
+    <p>
+      به‌جای اینکه هر بار از نقطه صفر شروع کنید، می‌توانید کار را در
+      همان محیط ادامه دهید و از اطلاعاتی که برای آن پروژه فراهم کرده‌اید
+      استفاده کنید.
+    </p>
+
+    <div class="note">
+      <span class="box-title">نکته مهم</span>
+      Project خودش یک مدل هوش مصنوعی نیست.
+      یک محیط سازمان‌دهی و مدیریت زمینه کار در ChatGPT است.
+      پاسخ‌ها را مدل هوش مصنوعی تولید می‌کند؛ Project کمک می‌کند
+      اطلاعات و دستورالعمل‌های مرتبط در دسترس آن مدل قرار بگیرند.
+    </div>
+
+    <h3>Projects چه امکاناتی دارد؟</h3>
+    <ul>
+      <li>ایجاد فضای جداگانه برای هر فعالیت یا موضوع مستمر.</li>
+      <li>نگهداری چند گفت‌وگوی مرتبط در یک پروژه.</li>
+      <li>افزودن فایل‌های مرجع مانند PDF، اسناد، تصاویر و جداول.</li>
+      <li>تعریف دستورالعمل‌های اختصاصی برای همان پروژه.</li>
+      <li>استفاده از زمینه گفت‌وگوها و فایل‌های پروژه، با توجه به تنظیمات حافظه.</li>
+      <li>ادامه کار در دستگاه‌های مختلف، در صورت دسترسی به حساب.</li>
+    </ul>
+
+    <div class="deep-dive">
+      <span class="box-title">توضیح عمیق‌تر: منظور از زمینه یا Context چیست؟</span>
+      زمینه مجموعه اطلاعاتی است که مدل هنگام تولید پاسخ می‌تواند
+      از آن استفاده کند؛ مانند متن گفت‌وگو، دستورالعمل‌ها و اطلاعات
+      مرتبطی که در اختیارش قرار گرفته‌اند.
+      <br>
+      زمینه به معنای حافظه نامحدود یا دسترسی خودکار به تمام اطلاعات
+      گذشته نیست. مقدار و نوع اطلاعات قابل استفاده به تنظیمات،
+      محدودیت‌ها و قابلیت‌های حساب وابسته است.
+    </div>
+  </article>
+
+  <article class="content-card" id="comparison" aria-labelledby="comparison-title">
+    <h2 class="section-title" id="comparison-title">۳. تفاوت گفت‌وگوی معمولی، Project و Agent</h2>
+
+    <p>
+      این سه مفهوم گاهی با هم اشتباه گرفته می‌شوند؛ درحالی‌که
+      هرکدام به یک نیاز متفاوت پاسخ می‌دهند.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>مفهوم</th>
+            <th>کار اصلی</th>
+            <th>مثال</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>گفت‌وگوی معمولی</td>
+            <td>پاسخ‌گویی و انجام یک گفت‌وگو یا کار مشخص</td>
+            <td>پرسیدن علت افت راندمان یک پنل خورشیدی</td>
+          </tr>
+          <tr>
+            <td>Project</td>
+            <td>سازمان‌دهی چند گفت‌وگو، فایل و دستورالعمل مرتبط</td>
+            <td>مدیریت مجموعه اطلاعات طراحی نیروگاه</td>
+          </tr>
+          <tr>
+            <td>Agent</td>
+            <td>انجام مراحل مختلف یک هدف با استفاده از ابزارها و در چارچوب مجوزها</td>
+            <td>بررسی اطلاعات، تهیه گزارش و انجام اقدام‌های مجاز در یک گردش کار</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>گفت‌وگوی معمولی</h3>
+    <p>
+      برای پرسش‌های مستقل و کارهای محدود مناسب است.
+      البته در یک گفت‌وگوی معمولی هم می‌توان فایل بارگذاری کرد
+      و از ابزارهای مختلف استفاده کرد؛ تفاوت اصلی در سازمان‌دهی
+      اطلاعات میان چند گفت‌وگو و استفاده مجدد از زمینه مشترک است.
+    </p>
+
+    <h3>Project</h3>
+    <p>
+      برای فعالیت‌هایی مناسب است که در طول زمان ادامه پیدا می‌کنند
+      و چند گفت‌وگو، فایل یا دستورالعمل مشترک دارند.
+      پروژه به شما کمک می‌کند این اجزا را در یک محیط مرتبط نگهداری کنید.
+    </p>
+
+    <h3>Agent یا عامل هوشمند</h3>
+    <p>
+      عامل هوشمند فقط به تولید پاسخ متنی محدود نیست.
+      می‌تواند برای رسیدن به یک هدف، چند مرحله را برنامه‌ریزی کند،
+      از ابزارها استفاده کند و در محدوده مجوزهای داده‌شده اقدام انجام دهد.
+    </p>
+
+    <div class="warning">
+      <span class="box-title">مرز مهم</span>
+      هر گفت‌وگوی طولانی یک Agent نیست.
+      هر Project هم یک Agent نیست.
+      وجود فایل و دستورالعمل در یک پروژه به‌تنهایی به معنای
+      خودمختاری یا توانایی اقدام مستقل نیست.
+    </div>
+
+    <div class="deep-dive">
+      <span class="box-title">مقایسه با GPTهای سفارشی</span>
+      در گذشته، GPTهای سفارشی برای تنظیم ChatGPT با دستورالعمل،
+      دانش و قابلیت‌های مشخص استفاده می‌شدند.
+      این مفهوم از نظر طراحی با Project یکسان نبود:
+      GPT سفارشی بیشتر بر رفتار و کاربرد تخصصی یک دستیار تمرکز داشت؛
+      Project بر سازمان‌دهی اطلاعات و کارهای مرتبط.
+      <br><br>
+      اما وضعیت محصول تغییر کرده است: طبق مستندات فعلی OpenAI،
+      ایجاد GPT جدید در حساب‌های شخصی متوقف شده و بازنشستگی
+      GPTهای موجود نیز از ۱۱ دسامبر ۲۰۲۶ اجرا شده است.
+      بنابراین این مقایسه در این درس بیشتر برای فهم تفاوت مفهومی
+      و شناخت قابلیت‌های گذشته است.
+    </div>
+  </article>
+
+  <article class="content-card" id="components" aria-labelledby="components-title">
+    <h2 class="section-title" id="components-title">۴. اجزای اصلی یک پروژه</h2>
+
+    <p>
+      برای استفاده مؤثر از Projects باید اجزای اصلی آن را بشناسیم.
+      هرکدام نقش متفاوتی در سازمان‌دهی کار دارند.
+    </p>
+
+    <h3>۱. نام پروژه</h3>
+    <p>
+      نام باید روشن و مشخص باشد تا موضوع و هدف کلی پروژه را نشان دهد.
+      مثلاً «طراحی نیروگاه خورشیدی مجموعه کشاورزی».
+    </p>
+
+    <h3>۲. گفت‌وگوها</h3>
+    <p>
+      هر گفت‌وگو می‌تواند به یکی از بخش‌های کار اختصاص داشته باشد؛
+      مانند طراحی فنی، تحلیل اقتصادی، بررسی باتری‌ها یا تهیه گزارش.
+    </p>
+
+    <h3>۳. فایل‌های مرجع</h3>
+    <p>
+      فایل‌ها اطلاعاتی را در اختیار ChatGPT قرار می‌دهند که ممکن است
+      برای پاسخ‌گویی دقیق‌تر به آن‌ها نیاز داشته باشد.
+      برای مثال، فایل مشخصات تجهیزات، نقشه‌ها، گزارش مصرف انرژی
+      یا جدول هزینه‌ها.
+    </p>
+
+    <h3>۴. دستورالعمل‌های پروژه</h3>
+    <p>
+      در این بخش می‌توان مشخص کرد ChatGPT در چارچوب این پروژه
+      چه نقشی داشته باشد، پاسخ‌ها را چگونه تنظیم کند و چه محدودیت‌هایی
+      را رعایت کند.
+    </p>
+
+    <div class="note">
+      <span class="box-title">یک تفکیک کاربردی</span>
+      فایل مرجع می‌گوید چه اطلاعاتی در اختیار دستیار قرار دارد؛
+      دستورالعمل مشخص می‌کند دستیار چگونه با آن اطلاعات کار کند.
+    </div>
+  </article>
+
+  <article class="content-card" id="memory" aria-labelledby="memory-title">
+    <h2 class="section-title" id="memory-title">۵. دستورالعمل، فایل و حافظه؛ چه تفاوتی دارند؟</h2>
+
+    <p>
+      یکی از اشتباه‌های رایج این است که تصور کنیم با ساخت یک پروژه،
+      ChatGPT همه جزئیات را برای همیشه و بدون محدودیت به خاطر می‌سپارد.
+      چنین برداشتی دقیق نیست.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>عنصر</th>
+            <th>پرسشی که پاسخ می‌دهد</th>
+            <th>نمونه</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>دستورالعمل</td>
+            <td>چگونه کار کن؟</td>
+            <td>محاسبات را با ذکر فرض‌ها و واحدها ارائه کن.</td>
+          </tr>
+          <tr>
+            <td>فایل مرجع</td>
+            <td>از چه اطلاعاتی استفاده کن؟</td>
+            <td>جدول مصرف برق و مشخصات تجهیزات.</td>
+          </tr>
+          <tr>
+            <td>حافظه و زمینه</td>
+            <td>چه اطلاعات مرتبطی از گفت‌وگوها و تنظیمات قابل استفاده است؟</td>
+            <td>تصمیم‌ها و اطلاعات قبلی مرتبط با پروژه.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>حافظه در Projects</h3>
+    <p>
+      Projects می‌تواند از گفت‌وگوها و فایل‌های مرتبط برای پاسخ‌های
+      بعدی استفاده کند. رفتار آن به تنظیمات حافظه پروژه و تنظیمات
+      حساب یا فضای کاری وابسته است.
+    </p>
+
+    <p>
+      در مستندات OpenAI دو حالت اصلی برای حافظه پروژه توضیح داده شده است:
+    </p>
+
+    <ul>
+      <li>
+        <strong>حافظه پیش‌فرض (Default memory):</strong>
+        نحوه استفاده از حافظه و گفت‌وگوهای دیگر به نوع حساب و تنظیمات
+        آن وابسته است.
+      </li>
+      <li>
+        <strong>حافظه فقط پروژه (Project-only memory):</strong>
+        زمینه مورد استفاده به گفت‌وگوهای همان پروژه محدود می‌شود
+        و از حافظه و گفت‌وگوهای بیرون از پروژه استفاده نمی‌شود.
+      </li>
+    </ul>
+
+    <div class="warning">
+      <span class="box-title">محدودیت را فراموش نکنید</span>
+      حافظه پروژه به معنای ثبت کامل و تضمین‌شده تمام جزئیات نیست.
+      اطلاعات مهم، تصمیم‌های نهایی، اعداد حساس و فرض‌های مهندسی
+      باید در اسناد مرجع به‌صورت روشن ثبت شوند.
+    </div>
+
+    <div class="deep-dive">
+      <span class="box-title">برای علاقه‌مندان به جزئیات</span>
+      در حافظه فقط پروژه، گفت‌وگوهای داخل همان پروژه می‌توانند
+      به یکدیگر زمینه بدهند؛ اما گفت‌وگوهای خارج از پروژه در دسترس
+      این حافظه قرار نمی‌گیرند.
+      در حالت پیش‌فرض، دامنه دسترسی به زمینه‌های دیگر به نوع حساب،
+      تنظیمات شخصی و سیاست‌های فضای کاری بستگی دارد.
+      <br><br>
+      همچنین پروژه‌های اشتراکی به‌طور خودکار از حافظه فقط پروژه
+      استفاده می‌کنند.
+    </div>
+  </article>
+
+  <article class="content-card" id="ai-scope" aria-labelledby="ai-scope-title">
+    <h2 class="section-title" id="ai-scope-title">۶. یک نکته علمی: Projects را با هوش مصنوعی اشتباه نگیریم</h2>
+
+    <p>
+      موضوع این درس یک قابلیت در ChatGPT است؛ اما نباید از آن نتیجه
+      بگیریم که همه هوش مصنوعی به ChatGPT یا مدل‌های زبانی بزرگ محدود است.
+    </p>
+
+    <div class="key-point">
+      <span class="box-title">اصل علمی</span>
+      هوش مصنوعی مفهومی گسترده‌تر از مدل‌های زبانی بزرگ (LLM)
+      و شبکه‌های عصبی است. LLMها فقط یکی از خانواده‌های فناوری
+      در حوزه هوش مصنوعی هستند.
+    </div>
+
+    <p>برای شناخت بهتر این گستردگی، چند خانواده مهم را ببینیم:</p>
+
+    <ul>
+      <li>
+        <strong>هوش مصنوعی نمادین و قاعده‌محور:</strong>
+        استفاده از قواعد و نمادها برای نمایش دانش و استدلال؛
+        مانند برخی سیستم‌های خبره.
+      </li>
+      <li>
+        <strong>روش‌های آماری و یادگیری ماشین کلاسیک:</strong>
+        یادگیری الگو از داده‌ها با روش‌هایی مانند رگرسیون،
+        درخت تصمیم و ماشین بردار پشتیبان.
+      </li>
+      <li>
+        <strong>جست‌وجو، برنامه‌ریزی و بهینه‌سازی:</strong>
+        یافتن راه‌حل یا مسیر مناسب در میان گزینه‌های متعدد.
+      </li>
+      <li>
+        <strong>الگوریتم‌های تکاملی:</strong>
+        جست‌وجوی راه‌حل با الهام از فرایندهای تکاملی.
+      </li>
+      <li>
+        <strong>شبکه‌های عصبی و یادگیری عمیق:</strong>
+        مدل‌هایی که با لایه‌های محاسباتی، الگوهای پیچیده را از داده‌ها
+        یاد می‌گیرند.
+      </li>
+      <li>
+        <strong>روش‌های ترکیبی:</strong>
+        ترکیب چند رویکرد برای بهره‌گیری از توانایی‌های مکمل آن‌ها.
+      </li>
+    </ul>
 
     <div class="example">
-      <h3>سؤال ۲: کدام مورد را می‌توان به یک پروژه اضافه کرد؟</h3>
-      <label><input type="radio" name="q2" value="a"> فایل و دستورالعمل اختصاصی</label><br>
-      <label><input type="radio" name="q2" value="b"> فقط عکس پروفایل</label><br>
-      <label><input type="radio" name="q2" value="c"> فقط پیام صوتی</label>
+      <span class="box-title">مثال در پروژه نیروگاه خورشیدی</span>
+      محاسبه توان خروجی پنل‌ها با روابط فیزیکی، به‌خودی‌خود
+      الزاماً هوش مصنوعی نیست.
+      <br>
+      استفاده از الگوریتم بهینه‌سازی برای انتخاب ترکیب مناسب تجهیزات
+      می‌تواند یک روش محاسباتی هوشمندانه باشد.
+      <br>
+      استفاده از مدل یادگیری ماشین برای پیش‌بینی تولید برق،
+      نمونه‌ای از کاربرد یادگیری ماشین است.
+      <br>
+      استفاده از LLM برای تحلیل گزارش‌ها، سازمان‌دهی اطلاعات
+      و تهیه مستندات نیز کاربرد متفاوت دیگری است.
     </div>
+
+    <p>
+      بنابراین در یک پروژه واقعی ممکن است چند روش متفاوت کنار هم
+      استفاده شوند؛ اما نباید هر محاسبه مهندسی یا هر نرم‌افزار
+      را صرفاً به دلیل پیچیده بودن، هوش مصنوعی بنامیم.
+    </p>
+  </article>
+
+  <article class="content-card" id="solar-example" aria-labelledby="solar-title">
+    <h2 class="section-title" id="solar-title">۷. مثال کاربردی: پروژه طراحی نیروگاه خورشیدی</h2>
+
+    <p>
+      فرض کنید می‌خواهیم برای یک مجموعه کشاورزی و صنعتی،
+      یک نیروگاه خورشیدی طراحی کنیم.
+      این کار یک پرسش ساده نیست؛ مجموعه‌ای از فعالیت‌های مرتبط است.
+    </p>
+
+    <h3>ساختار پیشنهادی پروژه</h3>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>بخش</th>
+            <th>اطلاعات یا فعالیت</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>مصرف انرژی</td>
+            <td>جدول مصرف روزانه و شبانه، بارهای ضروری و الگوی مصرف</td>
+          </tr>
+          <tr>
+            <td>طراحی فنی</td>
+            <td>ظرفیت پنل‌ها، اینورتر، باتری و تجهیزات حفاظتی</td>
+          </tr>
+          <tr>
+            <td>تحلیل اقتصادی</td>
+            <td>هزینه خرید، نصب، نگهداری و دوره بازگشت سرمایه</td>
+          </tr>
+          <tr>
+            <td>بررسی گزینه‌ها</td>
+            <td>مقایسه سیستم متصل به شبکه، مستقل از شبکه و ترکیبی</td>
+          </tr>
+          <tr>
+            <td>مستندسازی</td>
+            <td>گزارش فنی، جدول تجهیزات و پیشنهاد اجرایی</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>چند گفت‌وگوی جداگانه در یک Project</h3>
+    <ol>
+      <li>تحلیل الگوی مصرف و تعیین ظرفیت مورد نیاز.</li>
+      <li>بررسی پنل‌ها و تجهیزات اصلی.</li>
+      <li>طراحی و محاسبه ظرفیت باتری‌ها.</li>
+      <li>تحلیل اقتصادی و مقایسه گزینه‌ها.</li>
+      <li>تهیه گزارش نهایی و جمع‌بندی تصمیم‌ها.</li>
+    </ol>
+
+    <div class="note">
+      <span class="box-title">مزیت اصلی</span>
+      هر گفت‌وگو می‌تواند روی یک بخش تمرکز کند؛ درحالی‌که اطلاعات
+      و دستورالعمل‌های مشترک پروژه در همان محیط سازمان‌دهی شده‌اند.
+      این موضوع احتمال پراکندگی اطلاعات را کاهش می‌دهد؛ اما صحت
+      محاسبات و تصمیم‌ها همچنان نیازمند بررسی و تأیید انسانی است.
+    </div>
+  </article>
+
+  <section class="exercise-card" id="practice" aria-labelledby="practice-title">
+    <h2 class="section-title" id="practice-title">۸. تمرین عملی: اولین Project خود را بسازید</h2>
+
+    <p>
+      حالا نوبت تجربه عملی است. یک پروژه واقعی یا آموزشی انتخاب کنید.
+      برای شروع، پیشنهاد می‌کنیم پروژه‌ای با عنوان
+      «دستیار مدیریت پروژه» بسازید.
+    </p>
+
+    <ol class="steps">
+      <li>
+        وارد ChatGPT شوید و از بخش Projects گزینه ایجاد پروژه جدید
+        را انتخاب کنید.
+      </li>
+      <li>
+        نام پروژه را «دستیار مدیریت پروژه» بگذارید.
+      </li>
+      <li>
+        در صورت نمایش گزینه حافظه، با توجه به نیاز خود یکی از حالت‌ها
+        را انتخاب کنید. اگر می‌خواهید زمینه پروژه از گفت‌وگوهای
+        بیرونی جدا باشد، حالت Project-only را بررسی کنید.
+      </li>
+      <li>
+        وارد تنظیمات پروژه شوید و یک دستورالعمل کوتاه برای نقش
+        و شیوه کار دستیار بنویسید.
+      </li>
+      <li>
+        یک فایل مرجع مناسب، مانند شرح پروژه یا جدول زمان‌بندی،
+        به پروژه اضافه کنید.
+      </li>
+      <li>
+        یک گفت‌وگوی جدید در همان پروژه باز کنید و از دستیار بخواهید
+        اطلاعات فایل را تحلیل و خلاصه کند.
+      </li>
+    </ol>
 
     <div class="example">
-      <h3>سؤال ۳: برای یک کار کوتاه و مستقل، کدام گزینه مناسب‌تر است؟</h3>
-      <label><input type="radio" name="q3" value="a"> ساخت یک پروژه بزرگ</label><br>
-      <label><input type="radio" name="q3" value="b"> گفت‌وگوی معمولی</label><br>
-      <label><input type="radio" name="q3" value="c"> ساخت چند پروژه هم‌زمان</label>
+      <span class="box-title">نمونه دستورالعمل اولیه</span>
+      «در این پروژه نقش دستیار مدیریت پروژه را داشته باش.
+      اطلاعات را منظم و مستند تحلیل کن.
+      فرض‌ها را از واقعیت‌های تأییدشده جدا نگه دار.
+      اگر اطلاعات کافی نیست، سؤال بپرس.
+      در محاسبات، واحدها و روش محاسبه را مشخص کن.
+      هیچ عدد یا تصمیمی را بدون دلیل قطعی فرض نکن.»
     </div>
 
-    <div class="example">
-      <h3>سؤال ۴: آیا حافظه پروژه به معنای به‌خاطر سپردن دائمی همه اطلاعات است؟</h3>
-      <label><input type="radio" name="q4" value="a"> بله، بدون هیچ محدودیتی</label><br>
-      <label><input type="radio" name="q4" value="b"> فقط برای فایل‌های PDF</label><br>
-      <label><input type="radio" name="q4" value="c"> خیر، رفتار حافظه به تنظیمات و امکانات حساب بستگی دارد</label>
+    <div class="warning">
+      <span class="box-title">توجه</span>
+      نام گزینه‌ها و محل تنظیمات ممکن است با توجه به نسخه برنامه،
+      نوع حساب یا به‌روزرسانی رابط کاربری متفاوت باشد.
+      همچنین تعداد و نوع فایل‌های قابل افزودن به محدودیت‌های حساب
+      و فضای کاری بستگی دارد.
     </div>
+  </section>
 
-    <div class="example">
-      <h3>سؤال ۵: مهم‌ترین مزیت استفاده از Project در یک کار مستمر چیست؟</h3>
-      <label><input type="radio" name="q5" value="a"> حذف نیاز به بررسی پاسخ‌ها</label><br>
-      <label><input type="radio" name="q5" value="b"> تمرکز و سازمان‌دهی اطلاعات و گفت‌وگوهای مرتبط</label><br>
-      <label><input type="radio" name="q5" value="c"> تضمین صحت تمام پاسخ‌ها</label>
+  <section class="content-card" aria-labelledby="summary-title">
+    <h2 class="section-title" id="summary-title">۹. جمع‌بندی درس</h2>
+
+    <ul>
+      <li>Projects برای سازمان‌دهی فعالیت‌های مستمر و چندمرحله‌ای است.</li>
+      <li>گفت‌وگوی معمولی برای کارهای مستقل و محدود مناسب است.</li>
+      <li>Project خودش مدل هوش مصنوعی یا عامل خودمختار نیست.</li>
+      <li>فایل، دستورالعمل و حافظه نقش‌های متفاوتی دارند.</li>
+      <li>حافظه و زمینه پروژه محدودیت‌ها و تنظیمات خاص خود را دارند.</li>
+      <li>هوش مصنوعی فقط به LLM و شبکه‌های عصبی محدود نمی‌شود.</li>
+      <li>در استفاده حرفه‌ای، بررسی صحت پاسخ‌ها و محاسبات ضروری است.</li>
+    </ul>
+
+    <div class="key-point">
+      <span class="box-title">پیام اصلی</span>
+      استفاده حرفه‌ای از هوش مصنوعی فقط به پرسیدن سؤال‌های بهتر
+      محدود نیست؛ باید یاد بگیریم اطلاعات، زمینه، دستورالعمل‌ها
+      و فرایند انجام کار را نیز درست مدیریت کنیم.
     </div>
+  </section>
 
-    <button type="button" class="button" onclick="checkQuiz()">
-      مشاهده نتیجه آزمون
-    </button>
-  </form>
+  <section class="quiz-card" id="quiz" aria-labelledby="quiz-title">
+    <h2 class="section-title" id="quiz-title">۱۰. آزمون سنجش یادگیری</h2>
 
-  <div id="quizResult" class="note" style="display:none;" aria-live="polite"></div>
-</section>
+    <p>به پنج سؤال زیر پاسخ دهید و نتیجه را مشاهده کنید.</p>
+
+    <form id="quiz-form">
+
+      <fieldset class="question">
+        <legend>۱. کاربرد اصلی Projects در ChatGPT چیست؟</legend>
+        <label class="option">
+          <input type="radio" name="q1" value="a">
+          افزایش خودکار سرعت اینترنت
+        </label>
+        <label class="option">
+          <input type="radio" name="q1" value="b">
+          سازمان‌دهی گفت‌وگوها، فایل‌ها و دستورالعمل‌های مرتبط
+        </label>
+        <label class="option">
+          <input type="radio" name="q1" value="c">
+          تبدیل ChatGPT به یک سیستم‌عامل
+        </label>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>۲. آیا Project خودش یک مدل هوش مصنوعی است؟</legend>
+        <label class="option">
+          <input type="radio" name="q2" value="a">
+          بله، یک مدل مستقل هوش مصنوعی است.
+        </label>
+        <label class="option">
+          <input type="radio" name="q2" value="b">
+          خیر، محیطی برای سازمان‌دهی زمینه و اطلاعات کار است.
+        </label>
+        <label class="option">
+          <input type="radio" name="q2" value="c">
+          فقط در صورت بارگذاری فایل به مدل تبدیل می‌شود.
+        </label>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>۳. کدام گزینه تفاوت دستورالعمل و فایل مرجع را درست بیان می‌کند؟</legend>
+        <label class="option">
+          <input type="radio" name="q3" value="a">
+          هر دو دقیقاً یک کار انجام می‌دهند.
+        </label>
+        <label class="option">
+          <input type="radio" name="q3" value="b">
+          دستورالعمل شیوه کار را مشخص می‌کند و فایل اطلاعات مرجع را فراهم می‌کند.
+        </label>
+        <label class="option">
+          <input type="radio" name="q3" value="c">
+          فایل فقط برای ذخیره تصویر است.
+        </label>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>۴. کدام گزاره درباره Agent درست‌تر است؟</legend>
+        <label class="option">
+          <input type="radio" name="q4" value="a">
+          هر گفت‌وگوی طولانی یک Agent است.
+        </label>
+        <label class="option">
+          <input type="radio" name="q4" value="b">
+          Agent فقط می‌تواند متن تولید کند.
+        </label>
+        <label class="option">
+          <input type="radio" name="q4" value="c">
+          Agent می‌تواند با استفاده از ابزارها، مراحل مختلف یک هدف را در چارچوب مجوزها انجام دهد.
+        </label>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>۵. کدام عبارت درباره هوش مصنوعی صحیح است؟</legend>
+        <label class="option">
+          <input type="radio" name="q5" value="a">
+          همه روش‌های هوش مصنوعی بر شبکه‌های عصبی متکی هستند.
+        </label>
+        <label class="option">
+          <input type="radio" name="q5" value="b">
+          LLMها تنها یکی از خانواده‌های فناوری در هوش مصنوعی هستند.
+        </label>
+        <label class="option">
+          <input type="radio" name="q5" value="c">
+          هر نرم‌افزار محاسباتی الزاماً هوش مصنوعی است.
+        </label>
+      </fieldset>
+
+      <button class="button" type="submit">بررسی پاسخ‌ها</button>
+      <button class="button secondary" type="reset">شروع دوباره</button>
+
+      <div id="quiz-feedback" class="feedback" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="content-card resources" id="resources" aria-labelledby="resources-title">
+    <h2 class="section-title" id="resources-title">۱۱. منابع و مطالعه بیشتر</h2>
+
+    <p>
+      برای آشنایی دقیق‌تر با قابلیت‌ها و محدودیت‌های Projects،
+      بهتر است مستندات رسمی را نیز مطالعه کنید.
+    </p>
+
+    <ul>
+      <li>
+        <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt"
+           target="_blank" rel="noopener noreferrer">
+          راهنمای رسمی Projects در ChatGPT
+        </a>
+      </li>
+      <li>
+        <a href="https://help.openai.com/en/articles/8554397-creating-and-editing-gpts"
+           target="_blank" rel="noopener noreferrer">
+          مستندات GPTهای سفارشی و وضعیت فعلی آن‌ها
+        </a>
+      </li>
+      <li>
+        <a href="https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt"
+           target="_blank" rel="noopener noreferrer">
+          مستندات ابزارهای عامل‌محور در ChatGPT
+        </a>
+      </li>
+    </ul>
+
+    <p class="small">
+      نکته: امکانات، محدودیت‌ها و شیوه دسترسی به قابلیت‌های ChatGPT
+      ممکن است در طول زمان تغییر کند. برای تصمیم‌گیری عملی،
+      آخرین مستندات رسمی را ملاک قرار دهید.
+    </p>
+  </section>
+
+  <nav class="back-links" aria-label="پیمایش بین صفحات">
+    <a href="index.html">بازگشت به فهرست آزمایشگاه</a>
+    <a href="lesson-2.html">رفتن به درس دوم ←</a>
+  </nav>
+
+</main>
+
+<footer class="site-footer">
+  <p>
+    آزمایشگاه دستیارهای هوشمند
+    <br>
+    بخشی از دوره «هوش مصنوعی؛ از افسانه تا واقعیت»
+  </p>
+  <a href="../index.html">بازگشت به صفحه اصلی</a>
+</footer>
 
 <script>
-function checkQuiz() {
-  const answers = {
-    q1: "b",
-    q2: "a",
-    q3: "b",
-    q4: "c",
-    q5: "b"
-  };
+  (function () {
+    const form = document.getElementById("quiz-form");
+    const feedback = document.getElementById("quiz-feedback");
 
-  const explanations = [
-    "Projects برای سازمان‌دهی کارهای مستمر و مرتبط طراحی شده است.",
-    "فایل‌ها و دستورالعمل‌ها می‌توانند بخشی از محیط کاری پروژه باشند.",
-    "گفت‌وگوی معمولی برای پرسش‌های کوتاه و مستقل مناسب است.",
-    "حافظه و امکانات در دسترس به تنظیمات و نوع حساب بستگی دارند.",
-    "Project به متمرکز شدن منابع و گفت‌وگوهای مرتبط کمک می‌کند."
-  ];
+    const correctAnswers = {
+      q1: "b",
+      q2: "b",
+      q3: "b",
+      q4: "c",
+      q5: "b"
+    };
 
-  let score = 0;
-  let feedback = "";
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
 
-  for (let i = 1; i <= 5; i++) {
-    const selected = document.querySelector(
-      'input[name="q' + i + '"]:checked'
-    );
+      let score = 0;
+      let unanswered = 0;
 
-    if (!selected) {
-      alert("لطفاً به همه پنج سؤال پاسخ دهید.");
-      return;
-    }
+      for (const question in correctAnswers) {
+        const selected = form.querySelector(
+          'input[name="' + question + '"]:checked'
+        );
 
-    const correct = selected.value === answers["q" + i];
+        if (!selected) {
+          unanswered++;
+          continue;
+        }
 
-    if (correct) score++;
+        if (selected.value === correctAnswers[question]) {
+          score++;
+        }
+      }
 
-    feedback += "<p><strong>سؤال " + i + ":</strong> " +
-      (correct ? "پاسخ درست ✓" : "پاسخ نادرست ✗") +
-      "<br>" + explanations[i - 1] + "</p>";
-  }
+      if (unanswered > 0) {
+        feedback.className = "feedback error";
+        feedback.textContent =
+          "هنوز به " + unanswered + " سؤال پاسخ نداده‌اید. لطفاً همه سؤال‌ها را تکمیل کنید.";
+        return;
+      }
 
-  const result = document.getElementById("quizResult");
-  result.style.display = "block";
+      if (score === 5) {
+        feedback.className = "feedback success";
+        feedback.textContent =
+          "عالی! هر پنج پاسخ درست است. مفاهیم اصلی درس را به‌خوبی فرا گرفته‌اید.";
+      } else if (score >= 3) {
+        feedback.className = "feedback success";
+        feedback.textContent =
+          "نتیجه شما " + score + " از ۵ است. عملکرد قابل قبول است؛ پیشنهاد می‌کنیم بخش‌های مربوط به پاسخ‌های اشتباه را دوباره مرور کنید.";
+      } else {
+        feedback.className = "feedback error";
+        feedback.textContent =
+          "نتیجه شما " + score + " از ۵ است. بهتر است درس را یک بار دیگر مرور کنید و سپس دوباره آزمون بدهید.";
+      }
+    });
 
-  result.innerHTML =
-    "<h3>نتیجه شما: " + score + " از ۵</h3>" +
-    "<p>" +
-    (score === 5 ? "عالی! بر مفاهیم اصلی درس مسلط شده‌اید." :
-     score >= 3 ? "خوب است؛ پاسخ‌های نادرست را مرور کنید." :
-     "پیشنهاد می‌کنیم درس را دوباره مرور کنید.") +
-    "</p>" + feedback;
-
-  result.scrollIntoView({behavior: "smooth", block: "start"});
-}
+    form.addEventListener("reset", function () {
+      feedback.className = "feedback";
+      feedback.textContent = "";
+    });
+  })();
 </script>
- 
-</main>
-<div class="navigation">
-  <a href="index.html">بازگشت به فهرست آزمایشگاه</a>
-  <a href="../">بازگشت به صفحه اصلی</a>
-</div>
-<footer>
-  آزمایشگاه دستیارهای هوشمند
-  <br>
-  از گفت‌وگوی ساده تا ساخت دستیار تخصصی
-</footer>
 
 </body>
 </html>
