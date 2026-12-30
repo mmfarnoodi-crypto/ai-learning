@@ -1,727 +1,917 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="درس اول قلمرو مبانی هوش مصنوعی: مفهوم هوش، فرایندهای شناختی، تفکر، یادگیری و تفاوت عملکرد هوشمندانه با آگاهی ذهنی.">
+  <meta name="description" content="قلمرو مبانی و مفاهیم پایه هوش مصنوعی؛ آشنایی با هوش، الگوریتم، داده، مدل و مفاهیم بنیادی هوش مصنوعی.">
   <meta name="theme-color" content="#10243E">
-  <link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/foundations/intelligence-thinking-learning.html">
-  <title>هوش، تفکر و یادگیری | مبانی هوش مصنوعی</title>
+
+  <title>مبانی و مفاهیم پایه | هوش مصنوعی؛ از افسانه تا واقعیت</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --navy:#10243E;
-      --navy-light:#193A5A;
-      --gold:#F4B400;
-      --orange:#F07824;
-      --ink:#17191D;
-      --text:#263445;
-      --muted:#596779;
-      --bg:#F4F6F9;
-      --white:#FFFFFF;
-      --border:#DDE3EA;
-      --soft-blue:#EDF3F8;
-      --soft-gold:#FFF7DF;
-      --soft-orange:#FFF3EA;
-      --green:#176B4B;
-      --soft-green:#EAF5EF;
-      --radius:16px;
-      --shadow:0 7px 24px rgba(16,36,62,.07);
+      --navy: #10243E;
+      --navy-light: #193A5A;
+      --gold: #F4B400;
+      --orange: #F28C28;
+      --text: #263445;
+      --muted: #64748b;
+      --bg: #f5f7fa;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --green: #23865b;
+      --shadow: 0 8px 28px rgba(16,36,62,.07);
+      --radius: 18px;
     }
-    * {box-sizing:border-box}
-    html {scroll-behavior:smooth;scroll-padding-top:105px}
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      margin:0;
-      background:var(--bg);
-      color:var(--ink);
-      font-family:"Vazirmatn",Tahoma,sans-serif;
-      line-height:1.95;
+      margin: 0;
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
     }
-    a {color:#174F7A;text-decoration:underline;text-underline-offset:3px}
-    a:hover {color:#0D3555}
-    a:focus-visible,button:focus-visible,input:focus-visible {
-      outline:3px solid #A65A00;
-      outline-offset:3px;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    img {max-width:100%;height:auto}
-    .container {width:min(980px,calc(100% - 32px));margin-inline:auto}
-    .skip-link {
-      position:absolute;top:-100px;right:12px;z-index:100;
-      background:var(--gold);color:var(--navy);padding:10px 15px;
-      border-radius:8px;font-weight:800;text-decoration:none;
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 3px;
     }
-    .skip-link:focus {top:10px}
-    .topbar {
-      background:var(--white);border-bottom:1px solid var(--border);
-      position:sticky;top:0;z-index:20;
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
     }
-    .nav {
-      min-height:70px;display:flex;align-items:center;justify-content:space-between;
-      gap:14px;flex-wrap:wrap;padding:8px 0;
+
+    header {
+      background: var(--navy);
+      color: white;
+      border-bottom: 4px solid var(--gold);
     }
-    .brand {display:flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none;font-weight:800;min-width:0}
-    .brand img {width:46px;height:46px;object-fit:contain}
-    .brand small {display:block;color:var(--muted);font-size:11px;font-weight:500}
-    .nav-links {display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12px;font-weight:600}
-    .nav-links a {color:var(--navy);text-decoration:none}
-    .nav-links a:hover {color:#8A4B00}
+
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: white;
+      padding: 3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    nav a {
+      color: #e5edf7;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
     .hero {
-      color:white;padding:42px 0 36px;
-      background:linear-gradient(115deg,rgba(16,36,62,.98),rgba(25,58,90,.96)),url("../../ai-background.png") center/cover;
-      border-bottom:4px solid var(--gold);
+      background:
+        linear-gradient(120deg, rgba(16,36,62,.97), rgba(25,58,90,.93)),
+        url("../../ai-background.png") center/cover;
+      color: white;
+      padding: 58px 0 52px;
     }
-    .breadcrumb {font-size:12px;color:#E0E8F0;margin-bottom:18px}
-    .breadcrumb a {color:#FFE08A}
-    .eyebrow {color:#FFE08A;font-size:12px;font-weight:700}
-    h1 {font-size:clamp(27px,4vw,39px);line-height:1.55;margin:9px 0 10px;color:white}
-    .hero-intro {max-width:780px;color:#E8EEF4;font-size:15px;margin:0}
-    .meta-row {display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-    .meta-chip {background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:5px 11px;font-size:11px;color:white}
-    main {padding:30px 0 55px}
-    .card,.lesson-section {
-      background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
-      box-shadow:var(--shadow);margin-bottom:20px;
+
+    .breadcrumb {
+      font-size: 13px;
+      color: #d3deeb;
+      margin-bottom: 22px;
     }
-    .card {padding:22px}
-    .lesson-section {padding:24px}
-    .section-kicker {color:#8A4B00;font-weight:800;font-size:11px;display:block;margin-bottom:3px}
-    h2 {font-size:22px;color:var(--navy);line-height:1.65;margin:0 0 12px}
-    h3 {font-size:17px;color:var(--navy);line-height:1.7;margin:24px 0 8px}
-    h4 {font-size:15px;color:var(--navy);margin:18px 0 6px}
-    p {margin:8px 0 13px}
-    .muted {color:var(--muted)}
-    .small {font-size:12px}
-    .intro-grid {display:grid;grid-template-columns:1.3fr .7fr;gap:14px}
-    .info-box {background:var(--soft-blue);border:1px solid #D6E2EC;border-radius:12px;padding:15px}
-    .info-box strong {display:block;color:var(--navy);margin-bottom:5px}
-    .info-box p {margin:0;font-size:13px;color:#35485B}
-    .objective-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;list-style:none;margin:14px 0 0}
-    .objective-list li {background:#F7F9FB;border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-size:13px}
-    .objective-list li::before {content:"✓";color:var(--green);font-weight:800;margin-left:8px}
-    .toc {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-    .toc a {background:#F7F9FB;border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-size:12px;text-decoration:none;color:var(--navy)}
-    .toc a:hover {background:var(--soft-gold);border-color:#D7B84C}
-    .layer-label {display:inline-flex;align-items:center;gap:7px;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:800;margin-bottom:10px}
-    .layer-basic {background:var(--soft-gold);color:#674800}
-    .layer-deep {background:var(--soft-orange);color:#843B08}
-    .example {
-      border-right:4px solid var(--gold);background:#FFFBEE;
-      border-radius:10px;padding:15px 17px;margin:16px 0;
+
+    .breadcrumb a {
+      color: var(--gold);
     }
-    .example strong {color:#654A00}
-    .note {
-      background:var(--soft-blue);border:1px solid #D6E2EC;border-radius:12px;
-      padding:15px 17px;margin:16px 0;font-size:13px;
+
+    .hero-label {
+      display: inline-block;
+      background: rgba(244,180,0,.15);
+      color: #ffd76b;
+      border: 1px solid rgba(244,180,0,.4);
+      border-radius: 30px;
+      padding: 5px 14px;
+      font-size: 12px;
+      margin-bottom: 14px;
     }
-    .caution {
-      background:var(--soft-orange);border:1px solid #F2D1BA;border-radius:12px;
-      padding:15px 17px;margin:16px 0;font-size:13px;
+
+    h1 {
+      font-size: clamp(26px, 4vw, 39px);
+      line-height: 1.6;
+      margin: 0 0 12px;
     }
-    .concept-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
-    .concept {
-      background:#F8FAFC;border:1px solid var(--border);border-radius:11px;
-      padding:13px;min-width:0;
+
+    .hero p {
+      max-width: 760px;
+      color: #e1e9f2;
+      margin: 0;
+      font-size: 15px;
     }
-    .concept strong {display:block;color:var(--navy);font-size:14px;margin-bottom:4px}
-    .concept p {font-size:12px;color:var(--muted);margin:0}
-    .process-figure {
-      margin:22px 0;padding:18px;background:#F7FAFC;
-      border:1px solid #D6E2EC;border-radius:15px;
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
     }
-    .process-heading {margin-bottom:16px}
-    .process-kicker {
-      display:inline-block;color:#795600;background:var(--soft-gold);
-      border:1px solid #EAD58A;border-radius:6px;padding:3px 9px;
-      font-size:11px;font-weight:800;margin-bottom:7px;
+
+    .btn {
+      display: inline-block;
+      padding: 10px 19px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      transition: .2s;
     }
-    .process-heading h4 {font-size:16px;margin:0 0 4px;color:var(--navy)}
-    .process-heading p {font-size:12px;color:var(--muted);margin:0}
-    .process {
-      display:flex;flex-direction:column;gap:0;list-style:none;
-      margin:0 auto;padding:0;max-width:720px;
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
     }
-    .process-item {display:flex;flex-direction:column;align-items:center;width:100%}
-    .process-step {
-      display:flex;align-items:center;gap:13px;width:100%;
-      background:#FFFFFF;border:1px solid #C9D8E5;border-right:5px solid #D9A300;
-      border-radius:12px;padding:12px 15px;text-align:right;min-height:76px;
-      box-shadow:0 3px 10px rgba(16,36,62,.06);
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,.5);
+      color: white;
     }
-    .process-number {
-      display:flex;align-items:center;justify-content:center;flex:0 0 40px;
-      width:40px;height:40px;border-radius:50%;background:var(--navy);
-      color:#FFFFFF;font-size:15px;font-weight:800;line-height:1;
+
+    .btn:hover {
+      transform: translateY(-2px);
     }
-    .process-copy {display:block;min-width:0}
-    .process-step strong {display:block;color:var(--navy);font-size:14px;margin-bottom:2px}
-    .process-desc {display:block;color:#405368;font-size:12px;line-height:1.75}
-    .process-arrow {
-      display:block;height:34px;line-height:30px;color:#8A6500;
-      font-size:25px;font-weight:900;text-align:center;
+
+    main {
+      padding: 35px 0 60px;
     }
-    .process-caption {
-      margin:14px 0 0;padding:11px 13px;background:#FFF7DF;
-      border-right:3px solid #D9A300;border-radius:8px;
-      color:#594719;font-size:12px;line-height:1.9;
+
+    .intro-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 23px;
+      margin-bottom: 35px;
+      box-shadow: var(--shadow);
     }
-    .diagram-device-note {margin:9px 0 0;color:#596779;font-size:11px;line-height:1.8}
-    .table-wrap {overflow-x:auto;margin:15px 0}
-    table {width:100%;border-collapse:collapse;min-width:560px;font-size:12px}
-    th,td {border:1px solid var(--border);padding:10px 12px;text-align:right;vertical-align:top}
-    th {background:var(--navy);color:white;font-weight:700}
-    tr:nth-child(even) td {background:#F7F9FB}
-    .question {border:1px solid var(--border);border-radius:12px;padding:16px;margin:13px 0}
-    .question legend {font-weight:700;color:var(--navy);padding:0 5px}
-    .question p {font-size:13px}
-    .options {display:grid;gap:8px}
-    .option {display:flex;align-items:flex-start;gap:9px;background:#F8FAFC;border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:13px;cursor:pointer}
-    .option input {margin-top:5px;accent-color:var(--navy);flex-shrink:0}
-    .quiz-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
-    button {font:inherit;cursor:pointer}
-    .primary-btn {border:0;background:var(--navy);color:white;border-radius:9px;padding:10px 17px;font-size:13px;font-weight:700}
-    .primary-btn:hover {background:#1B4164}
-    .secondary-btn {border:1px solid var(--border);background:white;color:var(--navy);border-radius:9px;padding:10px 15px;font-size:13px;font-weight:600}
-    .quiz-result {display:none;margin-top:15px;padding:14px;border-radius:10px;background:var(--soft-green);border:1px solid #BBD9C8;color:#164B35;font-size:13px}
-    .quiz-result:focus {outline:2px solid var(--green);outline-offset:3px}
-    .summary-list {padding-right:20px;margin:8px 0}
-    .summary-list li {margin:6px 0}
-    .source-list {padding-right:20px}
-    .source-list li {margin:9px 0;font-size:12px}
-    .source-list a {font-weight:600}
-    .source-note {font-size:11px;color:var(--muted);margin-top:12px}
-    .lesson-nav {display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .lesson-nav a,.lesson-nav .future {
-      border:1px solid var(--border);background:white;border-radius:11px;padding:13px;
-      display:block;text-decoration:none;
+
+    .intro-box h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 20px;
     }
-    .lesson-nav strong {display:block;color:var(--navy);font-size:13px}
-    .lesson-nav span {display:block;color:var(--muted);font-size:11px;margin-top:4px}
-    .future {background:#F7F9FB!important;color:var(--muted)}
-    footer {background:#0B192B;color:#DCE5EF;text-align:center;padding:24px 0;font-size:12px}
-    footer img {width:48px;height:48px;object-fit:contain;margin:0 auto 8px}
-    footer a {color:#FFE08A}
-    @media(max-width:760px) {
-      .nav {justify-content:center}
-      .nav-links {width:100%;justify-content:center}
-      .intro-grid {grid-template-columns:1fr}
-      .concept-grid {grid-template-columns:1fr}
-      .objective-list {grid-template-columns:1fr}
+
+    .intro-box p {
+      margin: 0;
+      color: #526174;
+      font-size: 14px;
     }
-    @media(max-width:460px) {
-      .container {width:calc(100% - 24px)}
-      .hero {padding:30px 0}
-      .hero-intro {font-size:13px}
-      .card,.lesson-section {padding:17px}
-      h2 {font-size:20px}
-      .toc {grid-template-columns:1fr}
-      .process-figure {padding:14px}
-      .process-step {gap:10px;padding:11px 12px}
-      .process-number {flex-basis:36px;width:36px;height:36px;font-size:14px}
-      .lesson-nav {grid-template-columns:1fr}
+
+    .section-heading {
+      margin-bottom: 20px;
     }
-    @media(prefers-reduced-motion:reduce) {
-      html {scroll-behavior:auto}
-      *,*::before,*::after {transition:none!important;animation:none!important}
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: 23px;
+      margin: 0 0 5px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .learning-path {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      margin-bottom: 38px;
+    }
+
+    .path-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .path-number {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #fff4d1;
+      color: #805d00;
+      font-weight: 800;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 14px;
+      background: white;
+    }
+
+    .filters {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-family: inherit;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 17px;
+    }
+
+    .course-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 21px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: .2s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      border-color: #c5a64b;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lesson-number {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .level {
+      background: #eef2f7;
+      color: var(--navy-light);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .course-card h3 {
+      color: var(--navy);
+      font-size: 17px;
+      margin: 0 0 8px;
+    }
+
+    .course-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 15px;
+    }
+
+    .meta {
+      border-top: 1px solid var(--border);
+      padding-top: 13px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      font-size: 11px;
+      color: #526174;
+    }
+
+    .meta strong {
+      color: var(--navy);
+    }
+
+    .card-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      color: #805d00;
+      background: #fff4d1;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 11px;
+    }
+
+    .status.published {
+      color: #176b48;
+      background: #e6f4ec;
+      border: 1px solid #b9e2ca;
+      font-weight: 600;
+    }
+
+    .disabled-link {
+      color: #7b8795;
+      font-size: 12px;
+      cursor: not-allowed;
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-top: 15px;
+    }
+
+    .levels-box {
+      margin-top: 42px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+    }
+
+    .levels-box h2 {
+      color: var(--navy);
+      font-size: 20px;
+      margin: 0 0 12px;
+    }
+
+    .level-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .level-item {
+      background: #f5f7fa;
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .level-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .level-item span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .learning-note {
+      background: #edf4fa;
+      border: 1px solid #d5e4f1;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 25px;
+      color: #334e68;
+      font-size: 13px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #dbe5ef;
+      padding: 25px 0;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    footer a {
+      color: var(--gold);
+    }
+
+    @media (max-width: 760px) {
+      .learning-path {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .level-list {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero {
+        padding: 38px 0;
+      }
+
+      .header-inner {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .learning-path {
+        grid-template-columns: 1fr;
+      }
+
+      .level-list {
+        grid-template-columns: 1fr;
+      }
+
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-box,
+      .course-card,
+      .levels-box {
+        padding: 17px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
-<body>
-<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
 
-<header class="topbar">
-  <div class="container nav">
+<body>
+
+<header>
+  <div class="container header-inner">
     <a class="brand" href="../../index.html">
-      <img src="../../course-logo.png" alt="لوگوی وب‌سایت هوش مصنوعی؛ از افسانه تا واقعیت">
-      <span>هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></span>
+      <img class="logo"
+           src="../../course-logo.png"
+           alt="نشان دوره هوش مصنوعی؛ از افسانه تا واقعیت">
+      <span>هوش مصنوعی؛ از افسانه تا واقعیت</span>
     </a>
-    <nav class="nav-links" aria-label="مسیرهای اصلی">
-      <a href="../index.html">مرکز آموزش</a>
-      <a href="index.html">قلمرو مبانی</a>
-      <a href="../../projects/index.html">آزمایشگاه پروژه‌ها</a>
+
+    <nav aria-label="منوی اصلی">
+      <a href="../../index.html">خانه</a>
+      <a href="../index.html">آموزش</a>
+      <a href="../../projects/index.html">پروژه‌ها</a>
     </nav>
   </div>
 </header>
 
 <section class="hero">
   <div class="container">
-    <div class="breadcrumb" aria-label="مسیر صفحه">
-      <a href="../../index.html">خانه</a> ←
-      <a href="../index.html">آموزش</a> ←
-      <a href="index.html">مبانی و مفاهیم پایه</a> ←
-      هوش، تفکر و یادگیری
+    <div class="breadcrumb">
+      <a href="../../index.html">خانه</a>
+      /
+      <a href="../index.html">آموزش</a>
+      /
+      مبانی و مفاهیم پایه
     </div>
-    <span class="eyebrow">قلمرو اول · موضوع ۰۱ از ۰۶</span>
-    <h1>هوش، تفکر و یادگیری</h1>
-    <p class="hero-intro">
-      برای فهم هوش مصنوعی، ابتدا باید روشن کنیم وقتی از «هوش» سخن می‌گوییم منظورمان چیست؛
-      تفکر و یادگیری چه تفاوتی دارند و چرا انجام یک رفتار هوشمندانه الزاماً به معنای آگاهی نیست؟
+
+    <span class="hero-label">قلمرو اول آموزش</span>
+
+    <h1>مبانی و مفاهیم پایه هوش مصنوعی</h1>
+
+    <p>
+      پیش از ورود به دنیای پیچیده هوش مصنوعی، باید مفاهیم بنیادی آن را
+      بشناسیم؛ از مفهوم هوش و تفکر گرفته تا الگوریتم، داده، مدل و عامل هوشمند.
+      این قلمرو نقطه شروعی برای درک علمی و واقع‌بینانه هوش مصنوعی است.
     </p>
-    <div class="meta-row" aria-label="شناسنامه درس">
-      <span class="meta-chip">سطح: مبتدی</span>
-      <span class="meta-chip">پیش‌نیاز: ندارد</span>
-      <span class="meta-chip">زمان مطالعه: ۳۰ تا ۳۵ دقیقه</span>
-      <span class="meta-chip">متن · مثال · نمودار · تمرین · آزمون</span>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#lessons">مشاهده موضوعات آموزشی</a>
+      <a class="btn btn-secondary" href="../index.html">بازگشت به آموزش</a>
     </div>
   </div>
 </section>
 
-<main id="main-content" class="container">
-  <section class="card" aria-labelledby="objectives-title">
-    <span class="section-kicker">شناسنامه و هدف درس</span>
-    <h2 id="objectives-title">پس از مطالعه این درس چه توانایی‌هایی به دست می‌آورید؟</h2>
-    <div class="intro-grid">
-      <div>
+<main class="container">
+
+  <section class="intro-box">
+    <h2>در این قلمرو چه می‌آموزیم؟</h2>
+    <p>
+      هدف این بخش صرفاً حفظ چند تعریف نیست. می‌خواهیم بفهمیم هوش چیست،
+      ماشین چگونه می‌تواند برخی رفتارهای هوشمندانه را انجام دهد،
+      اطلاعات چگونه به داده و مدل تبدیل می‌شوند و یک سامانه هوشمند
+      چگونه برای حل مسئله تصمیم می‌گیرد.
+    </p>
+  </section>
+
+  <section aria-labelledby="path-title">
+    <div class="section-heading">
+      <h2 id="path-title">مسیر پیشنهادی یادگیری</h2>
+      <p>برای درک بهتر مفاهیم، پیشنهاد می‌شود موضوعات را به ترتیب دنبال کنید.</p>
+    </div>
+
+    <div class="learning-path">
+      <div class="path-item">
+        <span class="path-number">۱</span>
+        <span>شناخت مفهوم هوش و یادگیری</span>
+      </div>
+
+      <div class="path-item">
+        <span class="path-number">۲</span>
+        <span>آشنایی با هوش مصنوعی</span>
+      </div>
+
+      <div class="path-item">
+        <span class="path-number">۳</span>
+        <span>شناخت انواع و شاخه‌ها</span>
+      </div>
+
+      <div class="path-item">
+        <span class="path-number">۴</span>
+        <span>درک الگوریتم و حل مسئله</span>
+      </div>
+
+      <div class="path-item">
+        <span class="path-number">۵</span>
+        <span>آشنایی با داده و مدل</span>
+      </div>
+
+      <div class="path-item">
+        <span class="path-number">۶</span>
+        <span>شناخت عامل هوشمند</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="lessons" aria-labelledby="lessons-title">
+    <div class="section-heading">
+      <h2 id="lessons-title">موضوعات این قلمرو</h2>
+      <p>هر موضوع در دو لایه آشنایی عمومی و مطالعه عمیق‌تر تدوین خواهد شد.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="جست‌وجو در موضوعات..."
+          aria-label="جست‌وجو در موضوعات آموزشی">
+      </div>
+
+      <div class="filters" aria-label="فیلتر سطح آموزشی">
+        <button class="filter-btn active" data-level="all" type="button">همه سطوح</button>
+        <button class="filter-btn" data-level="مبتدی" type="button">مبتدی</button>
+        <button class="filter-btn" data-level="متوسط" type="button">متوسط</button>
+      </div>
+    </div>
+
+    <div class="course-grid" id="courseGrid">
+
+      <article class="course-card" data-level="مبتدی">
+        <div class="card-top">
+          <span class="lesson-number">موضوع ۰۱</span>
+          <span class="level">مبتدی</span>
+        </div>
+
+        <h3>هوش، تفکر و یادگیری</h3>
+
         <p>
-          این درس نخستین ایستگاه قلمرو مبانی است. قرار نیست در اینجا یک نظریه نهایی درباره ذهن انسان
-          ارائه کنیم؛ هدف، آشنایی با مفاهیم پایه و شناخت مرز میان چند اصطلاح نزدیک است تا در درس‌های
-          بعدی بتوانیم درباره هوش مصنوعی دقیق‌تر صحبت کنیم.
+          هوش چیست؟ انسان چگونه فکر می‌کند و یاد می‌گیرد؟
+          آیا می‌توان هوش را به ماشین منتقل کرد؟
         </p>
-        <ul class="objective-list">
-          <li>مفهوم هوش را با زبانی دقیق و غیرمطلق توضیح دهید.</li>
-          <li>هوش، تفکر، شناخت، حافظه و یادگیری را از هم تمایز دهید.</li>
-          <li>چند فرایند شناختی دخیل در حل مسئله را شناسایی کنید.</li>
-          <li>توضیح دهید تجربه و بازخورد چگونه به یادگیری کمک می‌کنند.</li>
-          <li>تفاوت عملکرد هوشمندانه با آگاهی یا تجربه ذهنی را بیان کنید.</li>
-        </ul>
+
+        <div class="meta">
+          <span><strong>پیش‌نیاز:</strong> ندارد</span>
+          <span><strong>زمان:</strong> ۲۰ دقیقه</span>
+          <span><strong>نوع محتوا:</strong> مفهومی و تحلیلی</span>
+          <span><strong>لایه‌ها:</strong> عمومی و عمیق</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="status published">منتشرشده</span>
+          <a class="btn btn-primary" href="intelligence-thinking-learning.html">
+            مطالعه درس
+          </a>
+        </div>
+      </article>
+
+      <article class="course-card" data-level="مبتدی">
+        <div class="card-top">
+          <span class="lesson-number">موضوع ۰۲</span>
+          <span class="level">مبتدی</span>
+        </div>
+
+        <h3>هوش مصنوعی چیست؟</h3>
+
+        <p>
+          تعریف هوش مصنوعی، هدف از ساخت آن، توانایی‌ها،
+          محدودیت‌ها و تفاوت آن با هوش انسانی.
+        </p>
+
+        <div class="meta">
+          <span><strong>پیش‌نیاز:</strong> موضوع ۰۱</span>
+          <span><strong>زمان:</strong> ۲۵ دقیقه</span>
+          <span><strong>نوع محتوا:</strong> مفهومی و تحلیلی</span>
+          <span><strong>لایه‌ها:</strong> عمومی و عمیق</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="status">در حال تدوین</span>
+          <span class="disabled-link">به‌زودی</span>
+        </div>
+      </article>
+
+      <article class="course-card" data-level="مبتدی">
+        <div class="card-top">
+          <span class="lesson-number">موضوع ۰۳</span>
+          <span class="level">مبتدی</span>
+        </div>
+
+        <h3>تفاوت هوش مصنوعی، یادگیری ماشین و یادگیری عمیق</h3>
+
+        <p>
+          شناخت رابطه میان سه مفهوم مهم و درک جایگاه
+          یادگیری ماشین و شبکه‌های عصبی در هوش مصنوعی.
+        </p>
+
+        <div class="meta">
+          <span><strong>پیش‌نیاز:</strong> موضوع ۰۲</span>
+          <span><strong>زمان:</strong> ۲۵ دقیقه</span>
+          <span><strong>نوع محتوا:</strong> مفهومی و تصویری</span>
+          <span><strong>لایه‌ها:</strong> عمومی و عمیق</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="status">در حال تدوین</span>
+          <span class="disabled-link">به‌زودی</span>
+        </div>
+      </article>
+
+      <article class="course-card" data-level="متوسط">
+        <div class="card-top">
+          <span class="lesson-number">موضوع ۰۴</span>
+          <span class="level">متوسط</span>
+        </div>
+
+        <h3>الگوریتم و حل مسئله</h3>
+
+        <p>
+          الگوریتم چیست؟ ماشین چگونه یک مسئله را به مراحل
+          مشخص تقسیم می‌کند و برای آن راه‌حل می‌یابد؟
+        </p>
+
+        <div class="meta">
+          <span><strong>پیش‌نیاز:</strong> موضوع ۰۲</span>
+          <span><strong>زمان:</strong> ۳۰ دقیقه</span>
+          <span><strong>نوع محتوا:</strong> مفهومی و کاربردی</span>
+          <span><strong>لایه‌ها:</strong> عمومی و عمیق</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="status">در حال تدوین</span>
+          <span class="disabled-link">به‌زودی</span>
+        </div>
+      </article>
+
+      <article class="course-card" data-level="متوسط">
+        <div class="card-top">
+          <span class="lesson-number">موضوع ۰۵</span>
+          <span class="level">متوسط</span>
+        </div>
+
+        <h3>داده، مدل، ویژگی و پارامتر</h3>
+
+        <p>
+          داده چه نقشی در هوش مصنوعی دارد؟ مدل چگونه ساخته
+          می‌شود و ویژگی‌ها و پارامترها چه معنایی دارند؟
+        </p>
+
+        <div class="meta">
+          <span><strong>پیش‌نیاز:</strong> موضوع ۰۳ و ۰۴</span>
+          <span><strong>زمان:</strong> ۳۵ دقیقه</span>
+          <span><strong>نوع محتوا:</strong> مفهومی و فنی</span>
+          <span><strong>لایه‌ها:</strong> عمومی و عمیق</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="status">در حال تدوین</span>
+          <span class="disabled-link">به‌زودی</span>
+        </div>
+      </article>
+
+      <article class="course-card" data-level="متوسط">
+        <div class="card-top">
+          <span class="lesson-number">موضوع ۰۶</span>
+          <span class="level">متوسط</span>
+        </div>
+
+        <h3>عامل هوشمند، محیط و عقلانیت</h3>
+
+        <p>
+          عامل هوشمند چیست؟ چگونه محیط را درک می‌کند،
+          تصمیم می‌گیرد و برای رسیدن به هدف اقدام می‌کند؟
+        </p>
+
+        <div class="meta">
+          <span><strong>پیش‌نیاز:</strong> موضوعات ۰۲ و ۰۴</span>
+          <span><strong>زمان:</strong> ۳۵ دقیقه</span>
+          <span><strong>نوع محتوا:</strong> مفهومی و تحلیلی</span>
+          <span><strong>لایه‌ها:</strong> عمومی و عمیق</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="status">در حال تدوین</span>
+          <span class="disabled-link">به‌زودی</span>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="no-results" id="noResults" role="status">
+      موضوعی با این مشخصات پیدا نشد.
+    </div>
+  </section>
+
+  <section class="levels-box">
+    <h2>سطوح یادگیری در وب‌سایت</h2>
+
+    <div class="level-list">
+      <div class="level-item">
+        <strong>مبتدی</strong>
+        <span>آشنایی با مفاهیم پایه و مثال‌های ساده</span>
       </div>
-      <aside class="info-box">
-        <strong>جایگاه درس در مسیر یادگیری</strong>
-        <p>نخستین موضوع از قلمرو «مبانی و مفاهیم پایه» است و پیش‌نیاز رسمی ندارد.</p>
-        <p style="margin-top:10px"><strong>موضوع بعدی</strong>هوش مصنوعی چیست؟</p>
-        <p>برای فهم بهتر درس بعدی، ابتدا همین تمایزهای مفهومی را فرا بگیرید.</p>
-      </aside>
-    </div>
-  </section>
 
-  <section class="card" aria-labelledby="toc-title">
-    <span class="section-kicker">راهنمای مطالعه</span>
-    <h2 id="toc-title">در این درس چه می‌خوانیم؟</h2>
-    <nav class="toc" aria-label="فهرست مطالب درس">
-      <a href="#basic-intelligence">۱. هوش یعنی چه؟</a>
-      <a href="#basic-thinking">۲. تفکر و شناخت</a>
-      <a href="#basic-learning">۳. یادگیری چگونه رخ می‌دهد؟</a>
-      <a href="#deep-intelligence">۴. نگاه عمیق‌تر به هوش</a>
-      <a href="#deep-learning">۵. سازوکار شناخت و یادگیری</a>
-      <a href="#consciousness">۶. هوش و آگاهی یکسان نیستند</a>
-      <a href="#practice">۷. تمرین و کاربرد</a>
-      <a href="#quiz">۸. آزمون کوتاه</a>
-      <a href="#summary">۹. جمع‌بندی</a>
-      <a href="#references">۱۰. منابع و مطالعه بیشتر</a>
-    </nav>
-  </section>
-
-  <article class="lesson-section" id="basic-layer">
-    <span class="layer-label layer-basic">لایه اول · آشنایی و درک عمومی</span>
-    <h2>از یک مسئله واقعی شروع کنیم</h2>
-    <p>
-      فرض کنید در یک واحد صنعتی، یک الکتروموتور ناگهان بیش از حد معمول گرم می‌شود. شما فقط با دیدن
-      دمای بالا نمی‌توانید علت را قطعی بدانید. باید نشانه‌ها را بررسی کنید، اطلاعات قبلی را به یاد
-      بیاورید، چند علت احتمالی در نظر بگیرید، آزمایش مناسبی انجام دهید و با توجه به نتیجه، برداشت خود
-      را اصلاح کنید.
-    </p>
-    <p>
-      در این فرایند چند توانایی با هم کار می‌کنند: توجه به نشانه‌ها، به‌خاطرآوردن تجربه‌های قبلی،
-      مقایسه احتمال‌ها، استدلال، تصمیم‌گیری و یادگیری از نتیجه. این مجموعه را می‌توان نمونه‌ای از
-      رفتار هوشمندانه دانست؛ اما هیچ‌یک از این توانایی‌ها به‌تنهایی تمام معنای هوش نیست.
-    </p>
-
-    <h3 id="basic-intelligence">۱. هوش یعنی چه؟</h3>
-    <p>
-      در زبان روزمره، ممکن است فردی را باهوش بدانیم چون مسئله‌ای دشوار را سریع حل می‌کند، فرد دیگری
-      را به دلیل یادگیری سریع، و فردی را به خاطر سازگاری خوب با شرایط تازه. این مثال‌ها نشان می‌دهند
-      که هوش در زندگی واقعی به یک مهارت منفرد محدود نیست.
-    </p>
-    <p>
-      انجمن روان‌شناسی آمریکا هوش را به‌طور کلی توانایی به‌دست‌آوردن اطلاعات، یادگیری از تجربه،
-      سازگاری با محیط، فهمیدن و به‌کارگیری درست تفکر و استدلال توصیف می‌کند. این تعریف، یک نقطه شروع
-      مفید است؛ نه فرمولی که همه اختلاف‌نظرهای علمی درباره هوش را پایان داده باشد.
-    </p>
-    <div class="example">
-      <strong>مثال ملموس:</strong>
-      دو نفر برای نخستین بار با یک دستگاه ناآشنا روبه‌رو می‌شوند. یکی فقط دستورالعمل را حفظ می‌کند؛
-      دیگری نشانه‌ها را می‌سنجد، رابطه علت و معلول را حدس می‌زند، نتیجه را آزمایش می‌کند و در صورت
-      شکست، روش خود را اصلاح می‌کند. در رفتار نفر دوم، سازگاری و حل مسئله آشکارتر است.
-    </div>
-    <p>
-      بنابراین، بهتر است به‌جای این پرسش که «هوش دقیقاً یک چیز چیست؟» ابتدا بپرسیم: «در چه موقعیتی،
-      کدام توانایی شناختی را هوش می‌نامیم و آن را چگونه می‌سنجیم؟»
-    </p>
-
-    <h3 id="basic-thinking">۲. تفکر و شناخت چه تفاوتی دارند؟</h3>
-    <p>
-      <strong>شناخت (Cognition)</strong> اصطلاحی گسترده برای فرایندهای ذهنی مرتبط با دریافت و پردازش
-      اطلاعات است. ادراک، توجه، حافظه، یادآوری، زبان، تصور ذهنی، استدلال، قضاوت و حل مسئله از جمله
-      فرایندهای شناختی‌اند.
-    </p>
-    <p>
-      <strong>تفکر (Thinking)</strong> معمولاً به فعالیت‌هایی مانند مقایسه، نتیجه‌گیری، تصور راه‌حل،
-      برنامه‌ریزی و بررسی پیامدها اشاره دارد. تفکر یکی از بخش‌های مهم شناخت است؛ اما تمام شناخت را
-      تشکیل نمی‌دهد. برای مثال، تشخیص یک صدای آشنا ممکن است بدون استدلال آگاهانه و طولانی رخ دهد.
-    </p>
-    <div class="concept-grid">
-      <div class="concept"><strong>ادراک و توجه</strong><p>تشخیص نشانه‌ها و انتخاب اطلاعاتی که در آن لحظه اهمیت دارند.</p></div>
-      <div class="concept"><strong>حافظه</strong><p>ثبت، نگهداری و بازیابی اطلاعات و تجربه‌های قبلی.</p></div>
-      <div class="concept"><strong>استدلال و قضاوت</strong><p>بررسی رابطه‌ها، سنجیدن شواهد و رسیدن به نتیجه یا انتخاب.</p></div>
-    </div>
-
-    <h3 id="basic-learning">۳. یادگیری چگونه رخ می‌دهد؟</h3>
-    <p>
-      <strong>یادگیری (Learning)</strong> به کسب اطلاعات، رفتارها یا توانایی‌های تازه در پی تمرین،
-      مشاهده یا تجربه گفته می‌شود؛ به‌گونه‌ای که تغییری در دانش، رفتار یا توانایی فرد پدید آید.
-      یادگیری همیشه به معنای حفظ‌کردن جمله‌ها نیست؛ گاهی در بهتر انجام‌دادن یک کار، تشخیص موقعیت
-      تازه یا اصلاح یک روش خود را نشان می‌دهد.
-    </p>
-    <p>
-      حافظه با یادگیری ارتباط نزدیک دارد، اما عین آن نیست. حافظه به نگهداری و بازیابی اطلاعات یا
-      تجربه‌ها مربوط می‌شود. یادگیری به فرایندی گسترده‌تر اشاره دارد که می‌تواند دانش، مهارت،
-      عادت و شیوه عمل را تغییر دهد.
-    </p>
-    <div class="example">
-      <strong>مثال:</strong>
-      اگر پس از دیدن یک آموزش بتوانید تعریف «مدار اتصال کوتاه» را تکرار کنید، نشانه‌ای از یادآوری
-      دارید. اما اگر بتوانید در یک نقشه تازه، مسیر اتصال کوتاه را پیدا کنید و توضیح دهید چرا جریان
-      غیرعادی ایجاد می‌شود، شواهد قوی‌تری از فهم و انتقال یادگیری نشان داده‌اید.
-    </div>
-    <div class="note">
-      <strong>نکته مهم:</strong> عملکرد یک فرد در یک آزمون یا یک روز خاص ممکن است تحت تأثیر خستگی،
-      اضطراب، حواس‌پرتی، آشنایی با قالب آزمون یا شرایط محیطی قرار گیرد. بنابراین، یک نتیجه منفرد
-      همیشه تصویر کاملی از توانایی یا میزان یادگیری فرد نیست.
-    </div>
-  </article>
-
-  <article class="lesson-section" id="deep-layer">
-    <span class="layer-label layer-deep">لایه دوم · مطالعه عمیق‌تر و علمی</span>
-    <h2>نگاه علمی به هوش، شناخت و یادگیری</h2>
-
-    <h3 id="deep-intelligence">۴. هوش: یک مفهوم علمی، نه یک عدد جادویی</h3>
-    <p>
-      در روان‌شناسی، هوش یک <strong>سازه نظری (Theoretical Construct)</strong> است؛ یعنی مفهومی که
-      مستقیماً مانند دما با یک ابزار ساده مشاهده نمی‌شود، بلکه از روی الگوهای عملکرد در مجموعه‌ای
-      از تکلیف‌ها و آزمون‌ها مطالعه و برآورد می‌شود. پژوهشگران برای تعریف و مدل‌سازی آن رویکردهای
-      متفاوتی داشته‌اند و هنوز درباره همه جنبه‌های آن توافق کامل وجود ندارد.
-    </p>
-    <p>
-      گزارش کلاسیک «هوش: دانسته‌ها و ناشناخته‌ها» که به سرپرستی Ulric Neisser و گروهی از پژوهشگران
-      برای انجمن روان‌شناسی آمریکا تهیه شد، تأکید می‌کند که عملکرد شناختی افراد در موقعیت‌ها،
-      حوزه‌ها و معیارهای مختلف یکسان نیست. توانایی فهم، سازگاری، یادگیری از تجربه و استدلال،
-      همگی در بحث هوش جای دارند؛ اما هیچ آزمون منفردی تمام این پدیده پیچیده را پوشش نمی‌دهد.
-    </p>
-
-    <h4>چند چارچوب مهم برای مطالعه توانایی‌های شناختی</h4>
-    <p>
-      در رویکرد روان‌سنجی، یکی از دیدگاه‌ها بر وجود یک عامل عمومی‌تر به نام
-      <strong>g</strong> تأکید می‌کند؛ عاملی که بخشی از همبستگی میان عملکردهای شناختی گوناگون را
-      توضیح می‌دهد. در رویکردهای دیگر، بر توانایی‌های گسترده‌تر و تخصصی‌تر نیز تأکید می‌شود.
-    </p>
-    <p>
-      یکی از چارچوب‌های شناخته‌شده، نظریه <strong>Cattell–Horn–Carroll (CHC)</strong> است. این
-      چارچوب توانایی‌های شناختی را در سطوح سلسله‌مراتبی بررسی می‌کند. برای آشنایی مقدماتی، دو
-      مفهوم آن اهمیت ویژه‌ای دارند:
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>مفهوم</th><th>معنای ساده</th><th>نمونه</th></tr></thead>
-        <tbody>
-          <tr><td><strong>هوش سیال (Fluid Intelligence – Gf)</strong></td><td>استدلال و حل مسئله در موقعیت‌های تازه، به‌ویژه وقتی پاسخ آماده‌ای در اختیار نداریم.</td><td>کشف قاعده یک مسئله ناآشنا یا یافتن علت یک خرابی جدید.</td></tr>
-          <tr><td><strong>هوش متبلور (Crystallized Intelligence – Gc)</strong></td><td>دانش و مهارت‌هایی که در اثر آموزش و تجربه کسب شده‌اند و می‌توان آن‌ها را به کار گرفت.</td><td>استفاده از دانش مدارهای الکتریکی یا واژگان تخصصی آموخته‌شده.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>
-      این دو توانایی کاملاً جدا از هم نیستند: دانش قبلی می‌تواند به حل مسئله تازه کمک کند و تجربه
-      نیز بر شیوه استدلال اثر می‌گذارد. چارچوب CHC در پژوهش و تفسیر آزمون‌های شناختی کاربرد گسترده
-      دارد، اما نباید آن را نقشه کامل ذهن، شخصیت، خلاقیت یا ارزش انسانی تلقی کرد. مدل‌های علمی،
-      ابزارهایی برای توضیح بخشی از واقعیت‌اند و با پژوهش تازه اصلاح می‌شوند.
-    </p>
-
-    <h3 id="deep-learning">۵. شناخت و یادگیری؛ فرایندهایی وابسته و تعاملی</h3>
-    <p>
-      در زندگی واقعی، فرایندهای شناختی معمولاً به شکل یک خط مستقیم و جدا از هم عمل نمی‌کنند.
-      توجه بر آنچه ادراک می‌کنیم اثر می‌گذارد؛ حافظه دانش قبلی را در دسترس قرار می‌دهد؛ استدلال
-      اطلاعات را مقایسه می‌کند؛ و نتیجه عمل، تجربه تازه‌ای برای یادگیری فراهم می‌آورد.
-    </p>
-    <figure class="process-figure" aria-labelledby="process-title process-caption">
-      <div class="process-heading">
-        <span class="process-kicker">نمودار مفهومی</span>
-        <h4 id="process-title">نقشه ساده‌شده فرایند شناخت و یادگیری</h4>
-        <p>از تجربه و دریافت اطلاعات تا اقدام، بازخورد و اصلاح آموخته‌ها</p>
+      <div class="level-item">
+        <strong>متوسط</strong>
+        <span>درک سازوکارها و ارتباط میان مفاهیم</span>
       </div>
-      <ol class="process" aria-label="هفت مرحله در نقشه ساده‌شده شناخت و یادگیری">
-        <li class="process-item">
-          <div class="process-step"><span class="process-number" aria-hidden="true">۱</span><span class="process-copy"><strong>تجربه و محیط</strong><span class="process-desc">مسئله، مشاهده و اطلاعات تازه</span></span></div>
-          <span class="process-arrow" aria-hidden="true">↓</span>
-        </li>
-        <li class="process-item">
-          <div class="process-step"><span class="process-number" aria-hidden="true">۲</span><span class="process-copy"><strong>ادراک و توجه</strong><span class="process-desc">تشخیص و انتخاب نشانه‌های مهم</span></span></div>
-          <span class="process-arrow" aria-hidden="true">↓</span>
-        </li>
-        <li class="process-item">
-          <div class="process-step"><span class="process-number" aria-hidden="true">۳</span><span class="process-copy"><strong>حافظه و پردازش</strong><span class="process-desc">پیوند اطلاعات تازه با دانش قبلی</span></span></div>
-          <span class="process-arrow" aria-hidden="true">↓</span>
-        </li>
-        <li class="process-item">
-          <div class="process-step"><span class="process-number" aria-hidden="true">۴</span><span class="process-copy"><strong>استدلال و تصمیم</strong><span class="process-desc">ساخت فرضیه و انتخاب اقدام</span></span></div>
-          <span class="process-arrow" aria-hidden="true">↓</span>
-        </li>
-        <li class="process-item">
-          <div class="process-step"><span class="process-number" aria-hidden="true">۵</span><span class="process-copy"><strong>اقدام</strong><span class="process-desc">اجرای راه‌حل یا پاسخ</span></span></div>
-          <span class="process-arrow" aria-hidden="true">↓</span>
-        </li>
-        <li class="process-item">
-          <div class="process-step"><span class="process-number" aria-hidden="true">۶</span><span class="process-copy"><strong>بازخورد</strong><span class="process-desc">مقایسه نتیجه با انتظار</span></span></div>
-          <span class="process-arrow" aria-hidden="true">↓</span>
-        </li>
-        <li class="process-item">
-          <div class="process-step"><span class="process-number" aria-hidden="true">۷</span><span class="process-copy"><strong>یادگیری و اصلاح</strong><span class="process-desc">به‌روزرسانی دانش، مهارت یا راهبرد</span></span></div>
-        </li>
-      </ol>
-      <figcaption class="process-caption" id="process-caption">این نمودار یک نقشه آموزشی ساده‌شده است؛ فرایندهای شناختی در مغز الزاماً به همین ترتیب ثابت و خطی رخ نمی‌دهند و می‌توانند هم‌زمان بر یکدیگر اثر بگذارند.</figcaption>
-      <p class="diagram-device-note">نمودار در گوشی نیز با چیدمان عمودی نمایش داده می‌شود. برای بررسی نمودارهای پیچیده یا جدول‌های عریض، صفحه‌نمایش بزرگ‌تر معمولاً خوانایی بیشتری فراهم می‌کند؛ نحوه نمایش جزئیات ممکن است با توجه به مرورگر و اندازه صفحه کمی متفاوت باشد.</p>
-    </figure>
 
-    <h4>چه عواملی بر یادگیری اثر می‌گذارند؟</h4>
-    <p>
-      پژوهش‌های علوم یادگیری نشان می‌دهند یادگیری فقط به توانایی فرد یا کیفیت یک توضیح وابسته نیست.
-      دانش و تجربه پیشین، زبان و فرهنگ، انگیزه، هدف، هیجان، روابط اجتماعی، ویژگی‌های محیط و فرصت
-      تمرین هم بر آن اثر می‌گذارند. یادگیرنده دریافت‌کننده منفعل اطلاعات نیست؛ او با مسئله‌ها و
-      تجربه‌ها درگیر می‌شود و برداشت‌ها و توانایی‌هایش را در گذر زمان تغییر می‌دهد.
-    </p>
-    <p>
-      برای همین، تمرین هدفمند، دریافت بازخورد، مرور فاصله‌دار، توضیح‌دادن مطلب با زبان خود و به‌کارگیری
-      آموخته‌ها در موقعیت تازه می‌توانند به تثبیت و انتقال یادگیری کمک کنند. بااین‌حال، هیچ روش
-      واحدی برای همه افراد و همه موضوعات بهترین روش نیست؛ نوع یادگیری موردنظر و شرایط یادگیرنده مهم‌اند.
-    </p>
-
-    <h3 id="consciousness">۶. هوش، رفتار هوشمندانه و آگاهی یکسان نیستند</h3>
-    <p>
-      <strong>آگاهی (Consciousness)</strong> واژه‌ای چندمعناست. در یکی از کاربردهای مهم فلسفی،
-      آگاهی به تجربه ذهنی و این واقعیت اشاره دارد که دیدن، شنیدن، دردکشیدن یا فکرکردن برای فرد
-      «چگونه تجربه می‌شود». این موضوع با توانایی حل مسئله یا موفقیت در یک تکلیف شناختی مرتبط است،
-      اما دقیقاً همان چیز نیست.
-    </p>
-    <p>
-      برای مثال، یک سامانه می‌تواند در طبقه‌بندی تصویر، محاسبه یا بازی شطرنج عملکردی بسیار خوب داشته
-      باشد. این موفقیت به‌تنهایی نشان نمی‌دهد که سامانه تجربه ذهنی شبیه انسان دارد. پرسش از عملکرد،
-      پرسش از سازوکار شناختی و پرسش از آگاهی، سه پرسش مرتبط اما متمایزند و برای پاسخ به هرکدام به
-      شواهد و معیارهای جداگانه نیاز است.
-    </p>
-    <div class="caution">
-      <strong>مرز علمی بحث:</strong> از این تمایز نباید فوراً نتیجه گرفت که ماشین‌ها آگاه‌اند یا
-      آگاه نیستند. این درس فقط نشان می‌دهد که مشاهده یک رفتار موفق، به‌تنهایی برای داوری درباره
-      تجربه ذهنی کافی نیست. در درس «هوش مصنوعی چیست؟» این مسئله را از منظر تعریف و هدف‌های هوش
-      مصنوعی دنبال خواهیم کرد.
-    </div>
-  </article>
-
-  <section class="lesson-section" id="practice">
-    <span class="section-kicker">یادگیری فعال</span>
-    <h2>تمرین‌ها و پرسش‌های کاربردی</h2>
-    <h3>تمرین ۱: تحلیل یک موقعیت</h3>
-    <p>
-      هنگام عیب‌یابی یک دستگاه، کارشناس ابتدا صدای غیرعادی را می‌شنود، سپس به سابقه تعمیرات مراجعه
-      می‌کند، چند علت احتمالی را می‌سنجد، یک آزمون انجام می‌دهد و بر اساس نتیجه، فرض اولیه خود را
-      اصلاح می‌کند. در این مثال، برای هر یک از مراحل، یک یا چند فرایند شناختی نام ببرید.
-    </p>
-    <h3>تمرین ۲: یادگیری یا فقط یادآوری؟</h3>
-    <p>
-      فردی تعریف یک مفهوم را حفظ کرده است، اما نمی‌تواند آن را در مثال جدید تشخیص دهد. چه شواهدی
-      لازم است تا مطمئن شویم او فقط عبارت را به خاطر نسپرده، بلکه مفهوم را فهمیده و یاد گرفته است؟
-    </p>
-    <h3>تمرین ۳: محدودیت یک آزمون</h3>
-    <p>
-      شخصی در یک آزمون زمان‌دار نتیجه ضعیفی گرفته، اما در کار عملی و حل مسئله‌های واقعی عملکرد خوبی
-      دارد. چرا نباید فقط بر اساس یک نمره درباره تمام توانایی‌های شناختی او قضاوت کرد؟ پاسخ خود را
-      با اشاره به تفاوت موقعیت‌ها و معیارهای سنجش توضیح دهید.
-    </p>
-  </section>
-
-  <section class="lesson-section" id="quiz">
-    <span class="section-kicker">ارزیابی یادگیری</span>
-    <h2>آزمون کوتاه درس</h2>
-    <p class="muted small">برای هر پرسش یک گزینه انتخاب کنید و سپس پاسخ‌ها را بررسی کنید. نتیجه فقط برای مرور همین درس است.</p>
-    <form id="quizForm">
-      <fieldset class="question">
-        <legend>پرسش ۱</legend>
-        <p>کدام گزینه توصیف مناسب‌تری از هوش ارائه می‌دهد؟</p>
-        <div class="options">
-          <label class="option"><input type="radio" name="q1" value="a"> فقط سرعت انجام محاسبات ذهنی</label>
-          <label class="option"><input type="radio" name="q1" value="b"> مجموعه‌ای از توانایی‌های مرتبط با یادگیری، استدلال، حل مسئله و سازگاری</label>
-          <label class="option"><input type="radio" name="q1" value="c"> مقدار اطلاعاتی که فرد حفظ کرده است</label>
-        </div>
-      </fieldset>
-      <fieldset class="question">
-        <legend>پرسش ۲</legend>
-        <p>کدام عبارت درباره شناخت و تفکر دقیق‌تر است؟</p>
-        <div class="options">
-          <label class="option"><input type="radio" name="q2" value="a"> شناخت فقط شامل استدلال منطقی است.</label>
-          <label class="option"><input type="radio" name="q2" value="b"> تفکر و شناخت کاملاً مترادف‌اند.</label>
-          <label class="option"><input type="radio" name="q2" value="c"> شناخت گسترده‌تر است و تفکر یکی از فرایندهای آن محسوب می‌شود.</label>
-        </div>
-      </fieldset>
-      <fieldset class="question">
-        <legend>پرسش ۳</legend>
-        <p>کدام مورد شاهد قوی‌تری از یادگیری یک مفهوم است؟</p>
-        <div class="options">
-          <label class="option"><input type="radio" name="q3" value="a"> تکرار عین جمله کتاب</label>
-          <label class="option"><input type="radio" name="q3" value="b"> به‌کارگیری مفهوم در یک مسئله تازه و توضیح دلیل پاسخ</label>
-          <label class="option"><input type="radio" name="q3" value="c"> نگاه‌کردن چندباره به صفحه</label>
-        </div>
-      </fieldset>
-      <fieldset class="question">
-        <legend>پرسش ۴</legend>
-        <p>هوش سیال (Gf) در چارچوب Cattell–Horn–Carroll بیشتر به کدام توانایی اشاره دارد؟</p>
-        <div class="options">
-          <label class="option"><input type="radio" name="q4" value="a"> حل مسئله و استدلال در موقعیت‌های تازه</label>
-          <label class="option"><input type="radio" name="q4" value="b"> حجم اطلاعات حفظ‌شده درباره یک موضوع</label>
-          <label class="option"><input type="radio" name="q4" value="c"> توانایی بازگویی یک متن بدون تغییر</label>
-        </div>
-      </fieldset>
-      <fieldset class="question">
-        <legend>پرسش ۵</legend>
-        <p>آیا عملکرد موفق یک سامانه در یک وظیفه، به‌تنهایی آگاهی یا تجربه ذهنی آن را ثابت می‌کند؟</p>
-        <div class="options">
-          <label class="option"><input type="radio" name="q5" value="a"> بله، هر عملکرد موفق نشانه قطعی آگاهی است.</label>
-          <label class="option"><input type="radio" name="q5" value="b"> خیر؛ عملکرد و تجربه ذهنی دو موضوع متمایزند و به شواهد جداگانه نیاز دارند.</label>
-          <label class="option"><input type="radio" name="q5" value="c"> آگاهی و هوش همیشه یک معنی دارند.</label>
-        </div>
-      </fieldset>
-      <div class="quiz-actions">
-        <button class="primary-btn" type="submit">بررسی پاسخ‌ها</button>
-        <button class="secondary-btn" type="reset">پاک‌کردن پاسخ‌ها</button>
+      <div class="level-item">
+        <strong>پیشرفته</strong>
+        <span>مطالعه فنی، معماری و روش‌های تخصصی</span>
       </div>
-      <div id="quizResult" class="quiz-result" role="status" aria-live="polite" tabindex="-1"></div>
-    </form>
-  </section>
 
-  <section class="lesson-section" id="summary">
-    <span class="section-kicker">مرور نهایی</span>
-    <h2>جمع‌بندی و نکات کلیدی</h2>
-    <ul class="summary-list">
-      <li>هوش مفهومی پیچیده است و به یادگیری از تجربه، استدلال، حل مسئله و سازگاری مربوط می‌شود.</li>
-      <li>شناخت مجموعه گسترده‌ای از فرایندهاست؛ تفکر بخشی از آن است، نه تمام آن.</li>
-      <li>یادگیری با تجربه، مشاهده و تمرین شکل می‌گیرد و می‌تواند در دانش، رفتار یا توانایی تغییر ایجاد کند.</li>
-      <li>حافظه در یادگیری نقش دارد، اما یادگیری را نباید به حفظ‌کردن تقلیل داد.</li>
-      <li>آزمون‌های هوش بخشی از توانایی‌ها را در شرایط معین می‌سنجند؛ یک نمره تمام ظرفیت فرد را توضیح نمی‌دهد.</li>
-      <li>عملکرد هوشمندانه و آگاهی یا تجربه ذهنی مفاهیم مرتبط اما متمایزند.</li>
-    </ul>
-    <div class="note">
-      <strong>پیام اصلی درس:</strong> پیش از آنکه بپرسیم ماشین چگونه هوشمند می‌شود، باید بدانیم در انسان
-      چه توانایی‌هایی را هوش می‌نامیم، آن‌ها را چگونه مطالعه می‌کنیم و چه چیزهایی را هنوز به‌درستی
-      نمی‌دانیم.
+      <div class="level-item">
+        <strong>تخصصی / پژوهشی</strong>
+        <span>مطالعه علمی، ریاضی و پژوهش‌های تخصصی</span>
+      </div>
+    </div>
+
+    <div class="learning-note">
+      <strong>اصل مهم آموزشی:</strong>
+      هدف این مجموعه، تبدیل مخاطب به مصرف‌کننده صرف ابزارهای هوش مصنوعی نیست.
+      مخاطب باید بتواند مفاهیم را بفهمد، توانایی‌ها و محدودیت‌ها را تشخیص دهد
+      و درباره عملکرد سامانه‌های هوشمند پرسشگر و نقاد باشد.
     </div>
   </section>
 
-  <section class="lesson-section" id="references">
-    <span class="section-kicker">منابع و ارجاعات</span>
-    <h2>برای مطالعه بیشتر</h2>
-    <ol class="source-list">
-      <li>
-        American Psychological Association. <em>Intelligence</em>, APA Dictionary of Psychology.
-        <a href="https://dictionary.apa.org/intelligence" target="_blank" rel="noopener noreferrer">مشاهده تعریف هوش</a>.
-      </li>
-      <li>
-        American Psychological Association. <em>Learning and Memory</em>.
-        <a href="https://www.apa.org/topics/learning-memory" target="_blank" rel="noopener noreferrer">مشاهده توضیح یادگیری و حافظه</a>.
-      </li>
-      <li>
-        National Academies of Sciences, Engineering, and Medicine (2018). <em>How People Learn II: Learners, Contexts, and Cultures</em>.
-        <a href="https://doi.org/10.17226/24783" target="_blank" rel="noopener noreferrer">DOI: 10.17226/24783</a>.
-      </li>
-      <li>
-        Neisser, U., et al. (1996). <em>Intelligence: Knowns and Unknowns</em>. American Psychologist, 51(2), 77–101.
-        <a href="https://doi.org/10.1037/0003-066X.51.2.77" target="_blank" rel="noopener noreferrer">DOI: 10.1037/0003-066X.51.2.77</a>.
-      </li>
-      <li>
-        Flanagan, D. P., & Dixon, S. G. (2014). <em>The Cattell-Horn-Carroll Theory of Cognitive Abilities</em>.
-        <a href="https://doi.org/10.1002/9781118660584.ese0431" target="_blank" rel="noopener noreferrer">DOI: 10.1002/9781118660584.ese0431</a>.
-      </li>
-      <li>
-        OpenStax. <em>Psychology 2e, Section 7.4: What Are Intelligence and Creativity?</em>
-        <a href="https://openstax.org/books/psychology-2e/pages/7-4-what-are-intelligence-and-creativity" target="_blank" rel="noopener noreferrer">مشاهده متن آموزشی</a>.
-      </li>
-      <li>
-        Stanford Encyclopedia of Philosophy. <em>Consciousness and Intentionality</em>.
-        <a href="https://plato.stanford.edu/entries/consciousness-intentionality/" target="_blank" rel="noopener noreferrer">مطالعه مفهوم تجربه ذهنی</a>.
-      </li>
-    </ol>
-    <p class="source-note">
-      تاریخ بازبینی منابع: ۳۰ دسامبر ۲۰۲۶. منابع برای تعریف‌ها و چارچوب‌های پایه انتخاب شده‌اند؛
-      گزارش Neisser یک گزارش کلاسیک است و نباید به‌عنوان آخرین جمع‌بندی همه پژوهش‌های امروز تلقی شود.
-      این درس مقدمه‌ای آموزشی است و جایگزین ارزیابی تخصصی روان‌شناختی یا عصب‌روان‌شناختی نیست.
-    </p>
-  </section>
-
-  <nav class="lesson-nav" aria-label="ادامه مسیر یادگیری">
-    <a href="index.html">
-      <strong>بازگشت به قلمرو مبانی</strong>
-      <span>مشاهده شش موضوع و مسیر پیشنهادی</span>
-    </a>
-    <div class="future" aria-label="موضوع بعدی هنوز در حال تدوین است">
-      <strong>موضوع بعدی: هوش مصنوعی چیست؟</strong>
-      <span>در حال تدوین؛ تا زمان انتشار، پیوند فعال نشده است.</span>
-    </div>
-  </nav>
 </main>
 
 <footer>
   <div class="container">
-    <a href="../../index.html"><img src="../../course-logo.png" alt="لوگوی وب‌سایت" loading="lazy"></a>
-    <p><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong></p>
+    <p>هوش مصنوعی؛ از افسانه تا واقعیت</p>
+    <p>
+      <a href="../index.html">بازگشت به قلمروهای اصلی آموزش</a>
+      |
+      <a href="../../index.html">صفحه اصلی وب‌سایت</a>
+    </p>
     <p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p>
-    <p><a href="../index.html">مرکز آموزش</a> · <a href="../../projects/index.html">آزمایشگاه پروژه‌ها</a></p>
   </div>
 </footer>
 
 <script>
-(function () {
-  const form = document.getElementById("quizForm");
-  const result = document.getElementById("quizResult");
-  if (!form || !result) return;
+  const searchInput = document.getElementById("searchInput");
+  const cards = Array.from(document.querySelectorAll(".course-card"));
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const noResults = document.getElementById("noResults");
 
-  const answerKey = {
-    q1: { answer: "b", explanation: "هوش به مجموعه‌ای از توانایی‌های مرتبط با یادگیری، استدلال، حل مسئله و سازگاری اشاره دارد." },
-    q2: { answer: "c", explanation: "شناخت اصطلاحی گسترده برای فرایندهای ذهنی است و تفکر یکی از اجزای آن به شمار می‌آید." },
-    q3: { answer: "b", explanation: "کاربرد مفهوم در موقعیتی تازه و توانایی توضیح دلیل، شواهد قوی‌تری از فهم و انتقال یادگیری فراهم می‌کند." },
-    q4: { answer: "a", explanation: "هوش سیال بیشتر به استدلال و حل مسئله در موقعیت‌های تازه مربوط است؛ دانش انباشته به هوش متبلور نزدیک‌تر است." },
-    q5: { answer: "b", explanation: "موفقیت رفتاری در یک تکلیف، به‌تنهایی وجود تجربه ذهنی یا آگاهی را ثابت نمی‌کند." }
-  };
+  let selectedLevel = "all";
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    let score = 0;
-    let unanswered = 0;
-    const details = [];
+  function filterCourses() {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
 
-    Object.keys(answerKey).forEach(function (name, index) {
-      const selected = form.querySelector('input[name="' + name + '"]:checked');
-      if (!selected) {
-        unanswered++;
-        details.push("پرسش " + (index + 1) + ": پاسخی انتخاب نشده است.");
-        return;
-      }
-      if (selected.value === answerKey[name].answer) {
-        score++;
-        details.push("پرسش " + (index + 1) + ": درست. " + answerKey[name].explanation);
-      } else {
-        details.push("پرسش " + (index + 1) + ": نیازمند بازبینی. " + answerKey[name].explanation);
-      }
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      const level = card.dataset.level;
+
+      const matchesText = text.includes(query);
+      const matchesLevel =
+        selectedLevel === "all" || level === selectedLevel;
+
+      const visible = matchesText && matchesLevel;
+
+      card.style.display = visible ? "flex" : "none";
+
+      if (visible) visibleCount++;
     });
 
-    result.innerHTML = "<strong>نتیجه: " + score + " از ۵ پاسخ درست</strong>" +
-      (unanswered ? "<p>تعداد پرسش‌های بی‌پاسخ: " + unanswered + "</p>" : "") +
-      "<ul>" + details.map(function (item) { return "<li>" + item + "</li>"; }).join("") + "</ul>";
-    result.style.display = "block";
-    result.focus();
-  });
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
+  }
 
-  form.addEventListener("reset", function () {
-    result.style.display = "none";
-    result.innerHTML = "";
+  searchInput.addEventListener("input", filterCourses);
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      selectedLevel = button.dataset.level;
+
+      filterButtons.forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      filterCourses();
+    });
   });
-})();
 </script>
+
 </body>
 </html>
