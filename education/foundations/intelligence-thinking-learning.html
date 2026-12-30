@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="درس اول قلمرو مبانی هوش مصنوعی: مفهوم هوش، فرایندهای شناختی، تفکر، یادگیری و تفاوت عملکرد هوشمندانه با آگاهی ذهنی.">
+  <meta name="theme-color" content="#10243E">
+  <link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/foundations/intelligence-thinking-learning.html">
+  <title>هوش، تفکر و یادگیری | مبانی هوش مصنوعی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#10243E;
+      --navy-light:#193A5A;
+      --gold:#F4B400;
+      --orange:#F07824;
+      --ink:#17191D;
+      --text:#263445;
+      --muted:#596779;
+      --bg:#F4F6F9;
+      --white:#FFFFFF;
+      --border:#DDE3EA;
+      --soft-blue:#EDF3F8;
+      --soft-gold:#FFF7DF;
+      --soft-orange:#FFF3EA;
+      --green:#176B4B;
+      --soft-green:#EAF5EF;
+      --radius:16px;
+      --shadow:0 7px 24px rgba(16,36,62,.07);
+    }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth;scroll-padding-top:105px}
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:"Vazirmatn",Tahoma,sans-serif;
+      line-height:1.95;
+    }
+    a {color:#174F7A;text-decoration:underline;text-underline-offset:3px}
+    a:hover {color:#0D3555}
+    a:focus-visible,button:focus-visible,input:focus-visible {
+      outline:3px solid #A65A00;
+      outline-offset:3px;
+    }
+    img {max-width:100%;height:auto}
+    .container {width:min(980px,calc(100% - 32px));margin-inline:auto}
+    .skip-link {
+      position:absolute;top:-100px;right:12px;z-index:100;
+      background:var(--gold);color:var(--navy);padding:10px 15px;
+      border-radius:8px;font-weight:800;text-decoration:none;
+    }
+    .skip-link:focus {top:10px}
+    .topbar {
+      background:var(--white);border-bottom:1px solid var(--border);
+      position:sticky;top:0;z-index:20;
+    }
+    .nav {
+      min-height:70px;display:flex;align-items:center;justify-content:space-between;
+      gap:14px;flex-wrap:wrap;padding:8px 0;
+    }
+    .brand {display:flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none;font-weight:800;min-width:0}
+    .brand img {width:46px;height:46px;object-fit:contain}
+    .brand small {display:block;color:var(--muted);font-size:11px;font-weight:500}
+    .nav-links {display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12px;font-weight:600}
+    .nav-links a {color:var(--navy);text-decoration:none}
+    .nav-links a:hover {color:#8A4B00}
+    .hero {
+      color:white;padding:42px 0 36px;
+      background:linear-gradient(115deg,rgba(16,36,62,.98),rgba(25,58,90,.96)),url("../../ai-background.png") center/cover;
+      border-bottom:4px solid var(--gold);
+    }
+    .breadcrumb {font-size:12px;color:#E0E8F0;margin-bottom:18px}
+    .breadcrumb a {color:#FFE08A}
+    .eyebrow {color:#FFE08A;font-size:12px;font-weight:700}
+    h1 {font-size:clamp(27px,4vw,39px);line-height:1.55;margin:9px 0 10px;color:white}
+    .hero-intro {max-width:780px;color:#E8EEF4;font-size:15px;margin:0}
+    .meta-row {display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .meta-chip {background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:5px 11px;font-size:11px;color:white}
+    main {padding:30px 0 55px}
+    .card,.lesson-section {
+      background:var(--white);border:1px solid var(--border);border-radius:var(--radius);
+      box-shadow:var(--shadow);margin-bottom:20px;
+    }
+    .card {padding:22px}
+    .lesson-section {padding:24px}
+    .section-kicker {color:#8A4B00;font-weight:800;font-size:11px;display:block;margin-bottom:3px}
+    h2 {font-size:22px;color:var(--navy);line-height:1.65;margin:0 0 12px}
+    h3 {font-size:17px;color:var(--navy);line-height:1.7;margin:24px 0 8px}
+    h4 {font-size:15px;color:var(--navy);margin:18px 0 6px}
+    p {margin:8px 0 13px}
+    .muted {color:var(--muted)}
+    .small {font-size:12px}
+    .intro-grid {display:grid;grid-template-columns:1.3fr .7fr;gap:14px}
+    .info-box {background:var(--soft-blue);border:1px solid #D6E2EC;border-radius:12px;padding:15px}
+    .info-box strong {display:block;color:var(--navy);margin-bottom:5px}
+    .info-box p {margin:0;font-size:13px;color:#35485B}
+    .objective-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;list-style:none;margin:14px 0 0}
+    .objective-list li {background:#F7F9FB;border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-size:13px}
+    .objective-list li::before {content:"✓";color:var(--green);font-weight:800;margin-left:8px}
+    .toc {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+    .toc a {background:#F7F9FB;border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-size:12px;text-decoration:none;color:var(--navy)}
+    .toc a:hover {background:var(--soft-gold);border-color:#D7B84C}
+    .layer-label {display:inline-flex;align-items:center;gap:7px;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:800;margin-bottom:10px}
+    .layer-basic {background:var(--soft-gold);color:#674800}
+    .layer-deep {background:var(--soft-orange);color:#843B08}
+    .example {
+      border-right:4px solid var(--gold);background:#FFFBEE;
+      border-radius:10px;padding:15px 17px;margin:16px 0;
+    }
+    .example strong {color:#654A00}
+    .note {
+      background:var(--soft-blue);border:1px solid #D6E2EC;border-radius:12px;
+      padding:15px 17px;margin:16px 0;font-size:13px;
+    }
+    .caution {
+      background:var(--soft-orange);border:1px solid #F2D1BA;border-radius:12px;
+      padding:15px 17px;margin:16px 0;font-size:13px;
+    }
+    .concept-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+    .concept {
+      background:#F8FAFC;border:1px solid var(--border);border-radius:11px;
+      padding:13px;min-width:0;
+    }
+    .concept strong {display:block;color:var(--navy);font-size:14px;margin-bottom:4px}
+    .concept p {font-size:12px;color:var(--muted);margin:0}
+    .process {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
+    .process-step {position:relative;background:var(--soft-blue);border:1px solid #D6E2EC;border-radius:10px;padding:12px 9px;text-align:center;min-height:100px}
+    .process-step strong {display:block;color:var(--navy);font-size:13px;margin-bottom:4px}
+    .process-step span {display:block;color:#405368;font-size:11px;line-height:1.7}
+    .process-step:not(:last-child)::after {content:"←";position:absolute;left:-12px;top:36%;font-size:19px;color:#8A6500;font-weight:800;z-index:2}
+    .diagram-caption {font-size:11px;color:var(--muted);margin-top:7px}
+    .table-wrap {overflow-x:auto;margin:15px 0}
+    table {width:100%;border-collapse:collapse;min-width:560px;font-size:12px}
+    th,td {border:1px solid var(--border);padding:10px 12px;text-align:right;vertical-align:top}
+    th {background:var(--navy);color:white;font-weight:700}
+    tr:nth-child(even) td {background:#F7F9FB}
+    .question {border:1px solid var(--border);border-radius:12px;padding:16px;margin:13px 0}
+    .question legend {font-weight:700;color:var(--navy);padding:0 5px}
+    .question p {font-size:13px}
+    .options {display:grid;gap:8px}
+    .option {display:flex;align-items:flex-start;gap:9px;background:#F8FAFC;border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:13px;cursor:pointer}
+    .option input {margin-top:5px;accent-color:var(--navy);flex-shrink:0}
+    .quiz-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+    button {font:inherit;cursor:pointer}
+    .primary-btn {border:0;background:var(--navy);color:white;border-radius:9px;padding:10px 17px;font-size:13px;font-weight:700}
+    .primary-btn:hover {background:#1B4164}
+    .secondary-btn {border:1px solid var(--border);background:white;color:var(--navy);border-radius:9px;padding:10px 15px;font-size:13px;font-weight:600}
+    .quiz-result {display:none;margin-top:15px;padding:14px;border-radius:10px;background:var(--soft-green);border:1px solid #BBD9C8;color:#164B35;font-size:13px}
+    .quiz-result:focus {outline:2px solid var(--green);outline-offset:3px}
+    .summary-list {padding-right:20px;margin:8px 0}
+    .summary-list li {margin:6px 0}
+    .source-list {padding-right:20px}
+    .source-list li {margin:9px 0;font-size:12px}
+    .source-list a {font-weight:600}
+    .source-note {font-size:11px;color:var(--muted);margin-top:12px}
+    .lesson-nav {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .lesson-nav a,.lesson-nav .future {
+      border:1px solid var(--border);background:white;border-radius:11px;padding:13px;
+      display:block;text-decoration:none;
+    }
+    .lesson-nav strong {display:block;color:var(--navy);font-size:13px}
+    .lesson-nav span {display:block;color:var(--muted);font-size:11px;margin-top:4px}
+    .future {background:#F7F9FB!important;color:var(--muted)}
+    footer {background:#0B192B;color:#DCE5EF;text-align:center;padding:24px 0;font-size:12px}
+    footer img {width:48px;height:48px;object-fit:contain;margin:0 auto 8px}
+    footer a {color:#FFE08A}
+    @media(max-width:760px) {
+      .nav {justify-content:center}
+      .nav-links {width:100%;justify-content:center}
+      .intro-grid {grid-template-columns:1fr}
+      .concept-grid {grid-template-columns:1fr}
+      .process {grid-template-columns:repeat(2,minmax(0,1fr))}
+      .process-step:nth-child(2)::after {display:none}
+      .objective-list {grid-template-columns:1fr}
+    }
+    @media(max-width:460px) {
+      .container {width:calc(100% - 24px)}
+      .hero {padding:30px 0}
+      .hero-intro {font-size:13px}
+      .card,.lesson-section {padding:17px}
+      h2 {font-size:20px}
+      .toc {grid-template-columns:1fr}
+      .process {grid-template-columns:1fr}
+      .process-step {min-height:auto;text-align:right;padding:11px 14px}
+      .process-step:not(:last-child)::after {content:"↓";left:50%;top:auto;bottom:-17px}
+      .process-step:nth-child(2)::after {display:block}
+      .lesson-nav {grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html {scroll-behavior:auto}
+      *,*::before,*::after {transition:none!important;animation:none!important}
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="../../index.html">
+      <img src="../../course-logo.png" alt="لوگوی وب‌سایت هوش مصنوعی؛ از افسانه تا واقعیت">
+      <span>هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></span>
+    </a>
+    <nav class="nav-links" aria-label="مسیرهای اصلی">
+      <a href="../index.html">مرکز آموزش</a>
+      <a href="index.html">قلمرو مبانی</a>
+      <a href="../../projects/index.html">آزمایشگاه پروژه‌ها</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="../../index.html">خانه</a> ←
+      <a href="../index.html">آموزش</a> ←
+      <a href="index.html">مبانی و مفاهیم پایه</a> ←
+      هوش، تفکر و یادگیری
+    </div>
+    <span class="eyebrow">قلمرو اول · موضوع ۰۱ از ۰۶</span>
+    <h1>هوش، تفکر و یادگیری</h1>
+    <p class="hero-intro">
+      برای فهم هوش مصنوعی، ابتدا باید روشن کنیم وقتی از «هوش» سخن می‌گوییم منظورمان چیست؛
+      تفکر و یادگیری چه تفاوتی دارند و چرا انجام یک رفتار هوشمندانه الزاماً به معنای آگاهی نیست؟
+    </p>
+    <div class="meta-row" aria-label="شناسنامه درس">
+      <span class="meta-chip">سطح: مبتدی</span>
+      <span class="meta-chip">پیش‌نیاز: ندارد</span>
+      <span class="meta-chip">زمان مطالعه: ۳۰ تا ۳۵ دقیقه</span>
+      <span class="meta-chip">متن · مثال · نمودار · تمرین · آزمون</span>
+    </div>
+  </div>
+</section>
+
+<main id="main-content" class="container">
+  <section class="card" aria-labelledby="objectives-title">
+    <span class="section-kicker">شناسنامه و هدف درس</span>
+    <h2 id="objectives-title">پس از مطالعه این درس چه توانایی‌هایی به دست می‌آورید؟</h2>
+    <div class="intro-grid">
+      <div>
+        <p>
+          این درس نخستین ایستگاه قلمرو مبانی است. قرار نیست در اینجا یک نظریه نهایی درباره ذهن انسان
+          ارائه کنیم؛ هدف، آشنایی با مفاهیم پایه و شناخت مرز میان چند اصطلاح نزدیک است تا در درس‌های
+          بعدی بتوانیم درباره هوش مصنوعی دقیق‌تر صحبت کنیم.
+        </p>
+        <ul class="objective-list">
+          <li>مفهوم هوش را با زبانی دقیق و غیرمطلق توضیح دهید.</li>
+          <li>هوش، تفکر، شناخت، حافظه و یادگیری را از هم تمایز دهید.</li>
+          <li>چند فرایند شناختی دخیل در حل مسئله را شناسایی کنید.</li>
+          <li>توضیح دهید تجربه و بازخورد چگونه به یادگیری کمک می‌کنند.</li>
+          <li>تفاوت عملکرد هوشمندانه با آگاهی یا تجربه ذهنی را بیان کنید.</li>
+        </ul>
+      </div>
+      <aside class="info-box">
+        <strong>جایگاه درس در مسیر یادگیری</strong>
+        <p>نخستین موضوع از قلمرو «مبانی و مفاهیم پایه» است و پیش‌نیاز رسمی ندارد.</p>
+        <p style="margin-top:10px"><strong>موضوع بعدی</strong>هوش مصنوعی چیست؟</p>
+        <p>برای فهم بهتر درس بعدی، ابتدا همین تمایزهای مفهومی را فرا بگیرید.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="toc-title">
+    <span class="section-kicker">راهنمای مطالعه</span>
+    <h2 id="toc-title">در این درس چه می‌خوانیم؟</h2>
+    <nav class="toc" aria-label="فهرست مطالب درس">
+      <a href="#basic-intelligence">۱. هوش یعنی چه؟</a>
+      <a href="#basic-thinking">۲. تفکر و شناخت</a>
+      <a href="#basic-learning">۳. یادگیری چگونه رخ می‌دهد؟</a>
+      <a href="#deep-intelligence">۴. نگاه عمیق‌تر به هوش</a>
+      <a href="#deep-learning">۵. سازوکار شناخت و یادگیری</a>
+      <a href="#consciousness">۶. هوش و آگاهی یکسان نیستند</a>
+      <a href="#practice">۷. تمرین و کاربرد</a>
+      <a href="#quiz">۸. آزمون کوتاه</a>
+      <a href="#summary">۹. جمع‌بندی</a>
+      <a href="#references">۱۰. منابع و مطالعه بیشتر</a>
+    </nav>
+  </section>
+
+  <article class="lesson-section" id="basic-layer">
+    <span class="layer-label layer-basic">لایه اول · آشنایی و درک عمومی</span>
+    <h2>از یک مسئله واقعی شروع کنیم</h2>
+    <p>
+      فرض کنید در یک واحد صنعتی، یک الکتروموتور ناگهان بیش از حد معمول گرم می‌شود. شما فقط با دیدن
+      دمای بالا نمی‌توانید علت را قطعی بدانید. باید نشانه‌ها را بررسی کنید، اطلاعات قبلی را به یاد
+      بیاورید، چند علت احتمالی در نظر بگیرید، آزمایش مناسبی انجام دهید و با توجه به نتیجه، برداشت خود
+      را اصلاح کنید.
+    </p>
+    <p>
+      در این فرایند چند توانایی با هم کار می‌کنند: توجه به نشانه‌ها، به‌خاطرآوردن تجربه‌های قبلی،
+      مقایسه احتمال‌ها، استدلال، تصمیم‌گیری و یادگیری از نتیجه. این مجموعه را می‌توان نمونه‌ای از
+      رفتار هوشمندانه دانست؛ اما هیچ‌یک از این توانایی‌ها به‌تنهایی تمام معنای هوش نیست.
+    </p>
+
+    <h3 id="basic-intelligence">۱. هوش یعنی چه؟</h3>
+    <p>
+      در زبان روزمره، ممکن است فردی را باهوش بدانیم چون مسئله‌ای دشوار را سریع حل می‌کند، فرد دیگری
+      را به دلیل یادگیری سریع، و فردی را به خاطر سازگاری خوب با شرایط تازه. این مثال‌ها نشان می‌دهند
+      که هوش در زندگی واقعی به یک مهارت منفرد محدود نیست.
+    </p>
+    <p>
+      انجمن روان‌شناسی آمریکا هوش را به‌طور کلی توانایی به‌دست‌آوردن اطلاعات، یادگیری از تجربه،
+      سازگاری با محیط، فهمیدن و به‌کارگیری درست تفکر و استدلال توصیف می‌کند. این تعریف، یک نقطه شروع
+      مفید است؛ نه فرمولی که همه اختلاف‌نظرهای علمی درباره هوش را پایان داده باشد.
+    </p>
+    <div class="example">
+      <strong>مثال ملموس:</strong>
+      دو نفر برای نخستین بار با یک دستگاه ناآشنا روبه‌رو می‌شوند. یکی فقط دستورالعمل را حفظ می‌کند؛
+      دیگری نشانه‌ها را می‌سنجد، رابطه علت و معلول را حدس می‌زند، نتیجه را آزمایش می‌کند و در صورت
+      شکست، روش خود را اصلاح می‌کند. در رفتار نفر دوم، سازگاری و حل مسئله آشکارتر است.
+    </div>
+    <p>
+      بنابراین، بهتر است به‌جای این پرسش که «هوش دقیقاً یک چیز چیست؟» ابتدا بپرسیم: «در چه موقعیتی،
+      کدام توانایی شناختی را هوش می‌نامیم و آن را چگونه می‌سنجیم؟»
+    </p>
+
+    <h3 id="basic-thinking">۲. تفکر و شناخت چه تفاوتی دارند؟</h3>
+    <p>
+      <strong>شناخت (Cognition)</strong> اصطلاحی گسترده برای فرایندهای ذهنی مرتبط با دریافت و پردازش
+      اطلاعات است. ادراک، توجه، حافظه، یادآوری، زبان، تصور ذهنی، استدلال، قضاوت و حل مسئله از جمله
+      فرایندهای شناختی‌اند.
+    </p>
+    <p>
+      <strong>تفکر (Thinking)</strong> معمولاً به فعالیت‌هایی مانند مقایسه، نتیجه‌گیری، تصور راه‌حل،
+      برنامه‌ریزی و بررسی پیامدها اشاره دارد. تفکر یکی از بخش‌های مهم شناخت است؛ اما تمام شناخت را
+      تشکیل نمی‌دهد. برای مثال، تشخیص یک صدای آشنا ممکن است بدون استدلال آگاهانه و طولانی رخ دهد.
+    </p>
+    <div class="concept-grid">
+      <div class="concept"><strong>ادراک و توجه</strong><p>تشخیص نشانه‌ها و انتخاب اطلاعاتی که در آن لحظه اهمیت دارند.</p></div>
+      <div class="concept"><strong>حافظه</strong><p>ثبت، نگهداری و بازیابی اطلاعات و تجربه‌های قبلی.</p></div>
+      <div class="concept"><strong>استدلال و قضاوت</strong><p>بررسی رابطه‌ها، سنجیدن شواهد و رسیدن به نتیجه یا انتخاب.</p></div>
+    </div>
+
+    <h3 id="basic-learning">۳. یادگیری چگونه رخ می‌دهد؟</h3>
+    <p>
+      <strong>یادگیری (Learning)</strong> به کسب اطلاعات، رفتارها یا توانایی‌های تازه در پی تمرین،
+      مشاهده یا تجربه گفته می‌شود؛ به‌گونه‌ای که تغییری در دانش، رفتار یا توانایی فرد پدید آید.
+      یادگیری همیشه به معنای حفظ‌کردن جمله‌ها نیست؛ گاهی در بهتر انجام‌دادن یک کار، تشخیص موقعیت
+      تازه یا اصلاح یک روش خود را نشان می‌دهد.
+    </p>
+    <p>
+      حافظه با یادگیری ارتباط نزدیک دارد، اما عین آن نیست. حافظه به نگهداری و بازیابی اطلاعات یا
+      تجربه‌ها مربوط می‌شود. یادگیری به فرایندی گسترده‌تر اشاره دارد که می‌تواند دانش، مهارت،
+      عادت و شیوه عمل را تغییر دهد.
+    </p>
+    <div class="example">
+      <strong>مثال:</strong>
+      اگر پس از دیدن یک آموزش بتوانید تعریف «مدار اتصال کوتاه» را تکرار کنید، نشانه‌ای از یادآوری
+      دارید. اما اگر بتوانید در یک نقشه تازه، مسیر اتصال کوتاه را پیدا کنید و توضیح دهید چرا جریان
+      غیرعادی ایجاد می‌شود، شواهد قوی‌تری از فهم و انتقال یادگیری نشان داده‌اید.
+    </div>
+    <div class="note">
+      <strong>نکته مهم:</strong> عملکرد یک فرد در یک آزمون یا یک روز خاص ممکن است تحت تأثیر خستگی،
+      اضطراب، حواس‌پرتی، آشنایی با قالب آزمون یا شرایط محیطی قرار گیرد. بنابراین، یک نتیجه منفرد
+      همیشه تصویر کاملی از توانایی یا میزان یادگیری فرد نیست.
+    </div>
+  </article>
+
+  <article class="lesson-section" id="deep-layer">
+    <span class="layer-label layer-deep">لایه دوم · مطالعه عمیق‌تر و علمی</span>
+    <h2>نگاه علمی به هوش، شناخت و یادگیری</h2>
+
+    <h3 id="deep-intelligence">۴. هوش: یک مفهوم علمی، نه یک عدد جادویی</h3>
+    <p>
+      در روان‌شناسی، هوش یک <strong>سازه نظری (Theoretical Construct)</strong> است؛ یعنی مفهومی که
+      مستقیماً مانند دما با یک ابزار ساده مشاهده نمی‌شود، بلکه از روی الگوهای عملکرد در مجموعه‌ای
+      از تکلیف‌ها و آزمون‌ها مطالعه و برآورد می‌شود. پژوهشگران برای تعریف و مدل‌سازی آن رویکردهای
+      متفاوتی داشته‌اند و هنوز درباره همه جنبه‌های آن توافق کامل وجود ندارد.
+    </p>
+    <p>
+      گزارش کلاسیک «هوش: دانسته‌ها و ناشناخته‌ها» که به سرپرستی Ulric Neisser و گروهی از پژوهشگران
+      برای انجمن روان‌شناسی آمریکا تهیه شد، تأکید می‌کند که عملکرد شناختی افراد در موقعیت‌ها،
+      حوزه‌ها و معیارهای مختلف یکسان نیست. توانایی فهم، سازگاری، یادگیری از تجربه و استدلال،
+      همگی در بحث هوش جای دارند؛ اما هیچ آزمون منفردی تمام این پدیده پیچیده را پوشش نمی‌دهد.
+    </p>
+
+    <h4>چند چارچوب مهم برای مطالعه توانایی‌های شناختی</h4>
+    <p>
+      در رویکرد روان‌سنجی، یکی از دیدگاه‌ها بر وجود یک عامل عمومی‌تر به نام
+      <strong>g</strong> تأکید می‌کند؛ عاملی که بخشی از همبستگی میان عملکردهای شناختی گوناگون را
+      توضیح می‌دهد. در رویکردهای دیگر، بر توانایی‌های گسترده‌تر و تخصصی‌تر نیز تأکید می‌شود.
+    </p>
+    <p>
+      یکی از چارچوب‌های شناخته‌شده، نظریه <strong>Cattell–Horn–Carroll (CHC)</strong> است. این
+      چارچوب توانایی‌های شناختی را در سطوح سلسله‌مراتبی بررسی می‌کند. برای آشنایی مقدماتی، دو
+      مفهوم آن اهمیت ویژه‌ای دارند:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>مفهوم</th><th>معنای ساده</th><th>نمونه</th></tr></thead>
+        <tbody>
+          <tr><td><strong>هوش سیال (Fluid Intelligence – Gf)</strong></td><td>استدلال و حل مسئله در موقعیت‌های تازه، به‌ویژه وقتی پاسخ آماده‌ای در اختیار نداریم.</td><td>کشف قاعده یک مسئله ناآشنا یا یافتن علت یک خرابی جدید.</td></tr>
+          <tr><td><strong>هوش متبلور (Crystallized Intelligence – Gc)</strong></td><td>دانش و مهارت‌هایی که در اثر آموزش و تجربه کسب شده‌اند و می‌توان آن‌ها را به کار گرفت.</td><td>استفاده از دانش مدارهای الکتریکی یا واژگان تخصصی آموخته‌شده.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      این دو توانایی کاملاً جدا از هم نیستند: دانش قبلی می‌تواند به حل مسئله تازه کمک کند و تجربه
+      نیز بر شیوه استدلال اثر می‌گذارد. چارچوب CHC در پژوهش و تفسیر آزمون‌های شناختی کاربرد گسترده
+      دارد، اما نباید آن را نقشه کامل ذهن، شخصیت، خلاقیت یا ارزش انسانی تلقی کرد. مدل‌های علمی،
+      ابزارهایی برای توضیح بخشی از واقعیت‌اند و با پژوهش تازه اصلاح می‌شوند.
+    </p>
+
+    <h3 id="deep-learning">۵. شناخت و یادگیری؛ فرایندهایی وابسته و تعاملی</h3>
+    <p>
+      در زندگی واقعی، فرایندهای شناختی معمولاً به شکل یک خط مستقیم و جدا از هم عمل نمی‌کنند.
+      توجه بر آنچه ادراک می‌کنیم اثر می‌گذارد؛ حافظه دانش قبلی را در دسترس قرار می‌دهد؛ استدلال
+      اطلاعات را مقایسه می‌کند؛ و نتیجه عمل، تجربه تازه‌ای برای یادگیری فراهم می‌آورد.
+    </p>
+    <div class="process" role="img" aria-label="نقشه ساده‌شده تعامل تجربه، توجه، پردازش، استدلال، عمل و بازخورد در یادگیری">
+      <div class="process-step"><strong>تجربه و محیط</strong><span>مسئله، مشاهده و اطلاعات تازه</span></div>
+      <div class="process-step"><strong>ادراک و توجه</strong><span>تشخیص و انتخاب نشانه‌های مهم</span></div>
+      <div class="process-step"><strong>حافظه و پردازش</strong><span>پیوند اطلاعات تازه با دانش قبلی</span></div>
+      <div class="process-step"><strong>استدلال و تصمیم</strong><span>ساخت فرضیه و انتخاب اقدام</span></div>
+      <div class="process-step"><strong>اقدام</strong><span>اجرای راه‌حل یا پاسخ</span></div>
+      <div class="process-step"><strong>بازخورد</strong><span>مقایسه نتیجه با انتظار</span></div>
+      <div class="process-step"><strong>یادگیری و اصلاح</strong><span>به‌روزرسانی دانش، مهارت یا راهبرد</span></div>
+    </div>
+    <p class="diagram-caption">این نمودار یک نقشه آموزشی ساده‌شده است؛ فرایندهای شناختی در مغز الزاماً به همین ترتیب ثابت و خطی رخ نمی‌دهند و می‌توانند هم‌زمان بر یکدیگر اثر بگذارند.</p>
+
+    <h4>چه عواملی بر یادگیری اثر می‌گذارند؟</h4>
+    <p>
+      پژوهش‌های علوم یادگیری نشان می‌دهند یادگیری فقط به توانایی فرد یا کیفیت یک توضیح وابسته نیست.
+      دانش و تجربه پیشین، زبان و فرهنگ، انگیزه، هدف، هیجان، روابط اجتماعی، ویژگی‌های محیط و فرصت
+      تمرین هم بر آن اثر می‌گذارند. یادگیرنده دریافت‌کننده منفعل اطلاعات نیست؛ او با مسئله‌ها و
+      تجربه‌ها درگیر می‌شود و برداشت‌ها و توانایی‌هایش را در گذر زمان تغییر می‌دهد.
+    </p>
+    <p>
+      برای همین، تمرین هدفمند، دریافت بازخورد، مرور فاصله‌دار، توضیح‌دادن مطلب با زبان خود و به‌کارگیری
+      آموخته‌ها در موقعیت تازه می‌توانند به تثبیت و انتقال یادگیری کمک کنند. بااین‌حال، هیچ روش
+      واحدی برای همه افراد و همه موضوعات بهترین روش نیست؛ نوع یادگیری موردنظر و شرایط یادگیرنده مهم‌اند.
+    </p>
+
+    <h3 id="consciousness">۶. هوش، رفتار هوشمندانه و آگاهی یکسان نیستند</h3>
+    <p>
+      <strong>آگاهی (Consciousness)</strong> واژه‌ای چندمعناست. در یکی از کاربردهای مهم فلسفی،
+      آگاهی به تجربه ذهنی و این واقعیت اشاره دارد که دیدن، شنیدن، دردکشیدن یا فکرکردن برای فرد
+      «چگونه تجربه می‌شود». این موضوع با توانایی حل مسئله یا موفقیت در یک تکلیف شناختی مرتبط است،
+      اما دقیقاً همان چیز نیست.
+    </p>
+    <p>
+      برای مثال، یک سامانه می‌تواند در طبقه‌بندی تصویر، محاسبه یا بازی شطرنج عملکردی بسیار خوب داشته
+      باشد. این موفقیت به‌تنهایی نشان نمی‌دهد که سامانه تجربه ذهنی شبیه انسان دارد. پرسش از عملکرد،
+      پرسش از سازوکار شناختی و پرسش از آگاهی، سه پرسش مرتبط اما متمایزند و برای پاسخ به هرکدام به
+      شواهد و معیارهای جداگانه نیاز است.
+    </p>
+    <div class="caution">
+      <strong>مرز علمی بحث:</strong> از این تمایز نباید فوراً نتیجه گرفت که ماشین‌ها آگاه‌اند یا
+      آگاه نیستند. این درس فقط نشان می‌دهد که مشاهده یک رفتار موفق، به‌تنهایی برای داوری درباره
+      تجربه ذهنی کافی نیست. در درس «هوش مصنوعی چیست؟» این مسئله را از منظر تعریف و هدف‌های هوش
+      مصنوعی دنبال خواهیم کرد.
+    </div>
+  </article>
+
+  <section class="lesson-section" id="practice">
+    <span class="section-kicker">یادگیری فعال</span>
+    <h2>تمرین‌ها و پرسش‌های کاربردی</h2>
+    <h3>تمرین ۱: تحلیل یک موقعیت</h3>
+    <p>
+      هنگام عیب‌یابی یک دستگاه، کارشناس ابتدا صدای غیرعادی را می‌شنود، سپس به سابقه تعمیرات مراجعه
+      می‌کند، چند علت احتمالی را می‌سنجد، یک آزمون انجام می‌دهد و بر اساس نتیجه، فرض اولیه خود را
+      اصلاح می‌کند. در این مثال، برای هر یک از مراحل، یک یا چند فرایند شناختی نام ببرید.
+    </p>
+    <h3>تمرین ۲: یادگیری یا فقط یادآوری؟</h3>
+    <p>
+      فردی تعریف یک مفهوم را حفظ کرده است، اما نمی‌تواند آن را در مثال جدید تشخیص دهد. چه شواهدی
+      لازم است تا مطمئن شویم او فقط عبارت را به خاطر نسپرده، بلکه مفهوم را فهمیده و یاد گرفته است؟
+    </p>
+    <h3>تمرین ۳: محدودیت یک آزمون</h3>
+    <p>
+      شخصی در یک آزمون زمان‌دار نتیجه ضعیفی گرفته، اما در کار عملی و حل مسئله‌های واقعی عملکرد خوبی
+      دارد. چرا نباید فقط بر اساس یک نمره درباره تمام توانایی‌های شناختی او قضاوت کرد؟ پاسخ خود را
+      با اشاره به تفاوت موقعیت‌ها و معیارهای سنجش توضیح دهید.
+    </p>
+  </section>
+
+  <section class="lesson-section" id="quiz">
+    <span class="section-kicker">ارزیابی یادگیری</span>
+    <h2>آزمون کوتاه درس</h2>
+    <p class="muted small">برای هر پرسش یک گزینه انتخاب کنید و سپس پاسخ‌ها را بررسی کنید. نتیجه فقط برای مرور همین درس است.</p>
+    <form id="quizForm">
+      <fieldset class="question">
+        <legend>پرسش ۱</legend>
+        <p>کدام گزینه توصیف مناسب‌تری از هوش ارائه می‌دهد؟</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="q1" value="a"> فقط سرعت انجام محاسبات ذهنی</label>
+          <label class="option"><input type="radio" name="q1" value="b"> مجموعه‌ای از توانایی‌های مرتبط با یادگیری، استدلال، حل مسئله و سازگاری</label>
+          <label class="option"><input type="radio" name="q1" value="c"> مقدار اطلاعاتی که فرد حفظ کرده است</label>
+        </div>
+      </fieldset>
+      <fieldset class="question">
+        <legend>پرسش ۲</legend>
+        <p>کدام عبارت درباره شناخت و تفکر دقیق‌تر است؟</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="a"> شناخت فقط شامل استدلال منطقی است.</label>
+          <label class="option"><input type="radio" name="q2" value="b"> تفکر و شناخت کاملاً مترادف‌اند.</label>
+          <label class="option"><input type="radio" name="q2" value="c"> شناخت گسترده‌تر است و تفکر یکی از فرایندهای آن محسوب می‌شود.</label>
+        </div>
+      </fieldset>
+      <fieldset class="question">
+        <legend>پرسش ۳</legend>
+        <p>کدام مورد شاهد قوی‌تری از یادگیری یک مفهوم است؟</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="q3" value="a"> تکرار عین جمله کتاب</label>
+          <label class="option"><input type="radio" name="q3" value="b"> به‌کارگیری مفهوم در یک مسئله تازه و توضیح دلیل پاسخ</label>
+          <label class="option"><input type="radio" name="q3" value="c"> نگاه‌کردن چندباره به صفحه</label>
+        </div>
+      </fieldset>
+      <fieldset class="question">
+        <legend>پرسش ۴</legend>
+        <p>هوش سیال (Gf) در چارچوب Cattell–Horn–Carroll بیشتر به کدام توانایی اشاره دارد؟</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="q4" value="a"> حل مسئله و استدلال در موقعیت‌های تازه</label>
+          <label class="option"><input type="radio" name="q4" value="b"> حجم اطلاعات حفظ‌شده درباره یک موضوع</label>
+          <label class="option"><input type="radio" name="q4" value="c"> توانایی بازگویی یک متن بدون تغییر</label>
+        </div>
+      </fieldset>
+      <fieldset class="question">
+        <legend>پرسش ۵</legend>
+        <p>آیا عملکرد موفق یک سامانه در یک وظیفه، به‌تنهایی آگاهی یا تجربه ذهنی آن را ثابت می‌کند؟</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="q5" value="a"> بله، هر عملکرد موفق نشانه قطعی آگاهی است.</label>
+          <label class="option"><input type="radio" name="q5" value="b"> خیر؛ عملکرد و تجربه ذهنی دو موضوع متمایزند و به شواهد جداگانه نیاز دارند.</label>
+          <label class="option"><input type="radio" name="q5" value="c"> آگاهی و هوش همیشه یک معنی دارند.</label>
+        </div>
+      </fieldset>
+      <div class="quiz-actions">
+        <button class="primary-btn" type="submit">بررسی پاسخ‌ها</button>
+        <button class="secondary-btn" type="reset">پاک‌کردن پاسخ‌ها</button>
+      </div>
+      <div id="quizResult" class="quiz-result" role="status" aria-live="polite" tabindex="-1"></div>
+    </form>
+  </section>
+
+  <section class="lesson-section" id="summary">
+    <span class="section-kicker">مرور نهایی</span>
+    <h2>جمع‌بندی و نکات کلیدی</h2>
+    <ul class="summary-list">
+      <li>هوش مفهومی پیچیده است و به یادگیری از تجربه، استدلال، حل مسئله و سازگاری مربوط می‌شود.</li>
+      <li>شناخت مجموعه گسترده‌ای از فرایندهاست؛ تفکر بخشی از آن است، نه تمام آن.</li>
+      <li>یادگیری با تجربه، مشاهده و تمرین شکل می‌گیرد و می‌تواند در دانش، رفتار یا توانایی تغییر ایجاد کند.</li>
+      <li>حافظه در یادگیری نقش دارد، اما یادگیری را نباید به حفظ‌کردن تقلیل داد.</li>
+      <li>آزمون‌های هوش بخشی از توانایی‌ها را در شرایط معین می‌سنجند؛ یک نمره تمام ظرفیت فرد را توضیح نمی‌دهد.</li>
+      <li>عملکرد هوشمندانه و آگاهی یا تجربه ذهنی مفاهیم مرتبط اما متمایزند.</li>
+    </ul>
+    <div class="note">
+      <strong>پیام اصلی درس:</strong> پیش از آنکه بپرسیم ماشین چگونه هوشمند می‌شود، باید بدانیم در انسان
+      چه توانایی‌هایی را هوش می‌نامیم، آن‌ها را چگونه مطالعه می‌کنیم و چه چیزهایی را هنوز به‌درستی
+      نمی‌دانیم.
+    </div>
+  </section>
+
+  <section class="lesson-section" id="references">
+    <span class="section-kicker">منابع و ارجاعات</span>
+    <h2>برای مطالعه بیشتر</h2>
+    <ol class="source-list">
+      <li>
+        American Psychological Association. <em>Intelligence</em>, APA Dictionary of Psychology.
+        <a href="https://dictionary.apa.org/intelligence" target="_blank" rel="noopener noreferrer">مشاهده تعریف هوش</a>.
+      </li>
+      <li>
+        American Psychological Association. <em>Learning and Memory</em>.
+        <a href="https://www.apa.org/topics/learning-memory" target="_blank" rel="noopener noreferrer">مشاهده توضیح یادگیری و حافظه</a>.
+      </li>
+      <li>
+        National Academies of Sciences, Engineering, and Medicine (2018). <em>How People Learn II: Learners, Contexts, and Cultures</em>.
+        <a href="https://doi.org/10.17226/24783" target="_blank" rel="noopener noreferrer">DOI: 10.17226/24783</a>.
+      </li>
+      <li>
+        Neisser, U., et al. (1996). <em>Intelligence: Knowns and Unknowns</em>. American Psychologist, 51(2), 77–101.
+        <a href="https://doi.org/10.1037/0003-066X.51.2.77" target="_blank" rel="noopener noreferrer">DOI: 10.1037/0003-066X.51.2.77</a>.
+      </li>
+      <li>
+        Flanagan, D. P., & Dixon, S. G. (2014). <em>The Cattell-Horn-Carroll Theory of Cognitive Abilities</em>.
+        <a href="https://doi.org/10.1002/9781118660584.ese0431" target="_blank" rel="noopener noreferrer">DOI: 10.1002/9781118660584.ese0431</a>.
+      </li>
+      <li>
+        OpenStax. <em>Psychology 2e, Section 7.4: What Are Intelligence and Creativity?</em>
+        <a href="https://openstax.org/books/psychology/pages/7-4-what-are-intelligence-and-creativity" target="_blank" rel="noopener noreferrer">مشاهده متن آموزشی</a>.
+      </li>
+      <li>
+        Stanford Encyclopedia of Philosophy. <em>Consciousness and Intentionality</em>.
+        <a href="https://plato.stanford.edu/entries/consciousness-intentionality/" target="_blank" rel="noopener noreferrer">مطالعه مفهوم تجربه ذهنی</a>.
+      </li>
+    </ol>
+    <p class="source-note">
+      تاریخ بازبینی منابع: ۳۰ دسامبر ۲۰۲۶. منابع برای تعریف‌ها و چارچوب‌های پایه انتخاب شده‌اند؛
+      گزارش Neisser یک گزارش کلاسیک است و نباید به‌عنوان آخرین جمع‌بندی همه پژوهش‌های امروز تلقی شود.
+      این درس مقدمه‌ای آموزشی است و جایگزین ارزیابی تخصصی روان‌شناختی یا عصب‌روان‌شناختی نیست.
+    </p>
+  </section>
+
+  <nav class="lesson-nav" aria-label="ادامه مسیر یادگیری">
+    <a href="index.html">
+      <strong>بازگشت به قلمرو مبانی</strong>
+      <span>مشاهده شش موضوع و مسیر پیشنهادی</span>
+    </a>
+    <div class="future" aria-label="موضوع بعدی هنوز در حال تدوین است">
+      <strong>موضوع بعدی: هوش مصنوعی چیست؟</strong>
+      <span>در حال تدوین؛ تا زمان انتشار، پیوند فعال نشده است.</span>
+    </div>
+  </nav>
+</main>
+
+<footer>
+  <div class="container">
+    <a href="../../index.html"><img src="../../course-logo.png" alt="لوگوی وب‌سایت" loading="lazy"></a>
+    <p><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong></p>
+    <p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p>
+    <p><a href="../index.html">مرکز آموزش</a> · <a href="../../projects/index.html">آزمایشگاه پروژه‌ها</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const form = document.getElementById("quizForm");
+  const result = document.getElementById("quizResult");
+  if (!form || !result) return;
+
+  const answerKey = {
+    q1: { answer: "b", explanation: "هوش به مجموعه‌ای از توانایی‌های مرتبط با یادگیری، استدلال، حل مسئله و سازگاری اشاره دارد." },
+    q2: { answer: "c", explanation: "شناخت اصطلاحی گسترده برای فرایندهای ذهنی است و تفکر یکی از اجزای آن به شمار می‌آید." },
+    q3: { answer: "b", explanation: "کاربرد مفهوم در موقعیتی تازه و توانایی توضیح دلیل، شواهد قوی‌تری از فهم و انتقال یادگیری فراهم می‌کند." },
+    q4: { answer: "a", explanation: "هوش سیال بیشتر به استدلال و حل مسئله در موقعیت‌های تازه مربوط است؛ دانش انباشته به هوش متبلور نزدیک‌تر است." },
+    q5: { answer: "b", explanation: "موفقیت رفتاری در یک تکلیف، به‌تنهایی وجود تجربه ذهنی یا آگاهی را ثابت نمی‌کند." }
+  };
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let score = 0;
+    let unanswered = 0;
+    const details = [];
+
+    Object.keys(answerKey).forEach(function (name, index) {
+      const selected = form.querySelector('input[name="' + name + '"]:checked');
+      if (!selected) {
+        unanswered++;
+        details.push("پرسش " + (index + 1) + ": پاسخی انتخاب نشده است.");
+        return;
+      }
+      if (selected.value === answerKey[name].answer) {
+        score++;
+        details.push("پرسش " + (index + 1) + ": درست. " + answerKey[name].explanation);
+      } else {
+        details.push("پرسش " + (index + 1) + ": نیازمند بازبینی. " + answerKey[name].explanation);
+      }
+    });
+
+    result.innerHTML = "<strong>نتیجه: " + score + " از ۵ پاسخ درست</strong>" +
+      (unanswered ? "<p>تعداد پرسش‌های بی‌پاسخ: " + unanswered + "</p>" : "") +
+      "<ul>" + details.map(function (item) { return "<li>" + item + "</li>"; }).join("") + "</ul>";
+    result.style.display = "block";
+    result.focus();
+  });
+
+  form.addEventListener("reset", function () {
+    result.style.display = "none";
+    result.innerHTML = "";
+  });
+})();
+</script>
+</body>
+</html>
