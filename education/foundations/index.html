@@ -1,1 +1,909 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="قلمرو مبانی و مفاهیم پایه هوش مصنوعی؛ آشنایی با هوش، الگوریتم، داده، مدل و مفاهیم بنیادی هوش مصنوعی.">
+  <meta name="theme-color" content="#10243E">
+
+  <title>مبانی و مفاهیم پایه | هوش مصنوعی؛ از افسانه تا واقعیت</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #10243E;
+      --navy-light: #193A5A;
+      --gold: #F4B400;
+      --orange: #F28C28;
+      --text: #263445;
+      --muted: #64748b;
+      --bg: #f5f7fa;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --green: #23865b;
+      --shadow: 0 8px 28px rgba(16,36,62,.07);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: white;
+      padding: 3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    nav a {
+      color: #e5edf7;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      background:
+        linear-gradient(120deg, rgba(16,36,62,.97), rgba(25,58,90,.93)),
+        url("../../ai-background.png") center/cover;
+      color: white;
+      padding: 58px 0 52px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: #d3deeb;
+      margin-bottom: 22px;
+    }
+
+    .breadcrumb a {
+      color: var(--gold);
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: rgba(244,180,0,.15);
+      color: #ffd76b;
+      border: 1px solid rgba(244,180,0,.4);
+      border-radius: 30px;
+      padding: 5px 14px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 39px);
+      line-height: 1.6;
+      margin: 0 0 12px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      color: #e1e9f2;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 19px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,.5);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    main {
+      padding: 35px 0 60px;
+    }
+
+    .intro-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 23px;
+      margin-bottom: 35px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-box h2 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: 20px;
+    }
+
+    .intro-box p {
+      margin: 0;
+      color: #526174;
+      font-size: 14px;
+    }
+
+    .section-heading {
+      margin-bottom: 20px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: 23px;
+      margin: 0 0 5px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .learning-path {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      margin-bottom: 38px;
+    }
+
+    .path-item {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .path-number {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #fff4d1;
+      color: #805d00;
+      font-weight: 800;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 14px;
+      background: white;
+    }
+
+    .filters {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-family: inherit;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 17px;
+    }
+
+    .course-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 21px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: .2s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      border-color: #c5a64b;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lesson-number {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .level {
+      background: #eef2f7;
+      color: var(--navy-light);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .course-card h3 {
+      color: var(--navy);
+      font-size: 17px;
+      margin: 0 0 8px;
+    }
+
+    .course-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 15px;
+    }
+
+    .meta {
+      border-top: 1px solid var(--border);
+      padding-top: 13px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      font-size: 11px;
+      color: #526174;
+    }
+
+    .meta strong {
+      color: var(--navy);
+    }
+
+    .card-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      color: #805d00;
+      background: #fff4d1;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 11px;
+    }
+
+    .disabled-link {
+      color: #7b8795;
+      font-size: 12px;
+      cursor: not-allowed;
+    }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-top: 15px;
+    }
+
+    .levels-box {
+      margin-top: 42px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 23px;
+    }
+
+    .levels-box h2 {
+      color: var(--navy);
+      font-size: 20px;
+      margin: 0 0 12px;
+    }
+
+    .level-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .level-item {
+      background: #f5f7fa;
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .level-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .level-item span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .learning-note {
+      background: #edf4fa;
+      border: 1px solid #d5e4f1;
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 25px;
+      color: #334e68;
+      font-size: 13px;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #dbe5ef;
+      padding: 25px 0;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    footer a {
+      color: var(--gold);
+    }
+
+    @media (max-width: 760px) {
+      .learning-path {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .level-list {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero {
+        padding: 38px 0;
+      }
+
+      .header-inner {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .learning-path {
+        grid-template-columns: 1fr;
+      }
+
+      .level-list {
+        grid-template-columns: 1fr;
+      }
+
+      .meta {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-box,
+      .course-card,
+      .levels-box {
+        padding: 17px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <img class="logo"
+           src="../../course-logo.png"
+           alt="نشان دوره هوش مصنوعی؛ از افسانه تا واقعیت">
+      <span>هوش مصنوعی؛ از افسانه تا واقعیت</span>
+    </a>
+
+    <nav aria-label="منوی اصلی">
+      <a href="../../index.html">خانه</a>
+      <a href="../index.html">آموزش</a>
+      <a href="../../projects/index.html">پروژه‌ها</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">خانه</a>
+      /
+      <a href="../index.html">آموزش</a>
+      /
+      مبانی و مفاهیم پایه
+    </div>
+
+    <span class="hero-label">قلمرو اول آموزش</span>
+
+    <h1>مبانی و مفاهیم پایه هوش مصنوعی</h1>
+
+    <p>
+      پیش از ورود به دنیای پیچیده هوش مصنوعی، باید مفاهیم بنیادی آن را
+      بشناسیم؛ از مفهوم هوش و تفکر گرفته تا الگوریتم، داده، مدل و عامل هوشمند.
+      این قلمرو نقطه شروعی برای درک علمی و واقع‌بینانه هوش مصنوعی است.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#lessons">مشاهده موضوعات آموزشی</a>
+      <a class="btn btn-secondary" href="../index.html">بازگشت به آموزش</a>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="intro-box">
+    <h2>در این قلمرو چه می‌آموزیم؟</h2>
+    <p>
+      هدف این بخش صرفاً حفظ چند تعریف نیست. می‌خواهیم بفهمیم هوش چیست،
+      ماشین چگونه می‌تواند برخی رفتارهای هوشمندانه را انجام دهد،
+      اطلاعات چگونه به داده و مدل تبدیل می‌شوند و یک سامانه هوشمند
+      چگونه برای حل مسئله تصمیم می‌گیرد.
+    </p>
+  </section>
+
+  <section aria-labelledby="path-title">
+    <div class="section-heading">
+      <h2 id="path-title">مسیر پیشنهادی یادگیری</h2>
+      <p>برای درک بهتر مفاهیم، پیشنهاد می‌شود موضوعات را به ترتیب دنبال کنید.</p>
+    </div>
+
+    <div class="learning-path">
+      <div class="path-item">
+        <span class="path-number">۱</span>
+        <span>شناخت مفهوم هوش و یادگیری</span>
+      </div>
+
+      <div class="path-item">
+        <span class="path-number">۲</span>
+        <span>آشنایی با هوش مصنوعی</span>
+      </div>
+
+      <div class="path-item">
+        <span class="path-number">۳</span>
+        <span>شناخت انواع و شاخه‌ها</span>
+      </div>
+
+      <div class="path-item">
+        <span class="path-number">۴</span>
+        <span>درک الگوریتم و حل مسئله</span>
+      </div>
+
+      <div class="path-item">
+        <span class="path-number">۵</span>
+        <span>آشنایی با داده و مدل</span>
+      </div>
+
+      <div class="path-item">
+        <span class="path-number">۶</span>
+        <span>شناخت عامل هوشمند</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="lessons" aria-labelledby="lessons-title">
+    <div class="section-heading">
+      <h2 id="lessons-title">موضوعات این قلمرو</h2>
+      <p>هر موضوع در دو لایه آشنایی عمومی و مطالعه عمیق‌تر تدوین خواهد شد.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="جست‌وجو در موضوعات..."
+          aria-label="جست‌وجو در موضوعات آموزشی">
+      </div>
+
+      <div class="filters" aria-label="فیلتر سطح آموزشی">
+        <button class="filter-btn active" data-level="all" type="button">همه سطوح</button>
+        <button class="filter-btn" data-level="مبتدی" type="button">مبتدی</button>
+        <button class="filter-btn" data-level="متوسط" type="button">متوسط</button>
+      </div>
+    </div>
+
+    <div class="course-grid" id="courseGrid">
+
+      <article class="course-card" data-level="مبتدی">
+        <div class="card-top">
+          <span class="lesson-number">موضوع ۰۱</span>
+          <span class="level">مبتدی</span>
+        </div>
+
+        <h3>هوش، تفکر و یادگیری</h3>
+
+        <p>
+          هوش چیست؟ انسان چگونه فکر می‌کند و یاد می‌گیرد؟
+          آیا می‌توان هوش را به ماشین منتقل کرد؟
+        </p>
+
+        <div class="meta">
+          <span><strong>پیش‌نیاز:</strong> ندارد</span>
+          <span><strong>زمان:</strong> ۲۰ دقیقه</span>
+          <span><strong>نوع محتوا:</strong> مفهومی و تحلیلی</span>
+          <span><strong>لایه‌ها:</strong> عمومی و عمیق</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="status">در حال تدوین</span>
+          <span class="disabled-link">به‌زودی</span>
+        </div>
+      </article>
+
+      <article class="course-card" data-level="مبتدی">
+        <div class="card-top">
+          <span class="lesson-number">موضوع ۰۲</span>
+          <span class="level">مبتدی</span>
+        </div>
+
+        <h3>هوش مصنوعی چیست؟</h3>
+
+        <p>
+          تعریف هوش مصنوعی، هدف از ساخت آن، توانایی‌ها،
+          محدودیت‌ها و تفاوت آن با هوش انسانی.
+        </p>
+
+        <div class="meta">
+          <span><strong>پیش‌نیاز:</strong> موضوع ۰۱</span>
+          <span><strong>زمان:</strong> ۲۵ دقیقه</span>
+          <span><strong>نوع محتوا:</strong> مفهومی و تحلیلی</span>
+          <span><strong>لایه‌ها:</strong> عمومی و عمیق</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="status">در حال تدوین</span>
+          <span class="disabled-link">به‌زودی</span>
+        </div>
+      </article>
+
+      <article class="course-card" data-level="مبتدی">
+        <div class="card-top">
+          <span class="lesson-number">موضوع ۰۳</span>
+          <span class="level">مبتدی</span>
+        </div>
+
+        <h3>تفاوت هوش مصنوعی، یادگیری ماشین و یادگیری عمیق</h3>
+
+        <p>
+          شناخت رابطه میان سه مفهوم مهم و درک جایگاه
+          یادگیری ماشین و شبکه‌های عصبی در هوش مصنوعی.
+        </p>
+
+        <div class="meta">
+          <span><strong>پیش‌نیاز:</strong> موضوع ۰۲</span>
+          <span><strong>زمان:</strong> ۲۵ دقیقه</span>
+          <span><strong>نوع محتوا:</strong> مفهومی و تصویری</span>
+          <span><strong>لایه‌ها:</strong> عمومی و عمیق</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="status">در حال تدوین</span>
+          <span class="disabled-link">به‌زودی</span>
+        </div>
+      </article>
+
+      <article class="course-card" data-level="متوسط">
+        <div class="card-top">
+          <span class="lesson-number">موضوع ۰۴</span>
+          <span class="level">متوسط</span>
+        </div>
+
+        <h3>الگوریتم و حل مسئله</h3>
+
+        <p>
+          الگوریتم چیست؟ ماشین چگونه یک مسئله را به مراحل
+          مشخص تقسیم می‌کند و برای آن راه‌حل می‌یابد؟
+        </p>
+
+        <div class="meta">
+          <span><strong>پیش‌نیاز:</strong> موضوع ۰۲</span>
+          <span><strong>زمان:</strong> ۳۰ دقیقه</span>
+          <span><strong>نوع محتوا:</strong> مفهومی و کاربردی</span>
+          <span><strong>لایه‌ها:</strong> عمومی و عمیق</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="status">در حال تدوین</span>
+          <span class="disabled-link">به‌زودی</span>
+        </div>
+      </article>
+
+      <article class="course-card" data-level="متوسط">
+        <div class="card-top">
+          <span class="lesson-number">موضوع ۰۵</span>
+          <span class="level">متوسط</span>
+        </div>
+
+        <h3>داده، مدل، ویژگی و پارامتر</h3>
+
+        <p>
+          داده چه نقشی در هوش مصنوعی دارد؟ مدل چگونه ساخته
+          می‌شود و ویژگی‌ها و پارامترها چه معنایی دارند؟
+        </p>
+
+        <div class="meta">
+          <span><strong>پیش‌نیاز:</strong> موضوع ۰۳ و ۰۴</span>
+          <span><strong>زمان:</strong> ۳۵ دقیقه</span>
+          <span><strong>نوع محتوا:</strong> مفهومی و فنی</span>
+          <span><strong>لایه‌ها:</strong> عمومی و عمیق</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="status">در حال تدوین</span>
+          <span class="disabled-link">به‌زودی</span>
+        </div>
+      </article>
+
+      <article class="course-card" data-level="متوسط">
+        <div class="card-top">
+          <span class="lesson-number">موضوع ۰۶</span>
+          <span class="level">متوسط</span>
+        </div>
+
+        <h3>عامل هوشمند، محیط و عقلانیت</h3>
+
+        <p>
+          عامل هوشمند چیست؟ چگونه محیط را درک می‌کند،
+          تصمیم می‌گیرد و برای رسیدن به هدف اقدام می‌کند؟
+        </p>
+
+        <div class="meta">
+          <span><strong>پیش‌نیاز:</strong> موضوعات ۰۲ و ۰۴</span>
+          <span><strong>زمان:</strong> ۳۵ دقیقه</span>
+          <span><strong>نوع محتوا:</strong> مفهومی و تحلیلی</span>
+          <span><strong>لایه‌ها:</strong> عمومی و عمیق</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="status">در حال تدوین</span>
+          <span class="disabled-link">به‌زودی</span>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="no-results" id="noResults" role="status">
+      موضوعی با این مشخصات پیدا نشد.
+    </div>
+  </section>
+
+  <section class="levels-box">
+    <h2>سطوح یادگیری در وب‌سایت</h2>
+
+    <div class="level-list">
+      <div class="level-item">
+        <strong>مبتدی</strong>
+        <span>آشنایی با مفاهیم پایه و مثال‌های ساده</span>
+      </div>
+
+      <div class="level-item">
+        <strong>متوسط</strong>
+        <span>درک سازوکارها و ارتباط میان مفاهیم</span>
+      </div>
+
+      <div class="level-item">
+        <strong>پیشرفته</strong>
+        <span>مطالعه فنی، معماری و روش‌های تخصصی</span>
+      </div>
+
+      <div class="level-item">
+        <strong>تخصصی / پژوهشی</strong>
+        <span>مطالعه علمی، ریاضی و پژوهش‌های تخصصی</span>
+      </div>
+    </div>
+
+    <div class="learning-note">
+      <strong>اصل مهم آموزشی:</strong>
+      هدف این مجموعه، تبدیل مخاطب به مصرف‌کننده صرف ابزارهای هوش مصنوعی نیست.
+      مخاطب باید بتواند مفاهیم را بفهمد، توانایی‌ها و محدودیت‌ها را تشخیص دهد
+      و درباره عملکرد سامانه‌های هوشمند پرسشگر و نقاد باشد.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>هوش مصنوعی؛ از افسانه تا واقعیت</p>
+    <p>
+      <a href="../index.html">بازگشت به قلمروهای اصلی آموزش</a>
+      |
+      <a href="../../index.html">صفحه اصلی وب‌سایت</a>
+    </p>
+    <p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p>
+  </div>
+</footer>
+
+<script>
+  const searchInput = document.getElementById("searchInput");
+  const cards = Array.from(document.querySelectorAll(".course-card"));
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const noResults = document.getElementById("noResults");
+
+  let selectedLevel = "all";
+
+  function filterCourses() {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      const level = card.dataset.level;
+
+      const matchesText = text.includes(query);
+      const matchesLevel =
+        selectedLevel === "all" || level === selectedLevel;
+
+      const visible = matchesText && matchesLevel;
+
+      card.style.display = visible ? "flex" : "none";
+
+      if (visible) visibleCount++;
+    });
+
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
+  }
+
+  searchInput.addEventListener("input", filterCourses);
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      selectedLevel = button.dataset.level;
+
+      filterButtons.forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      filterCourses();
+    });
+  });
+</script>
+
+</body>
+</html>
+
