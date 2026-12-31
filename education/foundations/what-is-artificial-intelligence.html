@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="درس دوم مبانی هوش مصنوعی؛ تعریف هوش مصنوعی، هدف از ساخت آن، آزمون تورینگ، تفاوت نرم‌افزارهای معمولی با سامانه‌های هوشمند و توانایی‌ها و محدودیت‌های هوش مصنوعی.">
+  <meta name="theme-color" content="#10243E">
+  <link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/foundations/what-is-artificial-intelligence.html">
+  <title>هوش مصنوعی چیست؟ | مبانی هوش مصنوعی</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy:#10243E;
+      --navy-light:#193A5A;
+      --gold:#F4B400;
+      --orange:#F07824;
+      --ink:#17191D;
+      --text:#263445;
+      --muted:#596779;
+      --bg:#F4F6F9;
+      --white:#FFFFFF;
+      --border:#DDE3EA;
+      --soft-blue:#EDF3F8;
+      --soft-gold:#FFF7DF;
+      --soft-orange:#FFF3EA;
+      --green:#176B4B;
+      --soft-green:#EAF5EF;
+      --radius:16px;
+      --shadow:0 7px 24px rgba(16,36,62,.07);
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:105px;
+    }
+
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:"Vazirmatn",Tahoma,sans-serif;
+      line-height:1.95;
+    }
+
+    a {
+      color:#174F7A;
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
+
+    a:hover {
+      color:#0D3555;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline:3px solid #A65A00;
+      outline-offset:3px;
+    }
+
+    .container {
+      width:min(980px,calc(100% - 32px));
+      margin-inline:auto;
+    }
+
+    .skip-link {
+      position:absolute;
+      top:-100px;
+      right:12px;
+      z-index:100;
+      background:var(--gold);
+      color:var(--navy);
+      padding:10px 15px;
+      border-radius:8px;
+      font-weight:800;
+      text-decoration:none;
+    }
+
+    .skip-link:focus {
+      top:10px;
+    }
+
+    .topbar {
+      background:var(--white);
+      border-bottom:1px solid var(--border);
+      position:sticky;
+      top:0;
+      z-index:20;
+    }
+
+    .nav {
+      min-height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      padding:8px 0;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--navy);
+      text-decoration:none;
+      font-weight:800;
+      min-width:0;
+    }
+
+    .brand img {
+      width:46px;
+      height:46px;
+      object-fit:contain;
+    }
+
+    .brand small {
+      display:block;
+      color:var(--muted);
+      font-size:11px;
+      font-weight:500;
+    }
+
+    .nav-links {
+      display:flex;
+      gap:14px;
+      align-items:center;
+      flex-wrap:wrap;
+      font-size:12px;
+      font-weight:600;
+    }
+
+    .nav-links a {
+      color:var(--navy);
+      text-decoration:none;
+    }
+
+    .nav-links a:hover {
+      color:#8A4B00;
+    }
+
+    .hero {
+      color:white;
+      padding:42px 0 36px;
+      background:
+        linear-gradient(115deg,rgba(16,36,62,.98),rgba(25,58,90,.96)),
+        url("../../ai-background.png") center/cover;
+      border-bottom:4px solid var(--gold);
+    }
+
+    .breadcrumb {
+      font-size:12px;
+      color:#E0E8F0;
+      margin-bottom:18px;
+    }
+
+    .breadcrumb a {
+      color:#FFE08A;
+    }
+
+    .eyebrow {
+      color:#FFE08A;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    h1 {
+      font-size:clamp(27px,4vw,39px);
+      line-height:1.55;
+      margin:9px 0 10px;
+      color:white;
+    }
+
+    .hero-intro {
+      max-width:780px;
+      color:#E8EEF4;
+      font-size:15px;
+      margin:0;
+    }
+
+    .meta-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:20px;
+    }
+
+    .meta-chip {
+      background:rgba(255,255,255,.1);
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:30px;
+      padding:5px 11px;
+      font-size:11px;
+      color:white;
+    }
+
+    main {
+      padding:30px 0 55px;
+    }
+
+    .card,
+    .lesson-section {
+      background:var(--white);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      margin-bottom:20px;
+    }
+
+    .card {
+      padding:22px;
+    }
+
+    .lesson-section {
+      padding:24px;
+    }
+
+    .section-kicker {
+      color:#8A4B00;
+      font-weight:800;
+      font-size:11px;
+      display:block;
+      margin-bottom:3px;
+    }
+
+    h2 {
+      font-size:22px;
+      color:var(--navy);
+      line-height:1.65;
+      margin:0 0 12px;
+    }
+
+    h3 {
+      font-size:17px;
+      color:var(--navy);
+      line-height:1.7;
+      margin:24px 0 8px;
+    }
+
+    h4 {
+      font-size:15px;
+      color:var(--navy);
+      margin:18px 0 6px;
+    }
+
+    p {
+      margin:8px 0 13px;
+    }
+
+    .muted {
+      color:var(--muted);
+    }
+
+    .small {
+      font-size:12px;
+    }
+
+    .intro-grid {
+      display:grid;
+      grid-template-columns:1.3fr .7fr;
+      gap:14px;
+    }
+
+    .info-box {
+      background:var(--soft-blue);
+      border:1px solid #D6E2EC;
+      border-radius:12px;
+      padding:15px;
+    }
+
+    .info-box strong {
+      display:block;
+      color:var(--navy);
+      margin-bottom:5px;
+    }
+
+    .info-box p {
+      margin:0;
+      font-size:13px;
+      color:#35485B;
+    }
+
+    .objective-list {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+      padding:0;
+      list-style:none;
+      margin:14px 0 0;
+    }
+
+    .objective-list li {
+      background:#F7F9FB;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:11px 13px;
+      font-size:13px;
+    }
+
+    .objective-list li::before {
+      content:"✓";
+      color:var(--green);
+      font-weight:800;
+      margin-left:8px;
+    }
+
+    .toc {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px;
+      margin-top:12px;
+    }
+
+    .toc a {
+      background:#F7F9FB;
+      border:1px solid var(--border);
+      border-radius:9px;
+      padding:8px 11px;
+      font-size:12px;
+      text-decoration:none;
+      color:var(--navy);
+    }
+
+    .toc a:hover {
+      background:var(--soft-gold);
+      border-color:#D7B84C;
+    }
+
+    .layer-label {
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      border-radius:8px;
+      padding:5px 10px;
+      font-size:11px;
+      font-weight:800;
+      margin-bottom:10px;
+    }
+
+    .layer-basic {
+      background:var(--soft-gold);
+      color:#674800;
+    }
+
+    .layer-deep {
+      background:var(--soft-orange);
+      color:#843B08;
+    }
+
+    .example {
+      border-right:4px solid var(--gold);
+      background:#FFFBEE;
+      border-radius:10px;
+      padding:15px 17px;
+      margin:16px 0;
+    }
+
+    .example strong {
+      color:#654A00;
+    }
+
+    .note {
+      background:var(--soft-blue);
+      border:1px solid #D6E2EC;
+      border-radius:12px;
+      padding:15px 17px;
+      margin:16px 0;
+      font-size:13px;
+    }
+
+    .caution {
+      background:var(--soft-orange);
+      border:1px solid #F2D1BA;
+      border-radius:12px;
+      padding:15px 17px;
+      margin:16px 0;
+      font-size:13px;
+    }
+
+    .concept-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:10px;
+      margin:15px 0;
+    }
+
+    .concept {
+      background:#F8FAFC;
+      border:1px solid var(--border);
+      border-radius:11px;
+      padding:13px;
+      min-width:0;
+    }
+
+    .concept strong {
+      display:block;
+      color:var(--navy);
+      font-size:14px;
+      margin-bottom:4px;
+    }
+
+    .concept p {
+      font-size:12px;
+      color:var(--muted);
+      margin:0;
+    }
+
+    .table-wrap {
+      overflow-x:auto;
+      margin:15px 0;
+    }
+
+    table {
+      width:100%;
+      border-collapse:collapse;
+      min-width:560px;
+      font-size:12px;
+    }
+
+    th,
+    td {
+      border:1px solid var(--border);
+      padding:10px 12px;
+      text-align:right;
+      vertical-align:top;
+    }
+
+    th {
+      background:var(--navy);
+      color:white;
+      font-weight:700;
+    }
+
+    tr:nth-child(even) td {
+      background:#F7F9FB;
+    }
+
+    .question {
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:16px;
+      margin:13px 0;
+    }
+
+    .question legend {
+      font-weight:700;
+      color:var(--navy);
+      padding:0 5px;
+    }
+
+    .question p {
+      font-size:13px;
+    }
+
+    .options {
+      display:grid;
+      gap:8px;
+    }
+
+    .option {
+      display:flex;
+      align-items:flex-start;
+      gap:9px;
+      background:#F8FAFC;
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:9px 11px;
+      font-size:13px;
+      cursor:pointer;
+    }
+
+    .option input {
+      margin-top:5px;
+      accent-color:var(--navy);
+      flex-shrink:0;
+    }
+
+    .quiz-actions {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    button {
+      font:inherit;
+      cursor:pointer;
+    }
+
+    .primary-btn {
+      border:0;
+      background:var(--navy);
+      color:white;
+      border-radius:9px;
+      padding:10px 17px;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .primary-btn:hover {
+      background:#1B4164;
+    }
+
+    .secondary-btn {
+      border:1px solid var(--border);
+      background:white;
+      color:var(--navy);
+      border-radius:9px;
+      padding:10px 15px;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .quiz-result {
+      display:none;
+      margin-top:15px;
+      padding:14px;
+      border-radius:10px;
+      background:var(--soft-green);
+      border:1px solid #BBD9C8;
+      color:#164B35;
+      font-size:13px;
+    }
+
+    .quiz-result:focus {
+      outline:2px solid var(--green);
+      outline-offset:3px;
+    }
+
+    .quiz-result p {
+      margin:8px 0;
+    }
+
+    .quiz-result ol {
+      padding-right:22px;
+      margin:8px 0;
+    }
+
+    .quiz-result li {
+      margin:12px 0;
+    }
+
+    .quiz-result a {
+      display:inline-block;
+      margin-top:3px;
+      font-weight:700;
+    }
+
+    .summary-list {
+      padding-right:20px;
+      margin:8px 0;
+    }
+
+    .summary-list li {
+      margin:6px 0;
+    }
+
+    .source-list {
+      padding-right:20px;
+    }
+
+    .source-list li {
+      margin:9px 0;
+      font-size:12px;
+    }
+
+    .source-list a {
+      font-weight:600;
+    }
+
+    .source-note {
+      font-size:11px;
+      color:var(--muted);
+      margin-top:12px;
+    }
+
+    .lesson-nav {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .lesson-nav a,
+    .lesson-nav .future {
+      border:1px solid var(--border);
+      background:white;
+      border-radius:11px;
+      padding:13px;
+      display:block;
+      text-decoration:none;
+    }
+
+    .lesson-nav strong {
+      display:block;
+      color:var(--navy);
+      font-size:13px;
+    }
+
+    .lesson-nav span {
+      display:block;
+      color:var(--muted);
+      font-size:11px;
+      margin-top:4px;
+    }
+
+    .future {
+      background:#F7F9FB!important;
+      color:var(--muted);
+    }
+
+    footer {
+      background:#0B192B;
+      color:#DCE5EF;
+      text-align:center;
+      padding:24px 0;
+      font-size:12px;
+    }
+
+    footer a {
+      color:#FFE08A;
+    }
+
+    @media(max-width:760px) {
+      .nav {
+        justify-content:center;
+      }
+
+      .nav-links {
+        width:100%;
+        justify-content:center;
+      }
+
+      .intro-grid {
+        grid-template-columns:1fr;
+      }
+
+      .concept-grid {
+        grid-template-columns:1fr;
+      }
+
+      .objective-list {
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:460px) {
+      .container {
+        width:calc(100% - 24px);
+      }
+
+      .hero {
+        padding:30px 0;
+      }
+
+      .hero-intro {
+        font-size:13px;
+      }
+
+      .card,
+      .lesson-section {
+        padding:17px;
+      }
+
+      h2 {
+        font-size:20px;
+      }
+
+      .toc {
+        grid-template-columns:1fr;
+      }
+
+      .lesson-nav {
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior:auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition:none!important;
+        animation:none!important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+
+<header class="topbar">
+  <div class="container nav">
+
+    <a class="brand" href="../../index.html">
+      <img src="../../course-logo.png" alt="لوگوی وب‌سایت هوش مصنوعی؛ از افسانه تا واقعیت">
+      <span>
+        هوش مصنوعی؛ از افسانه تا واقعیت
+        <small>مرکز آموزش و یادگیری</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="مسیرهای اصلی">
+      <a href="../index.html">مرکز آموزش</a>
+      <a href="index.html">قلمرو مبانی</a>
+      <a href="../../projects/index.html">آزمایشگاه پروژه‌ها</a>
+    </nav>
+
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+
+    <div class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="../../index.html">خانه</a> ←
+      <a href="../index.html">آموزش</a> ←
+      <a href="index.html">مبانی و مفاهیم پایه</a> ←
+      هوش مصنوعی چیست؟
+    </div>
+
+    <span class="eyebrow">قلمرو اول · موضوع ۰۲ از ۰۶</span>
+
+    <h1>هوش مصنوعی چیست؟</h1>
+
+    <p class="hero-intro">
+      هوش مصنوعی دقیقاً به چه معناست؟ چرا انسان به ساخت سامانه‌های هوشمند روی آورد؟
+      آیا ماشینی که می‌تواند پاسخ بدهد، مسئله حل کند یا رفتاری شبیه انسان نشان دهد،
+      واقعاً مانند انسان می‌اندیشد؟
+    </p>
+
+    <div class="meta-row" aria-label="شناسنامه درس">
+      <span class="meta-chip">سطح: مبتدی</span>
+      <span class="meta-chip">پیش‌نیاز: درس اول</span>
+      <span class="meta-chip">زمان مطالعه: حدود ۲۵ دقیقه</span>
+      <span class="meta-chip">متن · مثال · تحلیل · تمرین · آزمون</span>
+    </div>
+
+  </div>
+</section>
+
+<main id="main-content" class="container">
+
+  <section class="card" aria-labelledby="objectives-title">
+
+    <span class="section-kicker">شناسنامه و هدف درس</span>
+
+    <h2 id="objectives-title">پس از مطالعه این درس چه توانایی‌هایی به دست می‌آورید؟</h2>
+
+    <div class="intro-grid">
+
+      <div>
+        <p>
+          در درس نخست با مفهوم هوش، تفکر، شناخت و یادگیری آشنا شدیم.
+          اکنون می‌خواهیم بدانیم وقتی از هوش مصنوعی صحبت می‌کنیم،
+          دقیقاً درباره چه حوزه‌ای از دانش و فناوری حرف می‌زنیم.
+          هدف این درس ارائه یک تعریف کاربردی و شناخت مرزهای آن است؛
+          نه اثبات اینکه ماشین‌ها مانند انسان فکر یا احساس می‌کنند.
+        </p>
+
+        <ul class="objective-list">
+          <li>هوش مصنوعی را با زبانی روشن و علمی تعریف کنید.</li>
+          <li>هدف‌های اصلی ساخت سامانه‌های هوشمند را توضیح دهید.</li>
+          <li>آزمون تورینگ و محدودیت‌های آن را بشناسید.</li>
+          <li>تفاوت نرم‌افزارهای معمولی و سامانه‌های هوش مصنوعی را درک کنید.</li>
+          <li>توانایی‌ها و محدودیت‌های هوش مصنوعی را از هم تشخیص دهید.</li>
+          <li>میان رفتار هوشمندانه و فهم یا آگاهی انسانی تمایز بگذارید.</li>
+        </ul>
+      </div>
+
+      <aside class="info-box">
+        <strong>جایگاه درس در مسیر یادگیری</strong>
+        <p>این درس دومین موضوع از قلمرو «مبانی و مفاهیم پایه» است.</p>
+        <p style="margin-top:10px">
+          <strong>پیش‌نیاز:</strong>
+          آشنایی با مفهوم هوش، تفکر و یادگیری در درس نخست.
+        </p>
+        <p style="margin-top:10px">
+          <strong>موضوع بعدی:</strong>
+          تفاوت هوش مصنوعی، یادگیری ماشین و یادگیری عمیق.
+        </p>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="toc-title">
+
+    <span class="section-kicker">راهنمای مطالعه</span>
+
+    <h2 id="toc-title">در این درس چه می‌خوانیم؟</h2>
+
+    <nav class="toc" aria-label="فهرست مطالب درس">
+      <a href="#starting-question">۱. از یک مسئله واقعی شروع کنیم</a>
+      <a href="#definition">۲. تعریف هوش مصنوعی</a>
+      <a href="#behavior-and-intelligence">۳. رفتار هوشمندانه و هوش انسانی</a>
+      <a href="#turing-test">۴. آزمون تورینگ</a>
+      <a href="#ordinary-software">۵. تفاوت نرم‌افزار معمولی و هوش مصنوعی</a>
+      <a href="#why-ai">۶. چرا انسان به فکر ساخت هوش مصنوعی افتاد؟</a>
+      <a href="#capabilities">۷. توانایی‌ها و محدودیت‌ها</a>
+      <a href="#types">۸. آیا هر هوش مصنوعی مانند انسان است؟</a>
+      <a href="#critical-questions">۹. پرسش‌هایی برای اندیشیدن</a>
+      <a href="#exercises">۱۰. تمرین‌های یادگیری</a>
+      <a href="#quiz">۱۱. خودسنجی</a>
+      <a href="#summary">۱۲. جمع‌بندی و ادامه مسیر</a>
+      <a href="#sources">۱۳. منابع و مطالعه بیشتر</a>
+    </nav>
+
+  </section>
+
+  <section class="lesson-section" id="starting-question">
+
+    <span class="section-kicker">بخش اول</span>
+    <span class="layer-label layer-basic">آشنایی و درک عمومی</span>
+
+    <h2>از یک مسئله واقعی شروع کنیم</h2>
+
+    <p>
+      تصور کنید در یک کارخانه بزرگ، صدها موتور الکتریکی، پمپ و دستگاه صنعتی
+      به‌صورت شبانه‌روزی فعالیت می‌کنند. خرابی ناگهانی یکی از این تجهیزات
+      می‌تواند باعث توقف خط تولید، خسارت مالی و اختلال در برنامه کاری شود.
+    </p>
+
+    <p>
+      حالا سامانه‌ای را در نظر بگیرید که اطلاعات حسگرهای نصب‌شده روی تجهیزات را
+      به‌طور پیوسته دریافت می‌کند؛ دما، لرزش، جریان الکتریکی، فشار و سرعت چرخش را
+      بررسی می‌کند و در صورت مشاهده الگوهای غیرعادی، احتمال خرابی را هشدار می‌دهد.
+      حتی ممکن است علت احتمالی مشکل و زمان مناسب برای تعمیر را پیشنهاد کند.
+    </p>
+
+    <div class="example">
+      <strong>یک پرسش مهم:</strong>
+      آیا چنین سامانه‌ای را می‌توان هوشمند دانست؟
+      اگر پاسخ مثبت است، چه چیزی آن را هوشمند کرده است؟
+      آیا صرفاً مجموعه‌ای از دستورهای از پیش تعیین‌شده را اجرا می‌کند،
+      یا از داده‌ها الگو می‌آموزد و می‌تواند در شرایط تازه نیز پیش‌بینی کند؟
+    </div>
+
+    <p>
+      این مثال به ما نشان می‌دهد که هوش مصنوعی فقط یک مفهوم نظری یا موضوعی
+      مربوط به ربات‌های انسان‌نما نیست. سامانه‌های هوش مصنوعی می‌توانند در
+      نرم‌افزارها، تجهیزات صنعتی، تلفن‌های همراه، خودروها، مراکز درمانی
+      و بسیاری از فعالیت‌های روزمره حضور داشته باشند.
+    </p>
+
+    <p>
+      نکته مهم این است که هر سامانه‌ای که تصمیمی می‌گیرد یا کاری را خودکار انجام می‌دهد،
+      الزاماً هوش مصنوعی نیست. برای فهم این تفاوت، ابتدا باید تعریف دقیق‌تری داشته باشیم.
+    </p>
+
+  </section>
+
+  <section class="lesson-section" id="definition">
+
+    <span class="section-kicker">بخش دوم</span>
+    <span class="layer-label layer-basic">تعریف پایه</span>
+
+    <h2>هوش مصنوعی چیست؟</h2>
+
+    <p>
+      <strong>هوش مصنوعی (Artificial Intelligence یا AI)</strong>
+      حوزه‌ای از علوم رایانه است که به مطالعه و ساخت سامانه‌هایی می‌پردازد
+      که بتوانند وظایفی را انجام دهند که معمولاً با توانایی‌های شناختی انسان
+      مرتبط دانسته می‌شوند.
+    </p>
+
+    <p>
+      این وظایف می‌توانند شامل تشخیص الگو، پردازش زبان، یادگیری از داده‌ها،
+      پیش‌بینی، استدلال، حل مسئله، تصمیم‌گیری و تولید محتوا باشند.
+    </p>
+
+    <div class="concept-grid">
+
+      <div class="concept">
+        <strong>ادراک و تشخیص</strong>
+        <p>شناسایی اشیا در تصویر، تشخیص صدا یا تحلیل سیگنال‌های حسگر.</p>
+      </div>
+
+      <div class="concept">
+        <strong>یادگیری</strong>
+        <p>شناسایی الگوها از داده‌ها و بهبود عملکرد در یک وظیفه مشخص.</p>
+      </div>
+
+      <div class="concept">
+        <strong>استدلال و حل مسئله</strong>
+        <p>استفاده از اطلاعات و قواعد برای یافتن پاسخ یا انتخاب راهکار.</p>
+      </div>
+
+      <div class="concept">
+        <strong>پردازش زبان</strong>
+        <p>تحلیل، درک عملیاتی و تولید متن یا گفتار در کاربردهای مشخص.</p>
+      </div>
+
+      <div class="concept">
+        <strong>پیش‌بینی</strong>
+        <p>برآورد وضعیت یا رخدادهای آینده بر پایه داده‌های موجود.</p>
+      </div>
+
+      <div class="concept">
+        <strong>تولید محتوا</strong>
+        <p>تولید متن، تصویر، صدا، ویدئو یا کد بر اساس الگوهای آموخته‌شده.</p>
+      </div>
+
+    </div>
+
+    <div class="note">
+      <strong>نکته مفهومی:</strong>
+      وقتی می‌گوییم یک سامانه می‌تواند زبان را پردازش کند یا مسئله‌ای را حل کند،
+      لزوماً ادعا نمی‌کنیم که مانند انسان تجربه ذهنی، احساس، خودآگاهی یا فهم انسانی دارد.
+      تعریف هوش مصنوعی درباره توانایی‌ها و عملکرد سامانه‌هاست؛
+      نه اثبات وجود ذهنی مشابه ذهن انسان.
+    </div>
+
+    <h3>آیا هوش مصنوعی واقعاً «هوش» دارد؟</h3>
+
+    <p>
+      واژه «هوش» در نام این حوزه به این معنا نیست که همه سامانه‌های هوش مصنوعی
+      دارای هوشی مشابه انسان هستند. در بسیاری از کاربردها، منظور توانایی انجام
+      موفقیت‌آمیز یک وظیفه است؛ مثلاً تشخیص عیب در یک قطعه صنعتی یا پیش‌بینی
+      احتمال خرابی یک دستگاه.
+    </p>
+
+    <p>
+      بنابراین باید میان دو موضوع تفاوت بگذاریم:
+    </p>
+
+    <ul>
+      <li>
+        <strong>عملکرد هوشمندانه:</strong>
+        سامانه در یک وظیفه مشخص، خروجی مناسب و مؤثری تولید می‌کند.
+      </li>
+      <li>
+        <strong>هوش انسانی:</strong>
+        مجموعه پیچیده‌ای از توانایی‌های شناختی، تجربه، یادگیری، سازگاری،
+        هیجان و دیگر ابعاد ذهن و رفتار انسان.
+      </li>
+    </ul>
+
+  </section>
+
+  <section class="lesson-section" id="behavior-and-intelligence">
+
+    <span class="section-kicker">بخش سوم</span>
+    <span class="layer-label layer-basic">درک مفهومی</span>
+
+    <h2>رفتار هوشمندانه با هوش انسانی یکسان نیست</h2>
+
+    <p>
+      فرض کنید یک برنامه رایانه‌ای بتواند در بازی شطرنج، استادان بزرگ را شکست دهد.
+      این برنامه می‌تواند وضعیت صفحه را تحلیل کند، حرکت‌های ممکن را بررسی کند
+      و در هر نوبت حرکتی را انتخاب کند که احتمال پیروزی آن بیشتر است.
+    </p>
+
+    <p>
+      آیا این موفقیت به این معناست که برنامه شطرنج را مانند یک انسان تجربه می‌کند؟
+      آیا از پیروزی خوشحال می‌شود؟ آیا رقابت را به همان معنایی که یک انسان درک می‌کند،
+      تجربه می‌کند؟ آیا می‌تواند از شطرنج به‌سادگی به مسائل زندگی روزمره تعمیم دهد؟
+    </p>
+
+    <p>
+      پاسخ این پرسش‌ها را نمی‌توان صرفاً از نتیجه بازی استخراج کرد.
+      موفقیت در یک وظیفه، به‌تنهایی وجود تجربه ذهنی یا آگاهی انسانی را ثابت نمی‌کند.
+    </p>
+
+    <div class="caution">
+      <strong>تمایز مهم:</strong>
+      توانایی انجام یک کار، حتی اگر بسیار پیچیده باشد، به‌خودی‌خود اثبات نمی‌کند
+      که سامانه آن کار را با تجربه ذهنی و فهم انسانی انجام می‌دهد.
+      از طرف دیگر، نباید توانایی‌های واقعی سامانه را نیز صرفاً به تکرار مکانیکی
+      چند عبارت تقلیل داد. بعضی مدل‌های جدید می‌توانند الگوهای آموخته‌شده را
+      به موقعیت‌های تازه تعمیم دهند و روابط پیچیده‌ای را پردازش کنند.
+    </div>
+
+    <h3>سه پرسش که نباید با یکدیگر اشتباه گرفته شوند</h3>
+
+    <div class="concept-grid">
+
+      <div class="concept">
+        <strong>چه کاری انجام می‌دهد؟</strong>
+        <p>توانایی و عملکرد قابل مشاهده سامانه چیست؟</p>
+      </div>
+
+      <div class="concept">
+        <strong>چگونه انجام می‌دهد؟</strong>
+        <p>سازوکار محاسباتی و روش پردازش اطلاعات آن چیست؟</p>
+      </div>
+
+      <div class="concept">
+        <strong>چه چیزی را تجربه می‌کند؟</strong>
+        <p>آیا تجربه ذهنی یا آگاهی دارد؟ این پرسشی جداگانه و حل‌نشده است.</p>
+      </div>
+
+    </div>
+
+    <p>
+      در مطالعه علمی هوش مصنوعی، پرسش نخست و دوم را می‌توان با مشاهده،
+      آزمایش و تحلیل فنی بررسی کرد. پرسش سوم به مباحث دشوار فلسفه ذهن،
+      علوم شناختی و آگاهی مربوط می‌شود و پاسخ قطعی مورد توافقی درباره
+      سامانه‌های فعلی هوش مصنوعی ندارد.
+    </p>
+
+  </section>
+
+  <section class="lesson-section" id="turing-test">
+
+    <span class="section-kicker">بخش چهارم</span>
+    <span class="layer-label layer-deep">نگاه تاریخی و تحلیلی</span>
+
+    <h2>آزمون تورینگ؛ سنجش هوشمندی از راه رفتار</h2>
+
+    <p>
+      یکی از چهره‌های مهم تاریخ هوش مصنوعی، <strong>آلن تورینگ (Alan Turing)</strong>
+      ریاضی‌دان و دانشمند علوم رایانه بریتانیایی است.
+      او در سال ۱۹۵۰ مقاله‌ای با عنوان
+      <em>Computing Machinery and Intelligence</em>
+      منتشر کرد و پرسش مشهور «آیا ماشین‌ها می‌توانند فکر کنند؟» را مطرح کرد.
+    </p>
+
+    <p>
+      تورینگ به‌جای آنکه بحث را درگیر تعریف‌های دشوار و اختلاف‌نظرهای فلسفی درباره
+      معنای دقیق «تفکر» کند، پیشنهاد کرد رفتار یک ماشین را در یک موقعیت ارتباطی
+      بررسی کنیم.
+    </p>
+
+    <h3>آزمون چگونه عمل می‌کند؟</h3>
+
+    <p>
+      در شکل ساده‌شده و رایج آزمون تورینگ، یک داور از طریق ارتباط متنی با دو طرف
+      گفت‌وگو می‌کند: یک انسان و یک ماشین. داور نمی‌داند کدام پاسخ‌ها از انسان
+      و کدام از ماشین دریافت شده‌اند.
+    </p>
+
+    <p>
+      اگر ماشین بتواند در آن شرایط به‌گونه‌ای پاسخ دهد که داور نتواند با اطمینان
+      آن را از انسان تشخیص دهد، می‌گوییم ماشین در آن موقعیت آزمون موفق شده است.
+    </p>
+
+    <div class="example">
+      <strong>مثال:</strong>
+      تصور کنید با دو مخاطب ناشناس از طریق پیام متنی گفت‌وگو می‌کنید.
+      یکی انسان است و دیگری یک سامانه رایانه‌ای.
+      اگر پاسخ‌های سامانه به اندازه‌ای طبیعی باشد که نتوانید با اطمینان
+      آن را تشخیص دهید، سامانه در آن شرایط توانسته رفتار زبانی انسان‌مانندی نشان دهد.
+    </div>
+
+    <h3>آزمون تورینگ چه چیزی را ثابت نمی‌کند؟</h3>
+
+    <ul>
+      <li>اثبات نمی‌کند ماشین دارای آگاهی یا تجربه ذهنی است.</li>
+      <li>ثابت نمی‌کند ماشین همه موضوعات را مانند انسان می‌فهمد.</li>
+      <li>تضمین نمی‌کند پاسخ‌های ماشین درست، دقیق یا قابل اعتماد باشند.</li>
+      <li>نشان نمی‌دهد ماشین در همه زمینه‌ها توانایی عمومی و انعطاف‌پذیر دارد.</li>
+    </ul>
+
+    <div class="note">
+      <strong>دقت تاریخی:</strong>
+      پیشنهاد اولیه تورینگ در مقاله سال ۱۹۵۰ با عنوان «بازی تقلید» مطرح شد
+      و صورت‌بندی اصلی آن از نسخه ساده‌شده‌ای که امروز معمولاً در کتاب‌ها
+      و گفت‌وگوهای عمومی می‌بینیم، پیچیده‌تر بود.
+      شکل رایج امروزی، بازگویی ساده‌شده‌ای از ایده اوست.
+    </div>
+
+    <p>
+      اهمیت تاریخی آزمون تورینگ در این است که بحث درباره هوش ماشین را به
+      یک مسئله قابل مشاهده و قابل بررسی نزدیک کرد؛ هرچند این آزمون به‌تنهایی
+      پاسخ نهایی پرسش فلسفی درباره ماهیت هوش یا آگاهی نیست.
+    </p>
+
+    <div class="example">
+      <strong>برای اندیشیدن:</strong>
+      اگر ماشینی بتواند شما را قانع کند که در حال گفت‌وگو با یک انسان هستید،
+      آیا همین برای هوشمند دانستن آن کافی است؟
+      یا ممکن است رفتار را به‌خوبی تقلید کند، بی‌آنکه تجربه و فهمی مشابه انسان داشته باشد؟
+    </div>
+
+  </section>
+
+  <section class="lesson-section" id="ordinary-software">
+
+    <span class="section-kicker">بخش پنجم</span>
+    <span class="layer-label layer-basic">مقایسه کاربردی</span>
+
+    <h2>تفاوت نرم‌افزارهای معمولی با سامانه‌های هوش مصنوعی</h2>
+
+    <p>
+      هر نرم‌افزاری که کاری را به‌صورت خودکار انجام می‌دهد، هوش مصنوعی نیست.
+      برای مثال، یک ماشین‌حساب معمولی با دریافت دو عدد و یک عمل ریاضی،
+      نتیجه را طبق قواعد مشخص محاسبه می‌کند.
+      یک نرم‌افزار حسابداری نیز می‌تواند بر اساس دستورها و قواعد از پیش تعیین‌شده،
+      فاکتور صادر کند یا جمع هزینه‌ها را محاسبه کند.
+    </p>
+
+    <p>
+      در مقابل، بسیاری از سامانه‌های هوش مصنوعی از داده‌ها برای شناسایی الگوها،
+      پیش‌بینی یا انتخاب پاسخ استفاده می‌کنند.
+      البته این تفاوت به معنای آن نیست که همه نرم‌افزارهای معمولی ثابت و
+      همه سامانه‌های هوش مصنوعی یادگیرنده‌اند؛ معماری‌ها و روش‌های گوناگونی وجود دارد.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ویژگی</th>
+            <th>نرم‌افزار قاعده‌محور معمولی</th>
+            <th>سامانه مبتنی بر هوش مصنوعی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>روش اصلی کار</td>
+            <td>اجرای دستورها و قواعد مشخص‌شده</td>
+            <td>استفاده از قواعد، مدل‌ها یا الگوهای محاسباتی آموخته‌شده</td>
+          </tr>
+          <tr>
+            <td>نقش داده</td>
+            <td>معمولاً داده ورودی برای اجرای دستورهاست</td>
+            <td>ممکن است داده برای آموزش، تنظیم یا اجرای مدل استفاده شود</td>
+          </tr>
+          <tr>
+            <td>تغییر رفتار</td>
+            <td>اغلب با تغییر کد یا قواعد</td>
+            <td>ممکن است با آموزش مجدد، تنظیم مدل یا دریافت داده تازه تغییر کند</td>
+          </tr>
+          <tr>
+            <td>نوع خروجی</td>
+            <td>اغلب نتیجه‌ای مطابق قواعد مشخص</td>
+            <td>ممکن است پیش‌بینی، طبقه‌بندی، پیشنهاد یا محتوای تولیدشده باشد</td>
+          </tr>
+          <tr>
+            <td>نمونه</td>
+            <td>ماشین‌حساب ساده یا محاسبه مالی ثابت</td>
+            <td>تشخیص عیب از تصویر یا پیش‌بینی خرابی تجهیزات</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>یک مثال روشن‌تر</h3>
+
+    <p>
+      فرض کنید می‌خواهیم وضعیت یک موتور الکتریکی را کنترل کنیم.
+    </p>
+
+    <div class="example">
+      <strong>روش قاعده‌محور:</strong>
+      اگر دمای موتور از ۹۰ درجه بیشتر شد، هشدار صادر کن.
+      اگر جریان از مقدار مشخصی عبور کرد، دستگاه را خاموش کن.
+      این سامانه می‌تواند بسیار مفید باشد، اما تصمیم آن بر اساس قواعدی است
+      که طراح از قبل تعیین کرده است.
+    </div>
+
+    <div class="example">
+      <strong>روش مبتنی بر یادگیری ماشین:</strong>
+      اطلاعات تعداد زیادی موتور سالم و معیوب به مدل داده می‌شود.
+      مدل از الگوهای موجود در داده‌ها می‌آموزد که ترکیب خاصی از لرزش،
+      دما و جریان ممکن است نشانه خرابی آینده باشد.
+      سپس می‌تواند وضعیت موتور جدیدی را ارزیابی کند.
+    </div>
+
+    <div class="note">
+      <strong>توجه:</strong>
+      سامانه‌های قاعده‌محور نیز می‌توانند بخشی از یک سامانه هوش مصنوعی باشند.
+      مرز میان نرم‌افزار معمولی و هوش مصنوعی همیشه یک خط ساده و مطلق نیست.
+      در ادامه مسیر، با رویکردهای نمادین و روش‌های یادگیری ماشین بیشتر آشنا می‌شویم.
+    </div>
+
+  </section>
+
+  <section class="lesson-section" id="why-ai">
+
+    <span class="section-kicker">بخش ششم</span>
+    <span class="layer-label layer-basic">زمینه تاریخی و انسانی</span>
+
+    <h2>چرا انسان به فکر ساخت هوش مصنوعی افتاد؟</h2>
+
+    <p>
+      انسان در طول تاریخ همواره ابزارهایی ساخته است تا محدودیت‌های جسمی و ذهنی خود
+      را کاهش دهد. نوشتن، ابزارهای اندازه‌گیری، ماشین‌حساب، موتورهای صنعتی،
+      رایانه‌ها و شبکه‌های ارتباطی، هر یک بخشی از توانایی انسان را گسترش داده‌اند.
+    </p>
+
+    <p>
+      با گسترش رایانه‌ها، پرسشی تازه مطرح شد:
+      آیا می‌توان به ماشین‌ها فقط دستور انجام محاسبات نداد،
+      بلکه توانایی‌هایی مانند تشخیص، یادگیری، استدلال و حل مسئله را نیز سپرد؟
+    </p>
+
+    <p>
+      این پرسش از ترکیب چند انگیزه و نیاز شکل گرفت:
+    </p>
+
+    <ul>
+      <li>
+        <strong>حل مسائل پیچیده:</strong>
+        برخی مسائل آن‌قدر بزرگ یا دشوارند که روش‌های سنتی برای حل سریع و دقیق آن‌ها کافی نیستند.
+      </li>
+      <li>
+        <strong>گسترش توانایی انسان:</strong>
+        انسان می‌خواست حجم بیشتری از اطلاعات را تحلیل کند و تصمیم‌های پیچیده‌تری بگیرد.
+      </li>
+      <li>
+        <strong>خودکارسازی فعالیت‌های شناختی:</strong>
+        هدف فقط خودکار کردن حرکت‌های فیزیکی نبود؛ تحلیل، تشخیص و پیش‌بینی نیز اهمیت پیدا کرد.
+      </li>
+      <li>
+        <strong>کنجکاوی علمی:</strong>
+        پژوهشگران می‌خواستند بفهمند آیا می‌توان برخی جنبه‌های هوش و یادگیری را به‌صورت محاسباتی مدل‌سازی کرد.
+      </li>
+      <li>
+        <strong>رقابت اقتصادی و فناورانه:</strong>
+        سازمان‌ها و کشورها به دنبال افزایش بهره‌وری، توان محاسباتی و مزیت فناورانه بودند.
+      </li>
+    </ul>
+
+    <div class="note">
+      <strong>یک نکته تاریخی:</strong>
+      هوش مصنوعی نتیجه یک اختراع ناگهانی یا تصمیم یک فرد نبود.
+      شکل‌گیری آن حاصل هم‌گرایی ریاضیات، منطق، علوم رایانه، مهندسی،
+      علوم شناختی و تلاش پژوهشگران متعدد بود.
+      نام «هوش مصنوعی» در سال ۱۹۵۶ و در ارتباط با پروژه پژوهشی دارتموث
+      به‌طور رسمی وارد ادبیات این حوزه شد.
+    </div>
+
+    <h3>آیا پیدایش هوش مصنوعی اجتناب‌ناپذیر بود؟</h3>
+
+    <p>
+      از نظر تاریخی، رشد رایانه‌ها، ریاضیات، نظریه اطلاعات و علوم شناختی
+      زمینه را برای شکل‌گیری هوش مصنوعی فراهم کرد.
+      اما اینکه این مسیر تنها مسیر ممکن در تحول تمدن انسانی بوده باشد،
+      یک واقعیت اثبات‌شده علمی نیست.
+    </p>
+
+    <p>
+      می‌توان گفت هوش مصنوعی یکی از مسیرهای مهمی بود که در نتیجه نیازها،
+      کنجکاوی‌ها، رقابت‌ها و پیشرفت‌های علمی و فنی پدید آمد.
+      اینکه آیا انسان ناگزیر باید به چنین فناوری‌ای می‌رسید،
+      پرسشی تاریخی و فلسفی است و پاسخ قطعی و ساده‌ای ندارد.
+    </p>
+
+  </section>
+
+  <section class="lesson-section" id="capabilities">
+
+    <span class="section-kicker">بخش هفتم</span>
+    <span class="layer-label layer-deep">مطالعه عمیق‌تر</span>
+
+    <h2>توانایی‌ها و محدودیت‌های هوش مصنوعی</h2>
+
+    <p>
+      برای ارزیابی واقع‌گرایانه هوش مصنوعی، باید هم توانایی‌های آن را بشناسیم
+      و هم محدودیت‌هایش را. نه درست است که آن را یک ابزار ساده و بی‌اهمیت بدانیم،
+      نه می‌توان هر موفقیت آن را نشانه برتری مطلق یا هوش انسانی تلقی کرد.
+    </p>
+
+    <h3>توانایی‌های مهم</h3>
+
+    <ul>
+      <li>
+        <strong>پردازش حجم زیادی از داده:</strong>
+        سامانه‌های مناسب می‌توانند داده‌های بسیار زیادی را در زمانی کوتاه تحلیل کنند.
+      </li>
+      <li>
+        <strong>شناسایی الگو:</strong>
+        مدل‌ها می‌توانند الگوهایی را در تصویر، صدا، متن و داده‌های عددی شناسایی کنند.
+      </li>
+      <li>
+        <strong>پیش‌بینی:</strong>
+        با استفاده از داده‌های گذشته و مدل مناسب، می‌توان برخی وضعیت‌های آینده را برآورد کرد.
+      </li>
+      <li>
+        <strong>تولید محتوا:</strong>
+        برخی مدل‌ها می‌توانند متن، تصویر، صدا، ویدئو و کد تولید کنند.
+      </li>
+      <li>
+        <strong>کمک به تصمیم‌گیری:</strong>
+        سامانه‌ها می‌توانند گزینه‌ها را تحلیل و پیشنهادهایی برای تصمیم‌گیرنده ارائه کنند.
+      </li>
+      <li>
+        <strong>سازگاری در محدوده آموزش:</strong>
+        برخی مدل‌ها می‌توانند الگوهای آموخته‌شده را به نمونه‌های جدید تعمیم دهند.
+      </li>
+    </ul>
+
+    <h3>محدودیت‌های مهم</h3>
+
+    <ul>
+      <li>
+        <strong>وابستگی به داده و طراحی:</strong>
+        کیفیت خروجی به داده‌ها، روش آموزش، معماری مدل و نحوه استفاده وابسته است.
+      </li>
+      <li>
+        <strong>خطا و عدم قطعیت:</strong>
+        سامانه ممکن است با اطمینان ظاهری پاسخ نادرست تولید کند.
+      </li>
+      <li>
+        <strong>سوگیری:</strong>
+        داده‌های نامتوازن یا طراحی نامناسب می‌توانند به نتایج ناعادلانه یا گمراه‌کننده منجر شوند.
+      </li>
+      <li>
+        <strong>محدودیت تعمیم:</strong>
+        موفقیت در یک وظیفه، تضمین نمی‌کند سامانه در موقعیت‌های کاملاً متفاوت نیز موفق باشد.
+      </li>
+      <li>
+        <strong>نبود تضمین فهم انسانی:</strong>
+        عملکرد موفق در پردازش زبان یا حل مسئله، به‌تنهایی وجود تجربه ذهنی یا فهم انسانی را ثابت نمی‌کند.
+      </li>
+      <li>
+        <strong>نیاز به ارزیابی انسانی:</strong>
+        در کاربردهای حساس، خروجی‌ها باید متناسب با میزان خطر بررسی و اعتبارسنجی شوند.
+      </li>
+    </ul>
+
+    <div class="caution">
+      <strong>نکته علمی:</strong>
+      مدل‌های هوش مصنوعی همیشه صرفاً اطلاعات ذخیره‌شده را عیناً بازگو نمی‌کنند.
+      بسیاری از آن‌ها می‌توانند از داده‌های آموزشی الگوهای آماری و بازنمایی‌های
+      پیچیده بیاموزند و آن‌ها را در موقعیت‌های تازه به کار بگیرند.
+      با این حال، تعمیم‌دادن الگوها به‌تنهایی معادل فهم، آگاهی یا خرد انسانی نیست.
+    </div>
+
+  </section>
+
+  <section class="lesson-section" id="types">
+
+    <span class="section-kicker">بخش هشتم</span>
+    <span class="layer-label layer-deep">تمایز مفهومی</span>
+
+    <h2>آیا هر هوش مصنوعی مانند انسان است؟</h2>
+
+    <p>
+      در گفت‌وگوهای عمومی گاهی تصور می‌شود هوش مصنوعی یعنی ماشینی که می‌تواند
+      مانند انسان در هر زمینه‌ای فکر کند، یاد بگیرد و تصمیم بگیرد.
+      اما بیشتر سامانه‌هایی که امروز در عمل استفاده می‌شوند،
+      برای انجام مجموعه‌ای محدود یا مشخص از وظایف طراحی شده‌اند.
+    </p>
+
+    <h3>هوش مصنوعی محدود یا تخصصی</h3>
+
+    <p>
+      <strong>هوش مصنوعی محدود (Narrow AI)</strong>
+      به سامانه‌هایی گفته می‌شود که برای انجام یک وظیفه یا مجموعه‌ای از وظایف
+      مشخص ساخته شده‌اند. تشخیص چهره، ترجمه ماشینی، پیشنهاد فیلم،
+      تشخیص عیب صنعتی و بسیاری از ابزارهای امروزی در این دسته قرار می‌گیرند.
+    </p>
+
+    <h3>هوش مصنوعی عمومی</h3>
+
+    <p>
+      <strong>هوش مصنوعی عمومی (Artificial General Intelligence یا AGI)</strong>
+      به سامانه‌ای فرضی یا هدفی پژوهشی اشاره دارد که بتواند در طیف گسترده‌ای
+      از وظایف شناختی، با انعطاف‌پذیری و توانایی عمومی نزدیک به انسان عمل کند.
+    </p>
+
+    <p>
+      درباره تعریف دقیق AGI و معیارهای تحقق آن توافق کامل وجود ندارد.
+      همچنین نباید هر مدل قدرتمند یا چندمنظوره امروزی را بدون معیار روشن،
+      مصداق قطعی هوش مصنوعی عمومی دانست.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>موضوع</th>
+            <th>هوش مصنوعی محدود</th>
+            <th>هوش مصنوعی عمومی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>دامنه توانایی</td>
+            <td>وظایف یا حوزه‌های مشخص</td>
+            <td>طیف گسترده‌ای از وظایف شناختی</td>
+          </tr>
+          <tr>
+            <td>نمونه</td>
+            <td>سامانه تشخیص عیب یا ترجمه</td>
+            <td>سامانه‌ای با توانایی عمومی و انعطاف‌پذیر در حوزه‌های گوناگون</td>
+          </tr>
+          <tr>
+            <td>وضعیت</td>
+            <td>در کاربردهای واقعی به‌طور گسترده وجود دارد</td>
+            <td>تعریف و تحقق آن همچنان محل بحث و پژوهش است</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>یادآوری:</strong>
+      تقسیم‌بندی محدود و عمومی را نباید با تقسیم‌بندی مدل‌های مولد،
+      یادگیری ماشین یا یادگیری عمیق اشتباه گرفت.
+      این اصطلاحات به جنبه‌های متفاوتی از هوش مصنوعی اشاره دارند
+      و در درس بعدی رابطه آن‌ها را دقیق‌تر بررسی خواهیم کرد.
+    </div>
+
+  </section>
+
+  <section class="lesson-section" id="critical-questions">
+
+    <span class="section-kicker">بخش نهم</span>
+
+    <h2>پرسش‌هایی برای اندیشیدن؛ هوش مصنوعی واقعاً چیست؟</h2>
+
+    <p>
+      در این بخش قرار نیست پاسخ قطعی و از پیش تعیین‌شده‌ای به همه پرسش‌ها بدهیم.
+      هدف آن است که بتوانید میان واقعیت علمی، برداشت شخصی و مسئله فلسفی تفاوت بگذارید.
+      برای هر پرسش، ابتدا نظر خود را شکل دهید و سپس دلایل موافق و مخالف آن را بررسی کنید.
+    </p>
+
+    <div class="question">
+      <h3>۱. آیا توانایی پاسخ‌دادن درست، نشانه فهمیدن است؟</h3>
+      <p>
+        اگر یک سامانه بتواند به پرسش‌های دشوار پاسخ دهد، متن بنویسد،
+        مسئله حل کند و حتی اشتباه‌های خود را اصلاح کند،
+        آیا می‌توان گفت موضوع را فهمیده است؟
+        فهمیدن را چگونه تعریف می‌کنیم و چه شواهدی برای آن لازم داریم؟
+      </p>
+    </div>
+
+    <div class="question">
+      <h3>۲. آیا هوش مصنوعی فقط یک طوطی تقلیدکننده است؟</h3>
+      <p>
+        آیا مدل‌های هوش مصنوعی صرفاً عبارت‌هایی را که قبلاً دیده‌اند تکرار می‌کنند،
+        یا می‌توانند الگوها و روابط تازه‌ای را از داده‌ها بیاموزند و به موقعیت‌های
+        جدید تعمیم دهند؟ اگر تعمیم می‌دهند، تفاوت این توانایی با فهم انسانی چیست؟
+      </p>
+    </div>
+
+    <div class="question">
+      <h3>۳. آیا پیدایش هوش مصنوعی در مسیر تحول تمدن اجتناب‌ناپذیر بود؟</h3>
+      <p>
+        آیا رشد علوم و فناوری دیر یا زود انسان را به ساخت سامانه‌های هوشمند می‌رساند،
+        یا هوش مصنوعی تنها یکی از مسیرهای ممکن در تاریخ فناوری است؟
+      </p>
+    </div>
+
+    <div class="question">
+      <h3>۴. انسان دقیقاً چه مسئله‌ای را می‌خواست با هوش مصنوعی حل کند؟</h3>
+      <p>
+        آیا هدف اصلی کاهش کارهای دشوار، افزایش بهره‌وری، گسترش توانایی ذهنی انسان،
+        کنجکاوی علمی یا رقابت اقتصادی و سیاسی بود؟
+        آیا این انگیزه‌ها همیشه در یک جهت حرکت می‌کنند؟
+      </p>
+    </div>
+
+    <div class="question">
+      <h3>۵. آیا هر چیزی را که می‌توانیم بسازیم، باید بسازیم؟</h3>
+      <p>
+        اگر فناوری جدیدی امکان انجام کاری را فراهم کند،
+        آیا صرف توانایی فنی برای توسعه و استفاده از آن کافی است؟
+        چه معیارهای اخلاقی، اجتماعی و انسانی باید در تصمیم‌گیری دخالت کنند؟
+      </p>
+    </div>
+
+    <div class="question">
+      <h3>۶. هوش مصنوعی توانایی انسان را افزایش می‌دهد یا وابستگی او را بیشتر می‌کند؟</h3>
+      <p>
+        استفاده از ابزارهای هوشمند می‌تواند سرعت و کیفیت کار را افزایش دهد.
+        اما آیا ممکن است در بلندمدت برخی مهارت‌های انسانی مانند تحلیل مستقل،
+        نوشتن، حافظه یا تصمیم‌گیری تضعیف شوند؟
+        چه شرایطی تعیین می‌کند کدام نتیجه رخ دهد؟
+      </p>
+    </div>
+
+    <div class="note">
+      <strong>روش پیشنهادی برای پاسخ‌دادن:</strong>
+      برای هر پرسش، سه چیز را جدا کنید:
+      آنچه می‌دانیم و شواهد علمی از آن پشتیبانی می‌کنند؛
+      آنچه هنوز فرضیه یا موضوع پژوهش است؛
+      و آنچه به دیدگاه فلسفی، اخلاقی یا ارزش‌های شخصی ما وابسته است.
+    </div>
+
+  </section>
+
+  <section class="lesson-section" id="exercises">
+
+    <span class="section-kicker">بخش دهم</span>
+
+    <h2>تمرین‌های یادگیری</h2>
+
+    <p>
+      هدف تمرین‌ها، حفظ‌کردن تعریف‌ها نیست؛ باید بتوانید مفاهیم درس را
+      در موقعیت‌های واقعی تشخیص دهید و درباره آن‌ها استدلال کنید.
+    </p>
+
+    <div class="question">
+      <h3>تمرین اول: تشخیص هوش مصنوعی از خودکارسازی</h3>
+
+      <p>
+        سه سامانه زیر را بررسی کنید:
+      </p>
+
+      <ol>
+        <li>دستگاهی که با عبور دما از حد مشخص، موتور را خاموش می‌کند.</li>
+        <li>سامانه‌ای که با بررسی داده‌های گذشته، احتمال خرابی موتور را پیش‌بینی می‌کند.</li>
+        <li>نرم‌افزاری که تعداد محصولات تولیدشده را جمع می‌زند و گزارش می‌سازد.</li>
+      </ol>
+
+      <p>
+        مشخص کنید کدام مورد نمونه روشن‌تری از هوش مصنوعی است و چرا.
+        آیا دو مورد دیگر می‌توانند در یک سامانه بزرگ‌تر در کنار هوش مصنوعی استفاده شوند؟
+      </p>
+
+      <div class="note">
+        <strong>راهنمای پاسخ و ارزیابی:</strong>
+        مورد دوم نمونه روشن‌تری از کاربرد هوش مصنوعی است؛ زیرا از داده‌ها
+        برای شناسایی الگو و پیش‌بینی استفاده می‌کند.
+        مورد اول و سوم می‌توانند با قواعد و محاسبات مشخص اجرا شوند.
+        پاسخ کامل باید میان خودکارسازی و یادگیری یا پیش‌بینی مبتنی بر مدل تفاوت بگذارد.
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>تمرین دوم: بررسی یک ادعای اغراق‌آمیز</h3>
+
+      <p>
+        فرض کنید شرکتی ادعا می‌کند:
+        «سامانه ما مانند یک مهندس باتجربه همه مشکلات تجهیزات صنعتی را می‌فهمد
+        و بدون نیاز به متخصص، بهترین تصمیم را می‌گیرد.»
+      </p>
+
+      <p>
+        دست‌کم چهار پرسش مطرح کنید که برای ارزیابی علمی و فنی این ادعا باید
+        از شرکت پرسیده شود.
+      </p>
+
+      <div class="note">
+        <strong>راهنمای پاسخ و ارزیابی:</strong>
+        پرسش‌های مناسب می‌توانند شامل این موارد باشند:
+        سامانه روی چه داده‌هایی آموزش دیده است؟
+        در چه شرایطی آزمایش شده است؟
+        نرخ خطا و موارد شکست آن چقدر است؟
+        آیا عملکرد آن در تجهیزات یا شرایط جدید ارزیابی شده است؟
+        آیا تصمیم‌هایش قابل توضیح و بررسی‌اند؟
+        پاسخ کامل باید ادعاهای کلی را به معیارهای قابل اندازه‌گیری تبدیل کند.
+      </div>
+    </div>
+
+    <div class="question">
+      <h3>تمرین سوم: تحلیل یک مسئله فلسفی</h3>
+
+      <p>
+        فرض کنید یک سامانه در گفت‌وگوهای متنی همیشه پاسخ‌هایی طبیعی،
+        دقیق و متناسب با موقعیت ارائه می‌دهد و بیشتر افراد نمی‌توانند
+        آن را از یک انسان تشخیص دهند.
+      </p>
+
+      <p>
+        آیا این عملکرد برای اثبات فهم یا آگاهی آن کافی است؟
+        یک استدلال موافق و یک استدلال مخالف بنویسید.
+      </p>
+
+      <div class="note">
+        <strong>راهنمای پاسخ و ارزیابی:</strong>
+        پاسخ علمی قطعی و مورد توافقی برای این مسئله وجود ندارد.
+        می‌توانید استدلال کنید که رفتار قابل مشاهده یکی از شواهد مهم
+        برای ارزیابی توانایی شناختی است؛ اما از سوی دیگر، رفتار مشابه
+        به‌تنهایی وجود تجربه ذهنی را اثبات نمی‌کند.
+        کیفیت پاسخ به روشن بودن استدلال و تفکیک شواهد از برداشت فلسفی بستگی دارد.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="lesson-section" id="quiz">
+
+    <span class="section-kicker">بخش یازدهم</span>
+
+    <h2>خودسنجی؛ آیا مفاهیم درس را آموخته‌اید؟</h2>
+
+    <p>
+      به پنج پرسش زیر پاسخ دهید. پس از ثبت پاسخ‌ها، نتیجه و توضیح هر سؤال
+      نمایش داده می‌شود. در صورت پاسخ اشتباه، می‌توانید به بخش مرتبط درس بازگردید.
+    </p>
+
+    <form id="quizForm">
+
+      <fieldset class="question">
+        <legend>۱. کدام تعریف، مفهوم هوش مصنوعی را دقیق‌تر بیان می‌کند؟</legend>
+
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="q1" value="a">
+            هر نرم‌افزاری که کاری را خودکار انجام دهد.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q1" value="b">
+            حوزه‌ای از علوم رایانه برای ساخت سامانه‌هایی که وظایف مرتبط با توانایی‌های شناختی را انجام می‌دهند.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q1" value="c">
+            فناوری ساخت ربات‌هایی با ظاهر انسان.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q1" value="d">
+            فناوری‌ای که الزاماً به ماشین آگاهی انسانی می‌دهد.
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>۲. موفقیت یک برنامه در شکست‌دادن استادان شطرنج چه چیزی را نشان می‌دهد؟</legend>
+
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="q2" value="a">
+            برنامه حتماً احساس و تجربه انسانی دارد.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q2" value="b">
+            برنامه در همه مسائل زندگی از انسان هوشمندتر است.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q2" value="c">
+            برنامه در وظیفه مشخص شطرنج عملکرد بسیار موفقی دارد.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q2" value="d">
+            برنامه حتماً مفهوم رقابت را مانند انسان تجربه می‌کند.
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>۳. هدف اصلی آزمون تورینگ در صورت رایج آن چیست؟</legend>
+
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="q3" value="a">
+            اندازه‌گیری سرعت پردازنده رایانه.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q3" value="b">
+            بررسی اینکه آیا ماشین می‌تواند در گفت‌وگو رفتاری غیرقابل‌تشخیص از انسان نشان دهد.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q3" value="c">
+            اثبات قطعی آگاهی ماشین.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q3" value="d">
+            اندازه‌گیری حجم داده‌های ذخیره‌شده در ماشین.
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>۴. کدام گزینه نمونه روشن‌تری از کاربرد یادگیری ماشین است؟</legend>
+
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="q4" value="a">
+            خاموش‌کردن موتور با عبور دما از یک حد ثابت.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q4" value="b">
+            جمع‌زدن تعداد محصولات با یک دستور محاسباتی.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q4" value="c">
+            پیش‌بینی خرابی موتور با یادگیری الگو از داده‌های گذشته.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q4" value="d">
+            نمایش یک پیام ثابت در زمان روشن‌شدن دستگاه.
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>۵. کدام گزاره درباره هوش مصنوعی امروز دقیق‌تر است؟</legend>
+
+        <div class="options">
+          <label class="option">
+            <input type="radio" name="q5" value="a">
+            همه سامانه‌های هوش مصنوعی دارای آگاهی انسانی هستند.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q5" value="b">
+            هیچ سامانه‌ای نمی‌تواند از داده‌ها الگو بیاموزد.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q5" value="c">
+            موفقیت در یک وظیفه، توانایی عمومی در همه زمینه‌ها را تضمین می‌کند.
+          </label>
+
+          <label class="option">
+            <input type="radio" name="q5" value="d">
+            سامانه‌ها می‌توانند در وظایف مشخص بسیار توانمند باشند، اما همچنان خطا و محدودیت داشته باشند.
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="quiz-actions">
+        <button type="submit" class="primary-btn">ثبت پاسخ‌ها و مشاهده نتیجه</button>
+        <button type="reset" class="secondary-btn">شروع دوباره</button>
+      </div>
+
+    </form>
+
+    <div
+      id="quizResult"
+      class="quiz-result"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      tabindex="-1">
+    </div>
+
+  </section>
+
+  <section class="lesson-section" id="summary">
+
+    <span class="section-kicker">بخش دوازدهم</span>
+
+    <h2>جمع‌بندی؛ چه چیزهایی آموختیم؟</h2>
+
+    <ul class="summary-list">
+      <li>
+        هوش مصنوعی حوزه‌ای از علوم رایانه است که به ساخت سامانه‌هایی
+        برای انجام وظایف مرتبط با توانایی‌های شناختی می‌پردازد.
+      </li>
+      <li>
+        هوش مصنوعی فقط به ربات‌ها محدود نیست و در نرم‌افزارها،
+        تجهیزات صنعتی، پزشکی، حمل‌ونقل و بسیاری از فعالیت‌های روزمره کاربرد دارد.
+      </li>
+      <li>
+        رفتار هوشمندانه یک سامانه لزوماً به معنای تجربه ذهنی یا آگاهی انسانی نیست.
+      </li>
+      <li>
+        آزمون تورینگ روشی تاریخی برای بررسی رفتار زبانی ماشین در مقایسه با انسان بود،
+        اما آگاهی یا فهم انسانی را اثبات نمی‌کند.
+      </li>
+      <li>
+        هر نرم‌افزار خودکاری هوش مصنوعی نیست؛ بعضی سامانه‌ها از قواعد ثابت
+        و بعضی از مدل‌ها و الگوهای آموخته‌شده استفاده می‌کنند.
+      </li>
+      <li>
+        پیدایش هوش مصنوعی حاصل ترکیب نیازهای عملی، کنجکاوی علمی،
+        پیشرفت علوم و رقابت‌های فناورانه بوده است.
+      </li>
+      <li>
+        سامانه‌های هوش مصنوعی می‌توانند بسیار توانمند باشند،
+        اما همچنان محدودیت، سوگیری و احتمال خطا دارند.
+      </li>
+    </ul>
+
+    <div class="note">
+      <strong>پیام اصلی این درس:</strong>
+      برای شناخت هوش مصنوعی باید از دو افراط دوری کنیم:
+      نه آن را صرفاً یک ابزار ساده برای تکرار اطلاعات بدانیم،
+      نه توانایی‌های آن را با هوش، فهم و آگاهی انسانی یکسان فرض کنیم.
+      شناخت علمی از هوش مصنوعی با بررسی دقیق عملکرد، سازوکار و محدودیت‌های آن آغاز می‌شود.
+    </div>
+
+    <h3>مسیر ادامه یادگیری</h3>
+
+    <p>
+      اکنون که با مفهوم کلی هوش مصنوعی آشنا شده‌اید،
+      در درس بعدی به یکی از مهم‌ترین تمایزهای این حوزه می‌پردازیم:
+      رابطه هوش مصنوعی، یادگیری ماشین و یادگیری عمیق.
+      این سه اصطلاح بسیار به هم مرتبط‌اند، اما معنای یکسانی ندارند.
+    </p>
+
+    <div class="lesson-nav">
+
+      <a href="intelligence-thinking-learning.html">
+        <strong>← بازگشت به درس اول</strong>
+        <span>هوش، تفکر و یادگیری</span>
+      </a>
+
+      <div class="future">
+        <strong>درس بعدی: موضوع ۰۳</strong>
+        <span>تفاوت هوش مصنوعی، یادگیری ماشین و یادگیری عمیق؛ در حال تدوین</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="lesson-section" id="sources">
+
+    <span class="section-kicker">بخش سیزدهم</span>
+
+    <h2>منابع و مطالعه بیشتر</h2>
+
+    <p>
+      منابع زیر برای بررسی تاریخی، مفهومی و علمی موضوع انتخاب شده‌اند.
+      برای آشنایی اولیه، مطالعه متن درس کافی است؛ منابع بیرونی برای
+      بررسی عمیق‌تر و مطالعه تکمیلی معرفی شده‌اند.
+    </p>
+
+    <ol class="source-list">
+
+      <li>
+        <strong>Turing, A. M. (1950).</strong>
+        Computing Machinery and Intelligence.
+        <em>Mind, 59</em>(236), 433–460.
+        <a href="https://doi.org/10.1093/mind/LIX.236.433"
+           target="_blank" rel="noopener noreferrer">
+          مشاهده مقاله
+        </a>
+      </li>
+
+      <li>
+        <strong>McCarthy, J. (2007).</strong>
+        What Is Artificial Intelligence?
+        Stanford University.
+        <a href="https://www-formal.stanford.edu/jmc/whatisai/"
+           target="_blank" rel="noopener noreferrer">
+          مطالعه متن
+        </a>
+      </li>
+
+      <li>
+        <strong>Russell, S. J., & Norvig, P.</strong>
+        Artificial Intelligence: A Modern Approach.
+        Pearson.
+        <a href="https://aima.cs.berkeley.edu/"
+           target="_blank" rel="noopener noreferrer">
+          وب‌سایت کتاب
+        </a>
+      </li>
+
+      <li>
+        <strong>Stanford Encyclopedia of Philosophy.</strong>
+        Artificial Intelligence.
+        <a href="https://plato.stanford.edu/entries/artificial-intelligence/"
+           target="_blank" rel="noopener noreferrer">
+          مطالعه مدخل فلسفی
+        </a>
+      </li>
+
+      <li>
+        <strong>Google for Developers.</strong>
+        Machine Learning Crash Course.
+        <a href="https://developers.google.com/machine-learning/crash-course"
+           target="_blank" rel="noopener noreferrer">
+          دوره آموزشی یادگیری ماشین
+        </a>
+      </li>
+
+      <li>
+        <strong>McCarthy, J., Minsky, M., Rochester, N., & Shannon, C. (1955).</strong>
+        A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence.
+        <a href="http://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html"
+           target="_blank" rel="noopener noreferrer">
+          مشاهده متن پیشنهاد پژوهشی دارتموث
+        </a>
+      </li>
+
+    </ol>
+
+    <p class="source-note">
+      تاریخ آخرین بازبینی محتوای این درس: ۳۱ دسامبر ۲۰۲۶.
+      در بازنگری‌های بعدی، اعتبار و به‌روز بودن منابع و پیوندها باید دوباره بررسی شود.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>هوش مصنوعی؛ از افسانه تا واقعیت</p>
+    <p>
+      <a href="index.html">بازگشت به قلمرو مبانی</a>
+      |
+      <a href="../index.html">مرکز آموزش</a>
+      |
+      <a href="../../index.html">صفحه اصلی وب‌سایت</a>
+    </p>
+    <p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p>
+  </div>
+</footer>
+
+<script>
+  const quizForm = document.getElementById("quizForm");
+  const quizResult = document.getElementById("quizResult");
+
+  const answers = {
+    q1: {
+      correct: "b",
+      explanation:
+        "هوش مصنوعی حوزه‌ای از علوم رایانه است که به ساخت سامانه‌هایی برای انجام وظایف مرتبط با توانایی‌های شناختی می‌پردازد. هر نرم‌افزار خودکاری هوش مصنوعی نیست.",
+      section: "definition",
+      sectionTitle: "تعریف هوش مصنوعی"
+    },
+
+    q2: {
+      correct: "c",
+      explanation:
+        "موفقیت برنامه نشان‌دهنده عملکرد بسیار خوب آن در وظیفه مشخص شطرنج است؛ اما به‌تنهایی وجود احساس، تجربه ذهنی یا توانایی عمومی در همه زمینه‌ها را ثابت نمی‌کند.",
+      section: "behavior-and-intelligence",
+      sectionTitle: "رفتار هوشمندانه و هوش انسانی"
+    },
+
+    q3: {
+      correct: "b",
+      explanation:
+        "آزمون تورینگ در صورت رایج خود، رفتار گفت‌وگویی ماشین را در مقایسه با انسان بررسی می‌کند. موفقیت در آن اثبات قطعی آگاهی یا فهم انسانی نیست.",
+      section: "turing-test",
+      sectionTitle: "آزمون تورینگ"
+    },
+
+    q4: {
+      correct: "c",
+      explanation:
+        "در این مثال، مدل از داده‌های گذشته الگو می‌آموزد و از آن‌ها برای پیش‌بینی خرابی استفاده می‌کند. سه گزینه دیگر می‌توانند با قواعد و محاسبات ثابت اجرا شوند.",
+      section: "ordinary-software",
+      sectionTitle: "تفاوت نرم‌افزار معمولی و هوش مصنوعی"
+    },
+
+    q5: {
+      correct: "d",
+      explanation:
+        "سامانه‌های هوش مصنوعی می‌توانند در وظایف مشخص بسیار توانمند باشند، اما احتمال خطا، سوگیری و محدودیت در تعمیم عملکرد همچنان وجود دارد.",
+      section: "capabilities",
+      sectionTitle: "توانایی‌ها و محدودیت‌های هوش مصنوعی"
+    }
+  };
+
+  quizForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let score = 0;
+    let unanswered = 0;
+    const feedbackItems = [];
+
+    Object.keys(answers).forEach(function(questionName, index) {
+      const selected = quizForm.querySelector(
+        'input[name="' + questionName + '"]:checked'
+      );
+
+      const item = answers[questionName];
+      const isCorrect = selected && selected.value === item.correct;
+
+      if (!selected) {
+        unanswered++;
+      }
+
+      if (isCorrect) {
+        score++;
+      }
+
+      let statusText;
+
+      if (!selected) {
+        statusText = "پاسخ نداده‌اید.";
+      } else if (isCorrect) {
+        statusText = "پاسخ شما درست است.";
+      } else {
+        statusText = "پاسخ شما درست نیست.";
+      }
+
+      feedbackItems.push({
+        number: index + 1,
+        status: statusText,
+        explanation: item.explanation,
+        section: item.section,
+        sectionTitle: item.sectionTitle
+      });
+    });
+
+    quizResult.replaceChildren();
+
+    const heading = document.createElement("h3");
+    heading.textContent = "نتیجه خودسنجی شما";
+    quizResult.appendChild(heading);
+
+    const scoreText = document.createElement("p");
+    scoreText.textContent =
+      "امتیاز شما: " + score + " از ۵";
+    quizResult.appendChild(scoreText);
+
+    const unansweredText = document.createElement("p");
+    unansweredText.textContent =
+      "تعداد پرسش‌های بدون پاسخ: " + unanswered;
+    quizResult.appendChild(unansweredText);
+
+    const feedbackHeading = document.createElement("p");
+    feedbackHeading.textContent =
+      "بازخورد و توضیح پاسخ‌ها:";
+    quizResult.appendChild(feedbackHeading);
+
+    const list = document.createElement("ol");
+
+    feedbackItems.forEach(function(item) {
+      const listItem = document.createElement("li");
+
+      const status = document.createElement("strong");
+      status.textContent =
+        "پرسش " + item.number + ": " + item.status;
+
+      const explanation = document.createElement("p");
+      explanation.textContent = item.explanation;
+
+      const link = document.createElement("a");
+      link.href = "#" + item.section;
+      link.textContent =
+        "مرور بخش مرتبط: " + item.sectionTitle;
+
+      listItem.appendChild(status);
+      listItem.appendChild(explanation);
+      listItem.appendChild(link);
+
+      list.appendChild(listItem);
+    });
+
+    quizResult.appendChild(list);
+
+    const closing = document.createElement("p");
+
+    if (score === 5) {
+      closing.textContent =
+        "بسیار خوب. پاسخ‌های شما نشان می‌دهد مفاهیم اصلی این درس را به‌خوبی دریافت کرده‌اید.";
+    } else if (score >= 3) {
+      closing.textContent =
+        "نتیجه قابل قبول است. پیشنهاد می‌شود توضیحات مربوط به پاسخ‌های نادرست را دوباره مرور کنید.";
+    } else {
+      closing.textContent =
+        "بهتر است بخش‌های اصلی درس را دوباره مطالعه کنید و سپس آزمون را تکرار کنید.";
+    }
+
+    quizResult.appendChild(closing);
+
+    quizResult.style.display = "block";
+    quizResult.focus();
+  });
+
+  quizForm.addEventListener("reset", function() {
+    quizResult.style.display = "none";
+    quizResult.replaceChildren();
+  });
+</script>
+
+</body>
+</html>
