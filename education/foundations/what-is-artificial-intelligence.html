@@ -2064,6 +2064,303 @@
     quizResult.replaceChildren();
   });
 </script>
+<!-- ناوبری تکمیلی درس -->
+<script>
+(function () {
+  "use strict";
 
+  const main = document.getElementById("main-content");
+  const toc = main ? main.querySelector(".toc") : null;
+  const sections = main
+    ? Array.from(main.querySelectorAll(".lesson-section[id]"))
+    : [];
+
+  if (!toc || !sections.length || document.getElementById("lessonIndexToggle")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .lesson-index-toggle {
+      position: fixed;
+      left: 14px;
+      bottom: calc(14px + env(safe-area-inset-bottom));
+      z-index: 1001;
+      border: 1px solid #DDE3EA;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: #10243E;
+      color: #FFFFFF;
+      box-shadow: 0 5px 18px rgba(16,36,62,.22);
+      font: 700 13px "Vazirmatn", Tahoma, sans-serif;
+    }
+
+    .lesson-index-panel {
+      position: fixed;
+      left: 14px;
+      bottom: calc(72px + env(safe-area-inset-bottom));
+      z-index: 1000;
+      width: min(350px, calc(100vw - 28px));
+      max-height: min(68vh, 520px);
+      overflow-y: auto;
+      padding: 15px;
+      border: 1px solid #DDE3EA;
+      border-radius: 14px;
+      background: #FFFFFF;
+      box-shadow: 0 8px 28px rgba(16,36,62,.2);
+      direction: rtl;
+    }
+
+    .lesson-index-panel[hidden] {
+      display: none;
+    }
+
+    .lesson-index-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+      color: #10243E;
+      font: 700 14px "Vazirmatn", Tahoma, sans-serif;
+    }
+
+    .lesson-index-close {
+      border: 1px solid #DDE3EA;
+      border-radius: 8px;
+      padding: 5px 9px;
+      background: #F4F6F9;
+      color: #263445;
+      font: 500 12px "Vazirmatn", Tahoma, sans-serif;
+    }
+
+    .lesson-index-links {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .lesson-index-link {
+      display: block;
+      padding: 8px 10px;
+      border: 1px solid #DDE3EA;
+      border-radius: 8px;
+      background: #F7F9FB;
+      color: #10243E;
+      font: 500 12px/1.8 "Vazirmatn", Tahoma, sans-serif;
+      text-decoration: none;
+    }
+
+    .lesson-index-link:hover {
+      background: #FFF7DF;
+      border-color: #D7B84C;
+    }
+
+    .lesson-section-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 15px;
+      border-top: 1px solid #DDE3EA;
+    }
+
+    .lesson-section-nav a {
+      display: block;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid #DDE3EA;
+      border-radius: 10px;
+      background: #F8FAFC;
+      color: #10243E;
+      text-decoration: none;
+    }
+
+    .lesson-section-nav a:hover {
+      background: #FFF7DF;
+      border-color: #D7B84C;
+    }
+
+    .lesson-section-nav .nav-label {
+      display: block;
+      font: 700 12px/1.7 "Vazirmatn", Tahoma, sans-serif;
+    }
+
+    .lesson-section-nav .nav-title {
+      display: block;
+      margin-top: 3px;
+      color: #596779;
+      font: 400 11px/1.7 "Vazirmatn", Tahoma, sans-serif;
+    }
+
+    @media (max-width: 460px) {
+      .lesson-section-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson-index-toggle {
+        left: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+      }
+
+      .lesson-index-panel {
+        left: 10px;
+        bottom: calc(66px + env(safe-area-inset-bottom));
+        width: calc(100vw - 20px);
+      }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.id = "lessonIndexToggle";
+  toggle.className = "lesson-index-toggle";
+  toggle.textContent = "فهرست درس";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", "lessonIndexPanel");
+
+  const panel = document.createElement("div");
+  panel.id = "lessonIndexPanel";
+  panel.className = "lesson-index-panel";
+  panel.hidden = true;
+
+  const panelHead = document.createElement("div");
+  panelHead.className = "lesson-index-panel-head";
+
+  const panelTitle = document.createElement("span");
+  panelTitle.textContent = "رفتن به بخش موردنظر";
+
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.className = "lesson-index-close";
+  closeButton.textContent = "بستن";
+  closeButton.setAttribute("aria-label", "بستن فهرست درس");
+
+  panelHead.append(panelTitle, closeButton);
+
+  const panelNav = document.createElement("nav");
+  panelNav.setAttribute("aria-label", "فهرست سریع بخش‌های درس");
+  panelNav.className = "lesson-index-links";
+
+  toc.querySelectorAll("a[href^='#']").forEach(function (originalLink) {
+    const link = originalLink.cloneNode(true);
+    link.className = "lesson-index-link";
+    panelNav.appendChild(link);
+  });
+
+  panel.append(panelHead, panelNav);
+  document.body.append(toggle, panel);
+
+  function setPanelOpen(open, moveFocus) {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+
+    if (open && moveFocus) {
+      const firstLink = panel.querySelector("a");
+      if (firstLink) firstLink.focus();
+    }
+
+    if (!open && moveFocus) {
+      toggle.focus();
+    }
+  }
+
+  toggle.addEventListener("click", function () {
+    setPanelOpen(panel.hidden, panel.hidden);
+  });
+
+  closeButton.addEventListener("click", function () {
+    setPanelOpen(false, true);
+  });
+
+  panel.addEventListener("click", function (event) {
+    if (event.target.closest("a")) {
+      setPanelOpen(false, false);
+    }
+  });
+
+  document.addEventListener("click", function (event) {
+    if (
+      !panel.hidden &&
+      !panel.contains(event.target) &&
+      event.target !== toggle &&
+      !toggle.contains(event.target)
+    ) {
+      setPanelOpen(false, false);
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !panel.hidden) {
+      setPanelOpen(false, true);
+    }
+  });
+
+  function createNavigationLink(href, label, title) {
+    const link = document.createElement("a");
+    link.href = href;
+
+    const labelSpan = document.createElement("span");
+    labelSpan.className = "nav-label";
+    labelSpan.textContent = label;
+
+    const titleSpan = document.createElement("span");
+    titleSpan.className = "nav-title";
+    titleSpan.textContent = title;
+
+    link.append(labelSpan, titleSpan);
+    return link;
+  }
+
+  sections.forEach(function (section, index) {
+    if (section.querySelector(":scope > .lesson-section-nav")) {
+      return;
+    }
+
+    const nav = document.createElement("nav");
+    nav.className = "lesson-section-nav";
+    nav.setAttribute("aria-label", "پیمایش میان بخش‌های درس");
+
+    if (index === 0) {
+      nav.appendChild(
+        createNavigationLink("#toc-title", "↑ فهرست مطالب", "انتخاب بخش دلخواه")
+      );
+    } else {
+      const previous = sections[index - 1];
+      const previousHeading = previous.querySelector("h2");
+      nav.appendChild(
+        createNavigationLink(
+          "#" + previous.id,
+          "← بخش قبلی",
+          previousHeading ? previousHeading.textContent.trim() : "بخش قبلی"
+        )
+      );
+    }
+
+    if (index < sections.length - 1) {
+      const next = sections[index + 1];
+      const nextHeading = next.querySelector("h2");
+      nav.appendChild(
+        createNavigationLink(
+          "#" + next.id,
+          "بخش بعدی →",
+          nextHeading ? nextHeading.textContent.trim() : "بخش بعدی"
+        )
+      );
+    } else {
+      nav.appendChild(
+        createNavigationLink(
+          "index.html",
+          "بازگشت به قلمرو مبانی",
+          "فهرست موضوعات آموزشی"
+        )
+      );
+    }
+
+    section.appendChild(nav);
+  });
+})();
+</script>
 </body>
 </html>
