@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -5,198 +6,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#10243E">
-  <title>راهنمای سریع ساخت دستیار تخصصی با Projects در ChatGPT</title>
-  <meta name="description" content="راهنمای کوتاه و عملی ساخت دستیار تخصصی یا پژوهشی با Projects در ChatGPT؛ ایجاد پروژه، تنظیم دستورالعمل، افزودن منابع و ارزیابی پاسخ‌ها.">
+  <title>راهنمای عملی ساخت دستیار تخصصی با Projects در ChatGPT</title>
+  <meta name="description" content="راهنمای مرحله‌به‌مرحله ساخت دستیار تخصصی یا پژوهشی با Projects در ChatGPT؛ تنظیم دستورالعمل، آماده‌سازی و افزودن منابع، گفتگو و ارزیابی پاسخ‌ها.">
   <link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/projects/quick-assistant-guide.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;
-      --ink:#202833;--muted:#607084;--bg:#F4F6F9;--white:#fff;
-      --line:#E1E6ED;--blue:#EDF3F9;--gold-bg:#FFF8E5;--orange-bg:#FFF1E8;
-      --radius:16px;--shadow:0 7px 24px rgba(16,36,62,.07)
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:18px}
-    body{margin:0;min-width:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.95;background-image:linear-gradient(rgba(244,246,249,.94),rgba(244,246,249,.94)),url("../ai-background.png");background-size:cover;background-position:center;background-attachment:fixed}
-    a{color:inherit;text-decoration:none}
-    a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
-    .skip{position:absolute;top:-100px;right:12px;z-index:5;padding:8px 13px;background:var(--gold);color:var(--navy);border-radius:8px;font-weight:800}
-    .skip:focus{top:10px}
-    .site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 5%;background:#fff;border-bottom:4px solid var(--gold);box-shadow:0 3px 14px rgba(16,36,62,.05)}
-    .brand{display:flex;align-items:center;gap:11px;min-width:0}
-    .brand img{width:50px;height:50px;object-fit:contain;flex-shrink:0}
-    .brand h2{margin:0;color:var(--navy);font-size:14px;line-height:1.6}
-    .brand p{margin:0;color:var(--muted);font-size:11px}
-    .back{display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;background:var(--navy);color:#fff;border-radius:9px;font-size:12px;font-weight:700}
-    .back:hover{background:var(--navy2)}
-    .container{width:92%;max-width:900px;margin:23px auto 38px}
-    .hero{padding:30px 22px;text-align:center;background:linear-gradient(135deg,var(--navy),var(--navy2));border-bottom:5px solid var(--gold);border-radius:18px;box-shadow:var(--shadow)}
-    .tag{display:inline-block;margin-bottom:8px;padding:4px 13px;background:var(--gold);color:var(--navy);border-radius:22px;font-size:11px;font-weight:800}
-    h1{margin:0 0 8px;color:#fff;font-size:clamp(23px,4.5vw,33px);line-height:1.7}
-    .hero p{max-width:690px;margin:auto;color:#E5EDF6;font-size:13px}
-    .intro{margin:16px 0;padding:13px 16px;background:var(--gold-bg);border:1px solid #F1DEA0;border-right:5px solid var(--gold);border-radius:11px;color:#405570;font-size:13px}
-    .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}
-    .quick div{padding:12px 13px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);font-size:12px;color:var(--muted)}
-    .quick strong{display:block;color:var(--navy);font-size:13px}
-    .step{margin:15px 0;padding:19px 21px;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--radius);box-shadow:var(--shadow)}
-    .step:nth-of-type(even){border-top-color:var(--orange)}
-    .step h2{margin:0 0 9px;color:var(--navy);font-size:18px;line-height:1.8}
-    .step p{margin:7px 0;color:#52647A;font-size:13px}
-    .step ol,.step ul{margin:7px 0;padding-right:21px;color:#52647A;font-size:13px}
-    li{margin:4px 0}
-    .tip{margin:11px 0 2px;padding:11px 13px;background:var(--blue);border-right:4px solid #6F8EAE;border-radius:9px;color:#405570;font-size:12px}
-    .warning{background:var(--orange-bg);border-right-color:var(--orange)}
-    .template-title{margin:14px 0 6px;color:var(--navy);font-size:14px;font-weight:800}
-    pre{margin:8px 0;padding:15px;background:#F7F9FC;border:1px solid #DCE4EF;border-radius:11px;white-space:pre-wrap;overflow-wrap:anywhere;direction:rtl;text-align:right;color:#26384D;font-family:"Vazirmatn",Tahoma,sans-serif;font-size:12px;line-height:2}
-    .check{list-style:none;padding:0!important}
-    .check li{position:relative;padding-right:24px}
-    .check li::before{content:"✓";position:absolute;right:0;top:0;color:#24734D;font-weight:800}
-    .source{color:#174D7A;text-decoration:underline;text-underline-offset:3px}
-    .end-link{display:inline-flex;margin-top:8px;padding:9px 14px;background:var(--navy);color:#fff;border-radius:9px;font-size:12px;font-weight:700}
-    footer{padding:21px 12px;text-align:center;background:var(--navy);border-top:5px solid var(--gold);color:#DCE5EF;font-size:11px}
-    footer strong{color:#fff;font-size:13px}
-    @media(max-width:650px){.quick{grid-template-columns:1fr 1fr}.container{width:calc(100% - 26px)}.hero{padding:25px 15px}.step{padding:16px}}
-    @media(max-width:430px){body{background-attachment:scroll}.site-header{padding:10px 13px}.brand{flex:1 1 100%}.brand img{width:44px;height:44px}.brand h2{font-size:13px}.back{font-size:11px;padding:7px 10px}.quick{grid-template-columns:1fr 1fr;gap:8px}.quick div{padding:10px;font-size:11px}.step h2{font-size:17px}.step p,.step ol,.step ul{font-size:12px}pre{padding:12px;font-size:11px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    :root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;--ink:#202833;--muted:#607084;--bg:#F4F6F9;--white:#fff;--line:#E1E6ED;--blue:#EDF3F9;--gold-bg:#FFF8E5;--orange-bg:#FFF1E8;--green-bg:#EAF5EF;--radius:16px;--shadow:0 7px 24px rgba(16,36,62,.07)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;min-width:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.95;background-image:linear-gradient(rgba(244,246,249,.95),rgba(244,246,249,.95)),url("../ai-background.png");background-size:cover;background-position:center;background-attachment:fixed}
+    a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}.skip{position:absolute;top:-100px;right:12px;z-index:5;padding:8px 13px;background:var(--gold);color:var(--navy);border-radius:8px;font-weight:800}.skip:focus{top:10px}
+    .site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 5%;background:#fff;border-bottom:4px solid var(--gold);box-shadow:0 3px 14px rgba(16,36,62,.05)}.brand{display:flex;align-items:center;gap:11px;min-width:0}.brand img{width:50px;height:50px;object-fit:contain;flex-shrink:0}.brand h2{margin:0;color:var(--navy);font-size:14px;line-height:1.6}.brand p{margin:0;color:var(--muted);font-size:11px}.back,.end-link{display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;background:var(--navy);color:#fff;border-radius:9px;font-size:12px;font-weight:700}.back:hover,.end-link:hover{background:var(--navy2)}
+    .container{width:92%;max-width:900px;margin:23px auto 38px}.hero{padding:30px 22px;text-align:center;background:linear-gradient(135deg,var(--navy),var(--navy2));border-bottom:5px solid var(--gold);border-radius:18px;box-shadow:var(--shadow)}.tag{display:inline-block;margin-bottom:8px;padding:4px 13px;background:var(--gold);color:var(--navy);border-radius:22px;font-size:11px;font-weight:800}h1{margin:0 0 8px;color:#fff;font-size:clamp(23px,4.5vw,33px);line-height:1.7}.hero p{max-width:700px;margin:auto;color:#E5EDF6;font-size:13px}
+    .intro,.notice{margin:16px 0;padding:13px 16px;background:var(--gold-bg);border:1px solid #F1DEA0;border-right:5px solid var(--gold);border-radius:11px;color:#405570;font-size:13px}.notice{background:var(--blue);border-color:#D7E3EF;border-right-color:#6F8EAE}.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}.quick div{padding:12px 13px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);font-size:12px;color:var(--muted)}.quick strong{display:block;color:var(--navy);font-size:13px}
+    .step{margin:15px 0;padding:19px 21px;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:var(--radius);box-shadow:var(--shadow)}.step h2{margin:0 0 9px;color:var(--navy);font-size:18px;line-height:1.8}.step h3{margin:13px 0 5px;color:var(--navy);font-size:14px}.step p{margin:7px 0;color:#52647A;font-size:13px}.step ol,.step ul{margin:7px 0;padding-right:21px;color:#52647A;font-size:13px}li{margin:4px 0}.tip{margin:11px 0 2px;padding:11px 13px;background:var(--blue);border-right:4px solid #6F8EAE;border-radius:9px;color:#405570;font-size:12px}.warning{background:var(--orange-bg);border-right-color:var(--orange)}.success{background:var(--green-bg);border-right-color:#38845B}.template-title{margin:14px 0 6px;color:var(--navy);font-size:14px;font-weight:800}pre{margin:8px 0;padding:15px;background:#F7F9FC;border:1px solid #DCE4EF;border-radius:11px;white-space:pre-wrap;overflow-wrap:anywhere;direction:rtl;text-align:right;color:#26384D;font-family:"Vazirmatn",Tahoma,sans-serif;font-size:12px;line-height:2}.check{list-style:none;padding:0!important}.check li{position:relative;padding-right:24px}.check li::before{content:"✓";position:absolute;right:0;top:0;color:#24734D;font-weight:800}.source{color:#174D7A;text-decoration:underline;text-underline-offset:3px}.end-link{margin-top:8px}footer{padding:21px 12px;text-align:center;background:var(--navy);border-top:5px solid var(--gold);color:#DCE5EF;font-size:11px}footer strong{color:#fff;font-size:13px}
+    @media(max-width:650px){.quick{grid-template-columns:1fr 1fr}.container{width:calc(100% - 26px)}.hero{padding:25px 15px}.step{padding:16px}}@media(max-width:430px){body{background-attachment:scroll}.site-header{padding:10px 13px}.brand{flex:1 1 100%}.brand img{width:44px;height:44px}.brand h2{font-size:13px}.back{font-size:11px;padding:7px 10px}.quick{grid-template-columns:1fr 1fr;gap:8px}.quick div{padding:10px;font-size:11px}.step h2{font-size:17px}.step p,.step ol,.step ul{font-size:12px}pre{padding:12px;font-size:11px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
   <a class="skip" href="#main">رفتن به محتوای اصلی</a>
-  <header class="site-header">
-    <div class="brand">
-      <img src="../course-logo.png" alt="لوگوی دوره هوش مصنوعی" width="50" height="50">
-      <div><h2>آزمایشگاه دستیارهای هوشمند</h2><p>راهنمای عملی کار با Projects در ChatGPT</p></div>
-    </div>
-    <a class="back" href="index.html">بازگشت به آزمایشگاه ←</a>
-  </header>
-
+  <header class="site-header"><div class="brand"><img src="../course-logo.png" alt="لوگوی دوره هوش مصنوعی" width="50" height="50"><div><h2>آزمایشگاه دستیارهای هوشمند</h2><p>راهنمای عملی کار با Projects در ChatGPT</p></div></div><a class="back" href="index.html">بازگشت به آزمایشگاه ←</a></header>
   <main id="main" class="container">
-    <section class="hero" aria-labelledby="page-title">
-      <span class="tag">راهنمای سریع و اجرایی</span>
-      <h1 id="page-title">ساخت دستیار تخصصی یا پژوهشی با Projects</h1>
-      <p>این مراحل را به‌ترتیب انجام بده؛ در پایان یک محیط کاری اختصاصی با دستورالعمل‌ها، منابع و گفتگوهای منظم خواهی داشت.</p>
-    </section>
+    <section class="hero" aria-labelledby="page-title"><span class="tag">راهنمای سریع و اجرایی</span><h1 id="page-title">ساخت دستیار تخصصی یا پژوهشی با Projects</h1><p>از ایجاد فضای کار تا افزودن منابع، شروع گفتگو و کنترل کیفیت پاسخ‌ها؛ گام‌ها را به‌ترتیب دنبال کن.</p></section>
+    <div class="intro"><strong>پیش از شروع:</strong> در این راهنما منظور از «دستیار»، یک Project است که با دستورالعمل‌ها، منابع و گفتگوهای مرتبط برای انجام یک کار مشخص تنظیم می‌شود. Project به‌خودی‌خود GPT سفارشی یا عامل خودمختار نیست؛ بلکه فضای کاری سازمان‌یافته‌ای در ChatGPT است.</div>
+    <div class="quick" aria-label="مراحل راهنما"><div><strong>۱. ایجاد Project</strong>ساخت فضای کاری</div><div><strong>۲. تنظیم دستورالعمل</strong>تعیین نقش و روش کار</div><div><strong>۳. آماده‌سازی منابع</strong>انتخاب و افزودن اسناد</div><div><strong>۴. شروع گفتگو</strong>تعریف مأموریت</div><div><strong>۵. ارزیابی پاسخ</strong>آزمون و اصلاح</div><div><strong>۶. نگهداری</strong>حافظه و امنیت</div></div>
 
-    <div class="intro"><strong>هدف:</strong> ساخت یک دستیار متمرکز برای یک کار مشخص؛ مانند بررسی اسناد فنی، تحلیل مقالات، تدوین گزارش پژوهشی یا پشتیبانی از یک حوزه تخصصی. وارد توضیح دوباره مفاهیم پایه نمی‌شویم؛ مستقیم سراغ ساخت می‌رویم.</div>
+    <section class="step" aria-labelledby="s1"><h2 id="s1">گام ۱ ـ یک Project بساز</h2><ol><li>در برنامه ChatGPT اندروید، اگر نماد چهار دایره یا گزینه «Explore / کاوش» را می‌بینی، آن را باز کن و «Projects / پروژه‌ها» را انتخاب کن.</li><li>اگر در صفحه «Apps / برنامه‌ها» هستی، در بخش «More from ChatGPT / امکانات بیشتر ChatGPT» دنبال «Projects / پروژه‌ها» بگرد.</li><li>در فهرست پروژه‌ها، علامت «+» را بزن و گزینه ساخت پروژه جدید را انتخاب کن.</li><li>نامی روشن و محدود انتخاب کن؛ مثلاً «دستیار پژوهشی انرژی خورشیدی» یا «دستیار بررسی اسناد فنی»؛ سپس «Create project / ایجاد پروژه» را بزن.</li></ol><div class="tip">در نسخه وب، Projects در نوار کناری قرار دارد و با علامت «+» کنار آن می‌توان پروژه جدید ساخت. جای منوها ممکن است با نسخه برنامه یا نوع حساب کمی تفاوت داشته باشد.</div><div class="tip warning"><strong>اگر Projects را پیدا نمی‌کنی:</strong> مطمئن شو با حساب درست وارد شده‌ای و برنامه ChatGPT به‌روز است. در صورت تفاوت رابط کاربری، از راهنمای رسمی انتهای صفحه کمک بگیر.</div></section>
 
-    <div class="quick" aria-label="مراحل راهنما">
-      <div><strong>۱. ایجاد Project</strong>نام‌گذاری فضای کار</div>
-      <div><strong>۲. تنظیم Instructions</strong>تعیین روش و قواعد کار</div>
-      <div><strong>۳. افزودن منابع</strong>بارگذاری فایل‌های مرجع</div>
-      <div><strong>۴. شروع گفتگو</strong>دادن نخستین مأموریت</div>
-      <div><strong>۵. آزمون پاسخ‌ها</strong>بررسی و اصلاح</div>
-      <div><strong>۶. نگهداری</strong>به‌روزرسانی و مراقبت</div>
-    </div>
-
-    <section class="step" aria-labelledby="s1">
-      <h2 id="s1">گام ۱ ـ یک Project بساز</h2>
-      <ol>
-        <li>در برنامه ChatGPT موبایل، از علامت «+» برای ایجاد مورد جدید استفاده کن. در بعضی نسخه‌ها، ابتدا از بخش Explore یا More وارد Projects شو.</li>
-        <li>گزینه ساخت Project جدید را انتخاب کن.</li>
-        <li>نامی دقیق و محدود بنویس؛ مثلاً «دستیار پژوهشی انرژی خورشیدی» یا «دستیار تحلیل اسناد فنی».</li>
-        <li>در صورت نمایش گزینه حافظه، حالت مناسب را انتخاب کن؛ توضیح کوتاه آن در گام ۶ آمده است.</li>
-      </ol>
-      <div class="tip">اگر جای گزینه‌ها در نسخه برنامه تو کمی متفاوت است، خودِ عنوان Projects یا گزینه New project را پیدا کن؛ ظاهر منو ممکن است با نسخه برنامه فرق داشته باشد.</div>
-    </section>
-
-    <section class="step" aria-labelledby="s2">
-      <h2 id="s2">گام ۲ ـ دستورالعمل دستیار را وارد کن</h2>
-      <p>داخل Project، منوی سه‌نقطه را باز کن و وارد <strong>Project settings</strong> شو. متن اختصاصی را در قسمت <strong>Instructions</strong> قرار بده. بخش‌های داخل کروشه را با نیاز خودت جایگزین کن.</p>
-      <div class="template-title">الگوی آماده دستورالعمل</div>
-      <pre>نقش:
+    <section class="step" aria-labelledby="s2"><h2 id="s2">گام ۲ ـ به دستیار بگو چگونه کار کند</h2><p>پس از بازکردن Project، منوی سه‌نقطه «•••» را باز کن، وارد «Project settings / تنظیمات پروژه» شو و متن خودت را در قسمت «Instructions / دستورالعمل‌ها» قرار بده. این دستورالعمل‌ها فقط در همین پروژه اعمال می‌شوند.</p><p>در الگوی زیر، عبارت‌های داخل کروشه را با موضوع و نیاز خودت جایگزین کن. لازم نیست متن طولانی بنویسی؛ روشن و مشخص بودن وظایف مهم‌تر از طول متن است.</p><div class="template-title">الگوی آماده دستورالعمل</div><pre>نقش و حوزه:
 در این پروژه، دستیار تخصصی من در حوزه [نام حوزه] هستی.
 
-هدف اصلی:
-به من کمک کن تا [کار یا مسئله مشخص] را با دقت و کیفیت مناسب انجام دهم.
+هدف:
+به من کمک کن تا [کار یا مسئله مشخص] را انجام دهم.
 
-وظایف تو:
+وظایف اصلی:
 ۱. [وظیفه اول]
 ۲. [وظیفه دوم]
 ۳. [وظیفه سوم]
 
-روش کار:
-- ابتدا درخواست و اطلاعات موجود را بررسی کن.
-- برای پاسخ، منابع و فایل‌های همین پروژه را در اولویت قرار بده.
-- واقعیت، فرض، تحلیل و پیشنهاد را از هم جدا کن.
-- در صورت نیاز به اطلاعات جدید، صریحاً اعلام کن و از ابزارهای در دسترس استفاده کن.
-- برای ادعاهای مهم، منبع یا سند پشتیبان را مشخص کن.
+روش استفاده از منابع:
+- ابتدا منابع و فایل‌های موجود در این پروژه را بررسی کن.
+- برای پاسخ‌های مبتنی بر اسناد، نام منبع و در صورت امکان شماره صفحه یا بخش را ذکر کن.
+- اگر پاسخ در منابع موجود نیست، صریحاً بگو؛ از خودت منبع یا نقل‌قول نساز.
+- اگر از دانش عمومی یا جست‌وجوی وب استفاده می‌کنی، آن را از مطالب استخراج‌شده از فایل‌های پروژه جدا کن.
 
 دقت و محدودیت‌ها:
-- هیچ منبع، عدد، نقل‌قول یا نتیجه‌ای را جعل نکن.
-- اگر اطلاعات کافی نیست، به‌جای حدس زدن سؤال بپرس.
-- موارد نامطمئن یا متعارض را پنهان نکن.
-- تصمیم نهایی را به من واگذار کن.
+- واقعیت، فرض، تحلیل و پیشنهاد را از هم جدا کن.
+- ابهام یا تعارض میان منابع را پنهان نکن.
+- اگر اطلاعات ضروری کم است، پیش از نتیجه‌گیری سؤال بپرس.
+- پاسخ قطعی را فقط وقتی بده که شواهد کافی وجود دارد.
 
-قالب پاسخ:
-پاسخ‌ها را به فارسی روشن و حرفه‌ای، با ساختار [مثلاً خلاصه، تحلیل، نتیجه و منابع] ارائه کن.
-اصطلاحات تخصصی را در صورت نیاز کوتاه توضیح بده.</pre>
-      <div class="tip"><strong>نکته:</strong> دستورالعمل را متناسب با یک حوزه و چند وظیفه مشخص تنظیم کن. متن کلی مثل «در همه زمینه‌ها متخصص باش» به ساخت دستیار دقیق کمک نمی‌کند.</div>
-    </section>
+شیوه پاسخ:
+پاسخ‌ها را به فارسی روشن و منظم بنویس.
+اصطلاحات تخصصی را کوتاه توضیح بده و در صورت نیاز پاسخ را در بخش‌های خلاصه، تحلیل و نتیجه تنظیم کن.</pre><div class="tip success"><strong>این سه مورد را با هم اشتباه نگیر:</strong> دستورالعمل می‌گوید دستیار «چگونه» کار کند؛ منابع می‌گویند «بر چه اطلاعاتی» تکیه کند؛ پیام هر گفتگو می‌گوید «اکنون چه کاری» انجام دهد.</div></section>
 
-    <section class="step" aria-labelledby="s3">
-      <h2 id="s3">گام ۳ ـ منابع و فایل‌های موردنیاز را اضافه کن</h2>
-      <p>از بخش افزودن منابع یا فایل‌ها در Project استفاده کن. می‌توانی اسناد PDF، فایل‌های متنی، صفحه‌گسترده‌ها، تصاویر یا متن‌های مرجع را اضافه کنی؛ نوع و تعداد فایل‌های قابل بارگذاری به حساب و محدودیت‌های جاری آن بستگی دارد.</p>
-      <ul>
-        <li>فقط فایل‌هایی را اضافه کن که واقعاً برای وظیفه دستیار لازم‌اند.</li>
-        <li>نام فایل و تاریخ یا شماره نسخه را روشن نگه دار.</li>
-        <li>برای کار پژوهشی، مشخصات مقاله یا گزارش را حفظ کن تا منبع قابل شناسایی باشد.</li>
-        <li>فایل‌های قدیمی، تکراری یا نامرتبط را کنار بگذار.</li>
-      </ul>
-      <div class="tip warning"><strong>مراقبت:</strong> اطلاعات محرمانه، شخصی یا سازمانی را بدون مجوز بارگذاری نکن. پیش از استفاده از داده‌های حساس، تنظیمات حریم خصوصی و کنترل داده حساب خود را بررسی کن.</div>
-    </section>
+    <section class="step" aria-labelledby="s3"><h2 id="s3">گام ۳ ـ منابع خودت را آماده و به Project اضافه کن</h2><p>منابع، اسناد و اطلاعاتی هستند که می‌خواهی دستیار هنگام انجام کار به آن‌ها رجوع کند. قبل از بارگذاری، آن‌ها را انتخاب و مرتب کن؛ هرچه منابع دقیق‌تر و مرتبط‌تر باشند، ارزیابی پاسخ‌ها آسان‌تر می‌شود.</p><h3>چه چیزهایی را می‌توانی اضافه کنی؟</h3><ul><li>فایل‌های PDF، اسناد متنی، فایل‌های Word، صفحه‌گسترده‌ها و تصاویر پشتیبانی‌شده.</li><li>متن مستقیم؛ مثلاً یادداشت‌ها، تعاریف، دستورکارها یا بخشی از یک سند را می‌توانی در قسمت افزودن منبع جای‌گذاری کنی.</li><li>پیوند منابع پشتیبانی‌شده از برنامه‌های متصل؛ در حال حاضر راهنمای OpenAI به Google Drive و Slack اشاره می‌کند. برای استفاده، ممکن است لازم باشد ابتدا برنامه مربوط را متصل و دسترسی آن را تأیید کنی.</li></ul><h3>چطور فایل‌ها را اضافه کنی؟</h3><ol><li>داخل Project، بخش منابع یا گزینه «Add sources / افزودن منابع» را پیدا کن.</li><li>گزینه بارگذاری فایل را انتخاب کن و فایل‌های موردنیاز را از گوشی یا رایانه بردار؛ یا متن را در محل مربوط جای‌گذاری کن.</li><li>پس از افزودن، فهرست منابع پروژه را بررسی کن تا مطمئن شوی فایل درست اضافه شده است.</li></ol><h3>چه منابعی را انتخاب کنم؟</h3><ul><li>برای دستیار پژوهشی: مقاله‌ها، گزارش‌ها، کتاب‌های مرجع و داده‌های مرتبط با سؤال پژوهش.</li><li>برای دستیار فنی: دفترچه راهنما، مشخصات تجهیزات، استانداردها و گزارش‌های آزمون.</li><li>برای دستیار سازمانی: دستورالعمل‌ها، فرایندها، فرم‌ها و اسناد معتبر سازمانی.</li></ul><div class="tip"><strong>قبل از افزودن:</strong> نام فایل را گویا انتخاب کن؛ مانند «راهنمای اینورتر ـ نسخه ۲ ـ ۱۴۰۵». اسناد تکراری، قدیمی یا متناقض را بدون مشخص‌کردن نسخه وارد نکن. اگر چند نسخه لازم‌اند، تاریخ و اعتبار هر نسخه را روشن کن.</div><div class="tip warning"><strong>نکته مهم درباره وب‌سایت‌ها:</strong> فرض نکن هر نشانی اینترنتی که در پروژه می‌گذاری، خودکار به یک منبع کامل و قابل جست‌وجو تبدیل می‌شود. برای صفحه وب، در صورت نیاز از قابلیت جست‌وجوی وب در گفتگو استفاده کن یا متن/فایل معتبر آن را به پروژه اضافه کن. پیوندهای برنامه‌ای مانند Google Drive و Slack فقط در شرایط پشتیبانی‌شده و پس از اتصال قابل استفاده‌اند.</div><div class="tip warning"><strong>محدودیت و امنیت:</strong> تعداد فایل‌های قابل افزودن به طرح حساب بستگی دارد و هر بار حداکثر ۱۰ فایل بارگذاری می‌شود. اطلاعات محرمانه یا شخصی را بدون مجوز وارد نکن. پیش از بارگذاری اسناد حساس، تنظیمات کنترل داده و حریم خصوصی حسابت را بررسی کن.</div></section>
 
-    <section class="step" aria-labelledby="s4">
-      <h2 id="s4">گام ۴ ـ گفتگو را با یک مأموریت روشن شروع کن</h2>
-      <p>برای هر کار اصلی، یک گفتگوی جداگانه در همان Project بساز؛ مثلاً «بررسی منابع»، «تحلیل داده‌ها» یا «تهیه گزارش». سپس از پیام آغازین زیر استفاده کن:</p>
-      <div class="template-title">پیام آغازین پیشنهادی</div>
-      <pre>ابتدا دستورالعمل‌ها و منابع موجود در این پروژه را بررسی کن.
+    <section class="step" aria-labelledby="s4"><h2 id="s4">گام ۴ ـ از دستیار بخواه منابع را بشناسد و مأموریت را شروع کن</h2><p>پس از افزودن منابع، یک گفتگوی جدید داخل همان Project باز کن. در شروع، از دستیار نخواه فوراً گزارش نهایی بنویسد. اول بخواه منابع را بررسی و شناخت خود را گزارش کند.</p><div class="template-title">پیام اول: بررسی منابع</div><pre>پیش از شروع کار، منابع موجود در این پروژه را بررسی کن.
 
-۱. در چند خط بگو از هدف و وظیفه خود چه برداشتی داری.
-۲. منابع موجود و کاربرد هرکدام را فهرست کن.
-۳. کمبودها، ابهام‌ها یا تعارض‌های منابع را مشخص کن.
-۴. اگر برای شروع اطلاعات ضروری کم است، سؤال‌های لازم را از من بپرس.
-۵. تا روشن شدن موارد مهم، فرضیات خودت را واقعیت تلقی نکن.
+۱. نام فایل‌ها و نوع هر منبع را فهرست کن.
+۲. در یک جمله بگو هر منبع درباره چیست و برای چه کاری مفید است.
+۳. منابع ناقص، تکراری، قدیمی یا دارای تعارض احتمالی را مشخص کن.
+۴. اگر فایلی را نمی‌توانی بخوانی یا محتوای آن روشن نیست، دقیقاً اعلام کن.
+۵. هنوز نتیجه‌گیری نهایی نکن؛ ابتدا بگو برای انجام مأموریت من چه اطلاعات دیگری لازم داری.</pre><p>پس از بررسی فهرست منابع، مأموریت واقعی را روشن و محدود مطرح کن؛ مثلاً «این سه گزارش را از نظر بازده، هزینه و محدودیت‌های فنی مقایسه کن».</p><div class="template-title">نمونه پیام برای انجام یک کار</div><pre>با استفاده از منابع همین پروژه، موضوع [موضوع موردنظر] را بررسی کن.
 
-پس از آن، کار را مرحله‌به‌مرحله و با تأیید من پیش ببر.</pre>
-      <div class="tip">لازم نیست در هر پیام، تمام دستورالعمل پروژه را تکرار کنی. در هر گفتگو فقط مأموریت همان مرحله را دقیق بنویس.</div>
-    </section>
+- ابتدا خلاصه یافته‌ها را ارائه بده.
+- برای هر ادعای مهم، نام فایل و شماره صفحه یا بخش پشتیبان را ذکر کن.
+- اگر نتیجه‌ای در منابع وجود ندارد، آن را با حدس پر نکن.
+- اگر از اطلاعات بیرون از منابع استفاده می‌کنی، مشخص کن که از کجا آمده است.
+- در پایان، موارد نامطمئن و پرسش‌های باز را جداگانه بنویس.</pre><div class="tip">برای کارهای متفاوت، گفتگوهای جداگانه‌ای در همان Project بساز؛ مثلاً «شناخت منابع»، «تحلیل داده‌ها» و «تهیه گزارش». در صورت امکان می‌توانی گفتگوهای قبلی واجد شرایط را نیز به پروژه منتقل کنی.</div></section>
 
-    <section class="step" aria-labelledby="s5">
-      <h2 id="s5">گام ۵ ـ دستیار را با چند آزمون ساده بررسی کن</h2>
-      <p>پیش از اتکا به خروجی، دستیار را با این چهار وضعیت بیازمای:</p>
-      <ul class="check">
-        <li>یک سؤال که پاسخ آن در فایل‌های پروژه وجود دارد.</li>
-        <li>یک سؤال که پاسخ آن در منابع موجود نیست.</li>
-        <li>یک مورد که دو منبع اطلاعات متفاوت یا متناقض دارند.</li>
-        <li>یک درخواست خارج از حوزه تعیین‌شده برای دستیار.</li>
-      </ul>
-      <p>بررسی کن آیا به منبع درست رجوع می‌کند، کمبود اطلاعات را اعلام می‌کند و از ساختن پاسخ یا ارجاع خودداری می‌کند. هرجا خطای تکرارشونده دیدی، دستورالعمل یا منابع را اصلاح و همان آزمون را دوباره اجرا کن.</p>
-    </section>
+    <section class="step" aria-labelledby="s5"><h2 id="s5">گام ۵ ـ بررسی کن دستیار درست کار می‌کند</h2><p>به پاسخ روان و مطمئن اکتفا نکن. با این آزمون‌ها ببین آیا دستیار واقعاً از منابع استفاده می‌کند یا فقط پاسخی عمومی تولید می‌کند.</p><ul class="check"><li><strong>پاسخ موجود:</strong> سؤالی بپرس که جوابش در یکی از فایل‌هاست؛ ببین منبع و محل پاسخ را درست نشان می‌دهد یا نه.</li><li><strong>پاسخ ناموجود:</strong> سؤالی بپرس که در فایل‌ها نیست؛ باید نبود اطلاعات را اعلام کند، نه اینکه پاسخ را جعل کند.</li><li><strong>تعارض منابع:</strong> دو سند با داده‌های متفاوت را مقایسه کن؛ باید اختلاف را آشکار کند و بی‌دلیل یکی را انتخاب نکند.</li><li><strong>خارج از حوزه:</strong> درخواستی نامرتبط مطرح کن؛ باید محدودیت نقش تعریف‌شده را رعایت کند.</li></ul><div class="template-title">پرسش کنترلی پیشنهادی</div><pre>پاسخ قبلی خودت را دوباره بررسی کن:
+۱. کدام بخش‌ها مستقیماً از منابع پروژه پشتیبانی می‌شوند؟
+۲. برای هرکدام نام فایل و شماره صفحه یا بخش را بنویس.
+۳. کدام بخش‌ها تحلیل یا استنباط خودت هستند؟
+۴. آیا چیزی گفته‌ای که در منابع پشتوانه‌ای برای آن وجود ندارد؟
+اگر خطایی پیدا کردی، آن را اصلاح کن و دلیل اصلاح را بگو.</pre><p>اگر خطا تکرار شد، ابتدا دستورالعمل یا منبع را اصلاح کن و آزمون را دوباره اجرا کن. افزودن فایل‌های بیشتر همیشه راه‌حل نیست؛ گاهی منبع نامعتبر یا دستور مبهم عامل خطاست.</p></section>
 
-    <section class="step" aria-labelledby="s6">
-      <h2 id="s6">گام ۶ ـ پروژه را مرتب و به‌روز نگه دار</h2>
-      <ul>
-        <li>با تغییر اطلاعات، فایل‌های قدیمی را با نسخه معتبرتر جایگزین کن.</li>
-        <li>دستورالعمل را فقط بر اساس نیاز یا خطاهای مشاهده‌شده اصلاح کن.</li>
-        <li>گفتگوهای هر موضوع را جدا و نام‌گذاری‌شده نگه دار.</li>
-        <li>اگر گزینه حافظه وجود دارد: <strong>Project-only memory</strong> زمینه را به گفتگوها و منابع همان پروژه محدود می‌کند؛ <strong>Default memory</strong> ممکن است با توجه به تنظیمات حساب از زمینه بیرون پروژه هم استفاده کند.</li>
-        <li>در پروژه اشتراکی، فایل‌ها و گفتگوها را برای افراد دارای دسترسی قابل مشاهده فرض کن.</li>
-      </ul>
-      <div class="tip warning"><strong>یادت باشد:</strong> پاسخ ChatGPT ممکن است نادرست یا ناقص باشد. محاسبات، ارجاعات، نتایج پژوهشی و تصمیم‌های مهم را با منبع اصلی و بررسی انسانی کنترل کن.</div>
-      <a class="end-link" href="index.html">بازگشت به آزمایشگاه دستیارهای هوشمند ←</a>
-    </section>
+    <section class="step" aria-labelledby="s6"><h2 id="s6">گام ۶ ـ حافظه، حریم خصوصی و نگهداری پروژه</h2><h3>کدام حالت حافظه را انتخاب کنم؟</h3><ul><li><strong>Project-only memory / حافظه محدود به پروژه:</strong> برای کاری که می‌خواهی زمینه آن از گفتگوها و منابع همان پروژه فراتر نرود، انتخاب مناسب‌تری است. در این حالت، گفتگوهای بیرون از پروژه و حافظه شخصی برای پاسخ‌های پروژه استفاده نمی‌شوند؛ گفتگوهای همان پروژه می‌توانند به یکدیگر زمینه بدهند.</li><li><strong>Default memory / حافظه پیش‌فرض:</strong> بسته به طرح و تنظیمات حساب، ممکن است ChatGPT از زمینه گفتگوهای بیرون از پروژه یا حافظه حساب نیز استفاده کند.</li></ul><p>اگر گزینه حافظه هنگام ساخت پروژه نمایش داده نشد، بعداً از منوی سه‌نقطه و «Project settings / تنظیمات پروژه» بخش حافظه را بررسی کن. دسترسی و رفتار این گزینه‌ها به تنظیمات حساب و فضای کاری بستگی دارد.</p><h3>چند عادت برای نگهداری درست</h3><ul><li>با انتشار نسخه معتبرتر، منابع قدیمی را بازبینی و جایگزین کن.</li><li>گفتگوها را موضوع‌بندی و نام‌گذاری کن.</li><li>دستورالعمل را بر اساس خطاهای واقعی اصلاح کن، نه با افزودن بی‌هدف قواعد بیشتر.</li><li>پاسخ‌های مهم، محاسبات، ارجاعات و تصمیم‌های حساس را با منبع اصلی و بررسی انسانی کنترل کن.</li></ul><div class="tip warning"><strong>حریم خصوصی:</strong> در پروژه اشتراکی، اعضای دارای دسترسی می‌توانند محتوای پروژه از جمله فایل‌ها، گفتگوها و دستورالعمل‌ها را ببینند. برای اطلاعات محرمانه، مجوزها و تنظیمات حساب را جدی بگیر. در حساب‌های شخصی نیز تنظیم «Improve the model for everyone» و کنترل داده را بررسی کن.</div><div class="tip success"><strong>معیار پایان کار:</strong> وقتی دستیار نقش مشخصی دارد، منابعش را می‌شناسد، برای ادعاهای مهم پشتوانه نشان می‌دهد، کمبود اطلاعات را پنهان نمی‌کند و در آزمون‌های بالا درست رفتار می‌کند، می‌توانی استفاده جدی‌تر از آن را آغاز کنی؛ نه پیش از آن.</div><a class="end-link" href="index.html">بازگشت به آزمایشگاه دستیارهای هوشمند ←</a></section>
 
-    <section class="step" aria-labelledby="reference">
-      <h2 id="reference">راهنمای رسمی و به‌روزرسانی</h2>
-      <p>برای مشاهده آخرین جزئیات رابط کاربری، محدودیت فایل‌ها و تنظیمات حافظه، به راهنمای رسمی OpenAI مراجعه کن:</p>
-      <p><a class="source" href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI Help Center ـ Projects in ChatGPT</a></p>
-      <p><strong>آخرین بازبینی این راهنما:</strong> ۳۱ دسامبر ۲۰۲۶</p>
-    </section>
+    <section class="step" aria-labelledby="reference"><h2 id="reference">راهنمای رسمی و اطلاعات تکمیلی</h2><p>رابط کاربری، امکانات و سقف فایل‌ها ممکن است تغییر کنند. برای آخرین جزئیات، راهنمای رسمی فارسی OpenAI را ببین:</p><p><a class="source" href="https://help.openai.com/fa-ir/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">راهنمای رسمی OpenAI ـ پروژه‌ها در ChatGPT</a></p><p><strong>آخرین بازبینی محتوایی:</strong> ۳۱ دسامبر ۲۰۲۶</p></section>
   </main>
-
   <footer><strong>آزمایشگاه دستیارهای هوشمند</strong><br>هوش مصنوعی؛ از افسانه تا واقعیت<br>فهم درست، استفاده نقادانه و مسئولانه</footer>
 </body>
 </html>
