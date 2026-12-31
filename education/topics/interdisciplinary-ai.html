@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="درس آموزشی درباره ماهیت میان‌رشته‌ای هوش مصنوعی و نقش روان‌شناسی، علوم شناختی، فلسفه، زبان‌شناسی، منطق، علوم اجتماعی و هنر.">
+  <meta name="theme-color" content="#10243E">
+  <title>هوش مصنوعی؛ دانشی میان‌رشته‌ای | از افسانه تا واقعیت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;--ink:#202833;--muted:#5C6878;--bg:#F4F6F9;--line:#E1E6ED;--white:#fff;--green:#176B45;--greenbg:#E8F5EE;--amber:#805A00;--amberbg:#FFF5D8;--bluebg:#EEF5FA;--radius:16px;--shadow:0 7px 23px rgba(16,36,62,.07)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.95}a{color:#174F7A;text-underline-offset:3px}a:hover{color:#0D3555}a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.container{width:min(980px,calc(100% - 32px));margin-inline:auto}
+    .skip{position:absolute;top:-100px;right:12px;z-index:50;background:var(--gold);color:var(--navy);padding:9px 14px;border-radius:8px;font-weight:800}.skip:focus{top:10px}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:800;text-decoration:none;font-size:13px}.brand img{width:44px;height:44px;object-fit:contain}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500}.navlinks{display:flex;gap:15px;flex-wrap:wrap;font-size:11px;font-weight:600}.navlinks a{text-decoration:none;color:var(--navy)}
+    .hero{padding:40px 0 35px;background:linear-gradient(110deg,rgba(16,36,62,.98),rgba(25,58,90,.94)),url("../../ai-background.png") center/cover;color:#fff;border-bottom:4px solid var(--gold)}.breadcrumb{font-size:11px;color:#DCE5EF;margin-bottom:15px}.breadcrumb a{color:#FFE08A}.eyebrow{color:#FFE08A;font-size:11px;font-weight:800}.hero h1{font-size:clamp(27px,4.5vw,39px);line-height:1.55;margin:8px 0}.hero-intro{max-width:790px;margin:0;color:#E4EBF2;font-size:14px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.chip{padding:4px 10px;border:1px solid rgba(255,255,255,.25);border-radius:25px;font-size:10px;color:#F1F5F9}
+    main{padding:27px 0 50px}.card,.lesson{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:17px;padding:21px}.kicker{display:block;color:#925000;font-size:10px;font-weight:800;margin-bottom:3px}h2{margin:0 0 10px;color:var(--navy);font-size:21px;line-height:1.65}h3{margin:20px 0 6px;color:var(--navy);font-size:16px;line-height:1.7}h4{margin:15px 0 5px;color:var(--navy);font-size:14px}p{margin:7px 0 12px}.muted{color:var(--muted)}.small{font-size:11px}.objectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;list-style:none;margin:12px 0 0}.objectives li{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#F8FAFC;font-size:12px}.objectives li:before{content:"✓";color:var(--green);font-weight:800;margin-left:7px}.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.toc a{padding:8px 10px;background:#F7F9FB;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:11px;color:var(--navy)}.layer{display:inline-block;padding:4px 9px;border-radius:7px;font-size:10px;font-weight:800;margin-bottom:7px}.basic{background:var(--amberbg);color:#674800}.deep{background:#FFF1E8;color:#843B08}.example,.note,.caution{padding:13px 15px;border-radius:10px;margin:13px 0;font-size:12px}.example{background:#FFFAEA;border-right:4px solid var(--gold)}.note{background:var(--bluebg);border:1px solid #D6E2EC}.caution{background:#FFF3EA;border:1px solid #F2D1BA}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.mini{padding:13px;border:1px solid var(--line);border-radius:11px;background:#F9FAFC}.mini strong{display:block;color:var(--navy);font-size:13px;margin-bottom:4px}.mini p{font-size:11px;color:var(--muted);margin:0}.table-wrap{overflow-x:auto;margin:12px 0}table{width:100%;min-width:590px;border-collapse:collapse;font-size:11px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:right;vertical-align:top}th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:#F7F9FB}.questions{padding-right:20px}.questions li{margin:8px 0}.exercise{padding:13px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#FAFBFC}.answer{margin-top:8px;padding:10px;background:var(--bluebg);border-radius:8px;font-size:11px}.answer summary{cursor:pointer;color:var(--navy);font-weight:700}.quiz-item{padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.quiz-item p{font-weight:700;font-size:12px}.quiz-item label{display:block;margin:5px 0;font-size:11px;cursor:pointer}.quiz-item input{accent-color:var(--navy);margin-left:6px}.quiz-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}button{font:inherit;cursor:pointer}.btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-size:11px;font-weight:700}.btn.secondary{background:#F4F6F9;border:1px solid var(--line);color:var(--navy)}.result{display:none;margin-top:12px;padding:12px;border-radius:9px;background:var(--greenbg);color:#164B35;font-size:12px}.sources li{margin:8px 0;font-size:11px}.lesson-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lesson-nav a{padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;text-decoration:none;font-size:11px;font-weight:700}footer{padding:20px 0;background:#0B192B;color:#DCE5EF;text-align:center;font-size:10px}footer a{color:#FFE08A}
+    @media(max-width:650px){.nav{justify-content:center}.navlinks{width:100%;justify-content:center;border-top:1px solid #EEF1F5;padding-top:6px}.hero{padding:30px 0}.hero-intro{font-size:12px}.card,.lesson{padding:16px}.objectives,.toc,.grid{grid-template-columns:1fr}h2{font-size:19px}.lesson-nav a{width:100%;text-align:center}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header class="topbar"><div class="container nav">
+  <a class="brand" href="../../index.html"><img src="../../course-logo.png" alt="لوگوی وب‌سایت"><span>هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></span></a>
+  <nav class="navlinks" aria-label="مسیرهای اصلی"><a href="../index.html">مرکز آموزش</a><a href="../foundations/index.html">مبانی و مفاهیم پایه</a><a href="../../projects/index.html">بخش پروژه‌ها</a></nav>
+</div></header>
+<section class="hero"><div class="container">
+  <div class="breadcrumb"><a href="../../index.html">خانه</a> ← <a href="../index.html">آموزش</a> ← هوش مصنوعی؛ دانشی میان‌رشته‌ای</div>
+  <span class="eyebrow">موضوع مستقل آموزشی · پیونددهنده چند حوزه دانش</span>
+  <h1>هوش مصنوعی؛ دانشی میان‌رشته‌ای</h1>
+  <p class="hero-intro">هوش مصنوعی فقط محصول علوم کامپیوتر نیست. شکل‌گیری و ارزیابی آن به پرسش‌ها، روش‌ها و یافته‌های رشته‌هایی مانند روان‌شناسی، علوم شناختی، فلسفه، زبان‌شناسی، منطق و علوم اجتماعی وابسته است. در این درس می‌بینیم این رشته‌ها چگونه و در چه سطحی با هوش مصنوعی ارتباط پیدا می‌کنند.</p>
+  <div class="meta"><span class="chip">سطح: مقدماتی تا متوسط</span><span class="chip">زمان: ۳۵ تا ۴۵ دقیقه</span><span class="chip">پیش‌نیاز: آشنایی مقدماتی با هوش مصنوعی</span><span class="chip">بدون نیاز به برنامه‌نویسی یا ریاضی تخصصی</span></div>
+</div></section>
+<main id="main" class="container">
+  <section class="card"><span class="kicker">هدف‌های یادگیری</span><h2>پس از مطالعه این درس چه چیزی را درک می‌کنید؟</h2>
+    <ul class="objectives"><li>چرایی میان‌رشته‌ای بودن هوش مصنوعی را توضیح دهید.</li><li>نقش روان‌شناسی و علوم شناختی را از هم تمیز دهید.</li><li>ارتباط فلسفه، منطق و زبان‌شناسی با AI را بشناسید.</li><li>نقش علوم اجتماعی، علوم انسانی و هنر را بررسی کنید.</li><li>میان الهام نظری، مشارکت در توسعه و ارزیابی پیامدها تفاوت بگذارید.</li><li>از یکی دانستن رفتار محاسباتی با ذهن و تجربه انسانی پرهیز کنید.</li></ul>
+  </section>
+  <section class="card"><span class="kicker">راهنمای مطالعه</span><h2>در این درس چه می‌خوانیم؟</h2><nav class="toc" aria-label="فهرست مطالب"><a href="#why">۱. چرا هوش مصنوعی میان‌رشته‌ای است؟</a><a href="#psychology">۲. روان‌شناسی و علوم شناختی</a><a href="#philosophy">۳. فلسفه</a><a href="#linguistics">۴. زبان‌شناسی</a><a href="#logic">۵. منطق</a><a href="#society">۶. علوم اجتماعی</a><a href="#humanities">۷. علوم انسانی و هنر</a><a href="#levels">۸. سه سطح مشارکت رشته‌ها</a><a href="#questions">۹. پرسش‌های چالشی</a><a href="#practice">۱۰. تمرین</a><a href="#quiz">۱۱. خودسنجی</a><a href="#summary">۱۲. جمع‌بندی و منابع</a></nav></section>
+
+  <section class="lesson" id="why"><span class="kicker">بخش اول</span><span class="layer basic">آشنایی و درک عمومی</span><h2>چرا هوش مصنوعی فقط علوم کامپیوتر نیست؟</h2>
+    <p>علوم کامپیوتر ابزارهای محاسباتی و الگوریتمی لازم را فراهم می‌کند، اما پرسش‌هایی که هوش مصنوعی با آن‌ها روبه‌روست فقط فنی نیستند: یادگیری چیست؟ زبان چگونه معنا می‌سازد؟ استدلال معتبر کدام است؟ تصمیم عادلانه چگونه سنجیده می‌شود؟ و رفتار هوشمندانه چه نسبتی با ذهن و آگاهی دارد؟</p>
+    <p>برای پاسخ به این پرسش‌ها، هوش مصنوعی از دانش رشته‌های دیگر بهره می‌گیرد. البته این به معنای آن نیست که هر سامانه هوشمند الزاماً محصول همکاری همه این رشته‌هاست؛ نوع مشارکت به مسئله و کاربرد بستگی دارد.</p>
+    <div class="example"><strong>مثال کوتاه:</strong> ساخت یک دستیار گفت‌وگویی به علوم کامپیوتر و مهندسی نیاز دارد؛ اما تحلیل زبان، تشخیص ابهام، بررسی سوگیری فرهنگی و تعیین حدود مسئولیت آن می‌تواند به زبان‌شناسی، علوم اجتماعی، فلسفه و اخلاق نیز وابسته باشد.</div>
+    <span class="layer deep">مطالعه عمیق‌تر</span><p>میان‌رشته‌ای بودن AI را می‌توان در سه جایگاه دید: مبانی نظری و تاریخی، طراحی و توسعه سامانه‌ها، و ارزیابی عملکرد و پیامدهای آن‌ها. این سه جایگاه را در بخش هشتم دقیق‌تر بررسی می‌کنیم.</p>
+  </section>
+
+  <section class="lesson" id="psychology"><span class="kicker">بخش دوم</span><span class="layer basic">آشنایی و درک عمومی</span><h2>روان‌شناسی و علوم شناختی</h2>
+    <p>روان‌شناسی به مطالعه رفتار و فرایندهای ذهنی انسان می‌پردازد. علوم شناختی حوزه‌ای میان‌رشته‌ای است که فرایندهایی مانند ادراک، حافظه، زبان، یادگیری و استدلال را از دیدگاه‌هایی مانند روان‌شناسی، عصب‌شناسی، زبان‌شناسی، فلسفه و علوم کامپیوتر بررسی می‌کند.</p>
+    <p>برخی ایده‌های هوش مصنوعی از مطالعه یادگیری و حل مسئله در انسان الهام گرفته‌اند؛ بااین‌حال، هدف مهندسی AI لزوماً بازسازی دقیق مغز یا ذهن انسان نیست. گاهی یک روش محاسباتی بدون شباهت مستقیم به سازوکار زیستی، عملکرد مفیدی ارائه می‌دهد.</p>
+    <div class="example"><strong>مثال:</strong> در معماری Transformer سازوکاری به نام «توجه» (Attention) وجود دارد که به مدل کمک می‌کند هنگام پردازش یک بخش از ورودی، به بخش‌های دیگر وزن متفاوت بدهد.</div>
+    <div class="caution"><strong>نکته مهم:</strong> توجه در Transformer یک سازوکار ریاضی و محاسباتی است؛ نباید آن را با توجه آگاهانه و تجربه ذهنی انسان یکی دانست.</div>
+    <span class="layer deep">مطالعه عمیق‌تر</span><p>علوم شناختی در طرح پرسش‌هایی درباره بازنمایی دانش، یادگیری، حافظه و استدلال نقش دارد. روان‌شناسی نیز می‌تواند در طراحی تعامل انسان و سامانه، بررسی اعتماد کاربران و شناخت خطاهای تصمیم‌گیری انسان مؤثر باشد. این ارتباط به معنای آن نیست که نظریه‌های روان‌شناسی مستقیماً به الگوریتم تبدیل می‌شوند؛ انتقال مفاهیم به مدل محاسباتی نیازمند تعریف دقیق و آزمون تجربی است.</p>
+  </section>
+
+  <section class="lesson" id="philosophy"><span class="kicker">بخش سوم</span><span class="layer basic">آشنایی و درک عمومی</span><h2>فلسفه؛ روشن کردن مفاهیم و پیش‌فرض‌ها</h2>
+    <p>فلسفه در هوش مصنوعی فقط بحثی انتزاعی نیست. فلسفه ذهن درباره ماهیت ذهن، فهم و آگاهی پرسش می‌کند؛ معرفت‌شناسی به ماهیت دانش و توجیه باور می‌پردازد؛ و فلسفه اخلاق درباره مسئولیت، عدالت و ارزش‌ها بحث می‌کند.</p>
+    <div class="grid"><div class="mini"><strong>فلسفه ذهن</strong><p>آیا رفتار هوشمندانه برای نسبت دادن فهم یا آگاهی کافی است؟</p></div><div class="mini"><strong>معرفت‌شناسی</strong><p>چه زمانی می‌توان خروجی یک سامانه را دانسته‌ای معتبر تلقی کرد؟</p></div><div class="mini"><strong>فلسفه اخلاق</strong><p>مسئولیت تصمیم‌های خودکار بر عهده چه کسی است؟</p></div><div class="mini"><strong>فلسفه علم</strong><p>چه شواهدی برای ارزیابی ادعاهای علمی درباره AI لازم است؟</p></div></div>
+    <span class="layer deep">مطالعه عمیق‌تر</span><p>فلسفه به روشن‌سازی مفاهیمی مانند هوش، فهم، قصد، آگاهی، توضیح و مسئولیت کمک می‌کند. این کار مانع از آن می‌شود که صرفاً به دلیل شباهت خروجی مدل به پاسخ انسان، ویژگی‌های ذهنی انسانی را بی‌دلیل به آن نسبت دهیم. فلسفه به‌تنهایی نمی‌تواند وجود یا نبود آگاهی در یک سامانه را اثبات کند؛ برای چنین ادعاهایی باید معیارها و شواهد مناسب نیز بررسی شوند.</p>
+  </section>
+
+  <section class="lesson" id="linguistics"><span class="kicker">بخش چهارم</span><span class="layer basic">آشنایی و درک عمومی</span><h2>زبان‌شناسی؛ فراتر از کنار هم قرار گرفتن واژه‌ها</h2>
+    <p>زبان‌شناسی مطالعه علمی زبان است. این رشته به ساختار جمله، معنا، بافت ارتباطی، صداها و تغییرات زبان می‌پردازد. از آنجا که بخش بزرگی از تعامل انسان با سامانه‌های هوش مصنوعی از راه زبان انجام می‌شود، شناخت زبان برای طراحی و ارزیابی بسیاری از این سامانه‌ها اهمیت دارد.</p>
+    <div class="grid"><div class="mini"><strong>نحو (Syntax)</strong><p>ساختار و رابطه اجزای جمله.</p></div><div class="mini"><strong>معناشناسی (Semantics)</strong><p>معنای واژه‌ها و جمله‌ها.</p></div><div class="mini"><strong>کاربردشناسی (Pragmatics)</strong><p>معنا در بافت و موقعیت ارتباطی.</p></div><div class="mini"><strong>واج‌شناسی (Phonology)</strong><p>الگوهای آوایی زبان.</p></div></div>
+    <div class="example"><strong>مثال:</strong> جمله «چه هوای خوبی!» بسته به موقعیت می‌تواند بیان رضایت واقعی یا کنایه از هوای نامطلوب باشد. فهم منظور گوینده فقط با تشخیص واژه‌ها به دست نمی‌آید؛ بافت ارتباطی نیز مهم است.</div>
+    <span class="layer deep">مطالعه عمیق‌تر</span><p>پردازش زبان طبیعی (Natural Language Processing یا NLP) از روش‌های محاسباتی برای تحلیل و تولید زبان استفاده می‌کند. مدل‌های زبانی بزرگ الگوهای پیچیده‌ای را از داده می‌آموزند، اما این واقعیت به‌تنهایی نشان نمی‌دهد که آن‌ها قواعد زبان را مانند انسان یاد گرفته‌اند یا معنا را با تجربه انسانی درک می‌کنند. دانش زبان‌شناسی می‌تواند در تعریف وظایف، تحلیل خطاها، ارزیابی زبان‌های کم‌منبع و بررسی کاربرد زبان در بافت‌های مختلف مؤثر باشد.</p>
+  </section>
+
+  <section class="lesson" id="logic"><span class="kicker">بخش پنجم</span><span class="layer basic">آشنایی و درک عمومی</span><h2>منطق؛ صورت‌بندی و ارزیابی استدلال</h2>
+    <p>منطق به ساختار استدلال و رابطه میان مقدمات و نتیجه می‌پردازد. در برخی رویکردهای هوش مصنوعی، دانش به‌صورت گزاره، قاعده یا رابطه نمایش داده می‌شود و سامانه با استفاده از قواعد مشخص به نتیجه می‌رسد.</p>
+    <div class="example"><strong>مثال:</strong> اگر بدانیم «همه انسان‌ها فانی‌اند» و «سقراط انسان است»، می‌توان نتیجه گرفت «سقراط فانی است». این نمونه‌ای ساده از استنتاج قیاسی است.</div>
+    <span class="layer deep">مطالعه عمیق‌تر</span><p>هوش مصنوعی نمادین از منطق و روش‌های بازنمایی دانش برای استنتاج استفاده می‌کند. در سامانه‌های امروزی نیز منطق می‌تواند در تعریف قواعد، کنترل سازگاری، محدودیت‌گذاری و ترکیب با روش‌های یادگیری ماشین نقش داشته باشد. بااین‌حال، همه سامانه‌های AI مبتنی بر منطق نمادین نیستند و بسیاری از مدل‌های یادگیری عمیق با سازوکارهای آماری و عددی کار می‌کنند.</p>
+  </section>
+
+  <section class="lesson" id="society"><span class="kicker">بخش ششم</span><span class="layer basic">آشنایی و درک عمومی</span><h2>علوم اجتماعی؛ فناوری در بستر جامعه</h2>
+    <p>سامانه هوش مصنوعی در خلأ به کار نمی‌رود. این سامانه در سازمان‌ها و جوامعی استفاده می‌شود که در آن‌ها قدرت، فرهنگ، منافع، نابرابری و قواعد اجتماعی وجود دارند. علوم اجتماعی کمک می‌کند اثر فناوری بر افراد و گروه‌ها را بهتر بشناسیم.</p>
+    <p>پژوهشگران این حوزه می‌توانند در شناسایی نیازهای واقعی، بررسی اعتماد کاربران، تحلیل تغییرات شغلی، ارزیابی دسترسی برابر و شناسایی احتمال بازتولید تبعیض مشارکت کنند.</p>
+    <p>این مشارکت هم پیش از استقرار اهمیت دارد ــ برای شناخت مسئله و گروه‌های متأثر ــ و هم پس از استقرار، برای ارزیابی پیامدهای واقعی و پیش‌بینی‌نشده.</p>
+    <div class="example"><strong>مثال:</strong> اگر یک سامانه غربالگری درخواست‌های استخدامی برای گروهی از متقاضیان به‌طور نظام‌مند امتیاز پایین‌تری ایجاد کند، بررسی فنی داده و مدل لازم است؛ اما فهم پیامد اجتماعی، معیارهای عدالت و سازوکار پاسخ‌گویی نیز ضروری است.</div>
+  </section>
+
+  <section class="lesson" id="humanities"><span class="kicker">بخش هفتم</span><span class="layer basic">آشنایی و درک عمومی</span><h2>علوم انسانی و هنر</h2>
+    <p>ادبیات، تاریخ، مطالعات فرهنگی و هنر به ما کمک می‌کنند زبان، روایت، معنا، ارزش‌های فرهنگی و شیوه‌های بیان انسانی را بهتر بشناسیم. این حوزه‌ها در تحلیل داده‌های فرهنگی، طراحی تجربه کاربر، ارزیابی خروجی‌های مولد و بررسی اثر فناوری بر تولید و دریافت آثار نقش دارند.</p>
+    <p>تولید یک تصویر، داستان یا قطعه موسیقی به‌وسیله سامانه هوش مصنوعی، به‌تنهایی پاسخ نمی‌دهد که آیا سامانه خلاقیت یا تجربه هنری انسانی دارد. باید میان تولید خروجی تازه، قصد هنرمندانه، تجربه زیسته و ارزش‌گذاری فرهنگی تمایز گذاشت.</p>
+  </section>
+
+  <section class="lesson" id="levels"><span class="kicker">بخش هشتم</span><h2>سه سطح مشارکت رشته‌ها در هوش مصنوعی</h2>
+    <p>برای جلوگیری از این تصور که همه رشته‌ها به یک شکل در ساخت AI دخالت دارند، می‌توان نقش آن‌ها را در سه سطح دید:</p>
+    <div class="table-wrap"><table><thead><tr><th>سطح مشارکت</th><th>معنا</th><th>نمونه</th></tr></thead><tbody><tr><td>۱. تأثیر نظری و تاریخی</td><td>ایده‌ها، مفاهیم یا پرسش‌هایی را فراهم می‌کند که مسیر پژوهش را شکل می‌دهند.</td><td>پژوهش‌های شناختی درباره حافظه و یادگیری.</td></tr><tr><td>۲. مشارکت در طراحی و توسعه</td><td>دانش تخصصی رشته در ساخت، آموزش یا بهبود سامانه وارد می‌شود.</td><td>زبان‌شناسی در طراحی و ارزیابی سامانه‌های پردازش زبان.</td></tr><tr><td>۳. ارزیابی و بررسی پیامدها</td><td>کیفیت، اعتبار، عدالت، ایمنی و اثرات اجتماعی سامانه بررسی می‌شود.</td><td>علوم اجتماعی و اخلاق در ارزیابی سامانه تصمیم‌یار.</td></tr></tbody></table></div>
+    <p class="muted small">یک رشته ممکن است در بیش از یک سطح مشارکت داشته باشد؛ این دسته‌بندی برای فهم نوع نقش‌هاست، نه مرزبندی قطعی رشته‌ها.</p>
+  </section>
+
+  <section class="lesson" id="questions"><span class="kicker">تفکر انتقادی</span><h2>پرسش‌هایی برای اندیشیدن</h2>
+    <ol class="questions"><li>اگر یک سامانه بتواند رفتار هوشمندانه‌ای نشان دهد، آیا برای نسبت دادن فهم به آن کافی است؟ چه شواهد دیگری لازم داریم؟</li><li>آیا می‌توان هوش مصنوعی را بدون هیچ تصوری از ذهن، زبان و یادگیری انسان توسعه داد؟ اگر بله، در چه سطحی؟</li><li>وقتی یک مدل زبانی متنی قانع‌کننده اما نادرست تولید می‌کند، مسئولیت تشخیص و پیشگیری از خطا بر عهده چه کسانی است؟</li><li>آیا معیارهای عدالت و اخلاق را می‌توان فقط به قواعد ریاضی و فنی تبدیل کرد؟ چه چیزهایی ممکن است در این تبدیل از دست برود؟</li><li>اگر یک اثر هنری با هوش مصنوعی تولید شود، خلاقیت را باید به چه کسی یا چه چیزی نسبت داد: کاربر، مدل، داده‌های آموزشی یا ترکیبی از آن‌ها؟</li></ol>
+  </section>
+
+  <section class="lesson" id="practice"><span class="kicker">تمرین یادگیری</span><h2>تمرین: طراحی یک دستیار گفت‌وگویی مسئولانه</h2>
+    <p>فرض کنید قرار است دستیار گفت‌وگویی برای پاسخ‌گویی به پرسش‌های فرهنگی و تاریخی طراحی کنید. مشخص کنید برای طراحی و ارزیابی آن، از کدام رشته‌ها و به چه دلیل کمک می‌گیرید.</p>
+    <div class="exercise"><strong>راهنمای انجام تمرین</strong><ol class="questions"><li>برای تحلیل پرسش و پاسخ‌های زبانی، چه دانشی لازم است؟</li><li>برای جلوگیری از پاسخ‌های گمراه‌کننده و سنجش اعتبار ادعاها چه حوزه‌هایی کمک می‌کنند؟</li><li>برای شناسایی سوگیری فرهنگی و پیامدهای اجتماعی چه کسانی باید مشارکت کنند؟</li><li>برای تعیین حدود مسئولیت و حفاظت از کاربران چه ملاحظاتی لازم است؟</li></ol><details class="answer"><summary>راهنمای پاسخ را ببینید</summary><p>پاسخ می‌تواند شامل زبان‌شناسی برای تحلیل زبان و بافت، تاریخ و مطالعات فرهنگی برای ارزیابی دقت و زمینه، علوم اجتماعی برای بررسی گروه‌های متأثر و سوگیری، فلسفه و اخلاق برای مسئولیت و عدالت، و علوم کامپیوتر برای طراحی و پیاده‌سازی باشد. یک پاسخ خوب باید نقش هر رشته را روشن کند و نشان دهد هیچ‌کدام به‌تنهایی کافی نیست.</p></details></div>
+  </section>
+
+  <section class="lesson" id="quiz"><span class="kicker">خودسنجی</span><h2>آموخته‌های خود را بررسی کنید</h2><p class="muted small">برای دیدن بازخورد، به هر پرسش پاسخ دهید و دکمه «بررسی پاسخ‌ها» را بزنید.</p>
+    <div class="quiz-item" data-answer="b"><p>۱. چرا هوش مصنوعی دانشی میان‌رشته‌ای محسوب می‌شود؟</p><label><input type="radio" name="q1" value="a"> چون فقط به علوم کامپیوتر وابسته است.</label><label><input type="radio" name="q1" value="b"> چون پرسش‌ها و کاربردهای آن به دانش و روش چند رشته نیاز دارند.</label><label><input type="radio" name="q1" value="c"> چون همه رشته‌ها دقیقاً یک نقش در آن دارند.</label></div>
+    <div class="quiz-item" data-answer="a"><p>۲. کدام گزاره درباره سازوکار Attention در Transformer دقیق‌تر است؟</p><label><input type="radio" name="q2" value="a"> یک سازوکار محاسباتی است و نباید آن را با توجه آگاهانه انسان یکی دانست.</label><label><input type="radio" name="q2" value="b"> ثابت می‌کند مدل تجربه ذهنی دارد.</label><label><input type="radio" name="q2" value="c"> همان حافظه بلندمدت انسان است.</label></div>
+    <div class="quiz-item" data-answer="c"><p>۳. کدام حوزه به بررسی معنا در بافت و موقعیت ارتباطی می‌پردازد؟</p><label><input type="radio" name="q3" value="a"> واج‌شناسی</label><label><input type="radio" name="q3" value="b"> منطق گزاره‌ها</label><label><input type="radio" name="q3" value="c"> کاربردشناسی</label></div>
+    <div class="quiz-item" data-answer="b"><p>۴. کدام مورد نمونه‌ای از سطح سوم مشارکت رشته‌هاست؟</p><label><input type="radio" name="q4" value="a"> الهام گرفتن از نظریه‌های حافظه.</label><label><input type="radio" name="q4" value="b"> بررسی تبعیض و پیامدهای اجتماعی سامانه پس از استقرار.</label><label><input type="radio" name="q4" value="c"> نوشتن الگوریتم مرتب‌سازی.</label></div>
+    <div class="quiz-item" data-answer="a"><p>۵. تولید یک اثر هنری به‌وسیله مدل، به‌تنهایی چه چیزی را ثابت نمی‌کند؟</p><label><input type="radio" name="q5" value="a"> اینکه مدل تجربه هنری یا خلاقیت انسانی دارد.</label><label><input type="radio" name="q5" value="b"> اینکه مدل خروجی تولید کرده است.</label><label><input type="radio" name="q5" value="c"> اینکه خروجی قابل بررسی است.</label></div>
+    <div class="quiz-actions"><button class="btn" id="checkQuiz" type="button">بررسی پاسخ‌ها</button><button class="btn secondary" id="resetQuiz" type="button">پاک کردن پاسخ‌ها</button></div><div class="result" id="quizResult" role="status" aria-live="polite" tabindex="-1"></div>
+  </section>
+
+  <section class="lesson" id="summary"><span class="kicker">جمع‌بندی</span><h2>آنچه باید به خاطر بسپارید</h2>
+    <ul class="questions"><li>هوش مصنوعی فقط یک شاخه از علوم کامپیوتر نیست؛ مسئله‌ها و پیامدهای آن چندرشته‌ای‌اند.</li><li>روان‌شناسی و علوم شناختی در فهم و مدل‌سازی برخی جنبه‌های شناخت نقش دارند، اما مدل مصنوعی را نباید با ذهن انسان یکی دانست.</li><li>فلسفه مفاهیم و پیش‌فرض‌ها را روشن می‌کند؛ زبان‌شناسی به تحلیل زبان و معنا کمک می‌کند؛ منطق در بازنمایی دانش و استنتاج کاربرد دارد.</li><li>علوم اجتماعی، علوم انسانی و هنر در فهم زمینه فرهنگی، عدالت، تجربه کاربران و پیامدهای اجتماعی نقش دارند.</li><li>مشارکت رشته‌ها می‌تواند نظری، توسعه‌ای یا ارزیابانه باشد.</li></ul>
+    <h3>منابع و مطالعه بیشتر</h3><ul class="sources"><li><a href="https://plato.stanford.edu/entries/cognitive-science/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy – Cognitive Science</a></li><li><a href="https://plato.stanford.edu/entries/logic-ai/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy – Logic-Based Artificial Intelligence</a></li><li><a href="https://plato.stanford.edu/entries/computational-linguistics/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy – Computational Linguistics</a></li><li><a href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics" target="_blank" rel="noopener noreferrer">UNESCO – Recommendation on the Ethics of Artificial Intelligence</a></li></ul>
+    <p class="muted small">این منابع برای مطالعه تکمیلی‌اند. متن اصلی درس برای فهم چارچوب کلی موضوع طراحی شده و مطالعه منابع بیرونی الزامی نیست.</p>
+  </section>
+  <nav class="lesson-nav" aria-label="پیمایش درس"><a href="../foundations/what-is-artificial-intelligence.html">← بازگشت به درس «هوش مصنوعی چیست؟»</a><a href="../index.html">بازگشت به مرکز آموزش →</a></nav>
+</main>
+<footer><div class="container"><p><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong></p><p>آموزش علمی، شناخت محدودیت‌ها و تفکر نقادانه</p><p><a href="../../index.html">صفحه اصلی وب‌سایت</a></p></div></footer>
+<script>
+(function(){
+  const check=document.getElementById('checkQuiz');
+  const reset=document.getElementById('resetQuiz');
+  const result=document.getElementById('quizResult');
+  const items=Array.from(document.querySelectorAll('.quiz-item'));
+  if(!check||!reset||!result||!items.length)return;
+  check.addEventListener('click',function(){
+    let score=0,answered=0;
+    items.forEach(function(item){
+      const selected=item.querySelector('input:checked');
+      if(selected){answered++;if(selected.value===item.dataset.answer)score++;}
+    });
+    if(answered<items.length){result.style.display='block';result.textContent='هنوز به '+(items.length-answered)+' پرسش پاسخ نداده‌اید. می‌توانید پاسخ‌های فعلی را بررسی کنید یا ابتدا همه پرسش‌ها را کامل کنید.';result.focus();return;}
+    const feedback=score===items.length?'همه پاسخ‌ها درست است.':score>=3?'درک کلی شما مناسب است؛ پاسخ‌های نادرست را دوباره مرور کنید.':'بهتر است بخش‌های مربوط به رشته‌ها و سطوح مشارکت را دوباره بخوانید.';
+    result.style.display='block';result.textContent='نتیجه: '+score+' پاسخ درست از '+items.length+' پرسش. '+feedback;result.focus();
+  });
+  reset.addEventListener('click',function(){items.forEach(function(item){item.querySelectorAll('input').forEach(function(input){input.checked=false;});});result.style.display='none';result.textContent='';});
+})();
+</script>
+</body>
+</html>
