@@ -12,16 +12,141 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;--ink:#202833;--muted:#5C6878;--bg:#F4F6F9;--line:#E1E6ED;--white:#fff;--green:#176B45;--greenbg:#E8F5EE;--amber:#805A00;--amberbg:#FFF5D8;--bluebg:#EEF5FA;--radius:16px;--shadow:0 7px 23px rgba(16,36,62,.07)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.95}a{color:#174F7A;text-underline-offset:3px}a:hover{color:#0D3555}a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.container{width:min(980px,calc(100% - 32px));margin-inline:auto}
-    .skip{position:absolute;top:-100px;right:12px;z-index:50;background:var(--gold);color:var(--navy);padding:9px 14px;border-radius:8px;font-weight:800}.skip:focus{top:10px}
-    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:800;text-decoration:none;font-size:13px}.brand img{width:44px;height:44px;object-fit:contain}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500}.navlinks{display:flex;gap:15px;flex-wrap:wrap;font-size:11px;font-weight:600}.navlinks a{text-decoration:none;color:var(--navy)}
-    .hero{padding:40px 0 35px;background:linear-gradient(110deg,rgba(16,36,62,.98),rgba(25,58,90,.94)),url("../../ai-background.png") center/cover;color:#fff;border-bottom:4px solid var(--gold)}.breadcrumb{font-size:11px;color:#DCE5EF;margin-bottom:15px}.breadcrumb a{color:#FFE08A}.eyebrow{color:#FFE08A;font-size:11px;font-weight:800}.hero h1{font-size:clamp(27px,4.5vw,39px);line-height:1.55;margin:8px 0}.hero-intro{max-width:790px;margin:0;color:#E4EBF2;font-size:14px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.chip{padding:4px 10px;border:1px solid rgba(255,255,255,.25);border-radius:25px;font-size:10px;color:#F1F5F9}
-    main{padding:27px 0 50px}.card,.lesson{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:17px;padding:21px}.kicker{display:block;color:#925000;font-size:10px;font-weight:800;margin-bottom:3px}h2{margin:0 0 10px;color:var(--navy);font-size:21px;line-height:1.65}h3{margin:20px 0 6px;color:var(--navy);font-size:16px;line-height:1.7}h4{margin:15px 0 5px;color:var(--navy);font-size:14px}p{margin:7px 0 12px}.muted{color:var(--muted)}.small{font-size:11px}.objectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;list-style:none;margin:12px 0 0}.objectives li{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#F8FAFC;font-size:12px}.objectives li:before{content:"✓";color:var(--green);font-weight:800;margin-left:7px}.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.toc a{padding:8px 10px;background:#F7F9FB;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:11px;color:var(--navy)}.layer{display:inline-block;padding:4px 9px;border-radius:7px;font-size:10px;font-weight:800;margin-bottom:7px}.basic{background:var(--amberbg);color:#674800}.deep{background:#FFF1E8;color:#843B08}.example,.note,.caution{padding:13px 15px;border-radius:10px;margin:13px 0;font-size:12px}.example{background:#FFFAEA;border-right:4px solid var(--gold)}.note{background:var(--bluebg);border:1px solid #D6E2EC}.caution{background:#FFF3EA;border:1px solid #F2D1BA}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.mini{padding:13px;border:1px solid var(--line);border-radius:11px;background:#F9FAFC}.mini strong{display:block;color:var(--navy);font-size:13px;margin-bottom:4px}.mini p{font-size:11px;color:var(--muted);margin:0}.table-wrap{overflow-x:auto;margin:12px 0}table{width:100%;min-width:590px;border-collapse:collapse;font-size:11px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:right;vertical-align:top}th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:#F7F9FB}.questions{padding-right:20px}.questions li{margin:8px 0}.exercise{padding:13px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#FAFBFC}.answer{margin-top:8px;padding:10px;background:var(--bluebg);border-radius:8px;font-size:11px}.answer summary{cursor:pointer;color:var(--navy);font-weight:700}.quiz-item{padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.quiz-item p{font-weight:700;font-size:12px}.quiz-item label{display:block;margin:5px 0;font-size:11px;cursor:pointer}.quiz-item input{accent-color:var(--navy);margin-left:6px}.quiz-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}button{font:inherit;cursor:pointer}.btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-size:11px;font-weight:700}.btn.secondary{background:#F4F6F9;border:1px solid var(--line);color:var(--navy)}.result{display:none;margin-top:12px;padding:12px;border-radius:9px;background:var(--greenbg);color:#164B35;font-size:12px}.sources li{margin:8px 0;font-size:11px}.lesson-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.lesson-nav a{padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;text-decoration:none;font-size:11px;font-weight:700}footer{padding:20px 0;background:#0B192B;color:#DCE5EF;text-align:center;font-size:10px}footer a{color:#FFE08A}
-    @media(max-width:650px){.nav{justify-content:center}.navlinks{width:100%;justify-content:center;border-top:1px solid #EEF1F5;padding-top:6px}.hero{padding:30px 0}.hero-intro{font-size:12px}.card,.lesson{padding:16px}.objectives,.toc,.grid{grid-template-columns:1fr}h2{font-size:19px}.lesson-nav a{width:100%;text-align:center}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.95}
+    a{color:#174F7A;text-underline-offset:3px}
+    a:hover{color:#0D3555}
+    a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+    .container{width:min(980px,calc(100% - 32px));margin-inline:auto}
+    .skip{position:absolute;top:-100px;right:12px;z-index:50;background:var(--gold);color:var(--navy);padding:9px 14px;border-radius:8px;font-weight:800}
+    .skip:focus{top:10px}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+    .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:800;text-decoration:none;font-size:13px}
+    .brand img{width:44px;height:44px;object-fit:contain}
+    .brand small{display:block;color:var(--muted);font-size:10px;font-weight:500}
+    .navlinks{display:flex;gap:15px;flex-wrap:wrap;font-size:11px;font-weight:600}
+    .navlinks a{text-decoration:none;color:var(--navy)}
+    .hero{padding:40px 0 35px;background:linear-gradient(110deg,rgba(16,36,62,.98),rgba(25,58,90,.94)),url("../../ai-background.png") center/cover;color:#fff;border-bottom:4px solid var(--gold)}
+    .breadcrumb{font-size:11px;color:#DCE5EF;margin-bottom:15px}
+    .breadcrumb a{color:#FFE08A}
+    .eyebrow{color:#FFE08A;font-size:11px;font-weight:800}
+    .hero h1{font-size:clamp(27px,4.5vw,39px);line-height:1.55;margin:8px 0}
+    .hero-intro{max-width:790px;margin:0;color:#E4EBF2;font-size:14px}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+    .chip{padding:4px 10px;border:1px solid rgba(255,255,255,.25);border-radius:25px;font-size:10px;color:#F1F5F9}
+    main{padding:27px 0 50px}
+    .card,.lesson{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:17px;padding:21px}
+    .kicker{display:block;color:#925000;font-size:10px;font-weight:800;margin-bottom:3px}
+    h2{margin:0 0 10px;color:var(--navy);font-size:21px;line-height:1.65}
+    h3{margin:20px 0 6px;color:var(--navy);font-size:16px;line-height:1.7}
+    h4{margin:15px 0 5px;color:var(--navy);font-size:14px}
+    p{margin:7px 0 12px}
+    .muted{color:var(--muted)}
+    .small{font-size:11px}
+    .objectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;list-style:none;margin:12px 0 0}
+    .objectives li{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#F8FAFC;font-size:12px}
+    .objectives li:before{content:"✓";color:var(--green);font-weight:800;margin-left:7px}
+    .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .toc a{padding:8px 10px;background:#F7F9FB;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:11px;color:var(--navy)}
+    .layer{display:inline-block;padding:4px 9px;border-radius:7px;font-size:10px;font-weight:800;margin-bottom:7px}
+    .basic{background:var(--amberbg);color:#674800}
+    .deep{background:#FFF1E8;color:#843B08}
+    .example,.note,.caution{padding:13px 15px;border-radius:10px;margin:13px 0;font-size:12px}
+    .example{background:#FFFAEA;border-right:4px solid var(--gold)}
+    .note{background:var(--bluebg);border:1px solid #D6E2EC}
+    .caution{background:#FFF3EA;border:1px solid #F2D1BA}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+    .mini{padding:13px;border:1px solid var(--line);border-radius:11px;background:#F9FAFC}
+    .mini strong{display:block;color:var(--navy);font-size:13px;margin-bottom:4px}
+    .mini p{font-size:11px;color:var(--muted);margin:0}
+    .table-wrap{overflow-x:auto;margin:12px 0}
+    table{width:100%;min-width:590px;border-collapse:collapse;font-size:11px}
+    th,td{border:1px solid var(--line);padding:9px 10px;text-align:right;vertical-align:top}
+    th{background:var(--navy);color:#fff}
+    tr:nth-child(even) td{background:#F7F9FB}
+    .questions{padding-right:20px}
+    .questions li{margin:8px 0}
+    .exercise{padding:13px;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#FAFBFC}
+    .answer{margin-top:8px;padding:10px;background:var(--bluebg);border-radius:8px;font-size:11px}
+    .answer summary{cursor:pointer;color:var(--navy);font-weight:700}
+    .quiz-item{padding:12px;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+    .quiz-item p{font-weight:700;font-size:12px}
+    .quiz-item label{display:block;margin:5px 0;font-size:11px;cursor:pointer}
+    .quiz-item input{accent-color:var(--navy);margin-left:6px}
+    .quiz-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+    button{font:inherit;cursor:pointer}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-size:11px;font-weight:700}
+    .btn.secondary{background:#F4F6F9;border:1px solid var(--line);color:var(--navy)}
+    .result{display:none;margin-top:12px;padding:12px;border-radius:9px;background:var(--greenbg);color:#164B35;font-size:12px}
+    .sources li{margin:8px 0;font-size:11px}
+    .lesson-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .lesson-nav a{padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;text-decoration:none;font-size:11px;font-weight:700}
+    footer{padding:20px 0;background:#0B192B;color:#DCE5EF;text-align:center;font-size:10px}
+    footer a{color:#FFE08A}
+
+    /* فهرست شناور درس */
+    .floating-toc{position:fixed;right:16px;bottom:20px;z-index:100}
+    .floating-toc-button{display:flex;align-items:center;gap:8px;padding:11px 16px;border:0;border-radius:30px;background:var(--navy);color:#fff;box-shadow:0 5px 20px rgba(16,36,62,.25);font:700 12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+    .floating-toc-button:hover{background:var(--navy2)}
+    .floating-toc-button:focus-visible,.floating-toc-panel a:focus-visible,.floating-toc-close:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+    .floating-toc-panel{position:absolute;right:0;bottom:56px;width:min(310px,calc(100vw - 32px));max-height:min(70vh,520px);overflow-y:auto;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(16,36,62,.18)}
+    .floating-toc-panel[hidden]{display:none}
+    .floating-toc-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:var(--navy);font-size:13px;font-weight:800}
+    .floating-toc-close{border:0;background:#F1F3F6;color:var(--navy);border-radius:7px;width:30px;height:30px;cursor:pointer;font:700 18px "Vazirmatn",Tahoma,sans-serif}
+    .floating-toc-list{display:grid;gap:5px}
+    .floating-toc-list a{display:block;padding:8px 10px;border-radius:8px;background:#F7F9FB;color:var(--navy);text-decoration:none;font-size:11px;line-height:1.7}
+    .floating-toc-list a:hover{background:#EAF0F6}
+
+    @media(max-width:650px){
+      .nav{justify-content:center}
+      .navlinks{width:100%;justify-content:center;border-top:1px solid #EEF1F5;padding-top:6px}
+      .hero{padding:30px 0}
+      .hero-intro{font-size:12px}
+      .card,.lesson{padding:16px}
+      .objectives,.toc,.grid{grid-template-columns:1fr}
+      h2{font-size:19px}
+      .lesson-nav a{width:100%;text-align:center}
+      .floating-toc{right:12px;bottom:14px}
+      .floating-toc-button{padding:10px 14px;font-size:11px}
+      .floating-toc-panel{bottom:52px;max-height:65vh}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important;animation:none!important}
+    }
   </style>
 </head>
 <body>
+
+<!-- فهرست شناور درس -->
+<div class="floating-toc" id="floatingToc">
+  <button class="floating-toc-button" id="floatingTocButton" type="button" aria-expanded="false" aria-controls="floatingTocPanel">
+    <span aria-hidden="true">☷</span> فهرست درس
+  </button>
+  <nav class="floating-toc-panel" id="floatingTocPanel" aria-label="فهرست شناور درس" hidden>
+    <div class="floating-toc-heading">
+      <span>فهرست درس</span>
+      <button class="floating-toc-close" id="floatingTocClose" type="button" aria-label="بستن فهرست">×</button>
+    </div>
+    <div class="floating-toc-list">
+      <a href="#why">۱. چرا هوش مصنوعی میان‌رشته‌ای است؟</a>
+      <a href="#psychology">۲. روان‌شناسی و علوم شناختی</a>
+      <a href="#philosophy">۳. فلسفه</a>
+      <a href="#linguistics">۴. زبان‌شناسی</a>
+      <a href="#logic">۵. منطق</a>
+      <a href="#society">۶. علوم اجتماعی</a>
+      <a href="#humanities">۷. علوم انسانی و هنر</a>
+      <a href="#levels">۸. سه سطح مشارکت رشته‌ها</a>
+      <a href="#questions">۹. پرسش‌های چالشی</a>
+      <a href="#practice">۱۰. تمرین</a>
+      <a href="#quiz">۱۱. خودسنجی</a>
+      <a href="#summary">۱۲. جمع‌بندی و منابع</a>
+    </div>
+  </nav>
+</div>
+
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
 <header class="topbar"><div class="container nav">
   <a class="brand" href="../../index.html"><img src="../../course-logo.png" alt="لوگوی وب‌سایت"><span>هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></span></a>
@@ -124,18 +249,72 @@
   const reset=document.getElementById('resetQuiz');
   const result=document.getElementById('quizResult');
   const items=Array.from(document.querySelectorAll('.quiz-item'));
-  if(!check||!reset||!result||!items.length)return;
-  check.addEventListener('click',function(){
-    let score=0,answered=0;
-    items.forEach(function(item){
-      const selected=item.querySelector('input:checked');
-      if(selected){answered++;if(selected.value===item.dataset.answer)score++;}
+
+  if(check&&reset&&result&&items.length){
+    check.addEventListener('click',function(){
+      let score=0,answered=0;
+      items.forEach(function(item){
+        const selected=item.querySelector('input:checked');
+        if(selected){answered++;if(selected.value===item.dataset.answer)score++;}
+      });
+      if(answered<items.length){
+        result.style.display='block';
+        result.textContent='هنوز به '+(items.length-answered)+' پرسش پاسخ نداده‌اید. می‌توانید پاسخ‌های فعلی را بررسی کنید یا ابتدا همه پرسش‌ها را کامل کنید.';
+        result.focus();
+        return;
+      }
+      const feedback=score===items.length?'همه پاسخ‌ها درست است.':score>=3?'درک کلی شما مناسب است؛ پاسخ‌های نادرست را دوباره مرور کنید.':'بهتر است بخش‌های مربوط به رشته‌ها و سطوح مشارکت را دوباره بخوانید.';
+      result.style.display='block';
+      result.textContent='نتیجه: '+score+' پاسخ درست از '+items.length+' پرسش. '+feedback;
+      result.focus();
     });
-    if(answered<items.length){result.style.display='block';result.textContent='هنوز به '+(items.length-answered)+' پرسش پاسخ نداده‌اید. می‌توانید پاسخ‌های فعلی را بررسی کنید یا ابتدا همه پرسش‌ها را کامل کنید.';result.focus();return;}
-    const feedback=score===items.length?'همه پاسخ‌ها درست است.':score>=3?'درک کلی شما مناسب است؛ پاسخ‌های نادرست را دوباره مرور کنید.':'بهتر است بخش‌های مربوط به رشته‌ها و سطوح مشارکت را دوباره بخوانید.';
-    result.style.display='block';result.textContent='نتیجه: '+score+' پاسخ درست از '+items.length+' پرسش. '+feedback;result.focus();
-  });
-  reset.addEventListener('click',function(){items.forEach(function(item){item.querySelectorAll('input').forEach(function(input){input.checked=false;});});result.style.display='none';result.textContent='';});
+
+    reset.addEventListener('click',function(){
+      items.forEach(function(item){
+        item.querySelectorAll('input').forEach(function(input){input.checked=false;});
+      });
+      result.style.display='none';
+      result.textContent='';
+    });
+  }
+
+  // کنترل فهرست شناور درس
+  const floatingToc=document.getElementById('floatingToc');
+  const tocButton=document.getElementById('floatingTocButton');
+  const tocPanel=document.getElementById('floatingTocPanel');
+  const tocClose=document.getElementById('floatingTocClose');
+
+  if(floatingToc&&tocButton&&tocPanel&&tocClose){
+    function openToc(){
+      tocPanel.hidden=false;
+      tocButton.setAttribute('aria-expanded','true');
+    }
+
+    function closeToc(returnFocus){
+      tocPanel.hidden=true;
+      tocButton.setAttribute('aria-expanded','false');
+      if(returnFocus)tocButton.focus();
+    }
+
+    tocButton.addEventListener('click',function(){
+      if(tocPanel.hidden)openToc();
+      else closeToc(false);
+    });
+
+    tocClose.addEventListener('click',function(){closeToc(true);});
+
+    tocPanel.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click',function(){closeToc(false);});
+    });
+
+    document.addEventListener('keydown',function(event){
+      if(event.key==='Escape'&&!tocPanel.hidden)closeToc(true);
+    });
+
+    document.addEventListener('click',function(event){
+      if(!tocPanel.hidden&&!floatingToc.contains(event.target))closeToc(false);
+    });
+  }
 })();
 </script>
 </body>
