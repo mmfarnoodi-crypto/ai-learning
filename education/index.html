@@ -14,106 +14,539 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;--ink:#17191D;--muted:#5C6878;--bg:#F4F6F9;--line:#E1E6ED;--green:#176B45;--greenbg:#E8F5EE;--amber:#805A00;--amberbg:#FFF5D8;--gray:#596575;--graybg:#EEF1F5;--radius:17px;--shadow:0 7px 23px rgba(16,36,62,.07)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9}a{color:inherit;text-decoration:none}a:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:3px}img{display:block;max-width:100%}.container{width:min(1080px,calc(100% - 32px));margin-inline:auto}
-    .skip{position:absolute;top:-100px;right:12px;z-index:100;background:var(--gold);color:var(--navy);padding:9px 14px;border-radius:8px;font-weight:700}.skip:focus{top:12px}
-    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:8px}.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:14px;font-weight:800}.brand img{width:44px;height:44px;object-fit:contain}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}.navlinks{display:flex;align-items:center;gap:17px;flex-wrap:wrap;font-size:12px;font-weight:600}.navlinks a:hover{color:var(--orange)}.home{padding:7px 12px;border-radius:9px;background:var(--navy);color:white;font-size:11px;font-weight:700;white-space:nowrap}
-    .hero{padding:54px 0 46px;background:linear-gradient(105deg,rgba(16,36,62,.97),rgba(16,36,62,.87)),url("../ai-background.png") center/cover;color:white}.hero-inner{max-width:790px}.eyebrow{color:var(--gold);font-size:13px;font-weight:800}.hero h1{margin:9px 0 12px;font-size:clamp(28px,5vw,43px);line-height:1.5}.hero p{max-width:720px;margin:0;color:#E3EAF2;font-size:15px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border:1px solid transparent;border-radius:10px;font:inherit;font-size:12px;font-weight:800;text-align:center;transition:.18s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--gold);color:var(--navy)}.outline{border-color:rgba(255,255,255,.65);color:white}.light{background:#F7F9FC;border-color:var(--line);color:var(--navy)}.facts{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}.fact{padding:6px 11px;border:1px solid rgba(255,255,255,.22);border-radius:8px;color:#E6EDF4;font-size:11px}.fact strong{color:var(--gold);font-size:14px}
-    .section{padding:39px 0}.white{background:white}.heading{margin-bottom:19px}.kicker{display:block;color:var(--orange);font-size:11px;font-weight:800;margin-bottom:3px}.heading h2{margin:0 0 5px;color:var(--navy);font-size:clamp(21px,3vw,26px)}.heading p{max-width:760px;margin:0;color:var(--muted);font-size:13px}
-    .startgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.startcard{display:flex;flex-direction:column;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:white;box-shadow:var(--shadow)}.starticon{display:grid;place-items:center;width:36px;height:36px;margin-bottom:8px;border-radius:10px;background:var(--amberbg);color:var(--navy);font-weight:800}.startcard h3{margin:0 0 5px;color:var(--navy);font-size:16px}.startcard p{flex:1;margin:0 0 13px;color:var(--muted);font-size:12px}.startcard .btn{align-self:flex-start}.secondary{background:#F9FAFC;box-shadow:none}
-    .timeband{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px;padding:12px 15px;border:1px solid #E8D89F;border-radius:11px;background:#FFFAEA;color:#594817;font-size:12px}.timeband strong{color:var(--navy);font-size:17px}.domains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.domain{display:flex;flex-direction:column;min-width:0;padding:17px;border:1px solid var(--line);border-radius:14px;background:white;transition:.18s}.domain:hover{border-color:#D7B84C;box-shadow:var(--shadow);transform:translateY(-2px)}.domain-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.number{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:var(--navy);color:white;font-weight:800}.time{color:var(--navy);font-size:11px;font-weight:800}.domain h3{margin:0 0 6px;color:var(--navy);font-size:15px;line-height:1.6}.domain p{flex:1;margin:0 0 12px;color:var(--muted);font-size:11px}.domain .btn{align-self:flex-start;min-height:37px;padding:6px 12px;font-size:11px}.status{display:inline-flex;align-items:center;align-self:flex-start;margin:0 0 9px;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:800}.published{background:var(--greenbg);color:var(--green)}.progress{background:var(--amberbg);color:var(--amber)}.planned{background:var(--graybg);color:var(--gray)}
-    .searchbox{padding:14px;border:1px solid var(--line);border-radius:12px;background:#F8FAFC}.searchbox label{display:block;margin-bottom:6px;color:var(--navy);font-size:12px;font-weight:800}.searchbox input{width:100%;min-height:45px;padding:9px 12px;border:1px solid #C9D2DE;border-radius:9px;background:white;font:inherit;font-size:12px}.help,.result{margin:6px 0 0;color:var(--muted);font-size:11px}.topicgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}.topic{display:flex;flex-direction:column;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;min-width:0}.topic:hover{border-color:#D7B84C}.topic h3{margin:0 0 4px;color:var(--navy);font-size:13px;line-height:1.55}.topic p{flex:1;margin:0 0 7px;color:var(--muted);font-size:10px;line-height:1.7}.topic .status{margin:0}.topic[hidden]{display:none!important}.noresult{margin:12px 0 0;padding:14px;border:1px dashed #C9D2DE;border-radius:9px;color:var(--muted);text-align:center;font-size:12px}.noresult[hidden]{display:none}
-    .guidegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.guide{padding:16px;border:1px solid var(--line);border-radius:12px;background:white}.guide b{display:block;margin-bottom:5px;color:var(--navy);font-size:13px}.guide p{margin:0;color:var(--muted);font-size:11px}.note{margin-top:13px;padding:12px 14px;border-right:3px solid var(--orange);border-radius:7px;background:#FFF8F2;color:#5F4A38;font-size:11px}
-    .projectbox{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:23px;border-radius:var(--radius);background:var(--navy);color:white}.projectbox h2{margin:0 0 5px;color:var(--gold);font-size:19px}.projectbox p{max-width:680px;margin:0;color:#E0E7EF;font-size:12px}.projectbox .btn{background:var(--gold);color:var(--navy)}footer{padding:23px 0;background:#0B192B;color:white;text-align:center}footer img{width:45px;height:45px;margin:0 auto 6px;object-fit:contain}footer p{margin:3px 0;color:#BEC9D5;font-size:10px}footer a{color:var(--gold)}
-    @media(max-width:900px){.domains{grid-template-columns:repeat(2,minmax(0,1fr))}.topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:700px){.nav{flex-wrap:wrap;gap:7px}.navlinks{order:3;width:100%;justify-content:center;padding-top:6px;border-top:1px solid #EEF1F5;gap:13px}.hero{padding:40px 0 36px}.hero p{font-size:13px}.section{padding:31px 0}.startgrid,.guidegrid{grid-template-columns:1fr}.startcard{padding:17px}.projectbox{padding:19px}.projectbox .btn{width:100%}}
-    @media(max-width:460px){.container{width:calc(100% - 24px)}.brand{font-size:11px}.brand img{width:39px;height:39px}.home{font-size:10px;padding:6px 8px}.navlinks{font-size:10px;gap:10px}.hero{padding:34px 0}.hero-actions{flex-direction:column}.hero-actions .btn{width:100%}.domains,.topicgrid{grid-template-columns:1fr}.timeband{align-items:flex-start}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:95px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+    img{display:block;max-width:100%}
+    .container{width:min(1080px,calc(100% - 32px));margin-inline:auto}
+
+    .skip{position:absolute;top:-100px;right:12px;z-index:100;background:var(--gold);color:var(--navy);padding:9px 14px;border-radius:8px;font-weight:700}
+    .skip:focus{top:12px}
+
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+    .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:8px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:14px;font-weight:800}
+    .brand img{width:44px;height:44px;object-fit:contain}
+    .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+    .navlinks{display:flex;align-items:center;gap:17px;flex-wrap:wrap;font-size:12px;font-weight:600}
+    .navlinks a:hover{color:var(--orange)}
+    .home{padding:7px 12px;border-radius:9px;background:var(--navy);color:white;font-size:11px;font-weight:700;white-space:nowrap}
+
+    .hero{padding:54px 0 46px;background:linear-gradient(105deg,rgba(16,36,62,.97),rgba(16,36,62,.87)),url("../ai-background.png") center/cover;color:white}
+    .hero-inner{max-width:790px}
+    .eyebrow{color:var(--gold);font-size:13px;font-weight:800}
+    .hero h1{margin:9px 0 12px;font-size:clamp(28px,5vw,43px);line-height:1.5}
+    .hero p{max-width:720px;margin:0;color:#E3EAF2;font-size:15px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 16px;border:1px solid transparent;border-radius:10px;font:inherit;font-size:12px;font-weight:800;text-align:center;transition:.18s}
+    .btn:hover{transform:translateY(-1px)}
+    .primary{background:var(--gold);color:var(--navy)}
+    .outline{border-color:rgba(255,255,255,.65);color:white}
+    .light{background:#F7F9FC;border-color:var(--line);color:var(--navy)}
+    .facts{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}
+    .fact{padding:6px 11px;border:1px solid rgba(255,255,255,.22);border-radius:8px;color:#E6EDF4;font-size:11px}
+    .fact strong{color:var(--gold);font-size:14px}
+
+    .section{padding:39px 0}
+    .white{background:white}
+    .heading{margin-bottom:19px}
+    .kicker{display:block;color:var(--orange);font-size:11px;font-weight:800;margin-bottom:3px}
+    .heading h2{margin:0 0 5px;color:var(--navy);font-size:clamp(21px,3vw,26px)}
+    .heading p{max-width:760px;margin:0;color:var(--muted);font-size:13px}
+
+    .startgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .startcard{display:flex;flex-direction:column;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:white;box-shadow:var(--shadow)}
+    .starticon{display:grid;place-items:center;width:36px;height:36px;margin-bottom:8px;border-radius:10px;background:var(--amberbg);color:var(--navy);font-weight:800}
+    .startcard h3{margin:0 0 5px;color:var(--navy);font-size:16px}
+    .startcard p{flex:1;margin:0 0 13px;color:var(--muted);font-size:12px}
+    .startcard .btn{align-self:flex-start}
+    .secondary{background:#F9FAFC;box-shadow:none}
+
+    .timeband{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px;padding:12px 15px;border:1px solid #E8D89F;border-radius:11px;background:#FFFAEA;color:#594817;font-size:12px}
+    .timeband strong{color:var(--navy);font-size:17px}
+    .domains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .domain{display:flex;flex-direction:column;min-width:0;padding:17px;border:1px solid var(--line);border-radius:14px;background:white;transition:.18s}
+    .domain:hover{border-color:#D7B84C;box-shadow:var(--shadow);transform:translateY(-2px)}
+    .domain-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+    .number{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:var(--navy);color:white;font-weight:800}
+    .time{color:var(--navy);font-size:11px;font-weight:800}
+    .domain h3{margin:0 0 6px;color:var(--navy);font-size:15px;line-height:1.6}
+    .domain p{flex:1;margin:0 0 12px;color:var(--muted);font-size:11px}
+    .domain .btn{align-self:flex-start;min-height:37px;padding:6px 12px;font-size:11px}
+    .status{display:inline-flex;align-items:center;align-self:flex-start;margin:0 0 9px;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:800}
+    .published{background:var(--greenbg);color:var(--green)}
+    .progress{background:var(--amberbg);color:var(--amber)}
+    .planned{background:var(--graybg);color:var(--gray)}
+
+    .searchbox{padding:14px;border:1px solid var(--line);border-radius:12px;background:#F8FAFC}
+    .searchbox label{display:block;margin-bottom:6px;color:var(--navy);font-size:12px;font-weight:800}
+    .searchbox input{width:100%;min-height:45px;padding:9px 12px;border:1px solid #C9D2DE;border-radius:9px;background:white;font:inherit;font-size:12px}
+    .help,.result{margin:6px 0 0;color:var(--muted);font-size:11px}
+    .topicgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}
+    .topic{display:flex;flex-direction:column;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;min-width:0}
+    .topic:hover{border-color:#D7B84C}
+    .topic h3{margin:0 0 4px;color:var(--navy);font-size:13px;line-height:1.55}
+    .topic p{flex:1;margin:0 0 7px;color:var(--muted);font-size:10px;line-height:1.7}
+    .topic .status{margin:0}
+    .topic[hidden]{display:none!important}
+    .noresult{margin:12px 0 0;padding:14px;border:1px dashed #C9D2DE;border-radius:9px;color:var(--muted);text-align:center;font-size:12px}
+    .noresult[hidden]{display:none}
+
+    .guidegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .guide{padding:16px;border:1px solid var(--line);border-radius:12px;background:white}
+    .guide b{display:block;margin-bottom:5px;color:var(--navy);font-size:13px}
+    .guide p{margin:0;color:var(--muted);font-size:11px}
+    .note{margin-top:13px;padding:12px 14px;border-right:3px solid var(--orange);border-radius:7px;background:#FFF8F2;color:#5F4A38;font-size:11px}
+
+    .projectbox{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:23px;border-radius:var(--radius);background:var(--navy);color:white}
+    .projectbox h2{margin:0 0 5px;color:var(--gold);font-size:19px}
+    .projectbox p{max-width:680px;margin:0;color:#E0E7EF;font-size:12px}
+    .projectbox .btn{background:var(--gold);color:var(--navy)}
+
+    footer{padding:23px 0;background:#0B192B;color:white;text-align:center}
+    footer img{width:45px;height:45px;margin:0 auto 6px;object-fit:contain}
+    footer p{margin:3px 0;color:#BEC9D5;font-size:10px}
+    footer a{color:var(--gold)}
+
+    /* فهرست شناور مرکز آموزش */
+    .floating-toc{position:fixed;right:16px;bottom:20px;z-index:100}
+    .floating-toc-button{display:flex;align-items:center;gap:8px;padding:11px 16px;border:0;border-radius:30px;background:var(--navy);color:#fff;box-shadow:0 5px 20px rgba(16,36,62,.25);font:700 12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+    .floating-toc-button:hover{background:var(--navy2)}
+    .floating-toc-button:focus-visible,.floating-toc-panel a:focus-visible,.floating-toc-close:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+    .floating-toc-panel{position:absolute;right:0;bottom:56px;width:min(310px,calc(100vw - 32px));max-height:min(70vh,520px);overflow-y:auto;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(16,36,62,.18)}
+    .floating-toc-panel[hidden]{display:none}
+    .floating-toc-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;color:var(--navy);font-size:13px;font-weight:800}
+    .floating-toc-close{border:0;background:#F1F3F6;color:var(--navy);border-radius:7px;width:30px;height:30px;cursor:pointer;font:700 18px "Vazirmatn",Tahoma,sans-serif}
+    .floating-toc-list{display:grid;gap:5px}
+    .floating-toc-list a{display:block;padding:8px 10px;border-radius:8px;background:#F7F9FB;color:var(--navy);text-decoration:none;font-size:11px;line-height:1.7}
+    .floating-toc-list a:hover{background:#EAF0F6}
+
+    @media(max-width:650px){
+      .floating-toc{right:12px;bottom:14px}
+      .floating-toc-button{padding:10px 14px;font-size:11px}
+      .floating-toc-panel{bottom:52px;max-height:65vh}
+    }
+    @media(max-width:900px){
+      .domains{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .topicgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:700px){
+      .nav{flex-wrap:wrap;gap:7px}
+      .navlinks{order:3;width:100%;justify-content:center;padding-top:6px;border-top:1px solid #EEF1F5;gap:13px}
+      .hero{padding:40px 0 36px}
+      .hero p{font-size:13px}
+      .section{padding:31px 0}
+      .startgrid,.guidegrid{grid-template-columns:1fr}
+      .startcard{padding:17px}
+      .projectbox{padding:19px}
+      .projectbox .btn{width:100%}
+    }
+    @media(max-width:460px){
+      .container{width:calc(100% - 24px)}
+      .brand{font-size:11px}
+      .brand img{width:39px;height:39px}
+      .home{font-size:10px;padding:6px 8px}
+      .navlinks{font-size:10px;gap:10px}
+      .hero{padding:34px 0}
+      .hero-actions{flex-direction:column}
+      .hero-actions .btn{width:100%}
+      .domains,.topicgrid{grid-template-columns:1fr}
+      .timeband{align-items:flex-start}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{transition:none!important;animation:none!important}
+    }
   </style>
 </head>
 <body>
+
+  <!-- فهرست شناور مرکز آموزش -->
+  <div class="floating-toc" id="floatingToc">
+    <button class="floating-toc-button" id="floatingTocButton" type="button" aria-expanded="false" aria-controls="floatingTocPanel">
+      <span aria-hidden="true">☷</span>
+      <span>فهرست آموزش</span>
+    </button>
+    <nav class="floating-toc-panel" id="floatingTocPanel" aria-label="فهرست شناور مرکز آموزش" hidden>
+      <div class="floating-toc-heading">
+        <span>فهرست مرکز آموزش</span>
+        <button class="floating-toc-close" id="floatingTocClose" type="button" aria-label="بستن فهرست">×</button>
+      </div>
+      <div class="floating-toc-list">
+        <a href="#start">۱. راهنمای شروع</a>
+        <a href="#domains">۲. پنج قلمرو اصلی آموزش</a>
+        <a href="#topics">۳. جست‌وجوی موضوعات</a>
+        <a href="#guide">۴. راهنمای استفاده از درس‌ها</a>
+        <a href="#projects">۵. ارتباط آموزش و پروژه‌ها</a>
+      </div>
+    </nav>
+  </div>
+
   <a class="skip" href="#main">رفتن به محتوای اصلی</a>
-  <header class="topbar"><div class="container nav">
-    <a class="brand" href="../index.html"><img src="../course-logo.png" alt="لوگوی وب‌سایت"><span>هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></span></a>
-    <nav class="navlinks" aria-label="ناوبری آموزش"><a href="#start">شروع</a><a href="#domains">قلمروها</a><a href="#topics">جست‌وجوی موضوع</a><a href="#guide">راهنمای مطالعه</a></nav>
-    <a class="home" href="../index.html">صفحه اصلی وب‌سایت</a>
-  </div></header>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <img src="../course-logo.png" alt="لوگوی وب‌سایت">
+        <span>هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></span>
+      </a>
+      <nav class="navlinks" aria-label="ناوبری آموزش">
+        <a href="#start">شروع</a>
+        <a href="#domains">قلمروها</a>
+        <a href="#topics">جست‌وجوی موضوع</a>
+        <a href="#guide">راهنمای مطالعه</a>
+      </nav>
+      <a class="home" href="../index.html">صفحه اصلی وب‌سایت</a>
+    </div>
+  </header>
+
   <main id="main">
-    <section class="hero"><div class="container hero-inner">
-      <span class="eyebrow">آموزش علمی، مرحله‌ای و واقع‌گرا</span>
-      <h1>مرکز آموزش هوش مصنوعی</h1>
-      <p>در این بخش، هوش مصنوعی را از مبانی و روش‌های کلاسیک تا فناوری‌های معاصر و کاربردهای واقعی دنبال می‌کنید. هر موضوع در صفحه مربوط به خودش ارائه می‌شود؛ این صفحه فقط راهنمای انتخاب و ورود به مسیر یادگیری است.</p>
-      <div class="hero-actions"><a class="btn primary" href="foundations/index.html">شروع یادگیری از مبانی</a><a class="btn outline" href="#topics">جست‌وجوی موضوع مشخص</a></div>
-      <div class="facts"><span class="fact"><strong>۵</strong> قلمرو آموزشی</span><span class="fact"><strong>۱۸</strong> ساعت مسیر اصلی</span><span class="fact"><strong>۲</strong> مسیر دسترسی: مرحله‌ای و موضوعی</span></div>
-    </div></section>
-
-    <section class="section" id="start"><div class="container">
-      <div class="heading"><span class="kicker">راهنمای شروع</span><h2>از کجا شروع کنم؟</h2><p>با توجه به نیاز خود یکی از دو روش را انتخاب کنید.</p></div>
-      <div class="startgrid">
-        <article class="startcard"><span class="starticon" aria-hidden="true">۱</span><h3>می‌خواهم از پایه یاد بگیرم</h3><p>از قلمرو مبانی آغاز کنید و به‌ترتیب پنج قلمرو را دنبال کنید. در هر صفحه، موضوعات همان بخش و وضعیت انتشارشان مشخص است.</p><a class="btn primary" href="foundations/index.html">ورود به مبانی و مفاهیم پایه</a></article>
-        <article class="startcard secondary"><span class="starticon" aria-hidden="true">⌕</span><h3>دنبال یک موضوع مشخص هستم</h3><p>نام مفهوم یا اصطلاح را جست‌وجو کنید. نتیجه شما را به صفحه قلمرو مرتبط و کارت همان موضوع می‌برد.</p><a class="btn light" href="#topics">جست‌وجو در موضوعات آموزشی</a></article>
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="eyebrow">آموزش علمی، مرحله‌ای و واقع‌گرا</span>
+        <h1>مرکز آموزش هوش مصنوعی</h1>
+        <p>در این بخش، هوش مصنوعی را از مبانی و روش‌های کلاسیک تا فناوری‌های معاصر و کاربردهای واقعی دنبال می‌کنید. هر موضوع در صفحه مربوط به خودش ارائه می‌شود؛ این صفحه فقط راهنمای انتخاب و ورود به مسیر یادگیری است.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="foundations/index.html">شروع یادگیری از مبانی</a>
+          <a class="btn outline" href="#topics">جست‌وجوی موضوع مشخص</a>
+        </div>
+        <div class="facts">
+          <span class="fact"><strong>۵</strong> قلمرو آموزشی</span>
+          <span class="fact"><strong>۱۸</strong> ساعت مسیر اصلی</span>
+          <span class="fact"><strong>۲</strong> مسیر دسترسی: مرحله‌ای و موضوعی</span>
+        </div>
       </div>
-    </div></section>
+    </section>
 
-    <section class="section white" id="domains"><div class="container">
-      <div class="heading"><span class="kicker">ساختار محتوای آموزشی</span><h2>پنج قلمرو اصلی</h2><p>جزئیات هر قلمرو در صفحه اختصاصی خودش قرار دارد. برای ورود، کارت مربوط را انتخاب کنید و پس از مطالعه از پیوند بازگشت همان صفحه استفاده کنید.</p></div>
-      <div class="timeband"><span>زمان هدف مسیر اصلی با احتساب مطالعه، مثال، تمرین و خودسنجی</span><strong>۱۸ ساعت</strong></div>
-      <div class="domains">
-        <article class="domain"><div class="domain-top"><span class="number">۱</span><span class="time">۳ ساعت</span></div><h3>مبانی و مفاهیم پایه</h3><p>هوش و یادگیری، تعریف هوش مصنوعی، الگوریتم، داده، مدل و عامل هوشمند.</p><span class="status published">صفحه قلمرو منتشرشده</span><a class="btn light" href="foundations/index.html">ورود به صفحه مبانی</a></article>
-        <article class="domain"><div class="domain-top"><span class="number">۲</span><span class="time">۲ ساعت</span></div><h3>روش‌ها و رویکردهای کلاسیک</h3><p>هوش مصنوعی نمادین، منطق، جست‌وجو، برنامه‌ریزی و سیستم‌های خبره.</p><span class="status planned">درس‌ها برنامه‌ریزی‌شده</span><a class="btn light" href="classical/index.html">مشاهده موضوعات این قلمرو</a></article>
-        <article class="domain"><div class="domain-top"><span class="number">۳</span><span class="time">۴ ساعت</span></div><h3>یادگیری ماشین و شبکه‌های عصبی</h3><p>یادگیری از داده، انواع یادگیری، شبکه‌های عصبی و یادگیری عمیق.</p><span class="status planned">درس‌ها برنامه‌ریزی‌شده</span><a class="btn light" href="machine-learning/index.html">مشاهده موضوعات این قلمرو</a></article>
-        <article class="domain"><div class="domain-top"><span class="number">۴</span><span class="time">۵ ساعت</span></div><h3>هوش مصنوعی معاصر و مدل‌های نوین</h3><p>مدل‌های زبانی، Transformer، هوش مصنوعی مولد، مدل‌های چندوجهی و عامل‌ها.</p><span class="status planned">درس‌ها برنامه‌ریزی‌شده</span><a class="btn light" href="contemporary/index.html">مشاهده موضوعات این قلمرو</a></article>
-        <article class="domain"><div class="domain-top"><span class="number">۵</span><span class="time">۴ ساعت</span></div><h3>کاربردها، چالش‌ها و آینده</h3><p>کاربردهای واقعی، محدودیت‌ها، خطاها، اخلاق، امنیت و پیامدهای اجتماعی.</p><span class="status planned">درس‌ها برنامه‌ریزی‌شده</span><a class="btn light" href="applications/index.html">مشاهده موضوعات این قلمرو</a></article>
+    <section class="section" id="start">
+      <div class="container">
+        <div class="heading">
+          <span class="kicker">راهنمای شروع</span>
+          <h2>از کجا شروع کنم؟</h2>
+          <p>با توجه به نیاز خود یکی از دو روش را انتخاب کنید.</p>
+        </div>
+        <div class="startgrid">
+          <article class="startcard">
+            <span class="starticon" aria-hidden="true">۱</span>
+            <h3>می‌خواهم از پایه یاد بگیرم</h3>
+            <p>از قلمرو مبانی آغاز کنید و به‌ترتیب پنج قلمرو را دنبال کنید. در هر صفحه، موضوعات همان بخش و وضعیت انتشارشان مشخص است.</p>
+            <a class="btn primary" href="foundations/index.html">ورود به مبانی و مفاهیم پایه</a>
+          </article>
+          <article class="startcard secondary">
+            <span class="starticon" aria-hidden="true">⌕</span>
+            <h3>دنبال یک موضوع مشخص هستم</h3>
+            <p>نام مفهوم یا اصطلاح را جست‌وجو کنید. نتیجه شما را به صفحه قلمرو مرتبط و کارت همان موضوع می‌برد.</p>
+            <a class="btn light" href="#topics">جست‌وجو در موضوعات آموزشی</a>
+          </article>
+        </div>
       </div>
-    </div></section>
+    </section>
 
-    <section class="section" id="topics"><div class="container">
-      <div class="heading"><span class="kicker">دسترسی موضوعی</span><h2>جست‌وجوی مستقیم در موضوعات</h2><p>با جست‌وجوی عنوان فارسی یا اصطلاح انگلیسی، قلمرو مرتبط را پیدا کنید. وضعیت انتشار هر موضوع پیش از ورود مشخص شده است.</p></div>
-      <div class="searchbox" role="search"><label for="topicSearch">نام موضوع یا اصطلاح را وارد کنید</label><input id="topicSearch" type="search" autocomplete="off" placeholder="مثلاً: الگوریتم، یادگیری ماشین، Transformer، RAG" aria-describedby="searchHelp searchResult"><p class="help" id="searchHelp">جست‌وجو در عنوان‌ها و کلیدواژه‌های فارسی و انگلیسی انجام می‌شود.</p><p class="result" id="searchResult" aria-live="polite">۲۱ موضوع در فهرست قرار دارد.</p></div>
-      <div class="topicgrid" id="topicGrid">
-        <a class="topic" data-topic data-keywords="هوش تفکر یادگیری intelligence thinking learning شناخت" href="foundations/intelligence-thinking-learning.html"><h3>هوش، تفکر و یادگیری</h3><p>توانایی‌های شناختی، تفکر، یادگیری و حل مسئله.</p><span class="status published">منتشرشده</span></a>
-        <a class="topic" data-topic data-keywords="هوش مصنوعی چیست تعریف artificial intelligence ai" href="foundations/index.html#lessons"><h3>هوش مصنوعی چیست؟</h3><p>تعریف، هدف‌ها، قلمرو و محدودیت‌های هوش مصنوعی.</p><span class="status progress">در حال تدوین</span></a>
-        <a class="topic" data-topic data-keywords="تفاوت هوش مصنوعی یادگیری ماشین یادگیری عمیق ai ml dl" href="foundations/index.html#lessons"><h3>تفاوت AI، ML و DL</h3><p>رابطه هوش مصنوعی، یادگیری ماشین و یادگیری عمیق.</p><span class="status progress">در حال تدوین</span></a>
-        <a class="topic" data-topic data-keywords="الگوریتم حل مسئله algorithm problem solving" href="foundations/index.html#lessons"><h3>الگوریتم و حل مسئله</h3><p>صورت‌بندی مسئله و طراحی گام‌های محاسباتی.</p><span class="status progress">در حال تدوین</span></a>
-        <a class="topic" data-topic data-keywords="داده مدل ویژگی پارامتر data model feature parameter" href="foundations/index.html#lessons"><h3>داده، مدل، ویژگی و پارامتر</h3><p>عناصر پایه در ساخت و عملکرد سامانه‌های هوشمند.</p><span class="status progress">در حال تدوین</span></a>
-        <a class="topic" data-topic data-keywords="عامل هوشمند محیط عقلانیت agent environment rationality" href="foundations/index.html#lessons"><h3>عامل هوشمند و محیط</h3><p>تعامل عامل با محیط، انتخاب عمل و سنجش عملکرد.</p><span class="status progress">در حال تدوین</span></a>
-        <a class="topic" data-topic data-keywords="هوش مصنوعی نمادین منطق symbolic ai logic" href="classical/index.html#symbolic"><h3>هوش مصنوعی نمادین و منطق</h3><p>بازنمایی دانش، قواعد و استنتاج منطقی.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="جستجو برنامه ریزی search planning" href="classical/index.html#search"><h3>جست‌وجو و برنامه‌ریزی</h3><p>جست‌وجو در فضای حالت و برنامه‌ریزی برای حل مسئله.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="سیستم خبره expert system knowledge base" href="classical/index.html#expert"><h3>سیستم‌های خبره</h3><p>سامانه‌های مبتنی بر دانش و قواعد تخصصی.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="روش احتمالاتی بهینه سازی probabilistic optimization" href="classical/index.html#probabilistic"><h3>روش‌های احتمالاتی و بهینه‌سازی</h3><p>مدیریت عدم‌قطعیت و یافتن راه‌حل مناسب.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="یادگیری ماشین machine learning" href="machine-learning/index.html#basics"><h3>مبانی یادگیری ماشین</h3><p>یادگیری الگوها از داده و ارزیابی مدل.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="یادگیری نظارت شده بدون نظارت تقویتی supervised unsupervised reinforcement" href="machine-learning/index.html#types"><h3>انواع یادگیری ماشین</h3><p>یادگیری نظارت‌شده، بدون نظارت و تقویتی.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="شبکه عصبی neural network" href="machine-learning/index.html#neural"><h3>شبکه‌های عصبی مصنوعی</h3><p>نورون مصنوعی، لایه‌ها و فرایند آموزش.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="یادگیری عمیق deep learning cnn rnn" href="machine-learning/index.html#deep"><h3>یادگیری عمیق</h3><p>شبکه‌های چندلایه و معماری‌های تخصصی.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="مدل زبانی بزرگ llm large language model token" href="contemporary/index.html#llm"><h3>مدل‌های زبانی بزرگ</h3><p>مبانی، آموزش، توکن و تولید زبان.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="ترنسفورمر transformer attention توجه" href="contemporary/index.html#transformer"><h3>معماری Transformer</h3><p>سازوکار توجه و نقش آن در مدل‌های معاصر.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="هوش مصنوعی مولد generative ai genai" href="contemporary/index.html#generative"><h3>هوش مصنوعی مولد</h3><p>مدل‌های تولید متن، تصویر، صدا و محتوا.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="مدل چندوجهی multimodal agent عامل هوشمند" href="contemporary/index.html#agents"><h3>مدل‌های چندوجهی و عامل‌ها</h3><p>تعامل با داده‌ها، ابزارها و محیط.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="rag بازیابی تقویت شده retrieval augmented generation" href="contemporary/index.html#rag"><h3>تولید تقویت‌شده با بازیابی (RAG)</h3><p>پیوند مدل زبانی با منابع اطلاعاتی بیرونی.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="کاربرد صنعت مهندسی پزشکی مدیریت اخلاق امنیت آینده application ethics safety" href="applications/index.html#applications"><h3>کاربردها، چالش‌ها و آینده</h3><p>کاربردهای واقعی، محدودیت‌ها، مسئولیت و آینده.</p><span class="status planned">برنامه‌ریزی‌شده</span></a>
-        <a class="topic" data-topic data-keywords="هوش مصنوعی دانشی میان رشته ای میان رشته ای interdisciplinary artificial intelligence psychology cognitive science philosophy linguistics logic social sciences humanities art روان شناسی علوم شناختی فلسفه زبان شناسی منطق علوم اجتماعی علوم انسانی هنر" href="topics/interdisciplinary-ai.html"><h3>هوش مصنوعی؛ دانشی میان‌رشته‌ای</h3><p>نقش روان‌شناسی، علوم شناختی، فلسفه، زبان‌شناسی، منطق، علوم اجتماعی و هنر در شکل‌گیری و ارزیابی هوش مصنوعی.</p><span class="status published">منتشرشده</span></a>
+    <section class="section white" id="domains">
+      <div class="container">
+        <div class="heading">
+          <span class="kicker">ساختار محتوای آموزشی</span>
+          <h2>پنج قلمرو اصلی</h2>
+          <p>جزئیات هر قلمرو در صفحه اختصاصی خودش قرار دارد. برای ورود، کارت مربوط را انتخاب کنید و پس از مطالعه از پیوند بازگشت همان صفحه استفاده کنید.</p>
+        </div>
+        <div class="timeband">
+          <span>زمان هدف مسیر اصلی با احتساب مطالعه، مثال، تمرین و خودسنجی</span>
+          <strong>۱۸ ساعت</strong>
+        </div>
+        <div class="domains">
+          <article class="domain">
+            <div class="domain-top"><span class="number">۱</span><span class="time">۳ ساعت</span></div>
+            <h3>مبانی و مفاهیم پایه</h3>
+            <p>هوش و یادگیری، تعریف هوش مصنوعی، الگوریتم، داده، مدل و عامل هوشمند.</p>
+            <span class="status published">صفحه قلمرو منتشرشده</span>
+            <a class="btn light" href="foundations/index.html">ورود به صفحه مبانی</a>
+          </article>
+          <article class="domain">
+            <div class="domain-top"><span class="number">۲</span><span class="time">۲ ساعت</span></div>
+            <h3>روش‌ها و رویکردهای کلاسیک</h3>
+            <p>هوش مصنوعی نمادین، منطق، جست‌وجو، برنامه‌ریزی و سیستم‌های خبره.</p>
+            <span class="status planned">درس‌ها برنامه‌ریزی‌شده</span>
+            <a class="btn light" href="classical/index.html">مشاهده موضوعات این قلمرو</a>
+          </article>
+          <article class="domain">
+            <div class="domain-top"><span class="number">۳</span><span class="time">۴ ساعت</span></div>
+            <h3>یادگیری ماشین و شبکه‌های عصبی</h3>
+            <p>یادگیری از داده، انواع یادگیری، شبکه‌های عصبی و یادگیری عمیق.</p>
+            <span class="status planned">درس‌ها برنامه‌ریزی‌شده</span>
+            <a class="btn light" href="machine-learning/index.html">مشاهده موضوعات این قلمرو</a>
+          </article>
+          <article class="domain">
+            <div class="domain-top"><span class="number">۴</span><span class="time">۵ ساعت</span></div>
+            <h3>هوش مصنوعی معاصر و مدل‌های نوین</h3>
+            <p>مدل‌های زبانی، Transformer، هوش مصنوعی مولد، مدل‌های چندوجهی و عامل‌ها.</p>
+            <span class="status planned">درس‌ها برنامه‌ریزی‌شده</span>
+            <a class="btn light" href="contemporary/index.html">مشاهده موضوعات این قلمرو</a>
+          </article>
+          <article class="domain">
+            <div class="domain-top"><span class="number">۵</span><span class="time">۴ ساعت</span></div>
+            <h3>کاربردها، چالش‌ها و آینده</h3>
+            <p>کاربردهای واقعی، محدودیت‌ها، خطاها، اخلاق، امنیت و پیامدهای اجتماعی.</p>
+            <span class="status planned">درس‌ها برنامه‌ریزی‌شده</span>
+            <a class="btn light" href="applications/index.html">مشاهده موضوعات این قلمرو</a>
+          </article>
+        </div>
       </div>
-      <p class="noresult" id="noResult" hidden>موضوعی با این عبارت پیدا نشد. عبارت دیگری را امتحان کنید.</p>
-    </div></section>
+    </section>
 
-    <section class="section white" id="guide"><div class="container">
-      <div class="heading"><span class="kicker">راهنمای استفاده</span><h2>چطور از هر درس استفاده کنم؟</h2><p>صفحه اصلی فقط راهنمای ورود است؛ محتوای هر قلمرو و درس در صفحه اختصاصی خودش قرار می‌گیرد.</p></div>
-      <div class="guidegrid"><article class="guide"><b>۱. صفحه موضوع را باز کنید</b><p>از کارت قلمرو یا نتیجه جست‌وجو وارد صفحه مرتبط شوید و عنوان، پیش‌نیاز و وضعیت انتشار را ببینید.</p></article><article class="guide"><b>۲. از ساده به عمیق پیش بروید</b><p>ابتدا توضیح عمومی و مثال را بخوانید؛ سپس سازوکار علمی و فنی، اصطلاحات و محدودیت‌ها را مطالعه کنید.</p></article><article class="guide"><b>۳. تمرین کنید و بازگردید</b><p>تمرین و خودسنجی را انجام دهید. در پایان از پیوند «بازگشت به مرکز آموزش» برای انتخاب موضوع بعدی استفاده کنید.</p></article></div>
-      <div class="note">زمان هدف مسیر اصلی ۱۸ ساعت است و زمان مطالعه، مثال‌ها، نمودارها، تمرین و خودسنجی را در بر می‌گیرد. مطالب تخصصی فراتر از این مسیر، تکمیلی و اختیاری خواهند بود.</div>
-    </div></section>
+    <section class="section" id="topics">
+      <div class="container">
+        <div class="heading">
+          <span class="kicker">دسترسی موضوعی</span>
+          <h2>جست‌وجوی مستقیم در موضوعات</h2>
+          <p>با جست‌وجوی عنوان فارسی یا اصطلاح انگلیسی، قلمرو مرتبط را پیدا کنید. وضعیت انتشار هر موضوع پیش از ورود مشخص شده است.</p>
+        </div>
+        <div class="searchbox" role="search">
+          <label for="topicSearch">نام موضوع یا اصطلاح را وارد کنید</label>
+          <input id="topicSearch" type="search" autocomplete="off" placeholder="مثلاً: الگوریتم، یادگیری ماشین، Transformer، RAG" aria-describedby="searchHelp searchResult">
+          <p class="help" id="searchHelp">جست‌وجو در عنوان‌ها و کلیدواژه‌های فارسی و انگلیسی انجام می‌شود.</p>
+          <p class="result" id="searchResult" aria-live="polite">۲۱ موضوع در فهرست قرار دارد.</p>
+        </div>
 
-    <section class="section"><div class="container"><div class="projectbox"><div><h2>از آموزش علمی تا تجربه عملی</h2><p>بخش آموزش برای یادگیری مبانی و روش‌هاست؛ بخش پروژه‌ها برای کاربرد، طراحی، پیاده‌سازی و ارزیابی راهکارها و دستیارهای تخصصی. این دو بخش مستقل‌اند و به‌صورت هدفمند به هم پیوند می‌خورند.</p></div><a class="btn" href="../projects/index.html">ورود به بخش پروژه‌ها</a></div></div></section>
+        <div class="topicgrid" id="topicGrid">
+          <a class="topic" data-topic data-keywords="هوش تفکر یادگیری intelligence thinking learning شناخت" href="foundations/intelligence-thinking-learning.html">
+            <h3>هوش، تفکر و یادگیری</h3>
+            <p>توانایی‌های شناختی، تفکر، یادگیری و حل مسئله.</p>
+            <span class="status published">منتشرشده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="هوش مصنوعی چیست تعریف artificial intelligence ai" href="foundations/index.html#lessons">
+            <h3>هوش مصنوعی چیست؟</h3>
+            <p>تعریف، هدف‌ها، قلمرو و محدودیت‌های هوش مصنوعی.</p>
+            <span class="status progress">در حال تدوین</span>
+          </a>
+          <a class="topic" data-topic data-keywords="تفاوت هوش مصنوعی یادگیری ماشین یادگیری عمیق ai ml dl" href="foundations/index.html#lessons">
+            <h3>تفاوت AI، ML و DL</h3>
+            <p>رابطه هوش مصنوعی، یادگیری ماشین و یادگیری عمیق.</p>
+            <span class="status progress">در حال تدوین</span>
+          </a>
+          <a class="topic" data-topic data-keywords="الگوریتم حل مسئله algorithm problem solving" href="foundations/index.html#lessons">
+            <h3>الگوریتم و حل مسئله</h3>
+            <p>صورت‌بندی مسئله و طراحی گام‌های محاسباتی.</p>
+            <span class="status progress">در حال تدوین</span>
+          </a>
+          <a class="topic" data-topic data-keywords="داده مدل ویژگی پارامتر data model feature parameter" href="foundations/index.html#lessons">
+            <h3>داده، مدل، ویژگی و پارامتر</h3>
+            <p>عناصر پایه در ساخت و عملکرد سامانه‌های هوشمند.</p>
+            <span class="status progress">در حال تدوین</span>
+          </a>
+          <a class="topic" data-topic data-keywords="عامل هوشمند محیط عقلانیت agent environment rationality" href="foundations/index.html#lessons">
+            <h3>عامل هوشمند و محیط</h3>
+            <p>تعامل عامل با محیط، انتخاب عمل و سنجش عملکرد.</p>
+            <span class="status progress">در حال تدوین</span>
+          </a>
+          <a class="topic" data-topic data-keywords="هوش مصنوعی نمادین منطق symbolic ai logic" href="classical/index.html#symbolic">
+            <h3>هوش مصنوعی نمادین و منطق</h3>
+            <p>بازنمایی دانش، قواعد و استنتاج منطقی.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="جستجو برنامه ریزی search planning" href="classical/index.html#search">
+            <h3>جست‌وجو و برنامه‌ریزی</h3>
+            <p>جست‌وجو در فضای حالت و برنامه‌ریزی برای حل مسئله.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="سیستم خبره expert system knowledge base" href="classical/index.html#expert">
+            <h3>سیستم‌های خبره</h3>
+            <p>سامانه‌های مبتنی بر دانش و قواعد تخصصی.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="روش احتمالاتی بهینه سازی probabilistic optimization" href="classical/index.html#probabilistic">
+            <h3>روش‌های احتمالاتی و بهینه‌سازی</h3>
+            <p>مدیریت عدم‌قطعیت و یافتن راه‌حل مناسب.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="یادگیری ماشین machine learning" href="machine-learning/index.html#basics">
+            <h3>مبانی یادگیری ماشین</h3>
+            <p>یادگیری الگوها از داده و ارزیابی مدل.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="یادگیری نظارت شده بدون نظارت تقویتی supervised unsupervised reinforcement" href="machine-learning/index.html#types">
+            <h3>انواع یادگیری ماشین</h3>
+            <p>یادگیری نظارت‌شده، بدون نظارت و تقویتی.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="شبکه عصبی neural network" href="machine-learning/index.html#neural">
+            <h3>شبکه‌های عصبی مصنوعی</h3>
+            <p>نورون مصنوعی، لایه‌ها و فرایند آموزش.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="یادگیری عمیق deep learning cnn rnn" href="machine-learning/index.html#deep">
+            <h3>یادگیری عمیق</h3>
+            <p>شبکه‌های چندلایه و معماری‌های تخصصی.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="مدل زبانی بزرگ llm large language model token" href="contemporary/index.html#llm">
+            <h3>مدل‌های زبانی بزرگ</h3>
+            <p>مبانی، آموزش، توکن و تولید زبان.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="ترنسفورمر transformer attention توجه" href="contemporary/index.html#transformer">
+            <h3>معماری Transformer</h3>
+            <p>سازوکار توجه و نقش آن در مدل‌های معاصر.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="هوش مصنوعی مولد generative ai genai" href="contemporary/index.html#generative">
+            <h3>هوش مصنوعی مولد</h3>
+            <p>مدل‌های تولید متن، تصویر، صدا و محتوا.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="مدل چندوجهی multimodal agent عامل هوشمند" href="contemporary/index.html#agents">
+            <h3>مدل‌های چندوجهی و عامل‌ها</h3>
+            <p>تعامل با داده‌ها، ابزارها و محیط.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="rag بازیابی تقویت شده retrieval augmented generation" href="contemporary/index.html#rag">
+            <h3>تولید تقویت‌شده با بازیابی (RAG)</h3>
+            <p>پیوند مدل زبانی با منابع اطلاعاتی بیرونی.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="کاربرد صنعت مهندسی پزشکی مدیریت اخلاق امنیت آینده application ethics safety" href="applications/index.html#applications">
+            <h3>کاربردها، چالش‌ها و آینده</h3>
+            <p>کاربردهای واقعی، محدودیت‌ها، مسئولیت و آینده.</p>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </a>
+          <a class="topic" data-topic data-keywords="هوش مصنوعی دانشی میان رشته ای میان رشته ای interdisciplinary artificial intelligence psychology cognitive science philosophy linguistics logic social sciences humanities art روان شناسی علوم شناختی فلسفه زبان شناسی منطق علوم اجتماعی علوم انسانی هنر" href="topics/interdisciplinary-ai.html">
+            <h3>هوش مصنوعی؛ دانشی میان‌رشته‌ای</h3>
+            <p>نقش روان‌شناسی، علوم شناختی، فلسفه، زبان‌شناسی، منطق، علوم اجتماعی و هنر در شکل‌گیری و ارزیابی هوش مصنوعی.</p>
+            <span class="status published">منتشرشده</span>
+          </a>
+        </div>
+        <p class="noresult" id="noResult" hidden>موضوعی با این عبارت پیدا نشد. عبارت دیگری را امتحان کنید.</p>
+      </div>
+    </section>
+
+    <section class="section white" id="guide">
+      <div class="container">
+        <div class="heading">
+          <span class="kicker">راهنمای استفاده</span>
+          <h2>چطور از هر درس استفاده کنم؟</h2>
+          <p>صفحه اصلی فقط راهنمای ورود است؛ محتوای هر قلمرو و درس در صفحه اختصاصی خودش قرار می‌گیرد.</p>
+        </div>
+        <div class="guidegrid">
+          <article class="guide">
+            <b>۱. صفحه موضوع را باز کنید</b>
+            <p>از کارت قلمرو یا نتیجه جست‌وجو وارد صفحه مرتبط شوید و عنوان، پیش‌نیاز و وضعیت انتشار را ببینید.</p>
+          </article>
+          <article class="guide">
+            <b>۲. از ساده به عمیق پیش بروید</b>
+            <p>ابتدا توضیح عمومی و مثال را بخوانید؛ سپس سازوکار علمی و فنی، اصطلاحات و محدودیت‌ها را مطالعه کنید.</p>
+          </article>
+          <article class="guide">
+            <b>۳. تمرین کنید و بازگردید</b>
+            <p>تمرین و خودسنجی را انجام دهید. در پایان از پیوند «بازگشت به مرکز آموزش» برای انتخاب موضوع بعدی استفاده کنید.</p>
+          </article>
+        </div>
+        <div class="note">زمان هدف مسیر اصلی ۱۸ ساعت است و زمان مطالعه، مثال‌ها، نمودارها، تمرین و خودسنجی را در بر می‌گیرد. مطالب تخصصی فراتر از این مسیر، تکمیلی و اختیاری خواهند بود.</div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="projectbox">
+          <div>
+            <h2>از آموزش علمی تا تجربه عملی</h2>
+            <p>بخش آموزش برای یادگیری مبانی و روش‌هاست؛ بخش پروژه‌ها برای کاربرد، طراحی، پیاده‌سازی و ارزیابی راهکارها و دستیارهای تخصصی. این دو بخش مستقل‌اند و به‌صورت هدفمند به هم پیوند می‌خورند.</p>
+          </div>
+          <a class="btn" href="../projects/index.html">ورود به بخش پروژه‌ها</a>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer><div class="container"><a href="../index.html"><img src="../course-logo.png" alt="" loading="lazy"></a><p><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong></p><p>آموزش علمی، شناخت محدودیت‌ها و تفکر نقادانه</p><p><a href="../index.html">بازگشت به صفحه اصلی وب‌سایت</a></p></div></footer>
+
+  <footer>
+    <div class="container">
+      <a href="../index.html"><img src="../course-logo.png" alt="" loading="lazy"></a>
+      <p><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong></p>
+      <p>آموزش علمی، شناخت محدودیت‌ها و تفکر نقادانه</p>
+      <p><a href="../index.html">بازگشت به صفحه اصلی وب‌سایت</a></p>
+    </div>
+  </footer>
+
   <script>
     (function(){
       const input=document.getElementById('topicSearch');
       const cards=Array.from(document.querySelectorAll('[data-topic]'));
       const none=document.getElementById('noResult');
       const result=document.getElementById('searchResult');
+
       if(!input||!cards.length||!none||!result)return;
-      function normalize(value){return value.toLocaleLowerCase('fa').replace(/[ي]/g,'ی').replace(/[ك]/g,'ک').replace(/[\u064B-\u065F]/g,'').replace(/[\u200c]/g,' ').replace(/\s+/g,' ').trim();}
-      function filter(){const q=normalize(input.value);let count=0;cards.forEach(card=>{const text=normalize(card.textContent+' '+(card.dataset.keywords||''));const visible=!q||text.includes(q);card.hidden=!visible;if(visible)count++;});none.hidden=count!==0;result.textContent=q?count+' موضوع پیدا شد.':cards.length+' موضوع در فهرست قرار دارد.';}
+
+      function normalize(value){
+        return value.toLocaleLowerCase('fa')
+          .replace(/[ي]/g,'ی')
+          .replace(/[ك]/g,'ک')
+          .replace(/[\u064B-\u065F]/g,'')
+          .replace(/[\u200c]/g,' ')
+          .replace(/\s+/g,' ')
+          .trim();
+      }
+
+      function filter(){
+        const q=normalize(input.value);
+        let count=0;
+
+        cards.forEach(card=>{
+          const text=normalize(card.textContent+' '+(card.dataset.keywords||''));
+          const visible=!q||text.includes(q);
+          card.hidden=!visible;
+          if(visible)count++;
+        });
+
+        none.hidden=count!==0;
+        result.textContent=q
+          ? count+' موضوع پیدا شد.'
+          : cards.length+' موضوع در فهرست قرار دارد.';
+      }
+
       input.addEventListener('input',filter);
+    })();
+
+    (function(){
+      const root=document.getElementById('floatingToc');
+      const button=document.getElementById('floatingTocButton');
+      const panel=document.getElementById('floatingTocPanel');
+      const close=document.getElementById('floatingTocClose');
+
+      if(!root||!button||!panel||!close)return;
+
+      function openToc(){
+        panel.hidden=false;
+        button.setAttribute('aria-expanded','true');
+      }
+
+      function closeToc(returnFocus){
+        panel.hidden=true;
+        button.setAttribute('aria-expanded','false');
+        if(returnFocus)button.focus();
+      }
+
+      button.addEventListener('click',function(){
+        if(panel.hidden)openToc();
+        else closeToc(false);
+      });
+
+      close.addEventListener('click',function(){
+        closeToc(true);
+      });
+
+      panel.querySelectorAll('a').forEach(function(link){
+        link.addEventListener('click',function(){
+          closeToc(false);
+        });
+      });
+
+      document.addEventListener('keydown',function(event){
+        if(event.key==='Escape'&&!panel.hidden)closeToc(true);
+      });
+
+      document.addEventListener('click',function(event){
+        if(!panel.hidden&&!root.contains(event.target))closeToc(false);
+      });
     })();
   </script>
 </body>
