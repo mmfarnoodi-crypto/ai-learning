@@ -1,0 +1,56 @@
+افزودن کارت راهنمای سریع به صفحه آزمایشگاه
+
+فایل مقصد در مخزن:
+projects/index.html
+
+فایل راهنما باید در همین پوشه قرار گیرد:
+projects/quick-assistant-guide.html
+
+محل افزودن:
+در فایل projects/index.html، پس از بسته‌شدن بخش زیر:
+<aside class="learning-note" ...> ... </aside>
+
+و پیش از نظرگاه زیر:
+<!-- درس‌ها -->
+
+این قطعه را اضافه کن:
+
+    <!-- راهنمای سریع ساخت دستیار با Projects -->
+
+    <section aria-labelledby="quick-guide-title">
+
+      <div class="section-title">
+        <h2 id="quick-guide-title">
+          راهنمای سریع ساخت دستیار
+        </h2>
+        <p>
+          طراحی یک دستیار تخصصی یا پژوهشی با امکانات Projects در ChatGPT
+        </p>
+      </div>
+
+      <div class="cards">
+
+        <a class="card" href="quick-assistant-guide.html">
+          <div class="icon" aria-hidden="true">🧭</div>
+          <span class="lesson-label">راهنمای کاربردی</span>
+          <h3>ساخت دستیار تخصصی یا پژوهشی با Projects</h3>
+          <p>
+            از ایجاد پروژه و تنظیم دستورالعمل اختصاصی تا افزودن فایل‌ها و منابع،
+            سازمان‌دهی گفتگوها، انجام پژوهش و ارزیابی عملکرد دستیار.
+          </p>
+          <span class="card-link">
+            مطالعه راهنمای ساخت دستیار ←
+          </span>
+        </a>
+
+      </div>
+
+    </section>
+
+نکات کنترل:
+- کارت را در بخش مستقل قرار بده؛ آن را جزو چهار درس موجود قرار نده.
+- به لینک چهار درس و بخش‌های فعلی صفحه دست نزن.
+- نشانی کارت باید دقیقاً quick-assistant-guide.html باشد.
+- پس از Commit، این دو نشانی را در مرورگر بررسی کن:
+  https://mmfarnoodi-crypto.github.io/ai-learning/projects/
+  https://mmfarnoodi-crypto.github.io/ai-learning/projects/quick-assistant-guide.html
