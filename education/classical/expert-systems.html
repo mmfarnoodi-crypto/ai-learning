@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="درس CLS-05: سیستم‌های خبره و سامانه‌های قاعده‌محور؛ ساختار، پایگاه دانش، موتور استنتاج، زنجیره‌سازی پیشرو و پسرو، مثال و تمرین.">
+<meta name="theme-color" content="#10243E">
+<link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/classical/expert-systems.html">
+<title>سیستم‌های خبره و سامانه‌های قاعده‌محور | هوش مصنوعی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#10243E;--n2:#193A5A;--g:#F4B400;--ink:#17191D;--muted:#596779;--bg:#F4F6F9;--line:#DDE3EA;--blue:#EDF3F8;--green:#EAF5EF;--gold:#FFF7DF;--orange:#FFF3EA;--red:#8D352D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/2.05 Vazirmatn,Tahoma,sans-serif}
+a{color:#174F7A;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #A65A00;outline-offset:3px}
+.container{width:min(980px,calc(100% - 32px));margin:auto}
+.skip{position:absolute;top:-100px;right:12px;background:var(--g);color:var(--n);padding:9px 13px;z-index:100}
+.skip:focus{top:8px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.nav{min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--n);text-decoration:none}
+.navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+.hero{background:linear-gradient(115deg,var(--n),var(--n2));border-bottom:4px solid var(--g);color:#fff;padding:38px 0}
+.crumb{font-size:15px;color:#E0E8F0}.crumb a{color:#FFE08A}
+.eyebrow{color:#FFE08A;font-size:15px;font-weight:700}
+h1{font-size:clamp(29px,4.2vw,41px);line-height:1.55;margin:9px 0}
+.hero p{max-width:850px;color:#E8EEF4;font-size:17px}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{font-size:14px;border:1px solid #ffffff55;border-radius:30px;padding:5px 12px;background:#ffffff12}
+main{padding:30px 0 52px}
+.card,.section{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 7px 24px #10243e12;margin-bottom:20px;padding:25px}
+.kicker{color:#8A4B00;font-size:14px;font-weight:800}
+h2{font-size:24px;color:var(--n);margin:0 0 15px;line-height:1.7}
+h3{font-size:20px;color:var(--n);margin:24px 0 9px;line-height:1.7}
+h4{font-size:18px;color:var(--n);margin:19px 0 7px}
+p{margin:9px 0 15px}
+li{margin:5px 0}
+.muted,.small{color:var(--muted)}.small{font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.box{background:var(--blue);border:1px solid #D6E2EC;border-radius:12px;padding:16px}
+.box.gold{background:var(--gold);border-color:#E9D99D}
+.box.green{background:var(--green);border-color:#B9D9C8}
+.box.orange{background:var(--orange);border-color:#F0D4C2}
+.box strong{color:var(--n)}
+.objectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;list-style:none}
+.objectives li{background:#F7F9FB;border:1px solid var(--line);border-radius:9px;padding:11px 14px;font-size:16px}
+.objectives li:before{content:'✓';color:#176B4B;font-weight:800;margin-left:9px}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.toc a{background:#F7F9FB;border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-size:15px;text-decoration:none}
+.toc a:hover{background:var(--gold)}
+.callout,.note,.warning{padding:14px 17px;border-radius:8px;margin:17px 0}
+.callout{border-right:4px solid var(--g);background:#FFF9E8}
+.note{border-right:4px solid #5B83A5;background:#F0F6FA}
+.warning{border-right:4px solid #C56B35;background:var(--orange)}
+.table-wrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:15px;line-height:1.9}
+th,td{border:1px solid var(--line);padding:12px;text-align:right;vertical-align:top}
+th{background:var(--blue);color:var(--n)}
+.rule{direction:ltr;text-align:left;background:#10243E;color:#F4F7FA;border-radius:10px;padding:13px 16px;margin:12px 0;font:600 15px/1.9 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.flow{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;padding:16px;background:#FAFBFC;border:1px solid var(--line);border-radius:14px;margin:16px 0}
+.flow span{padding:9px 13px;border:1px solid #9EB2C4;background:white;border-radius:9px;color:var(--n);font-weight:700}
+.flow b{color:var(--muted)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:8px 49px 8px 8px;margin:9px 0;background:#F7F9FB;border:1px solid var(--line);border-radius:9px}
+.steps li:before{content:counter(s);position:absolute;right:12px;top:9px;width:27px;height:27px;border-radius:50%;background:var(--n);color:white;text-align:center;line-height:27px;font-weight:700}
+.quiz{background:#F7F9FB;border:1px solid var(--line);border-radius:12px;padding:17px;margin:14px 0}
+.quiz fieldset{border:0;padding:0;margin:0 0 18px}
+.quiz legend{font-weight:700;color:var(--n);margin-bottom:9px}
+.quiz label{display:block;padding:5px 0;font-size:16px}
+.quiz input{margin-left:9px;accent-color:var(--n);transform:scale(1.12)}
+.quiz button,.reveal{font:700 16px Vazirmatn;background:var(--n);color:white;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+.feedback,.answer{display:none;background:var(--green);border:1px solid #B9D9C8;border-radius:10px;padding:14px;margin-top:13px}
+.answer:not([hidden]){display:block}.answer[hidden]{display:none}
+.navcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.navcards a{border:1px solid var(--line);background:#F7F9FB;border-radius:10px;padding:14px;text-decoration:none}
+.navcards span{display:block;font-size:15px;color:var(--muted)}
+footer{background:var(--n);color:white;padding:26px 0;font-size:16px}
+footer a{color:#FFE08A}
+.index-toggle{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:1001;border:0;border-radius:999px;padding:12px 18px;background:var(--n);color:white;box-shadow:0 5px 18px #10243e38;font:700 16px Vazirmatn;cursor:pointer}
+.index-panel{position:fixed;left:14px;bottom:calc(75px + env(safe-area-inset-bottom));z-index:1000;width:min(390px,calc(100vw - 28px));max-height:70vh;overflow:auto;padding:16px;border:1px solid var(--line);border-radius:14px;background:white;box-shadow:0 8px 28px #10243e33}
+.index-panel[hidden]{display:none}
+.index-panel a{display:block;padding:9px 11px;margin:6px 0;border:1px solid var(--line);border-radius:7px;text-decoration:none;font-size:15px}
+.index-head{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:var(--n);font-size:18px}
+.index-head button{border:1px solid var(--line);background:#F7F9FB;border-radius:7px;cursor:pointer;font:600 15px Vazirmatn;padding:6px 10px}
+@media(max-width:680px){.grid2,.grid3,.objectives,.toc,.navcards{grid-template-columns:1fr}.card,.section{padding:18px}.nav{padding:9px 0}.index-toggle{left:10px;bottom:calc(10px + env(safe-area-inset-bottom))}.index-panel{left:10px;bottom:calc(69px + env(safe-area-inset-bottom));width:calc(100vw - 20px)}h2{font-size:22px}h3{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header class="top"><div class="container nav">
+<a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت</a>
+<nav class="navlinks" aria-label="ناوبری اصلی"><a href="../index.html">مرکز آموزش</a><a href="index.html">قلمرو کلاسیک</a><a href="../../index.html">صفحه اصلی</a></nav>
+</div></header>
+<header class="hero"><div class="container">
+<div class="crumb"><a href="../index.html">مرکز آموزش</a> ← <a href="index.html">روش‌ها و رویکردهای کلاسیک</a> ← درس پنجم</div>
+<div class="eyebrow">CLS-05 | روش‌ها و رویکردهای کلاسیک هوش مصنوعی</div>
+<h1>سیستم‌های خبره و سامانه‌های قاعده‌محور</h1>
+<p>چگونه می‌توان بخشی از دانش یک متخصص را به شکلی روشن و قابل بررسی در یک سامانه رایانه‌ای بازنمایی کرد؟ در این درس می‌بینیم سیستم خبره چگونه با استفاده از دانش حوزه‌ای، واقعیت‌های مسئله و قواعد «اگر... آنگاه...» به نتیجه یا پیشنهاد می‌رسد؛ و چرا چنین سامانه‌ای با وجود شفافیت نسبی، جایگزین بی‌خطای متخصص انسانی نیست.</p>
+<div class="chips"><span class="chip">سطح اصلی: مبتدی</span><span class="chip">زمان تقریبی: ۵۰ تا ۶۵ دقیقه</span><span class="chip">پیش‌نیاز: CLS-01 و CLS-02</span><span class="chip">شناسه: CLS-05</span></div>
+</div></header>
+<main id="main" class="container">
+<section class="card" id="profile">
+<span class="kicker">شناسنامه درس</span><h2>در این درس چه یاد می‌گیریم؟</h2>
+<div class="grid2">
+<div class="box"><strong>جایگاه درس</strong><p>پنجمین درس قلمرو کلاسیک؛ کاربرد بازنمایی دانش و استنتاج منطقی را در قالب سامانه‌هایی برای حل مسائل یک حوزه تخصصی بررسی می‌کند.</p></div>
+<div class="box"><strong>پیش‌نیازها</strong><p>آشنایی مقدماتی با بازنمایی دانش و قواعد در CLS-01 و مفاهیم پایه گزاره و استنتاج در CLS-02. برای مرور سریع می‌توانید از پیوندهای این دو درس استفاده کنید.</p></div>
+</div>
+<ul class="objectives">
+<li>تعریف سیستم خبره و تمایز آن از نرم‌افزار معمولی</li>
+<li>شناخت پایگاه دانش، حافظه کاری و موتور استنتاج</li>
+<li>خواندن و ساختن قواعد اگر ـ آنگاه</li>
+<li>توضیح استنتاج پیشرو و پسرو</li>
+<li>شناخت تعارض قواعد و راهبرد انتخاب قاعده</li>
+<li>درک نقش توضیح‌پذیری و ردگیری استنتاج</li>
+<li>شناخت دشواری استخراج و نگهداری دانش متخصص</li>
+<li>تشخیص محدودیت‌ها و کاربردهای مناسب سیستم خبره</li>
+</ul>
+<div class="note"><strong>نکته درباره سطح و پیش‌نیاز:</strong> سطح این درس در نقشه محتوایی «مبتدی» است؛ یعنی خود موضوع از پایه و با مثال توضیح داده می‌شود. پیش‌نیازهای CLS-01 و CLS-02 برای آشنایی مقدماتی با واژگان بازنمایی دانش و استنتاج‌اند، نه تسلط پیشرفته. این تفکیک کمک می‌کند سطح درس با پیش‌نیازهای آن اشتباه نشود.</div>
+</section>
+
+<section class="card" id="toc"><span class="kicker">راهنمای مطالعه</span><h2>فهرست مطالب</h2>
+<nav class="toc" aria-label="فهرست مطالب">
+<a href="#idea">۱. سیستم خبره چیست؟</a><a href="#architecture">۲. اجزای اصلی</a>
+<a href="#rules">۳. قواعد اگر ـ آنگاه</a><a href="#inference">۴. موتور استنتاج</a>
+<a href="#example">۵. مثال آموزشی عیب‌یابی</a><a href="#conflicts">۶. تعارض و عدم‌قطعیت</a>
+<a href="#knowledge">۷. مهندسی و نگهداری دانش</a><a href="#history">۸. نمونه تاریخی و تحول</a>
+<a href="#limits">۹. توانایی‌ها و محدودیت‌ها</a><a href="#practice">۱۰. تمرین کاربردی</a>
+<a href="#selfcheck">۱۱. خودسنجی</a><a href="#summary">۱۲. جمع‌بندی و ادامه مسیر</a><a href="#sources">۱۳. منابع</a>
+</nav></section>
+
+<section class="section" id="idea"><span class="kicker">بخش اول | آشنایی ساده</span><h2>۱. سیستم خبره چیست؟</h2>
+<p>سیستم خبره (Expert System) نوعی سامانه هوش مصنوعی است که دانش تخصصی مربوط به یک حوزه محدود را به شکلی قابل پردازش در رایانه بازنمایی می‌کند و با به‌کارگیری آن دانش، برای مسئله‌های همان حوزه تحلیل، نتیجه یا پیشنهاد ارائه می‌دهد.</p>
+<p>برای مثال، تصور کنید یک سامانه در حوزه عیب‌یابی تجهیزات صنعتی، مجموعه‌ای از قواعد تأییدشده درباره نشانه‌های خرابی را در اختیار دارد. کاربر چند مشاهده را وارد می‌کند؛ سامانه قواعد مرتبط را بررسی می‌کند و ممکن است بگوید «این نشانه‌ها با احتمال یا درجه اطمینان مشخص با فرضیه X سازگارند» یا «برای تمایز دو فرضیه، داده بیشتری لازم است».</p>
+<div class="grid2">
+<div class="box"><strong>آنچه سامانه انجام می‌دهد</strong><p>دانش از پیش بازنمایی‌شده را با اطلاعات مسئله ترکیب می‌کند و طبق سازوکار استنتاج، نتیجه‌ای در محدوده تعریف‌شده تولید می‌کند.</p></div>
+<div class="box"><strong>آنچه لزوماً انجام نمی‌دهد</strong><p>به‌طور خودکار مانند انسان تجربه تازه کسب نمی‌کند، دانش خود را از هر موقعیت نمی‌آموزد یا خارج از حوزه تعریف‌شده فهم عمومی ندارد.</p></div>
+</div>
+<div class="callout"><strong>تعریف دقیق‌تر:</strong> «خبره» بودن به حوزه و کیفیت دانش رمزگذاری‌شده و روش استنتاج وابسته است؛ نام سیستم به‌تنهایی تضمین نمی‌کند که خروجی آن همواره درست یا هم‌سطح متخصص انسانی باشد.</div>
+<h3>تفاوت سیستم خبره با نرم‌افزار معمولی</h3>
+<p>نرم‌افزار معمولی اغلب رویه‌ای از پیش تعیین‌شده را اجرا می‌کند. سیستم خبره نیز برنامه رایانه‌ای است، اما دانش حوزه‌ای را تا حدی از سازوکار عمومی استنتاج جدا می‌کند. بنابراین می‌توان قواعد را بازبینی یا به‌روزرسانی کرد، بی‌آنکه هر بار کل برنامه حل مسئله از نو نوشته شود.</p>
+<div class="table-wrap"><table><thead><tr><th>ویژگی</th><th>نرم‌افزار رویه‌ای متعارف</th><th>سیستم خبره قاعده‌محور</th></tr></thead><tbody>
+<tr><td>منطق حل مسئله</td><td>اغلب در دستورهای برنامه تعبیه شده است.</td><td>دانش حوزه‌ای در قواعد یا بازنمایی‌های مشخص ذخیره می‌شود و موتور استنتاج آن‌ها را به‌کار می‌گیرد.</td></tr>
+<tr><td>تغییر دانش</td><td>ممکن است نیازمند تغییر کد برنامه باشد.</td><td>در معماری جداشده، قواعد را می‌توان مستقل‌تر بازبینی کرد.</td></tr>
+<tr><td>توضیح نتیجه</td><td>به‌طور معمول قابلیت توضیح زنجیره تصمیم، ویژگی ذاتی نیست.</td><td>می‌تواند قواعد فعال‌شده و مسیر استنتاج را گزارش کند؛ کیفیت توضیح به طراحی بستگی دارد.</td></tr>
+<tr><td>دامنه عملکرد</td><td>مطابق منطق و داده‌های پیاده‌سازی‌شده.</td><td>محدود به پوشش دانش، قواعد و شرایطی است که برای حوزه تعریف شده‌اند.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" id="architecture"><span class="kicker">بخش دوم | ساختار سامانه</span><h2>۲. اجزای اصلی یک سیستم خبره</h2>
+<p>در یک معماری متداول قاعده‌محور، چند جزء با هم کار می‌کنند. نام و تعداد اجزا ممکن است با توجه به معماری تغییر کند؛ فهرست زیر اجزای رایج و نقش آن‌ها را نشان می‌دهد.</p>
+<div class="flow"><span>کاربر / مسئله</span><b>←</b><span>رابط کاربر</span><b>↔</b><span>موتور استنتاج</span><b>↔</b><span>پایگاه دانش</span></div>
+<div class="grid2">
+<div class="box"><strong>۱. پایگاه دانش (Knowledge Base)</strong><p>دانش حوزه‌ای را نگهداری می‌کند: قواعد، واقعیت‌های عمومی، روابط، محدودیت‌ها و گاهی راهبردهای تجربی متخصصان.</p></div>
+<div class="box"><strong>۲. حافظه کاری (Working Memory)</strong><p>واقعیت‌های مربوط به مسئله جاری، پاسخ‌های کاربر و نتایج میانی استنتاج را نگهداری می‌کند. این داده‌ها با دانش عمومی پایگاه دانش یکی نیستند.</p></div>
+<div class="box"><strong>۳. موتور استنتاج (Inference Engine)</strong><p>قواعد را با واقعیت‌های موجود تطبیق می‌دهد، قواعد قابل اجرا را تشخیص می‌دهد و طبق راهبرد کنترل، استنتاج را پیش می‌برد.</p></div>
+<div class="box"><strong>۴. رابط کاربر (User Interface)</strong><p>پرسش‌ها را مطرح می‌کند، اطلاعات مسئله را می‌گیرد و نتیجه یا پرسش تکمیلی را به کاربر نشان می‌دهد.</p></div>
+<div class="box"><strong>۵. سازوکار توضیح (Explanation Facility)</strong><p>می‌تواند نشان دهد کدام قواعد فعال شده‌اند، چرا پرسشی مطرح شده و نتیجه از چه مسیر استنتاجی به دست آمده است.</p></div>
+<div class="box"><strong>۶. ابزار کسب و نگهداری دانش</strong><p>به متخصص و مهندس دانش کمک می‌کند دانش را استخراج، ثبت، آزمون، اصلاح و نسخه‌بندی کنند. این ابزار در همه سامانه‌ها یکسان یا خودکار نیست.</p></div>
+</div>
+<div class="note"><strong>تمایز مهم:</strong> پایگاه دانش معمولاً قواعد و دانش عمومی حوزه را نگه می‌دارد؛ حافظه کاری اطلاعات پرونده یا مسئله جاری را. اگر این دو را یکی بگیریم، فهم نحوه استنتاج دشوار می‌شود.</div>
+<h3>چرخه یک مشاوره ساده</h3>
+<ol class="steps">
+<li>کاربر مسئله را شرح می‌دهد یا به پرسش‌های سامانه پاسخ می‌دهد.</li>
+<li>واقعیت‌های مربوط به همین مسئله وارد حافظه کاری می‌شوند.</li>
+<li>موتور استنتاج شرایط قواعد پایگاه دانش را بررسی می‌کند.</li>
+<li>قواعد مناسب فعال می‌شوند و ممکن است واقعیت یا نتیجه تازه‌ای به حافظه کاری افزوده شود.</li>
+<li>سامانه نتیجه، پرسش تکمیلی یا وضعیت «اطلاعات کافی نیست» را به کاربر ارائه می‌کند.</li>
+<li>در صورت طراحی مناسب، مسیر استنتاج و محدودیت‌های نتیجه نیز توضیح داده می‌شود.</li>
+</ol>
+</section>
+
+<section class="section" id="rules"><span class="kicker">بخش سوم | بازنمایی دانش</span><h2>۳. قواعد اگر ـ آنگاه چگونه کار می‌کنند؟</h2>
+<p>در سامانه‌های قاعده‌محور، دانش اغلب با قواعد تولیدی (Production Rules) بیان می‌شود. قالب ساده آن چنین است:</p>
+<div class="rule">IF  condition(s)
+THEN conclusion / recommendation / action</div>
+<p>بخش IF شرط یا شرط‌های لازم را بیان می‌کند؛ بخش THEN نتیجه‌ای را که در صورت برقرار بودن شرایط می‌توان استنتاج کرد. در این درس، برای جلوگیری از ابهام، قواعد تشخیصی را به‌صورت «نتیجه یا فرضیه پیشنهادی» می‌نویسیم، نه فرمان قطعی برای اقدام فیزیکی.</p>
+<h3>مثال ساده و غیرحساس</h3>
+<div class="rule">IF  room_temperature &gt; 30°C
+AND window_is_open = false
+THEN suggest_checking_ventilation</div>
+<p>اگر دمای اتاق از ۳۰ درجه بیشتر باشد و پنجره بسته باشد، سامانه پیشنهاد می‌کند وضعیت تهویه بررسی شود. این قاعده به‌تنهایی ثابت نمی‌کند که علت گرما خرابی دستگاه تهویه است؛ فقط نتیجه‌ای در محدوده همان دانش تعریف‌شده تولید می‌کند.</p>
+<h3>واقعیت، شرط و نتیجه را قاطی نکنیم</h3>
+<div class="table-wrap"><table><thead><tr><th>نوع گزاره</th><th>نمونه</th><th>جایگاه</th></tr></thead><tbody>
+<tr><td>واقعیت ورودی</td><td>«دمای اندازه‌گیری‌شده ۳۲ درجه است.»</td><td>داده مسئله در حافظه کاری</td></tr>
+<tr><td>قاعده</td><td>«اگر دما بالاتر از ۳۰ و پنجره بسته بود، تهویه بررسی شود.»</td><td>دانش عمومی پایگاه دانش</td></tr>
+<tr><td>نتیجه استنتاجی</td><td>«بررسی تهویه پیشنهاد می‌شود.»</td><td>نتیجه اجرای قاعده برای این مسئله</td></tr>
+</tbody></table></div>
+<div class="warning"><strong>قاعده، قانون طبیعت نیست.</strong> قاعده بازنمایی دانش یا تجربه‌ای است که باید از نظر منبع، دامنه اعتبار، استثناها و تاریخ بازبینی بررسی شود. اگر شرط‌ها ناقص یا نادرست باشند، استنتاج نیز می‌تواند گمراه‌کننده باشد.</div>
+</section>
+
+<section class="section" id="inference"><span class="kicker">بخش چهارم | شیوه استنتاج</span><h2>۴. موتور استنتاج: پیشرو و پسرو</h2>
+<p>دو راهبرد شناخته‌شده برای به‌کارگیری قواعد، زنجیره‌سازی پیشرو و پسرو هستند. انتخاب میان آن‌ها به نوع مسئله، میزان داده موجود و پرسشی که باید پاسخ داده شود وابسته است.</p>
+<div class="grid2">
+<div class="box"><strong>زنجیره‌سازی پیشرو (Forward Chaining)</strong><p>داده‌محور است: از واقعیت‌های موجود شروع می‌کند، قواعدی را که شرطشان برقرار است فعال می‌کند و نتیجه‌های تازه می‌سازد. این روند تا رسیدن به هدف، نبود قاعده قابل اجرا یا برقرار شدن شرط توقف ادامه می‌یابد.</p></div>
+<div class="box"><strong>زنجیره‌سازی پسرو (Backward Chaining)</strong><p>هدف‌محور است: از یک فرضیه یا هدف مشخص شروع می‌کند و می‌پرسد برای پشتیبانی از آن، چه شرط‌هایی باید برقرار باشند. سپس برای هر شرط، شواهد یا قواعد پشتیبان را جست‌وجو می‌کند.</p></div>
+</div>
+<div class="flow"><span>واقعیت‌های اولیه</span><b>→</b><span>قواعد منطبق</span><b>→</b><span>نتیجه‌های تازه</span><b>→</b><span>نتیجه نهایی / توقف</span></div>
+<p class="small">نمای ساده زنجیره‌سازی پیشرو</p>
+<div class="flow"><span>هدف یا فرضیه</span><b>←</b><span>شرط‌های لازم</span><b>←</b><span>قواعد پشتیبان</span><b>←</b><span>بررسی واقعیت‌ها</span></div>
+<p class="small">نمای ساده زنجیره‌سازی پسرو</p>
+<h3>یک نمونه کوتاه</h3>
+<p>فرض کنید سامانه دو قاعده دارد:</p>
+<div class="rule">R1: IF  has_valid_ticket = true
+    THEN may_enter_library = true
+
+R2: IF  library_is_closed = true
+    THEN may_enter_library = false</div>
+<p>در زنجیره‌سازی پیشرو، سامانه از واقعیت‌های ورودی مانند اعتبار بلیت و وضعیت باز یا بسته بودن کتابخانه شروع می‌کند و نتیجه‌های قابل استنتاج را می‌سازد. در زنجیره‌سازی پسرو، اگر پرسش «آیا ورود مجاز است؟» مطرح شود، سامانه شرط‌های مرتبط با این هدف را بررسی می‌کند.</p>
+<div class="warning"><strong>تعارض قواعد:</strong> اگر هر دو قاعده فعال شوند، دو نتیجه ناسازگار به دست می‌آید. سامانه نباید خودسرانه یکی را حقیقت قطعی اعلام کند؛ باید سیاست حل تعارض روشن داشته باشد، مثلاً اولویت قواعد، اختصاصی‌تر بودن قاعده، یا ارجاع به بررسی انسانی. مثال بالا عمداً نشان می‌دهد که قواعد بدون مدل‌کردن اولویت‌ها و استثناها کافی نیستند.</div>
+</section>
+
+<section class="section" id="example"><span class="kicker">بخش پنجم | مثال حل‌شده</span><h2>۵. مثال آموزشی: غربال اولیه نشانه‌های یک پمپ</h2>
+<p>برای ملموس شدن موضوع، یک نمونه کاملاً فرضی از غربال اولیه نشانه‌های یک پمپ در محیط آموزشی در نظر بگیریم. هدف، نمایش نحوه کار قواعد است؛ نه تشخیص واقعی خرابی و نه ارائه دستور تعمیر یا اجازه بهره‌برداری.</p>
+<h3>الف) واقعیت‌های ثبت‌شده در پرونده فرضی</h3>
+<ul>
+<li>اپراتور صدای غیرعادی را گزارش کرده است.</li>
+<li>نشانگر فشار خروجی پایین‌تر از مقدار معمول را نشان می‌دهد.</li>
+<li>وضعیت شیر مکش هنوز ثبت نشده است.</li>
+</ul>
+<h3>ب) چند قاعده نمونه</h3>
+<div class="rule">R1: IF  unusual_noise = true
+    AND outlet_pressure_low = true
+    THEN hypothesis_cavitation = possible
+
+R2: IF  inlet_filter_inspection = blocked
+    THEN hypothesis_flow_restriction = possible
+
+R3: IF  inlet_pressure_measurement = unavailable
+    THEN diagnosis_status = insufficient_evidence</div>
+<h3>پ) مسیر استنتاج</h3>
+<ol class="steps">
+<li>دو مشاهده نخست با شرط‌های R1 تطبیق دارند.</li>
+<li>سامانه فرضیه «احتمال کاویتاسیون» را به‌عنوان یک احتمال قابل بررسی ثبت می‌کند؛ نه تشخیص قطعی.</li>
+<li>چون وضعیت فیلتر و فشار ورودی نامعلوم است، R2 قابل فعال‌سازی نیست و R3 می‌تواند وضعیت ناکافی بودن شواهد را نشان دهد.</li>
+<li>خروجی مناسب، فهرست فرضیه‌ها و داده‌های موردنیاز برای بررسی تخصصی است؛ نه فرمان خاموش/روشن‌کردن یا بازکردن تجهیز.</li>
+</ol>
+<div class="box gold"><strong>خروجی آموزشی قابل قبول</strong><p>«دو نشانه ثبت‌شده با فرضیه کاویتاسیون سازگارند، اما برای تمایز آن از محدودیت جریان یا علت‌های دیگر، اطلاعات کافی وجود ندارد. وضعیت فشار ورودی و نتایج بازرسی مجاز و ایمن باید توسط فرد صلاحیت‌دار بررسی شود.»</p></div>
+<div class="note">در یک سیستم واقعی، قواعد باید با مستندات سازنده، داده‌های معتبر، شرایط نصب، روش اندازه‌گیری و ارزیابی متخصصان حوزه تأیید شوند. این مثال ساختگی، معیار تشخیص یا دستورالعمل ایمنی صنعتی نیست.</div>
+</section>
+
+<section class="section" id="conflicts"><span class="kicker">بخش ششم | کیفیت استنتاج</span><h2>۶. تعارض قواعد و عدم‌قطعیت</h2>
+<p>سامانه‌های ساده قاعده‌محور اغلب با گزاره‌هایی کار می‌کنند که در مدل آن‌ها درست یا نادرست در نظر گرفته شده‌اند. اما در دنیای واقعی، داده ممکن است ناقص، مبهم، متناقض، قدیمی یا دارای خطای اندازه‌گیری باشد.</p>
+<h3>چند وضعیت متفاوت</h3>
+<div class="table-wrap"><table><thead><tr><th>وضعیت</th><th>معنا</th><th>رفتار مناسب سامانه</th></tr></thead><tbody>
+<tr><td>درست</td><td>شواهد معتبر از گزاره پشتیبانی می‌کنند.</td><td>در صورت برآورده بودن سایر شرط‌ها، قاعده قابل بررسی است.</td></tr>
+<tr><td>نادرست</td><td>شواهد معتبر خلاف گزاره را نشان می‌دهند.</td><td>شرط مربوط برقرار نیست.</td></tr>
+<tr><td>نامعلوم</td><td>داده لازم جمع‌آوری نشده یا قابل دسترس نیست.</td><td>نباید نامعلوم را خودکار نادرست فرض کرد؛ ممکن است پرسش تکمیلی لازم باشد.</td></tr>
+<tr><td>متناقض</td><td>شواهد یا قواعد به نتیجه‌های ناسازگار رسیده‌اند.</td><td>تعارض باید آشکار و طبق سیاست تعریف‌شده مدیریت شود.</td></tr>
+</tbody></table></div>
+<h3>روش‌های برخورد با عدم‌قطعیت</h3>
+<ul>
+<li><strong>درجه اطمینان (Certainty Factor):</strong> روشی تاریخی برای نمایش میزان باور یا اطمینان در برخی سیستم‌های خبره؛ این عدد را نباید بدون تعریف و کالیبراسیون، معادل احتمال آماری دانست.</li>
+<li><strong>منطق فازی (Fuzzy Logic):</strong> برای بیان درجه تعلق یک مقدار به مجموعه‌ای مانند «دمای بالا» به کار می‌رود. درجه عضویت فازی با احتمال وقوع یک رویداد یکسان نیست.</li>
+<li><strong>استدلال احتمالاتی:</strong> از مدل‌های احتمال برای صورت‌بندی عدم‌قطعیت استفاده می‌کند؛ برای نمونه، شبکه بیزی. این موضوع در درس CLS-06 عمیق‌تر بررسی می‌شود.</li>
+<li><strong>درخواست داده بیشتر:</strong> گاهی بهترین پاسخ، خودداری از نتیجه‌گیری و پرسیدن یک سؤال تکمیلی است.</li>
+</ul>
+<div class="callout"><strong>اصل مهم:</strong> «اطلاعات کافی نیست» یک خروجی معتبر است. سیستم خبره قابل اعتماد نباید برای هر ورودی، به اجبار یک تشخیص قطعی تولید کند.</div>
+</section>
+
+<section class="section" id="knowledge"><span class="kicker">بخش هفتم | از تخصص انسانی تا پایگاه دانش</span><h2>۷. مهندسی دانش و نگهداری پایگاه قواعد</h2>
+<p>تبدیل دانش متخصص به قواعد رایانه‌ای معمولاً ساده نیست. متخصص ممکن است بر اساس تجربه، نشانه‌های متعدد و استثناهایی تصمیم بگیرد که بیان‌کردن آن‌ها در قالب جمله‌های دقیق دشوار است. استخراج، سازمان‌دهی و اعتبارسنجی این دانش بخشی از مهندسی دانش (Knowledge Engineering) است.</p>
+<div class="grid2">
+<div class="box"><strong>متخصص حوزه</strong><p>دانش تخصصی، تجربه، معیارها و استثناهای مسئله را توضیح می‌دهد و در ارزیابی قواعد مشارکت می‌کند.</p></div>
+<div class="box"><strong>مهندس دانش</strong><p>دانش را تحلیل و به بازنمایی قابل استفاده برای سامانه تبدیل می‌کند؛ ابهام‌ها، تعارض‌ها و شکاف‌های قواعد را شناسایی می‌کند.</p></div>
+</div>
+<h3>چرخه پیشنهادی تولید دانش</h3>
+<ol class="steps">
+<li>تعریف دقیق مسئله و مرز حوزه‌ای که سامانه قرار است پوشش دهد.</li>
+<li>مصاحبه با متخصصان، بررسی مستندات و گردآوری نمونه‌های واقعی و معتبر.</li>
+<li>صورت‌بندی واقعیت‌ها، قواعد، استثناها و شرایطی که باید به انسان ارجاع شوند.</li>
+<li>بازبینی قواعد توسط متخصصان و آزمون با نمونه‌های عادی، مرزی و متناقض.</li>
+<li>ثبت منبع، مالک دانش، تاریخ اعتبار و نسخه هر قاعده.</li>
+<li>پایش خروجی‌ها و به‌روزرسانی کنترل‌شده هنگام تغییر تجهیزات، مقررات یا دانش حوزه.</li>
+</ol>
+<div class="warning"><strong>گلوگاه کسب دانش (Knowledge Acquisition Bottleneck):</strong> یکی از دشواری‌های شناخته‌شده این حوزه، استخراج کامل و دقیق دانش از متخصصان و تبدیل آن به قواعد صریح است. قواعدی که نوشته نشده‌اند، استثناهایی که دیده نشده‌اند و دانش منسوخ‌شده می‌توانند کیفیت سامانه را محدود کنند.</div>
+</section>
+
+<section class="section" id="history"><span class="kicker">بخش هشتم | جایگاه تاریخی</span><h2>۸. نمونه تاریخی: MYCIN و درس‌هایی از آن</h2>
+<p>MYCIN یکی از سیستم‌های خبره مشهور پژوهشی در دانشگاه استنفورد در دهه ۱۹۷۰ بود. این سامانه برای کمک به تصمیم‌گیری در یک حوزه محدود پزشکی، با استفاده از قواعد و سازوکاری برای نمایش عدم‌قطعیت طراحی شد. اهمیت تاریخی آن فقط در خروجی‌هایش نبود؛ بلکه نشان داد دانش حوزه‌ای و سازوکار استنتاج را می‌توان تا حدی از هم جدا کرد.</p>
+<p>MYCIN نمونه‌ای تاریخی از پژوهش هوش مصنوعی است و نباید آن را ابزار پزشکی امروزی یا سامانه‌ای آماده استفاده بالینی دانست. مطالعه آن برای شناخت ظرفیت‌ها و محدودیت‌های سیستم‌های خبره مفید است.</p>
+<div class="note">تاریخچه کوتاه: سیستم‌های خبره در دهه‌های ۱۹۷۰ و ۱۹۸۰ توجه زیادی جلب کردند. بعدها یادگیری ماشین و روش‌های داده‌محور در بسیاری از مسائل گسترش یافتند؛ اما قواعد صریح و سامانه‌های خبره در حوزه‌هایی که دانش، مقررات و منطق تصمیم باید قابل بازبینی باشد، همچنان می‌توانند نقش داشته باشند.</div>
+</section>
+
+<section class="section" id="limits"><span class="kicker">بخش نهم | ارزیابی واقع‌گرایانه</span><h2>۹. توانایی‌ها و محدودیت‌های سیستم‌های خبره</h2>
+<div class="grid2">
+<div class="box green"><strong>توانایی‌ها</strong><ul>
+<li>ثبت و به‌کارگیری منظم دانش حوزه‌ای</li>
+<li>یکسان‌سازی نسبی اجرای قواعد در شرایط مشابه</li>
+<li>امکان بازبینی قواعد و مسیر استنتاج</li>
+<li>حفظ و توزیع بخشی از دانش تخصصی ثبت‌شده</li>
+<li>مناسب بودن برای مسائل محدود و قابل صورت‌بندی</li>
+</ul></div>
+<div class="box orange"><strong>محدودیت‌ها</strong><ul>
+<li>وابستگی شدید به کیفیت و پوشش پایگاه دانش</li>
+<li>ضعف در مواجهه با وضعیت‌های خارج از قواعد</li>
+<li>هزینه استخراج، آزمون و نگهداری دانش</li>
+<li>تعارض قواعد و دشواری نمایش عدم‌قطعیت</li>
+<li>خطر اعتماد بیش از حد به خروجی ظاهراً قطعی</li>
+</ul></div>
+</div>
+<h3>آیا سیستم خبره همان مدل زبانی بزرگ است؟</h3>
+<p>خیر. در سیستم خبره قاعده‌محور کلاسیک، دانش و قواعد معمولاً به‌صورت صریح و قابل بازرسی ثبت می‌شوند و موتور استنتاج آن‌ها را طبق سازوکار مشخص اجرا می‌کند. در مدل زبانی بزرگ (Large Language Model — LLM)، رفتار سامانه عمدتاً از پارامترهای آموخته‌شده از داده و فرایند آموزش ناشی می‌شود و تولید پاسخ به همان شکل اجرای مستقیم یک مجموعه قواعد صریح نیست.</p>
+<p>البته این دو رویکرد الزاماً متضاد یا غیرقابل ترکیب نیستند. یک سامانه جدید می‌تواند مدل زبانی را در کنار پایگاه قواعد، موتور سیاست یا ابزارهای اعتبارسنجی به کار گیرد. اما وجود یک مدل زبانی به‌تنهایی آن را به سیستم خبره کلاسیک تبدیل نمی‌کند.</p>
+<div class="callout"><strong>چه زمانی قواعد صریح مفیدند؟</strong> وقتی شرایط تصمیم روشن و قابل تعریف‌اند، نیاز به ردگیری و بازبینی قواعد وجود دارد و حوزه مسئله نسبتاً محدود است. هرجا دانش مبهم، بسیار متغیر یا خارج از پوشش قواعد باشد، باید محدودیت‌ها آشکار و روش مکمل یا نظارت انسانی پیش‌بینی شود.</div>
+</section>
+
+<section class="section" id="practice"><span class="kicker">بخش دهم | تمرین انتقال یادگیری</span><h2>۱۰. تمرین کاربردی: طراحی یک سامانه قاعده‌محور ساده</h2>
+<p><strong>مسئله:</strong> یک کتابخانه کوچک می‌خواهد سامانه‌ای آموزشی برای پیشنهاد مسیر امانت کتاب طراحی کند. سامانه باید فقط بر اساس قواعد آزمایشی زیر پیشنهاد دهد که آیا درخواست نیازمند بررسی کتابدار است یا می‌تواند از مرحله کنترل اولیه عبور کند. این تمرین، مقررات واقعی هیچ کتابخانه‌ای نیست.</p>
+<h3>دانسته‌های فرضی</h3>
+<ul><li>اگر وضعیت عضویت نامشخص باشد، درخواست باید به کتابدار ارجاع شود.</li><li>اگر عضویت معتبر باشد و محدودیت امانت ثبت نشده باشد، درخواست از کنترل اولیه عبور می‌کند.</li><li>اگر محدودیت امانت ثبت شده باشد، درخواست باید بررسی شود.</li></ul>
+<h3>وظیفه شما</h3>
+<ol>
+<li>سه واقعیت ورودی ممکن را مشخص کنید.</li>
+<li>دو یا سه قاعده IF–THEN بنویسید.</li>
+<li>یک مثال بسازید که سامانه بتواند از آن نتیجه بگیرد.</li>
+<li>یک وضعیت نامعلوم یا متناقض طراحی کنید و بگویید سامانه چه باید بکند.</li>
+<li>توضیح دهید چرا خروجی سامانه «تصمیم نهایی درباره امانت» نیست.</li>
+</ol>
+<button class="reveal" type="button" id="answerToggle" aria-expanded="false" aria-controls="answer">نمایش پاسخ نمونه</button>
+<div class="answer" id="answer" hidden>
+<h3>پاسخ نمونه</h3>
+<p><strong>واقعیت‌ها:</strong> عضویت معتبر است؛ محدودیت امانت ثبت نشده؛ اطلاعات هویتی با پرونده تطبیق دارد.</p>
+<div class="rule">R1: IF  membership_status = unknown
+    THEN refer_to_librarian = true
+
+R2: IF  membership_valid = true
+    AND borrowing_restriction = false
+    THEN initial_check_passed = true
+
+R3: IF  borrowing_restriction = true
+    THEN refer_to_librarian = true</div>
+<p><strong>نتیجه نمونه:</strong> با واقعیت‌های مثال، R2 فعال می‌شود و درخواست از کنترل اولیه عبور می‌کند. این نتیجه فقط درباره کنترل اولیه است، نه مجوز قطعی امانت.</p>
+<p><strong>وضعیت نامعلوم:</strong> اگر وضعیت عضویت ثبت نشده باشد، R1 فعال می‌شود. سامانه نباید «نامعلوم» را «عضویت نامعتبر» تلقی کند یا خودکار درخواست را رد کند.</p>
+<p><strong>توضیح:</strong> قواعد فقط بخشی از سیاست فرضی را پوشش می‌دهند؛ ممکن است شرایط دیگری وجود داشته باشد که در تمرین تعریف نشده‌اند. تصمیم نهایی و استثناها با کتابدار است.</p>
+</div>
+<h3>معیار ارزیابی تمرین (۱۰ امتیاز)</h3>
+<div class="table-wrap"><table><thead><tr><th>معیار</th><th>امتیاز</th><th>نشانه پاسخ مناسب</th></tr></thead><tbody>
+<tr><td>تعریف واقعیت‌های ورودی</td><td>۲</td><td>واقعیت‌ها روشن، قابل بررسی و از قواعد جدا باشند.</td></tr>
+<tr><td>صورت‌بندی قواعد</td><td>۳</td><td>شرط‌ها و نتیجه‌ها دقیق و بدون ابهام باشند.</td></tr>
+<tr><td>ردگیری استنتاج</td><td>۲</td><td>قاعده فعال‌شده و نتیجه به‌درستی توضیح داده شود.</td></tr>
+<tr><td>مدیریت داده نامعلوم یا تعارض</td><td>۲</td><td>سامانه از نتیجه‌گیری بی‌پشتوانه خودداری کند.</td></tr>
+<tr><td>بیان مرز تصمیم سامانه</td><td>۱</td><td>محدودیت دامنه و نقش انسان روشن باشد.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" id="selfcheck"><span class="kicker">بخش یازدهم | خودسنجی</span><h2>۱۱. پنج پرسش برای سنجش یادگیری</h2>
+<p>برای هر سؤال یک گزینه انتخاب کنید و در پایان دکمه «بررسی پاسخ‌ها» را بزنید. بازخورد، دلیل پاسخ درست را نیز توضیح می‌دهد.</p>
+<form class="quiz" id="quiz">
+<fieldset><legend>۱. کدام گزینه توصیف مناسب‌تری از سیستم خبره قاعده‌محور است؟</legend>
+<label><input type="radio" name="q1" value="a"> نرم‌افزاری که فقط داده‌ها را ذخیره می‌کند.</label>
+<label><input type="radio" name="q1" value="b"> سامانه‌ای که دانش حوزه‌ای و قواعد را با واقعیت‌های مسئله ترکیب می‌کند.</label>
+<label><input type="radio" name="q1" value="c"> مدلی که الزاماً از هر نمونه جدید یاد می‌گیرد.</label>
+</fieldset>
+<fieldset><legend>۲. کدام جزء، قواعد را با واقعیت‌های مسئله تطبیق می‌دهد؟</legend>
+<label><input type="radio" name="q2" value="a"> رابط کاربر</label>
+<label><input type="radio" name="q2" value="b"> حافظه کاری</label>
+<label><input type="radio" name="q2" value="c"> موتور استنتاج</label>
+</fieldset>
+<fieldset><legend>۳. زنجیره‌سازی پسرو معمولاً از کجا شروع می‌شود؟</legend>
+<label><input type="radio" name="q3" value="a"> از یک هدف یا فرضیه و جست‌وجوی شرط‌های پشتیبان آن</label>
+<label><input type="radio" name="q3" value="b"> از اجرای تصادفی همه قواعد</label>
+<label><input type="radio" name="q3" value="c"> از پاک‌کردن واقعیت‌های حافظه کاری</label>
+</fieldset>
+<fieldset><legend>۴. اگر داده‌ای درباره یک شرط در دسترس نباشد، کدام برداشت درست‌تر است؟</legend>
+<label><input type="radio" name="q4" value="a"> شرط حتماً نادرست است.</label>
+<label><input type="radio" name="q4" value="b"> شرط حتماً درست است.</label>
+<label><input type="radio" name="q4" value="c"> وضعیت نامعلوم است و ممکن است داده بیشتری لازم باشد.</label>
+</fieldset>
+<fieldset><legend>۵. کدام مورد از محدودیت‌های مهم سیستم خبره است؟</legend>
+<label><input type="radio" name="q5" value="a"> ناتوانی مطلق در استفاده از قواعد</label>
+<label><input type="radio" name="q5" value="b"> وابستگی به کیفیت، کامل‌بودن و به‌روز بودن دانش ثبت‌شده</label>
+<label><input type="radio" name="q5" value="c"> بی‌نیازی از آزمون و بازبینی انسانی</label>
+</fieldset>
+<button type="submit">بررسی پاسخ‌ها</button>
+<button type="button" class="secondary" id="resetQuiz">پاک‌کردن پاسخ‌ها</button>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+</form>
+</section>
+
+<section class="section" id="summary"><span class="kicker">بخش دوازدهم | جمع‌بندی</span><h2>۱۲. آنچه باید به خاطر بسپاریم</h2>
+<ul>
+<li>سیستم خبره، دانش تخصصی یک حوزه محدود را به شکلی قابل پردازش بازنمایی می‌کند.</li>
+<li>در معماری قاعده‌محور، پایگاه دانش، حافظه کاری و موتور استنتاج نقش‌های متفاوت دارند.</li>
+<li>قواعد اگر ـ آنگاه، دانش حوزه را به شرط‌ها و نتیجه‌های قابل بررسی تبدیل می‌کنند.</li>
+<li>استنتاج پیشرو از داده‌های موجود به سمت نتیجه حرکت می‌کند؛ استنتاج پسرو از هدف به سمت شرط‌های پشتیبان.</li>
+<li>تعارض، داده نامعلوم و عدم‌قطعیت باید آشکار و با سیاست روشن مدیریت شوند.</li>
+<li>کیفیت سامانه به استخراج دانش، اعتبارسنجی قواعد و نگهداری مستمر وابسته است.</li>
+<li>خروجی سیستم خبره پیشنهاد یا نتیجه‌ای در محدوده دانش آن است؛ نه تضمین حقیقت یا جایگزین خودکار متخصص.</li>
+</ul>
+<div class="box gold"><strong>گام بعدی در قلمرو کلاسیک</strong><p>در درس CLS-06 با استدلال احتمالاتی و شبکه‌های بیزی آشنا می‌شویم؛ رویکردهایی که برای مدل‌سازی وابستگی‌ها و استدلال در شرایط عدم‌قطعیت ابزارهای دقیق‌تری فراهم می‌کنند.</p></div>
+<div class="navcards">
+<a href="logic-and-reasoning.html"><strong>← مرور پیش‌نیاز: CLS-02</strong><span>منطق و استنتاج در هوش مصنوعی</span></a>
+<a href="probabilistic-reasoning-bayesian-networks.html"><strong>درس بعدی: CLS-06 →</strong><span>استدلال احتمالاتی و شبکه‌های بیزی؛ در حال برنامه‌ریزی</span></a>
+</div>
+<a href="index.html" class="reveal" style="display:inline-block;margin-top:18px;text-decoration:none">بازگشت به فهرست قلمرو کلاسیک</a>
+</section>
+
+<section class="section" id="sources"><span class="kicker">بخش سیزدهم | منابع و مطالعه بیشتر</span><h2>۱۳. منابع</h2>
+<p>منابع زیر برای بررسی معماری سیستم‌های خبره، قواعد تولیدی، روش‌های استنتاج و نمونه‌های تاریخی انتخاب شده‌اند. پیوندها برای مطالعه تکمیلی‌اند؛ توضیح مفاهیم اصلی در همین درس آمده است.</p>
+<ol>
+<li>Russell, S. & Norvig, P. <em>Artificial Intelligence: A Modern Approach</em>. بخش‌های مربوط به منطق، بازنمایی دانش و سیستم‌های خبره. <a href="https://aima.cs.berkeley.edu/" target="_blank" rel="noopener noreferrer">وب‌سایت کتاب و منابع همراه</a>.</li>
+<li>MIT OpenCourseWare, 6.034 Artificial Intelligence — درس «Reasoning: Goal Trees and Rule-Based Expert Systems». <a href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/" target="_blank" rel="noopener noreferrer">صفحه درس MIT</a>.</li>
+<li>University of Mustansiriyah, Chapter Three: Rule-Based Expert Systems — ساختار پایگاه دانش، پایگاه واقعیت‌ها، موتور استنتاج و امکانات توضیح. <a href="https://uomustansiriyah.edu.iq/media/lectures/6/6_2020_05_19%2103_47_33_PM.pdf" target="_blank" rel="noopener noreferrer">متن آموزشی دانشگاه</a>.</li>
+<li>Expert Systems in Clinical Microbiology, <em>Clinical Microbiology Reviews</em> — مروری بر زنجیره‌سازی پیشرو و پسرو و توضیح استنتاج در کاربردهای تخصصی. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3131062/" target="_blank" rel="noopener noreferrer">متن مقاله در PubMed Central</a>.</li>
+<li>Amzi! — <em>Expert Systems in Prolog</em>, Chapter 1: Introduction — معرفی اجزا و نمونه‌های آموزشی سیستم‌های خبره. <a href="https://amzi.com/ExpertSystemsInProlog/01introduction.php" target="_blank" rel="noopener noreferrer">مطالعه فصل</a>.</li>
+</ol>
+<p class="small">تاریخ تدوین صفحه: ژانویه ۲۰۲۷ | بازبینی منابع و پیوندها هنگام انتشار نهایی انجام شود.</p>
+</section>
+</main>
+<footer><div class="container">
+<p><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong></p>
+<p><a href="../index.html">مرکز آموزش</a> | <a href="index.html">قلمرو کلاسیک</a> | <a href="../../index.html">صفحه اصلی</a></p>
+<p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p>
+<p><a href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer">ارتباط با مدرس</a></p>
+</div></footer>
+
+<button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">فهرست درس</button>
+<nav class="index-panel" id="indexPanel" aria-label="فهرست بخش‌های درس" hidden>
+<div class="index-head"><span>فهرست درس</span><button type="button" id="indexClose">بستن</button></div>
+<a href="#profile">شناسنامه و اهداف</a><a href="#idea">سیستم خبره چیست؟</a><a href="#architecture">اجزای اصلی</a><a href="#rules">قواعد اگر ـ آنگاه</a><a href="#inference">موتور استنتاج</a><a href="#example">مثال آموزشی پمپ</a><a href="#conflicts">تعارض و عدم‌قطعیت</a><a href="#knowledge">مهندسی دانش</a><a href="#history">نمونه تاریخی MYCIN</a><a href="#limits">توانایی‌ها و محدودیت‌ها</a><a href="#practice">تمرین کاربردی</a><a href="#selfcheck">خودسنجی</a><a href="#summary">جمع‌بندی</a><a href="#sources">منابع</a>
+</nav>
+
+<script>
+(function(){
+ const toggle=document.getElementById("indexToggle");
+ const panel=document.getElementById("indexPanel");
+ const close=document.getElementById("indexClose");
+ function openPanel(){panel.hidden=false;toggle.setAttribute("aria-expanded","true");}
+ function closePanel(){panel.hidden=true;toggle.setAttribute("aria-expanded","false");}
+ toggle.addEventListener("click",()=>panel.hidden?openPanel():closePanel());
+ close.addEventListener("click",()=>{closePanel();toggle.focus();});
+ panel.querySelectorAll("a").forEach(a=>a.addEventListener("click",closePanel));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){closePanel();toggle.focus();}});
+ document.addEventListener("click",e=>{if(!panel.hidden&&!panel.contains(e.target)&&!toggle.contains(e.target))closePanel();});
+ const answerToggle=document.getElementById("answerToggle");
+ const answer=document.getElementById("answer");
+ answerToggle.addEventListener("click",()=>{
+   const show=answer.hidden;
+   answer.hidden=!show;
+   answerToggle.setAttribute("aria-expanded",String(show));
+   answerToggle.textContent=show?"پنهان‌کردن پاسخ نمونه":"نمایش پاسخ نمونه";
+ });
+ const quiz=document.getElementById("quiz");
+ const feedback=document.getElementById("feedback");
+ const key={q1:"b",q2:"c",q3:"a",q4:"c",q5:"b"};
+ const explanations={
+ q1:"سیستم خبره دانش حوزه‌ای و قواعد را با واقعیت‌های مسئله ترکیب می‌کند؛ یادگیری خودکار از هر نمونه ویژگی الزامی آن نیست.",
+ q2:"موتور استنتاج، شرط قواعد را با واقعیت‌های حافظه کاری تطبیق می‌دهد.",
+ q3:"استنتاج پسرو از هدف یا فرضیه شروع می‌کند و شرط‌های پشتیبان آن را بررسی می‌کند.",
+ q4:"نامعلوم با نادرست یکی نیست؛ ممکن است لازم باشد داده تکمیلی جمع‌آوری شود.",
+ q5:"سیستم خبره به کیفیت و پوشش دانش ثبت‌شده وابسته است و به آزمون و نگهداری نیاز دارد."
+ };
+ quiz.addEventListener("submit",e=>{
+   e.preventDefault();
+   let score=0,details=[];
+   for(let i=1;i<=5;i++){
+     const selected=quiz.querySelector('input[name="q'+i+'"]:checked');
+     if(selected&&selected.value===key["q"+i])score++;
+     details.push("<p><strong>سؤال "+i+":</strong> "+(selected&&selected.value===key["q"+i]?"درست. ":"نیاز به بازبینی. ")+explanations["q"+i]+"</p>");
+   }
+   feedback.innerHTML="<strong>نتیجه: "+score+" از ۵ پاسخ درست</strong>"+details.join("");
+   feedback.style.display="block";
+ });
+ document.getElementById("resetQuiz").addEventListener("click",()=>{
+   quiz.reset();feedback.style.display="none";feedback.textContent="";
+ });
+})();
+</script>
+</body>
+</html>
