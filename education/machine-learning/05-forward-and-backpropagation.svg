@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="t d">
+<title id="t">انتشار رو به جلو و پس‌انتشار</title><desc id="d">مسیر پیش‌بینی و مسیر محاسبه گرادیان‌ها برای اصلاح وزن‌ها.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3Z" fill="#334155"/></marker><marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L0 6L9 3Z" fill="#2563eb"/></marker>
+<style>text{font-family:Vazirmatn,Tahoma,sans-serif;fill:#172033}.h{font-size:30px;font-weight:700}.s{font-size:20px;fill:#475569}.l{font-size:22px;font-weight:600}.box{fill:#f8fafc;stroke:#64748b;stroke-width:2.5}.blue{fill:#eff6ff;stroke:#2563eb;stroke-width:3}.orange{fill:#fff7ed;stroke:#ea580c;stroke-width:3}.green{fill:#ecfdf5;stroke:#059669;stroke-width:3}.arr{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#a)}.ba{stroke:#2563eb;stroke-width:4;fill:none;marker-end:url(#b)}</style></defs>
+<rect width="1200" height="760" fill="white"/>
+<text x="600" y="55" text-anchor="middle" class="h">انتشار رو به جلو و پس‌انتشار خطا</text><text x="600" y="90" text-anchor="middle" class="s">شبکه پیش‌بینی می‌کند؛ سپس خطا برای اصلاح وزن‌ها به عقب منتقل می‌شود.</text>
+<rect x="55" y="175" width="210" height="120" rx="16" class="blue"/><text x="160" y="220" text-anchor="middle" class="l">ورودی‌ها</text><text x="160" y="255" text-anchor="middle" class="s">دما، لرزش، جریان</text>
+<rect x="350" y="175" width="210" height="120" rx="16" class="box"/><text x="455" y="220" text-anchor="middle" class="l">لایه پنهان</text><text x="455" y="255" text-anchor="middle" class="s">ترکیب الگوها</text>
+<rect x="645" y="175" width="210" height="120" rx="16" class="green"/><text x="750" y="220" text-anchor="middle" class="l">خروجی شبکه</text><text x="750" y="255" text-anchor="middle" class="s">پیش‌بینی وضعیت</text>
+<rect x="940" y="175" width="210" height="120" rx="16" class="orange"/><text x="1045" y="220" text-anchor="middle" class="l">محاسبه زیان</text><text x="1045" y="255" text-anchor="middle" class="s">مقایسه با هدف</text>
+<path d="M265 235H340M560 235H635M855 235H930" class="ba"/><text x="600" y="145" text-anchor="middle" class="l" fill="#2563eb">انتشار رو به جلو</text>
+<path d="M1045 310V405H455V305M455 405H160V305" stroke="#ea580c" stroke-width="4" fill="none" stroke-dasharray="10 7" marker-end="url(#a)"/>
+<text x="600" y="455" text-anchor="middle" class="l" fill="#c2410c">پس‌انتشار: محاسبه سهم وزن‌ها در خطا و گرادیان‌ها</text>
+<rect x="245" y="530" width="710" height="110" rx="18" class="orange"/><text x="600" y="575" text-anchor="middle" class="l">نکته مهم</text><text x="600" y="610" text-anchor="middle" class="s">پس‌انتشار گرادیان‌ها را محاسبه می‌کند؛ خودش به‌تنهایی وزن‌ها را تغییر نمی‌دهد.</text>
+<text x="600" y="700" text-anchor="middle" class="s">آبی: مسیر پیش‌بینی | نارنجی: مسیر محاسبه خطا برای اصلاح</text></svg>

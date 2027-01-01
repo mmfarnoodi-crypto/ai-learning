@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+<title id="title">ساختار ساده‌شده نورون زیستی</title>
+<desc id="desc">نمای شماتیک نورون زیستی شامل دندریت‌ها، جسم سلولی، هسته، آکسون، غلاف میلین و پایانه‌های آکسونی.</desc>
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#176B87"/></marker>
+ <style>
+  .label{font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:25px;fill:#17324d;font-weight:600}
+  .small{font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;font-size:19px;fill:#425466}
+  .line{stroke:#176B87;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .leader{stroke:#64748b;stroke-width:2.5;fill:none}
+ </style>
+</defs>
+<rect width="1000" height="620" rx="24" fill="#f7fafc"/>
+<text x="500" y="55" text-anchor="middle" class="label" font-size="30">نورون زیستی (نمای شماتیک)</text>
+<!-- dendrites -->
+<g class="line">
+ <path d="M350 290 C290 250 250 220 205 175 M280 240 L245 160 M250 220 L185 225 M350 315 C285 330 235 355 180 395 M275 340 L230 420 M350 270 C305 215 300 170 290 125 M315 205 L350 155"/>
+ <path d="M205 175 L165 150 M205 175 L190 130 M245 160 L230 115 M185 225 L145 210 M180 395 L140 410 M180 395 L160 445 M230 420 L210 465 M290 125 L265 90 M350 155 L370 115"/>
+</g>
+<!-- soma -->
+<ellipse cx="410" cy="300" rx="100" ry="83" fill="#f6c66b" stroke="#b7791f" stroke-width="5"/>
+<ellipse cx="415" cy="300" rx="35" ry="31" fill="#d97757" stroke="#9a3412" stroke-width="3"/>
+<!-- axon -->
+<path d="M510 300 C610 300 700 300 835 300" stroke="#176B87" stroke-width="13" fill="none" stroke-linecap="round"/>
+<g fill="#a8d5e5" stroke="#176B87" stroke-width="3">
+ <rect x="545" y="278" width="78" height="44" rx="20"/><rect x="650" y="278" width="78" height="44" rx="20"/><rect x="755" y="278" width="65" height="44" rx="20"/>
+</g>
+<!-- terminals -->
+<g class="line">
+ <path d="M835 300 C875 285 885 250 900 225 M835 300 C875 310 890 340 910 360 M835 300 C870 300 900 290 930 285"/>
+ <path d="M900 225 L925 210 M900 225 L900 195 M910 360 L935 375 M910 360 L900 390 M930 285 L955 270"/>
+</g>
+<!-- labels and leaders -->
+<path d="M190 105 L245 155" class="leader"/><text x="80" y="95" class="label">دندریت‌ها</text><text x="80" y="122" class="small">دریافت پیام‌ها</text>
+<path d="M410 190 L410 215" class="leader"/><text x="410" y="165" text-anchor="middle" class="label">جسم سلولی</text>
+<path d="M450 340 L475 390" class="leader"/><text x="490" y="420" class="label">هسته</text>
+<path d="M680 250 L680 210" class="leader"/><text x="680" y="185" text-anchor="middle" class="label">غلاف میلین</text>
+<path d="M735 330 L735 390" class="leader"/><text x="735" y="420" text-anchor="middle" class="label">آکسون</text><text x="735" y="448" text-anchor="middle" class="small">انتقال پیام عصبی</text>
+<path d="M900 220 L875 150" class="leader"/><text x="875" y="120" text-anchor="middle" class="label">پایانه‌های آکسونی</text>
+<path d="M555 300 L555 500" stroke="#176B87" stroke-width="3" marker-end="url(#arrow)"/><text x="555" y="540" text-anchor="middle" class="small">جهت کلی انتقال پیام</text>
+<text x="500" y="590" text-anchor="middle" class="small">طرح آموزشی ساده‌شده؛ شکل و آرایش نورون‌ها در واقعیت متنوع است.</text>
+</svg>

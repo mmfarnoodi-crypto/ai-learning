@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="650" viewBox="0 0 1100 650" role="img" aria-labelledby="title desc">
+<title id="title">ساختمان یک نورون مصنوعی</title>
+<desc id="desc">سه ورودی عددی پس از ضرب در وزن‌های مربوط، همراه با بایاس جمع می‌شوند؛ مجموع به تابع فعال‌سازی می‌رود و خروجی نورون تولید می‌شود.</desc>
+<defs>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#176B87"/></marker>
+ <style>
+  .t{font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;fill:#17324d;font-size:24px;font-weight:600}
+  .s{font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif;fill:#425466;font-size:19px}
+  .edge{stroke:#176B87;stroke-width:3.5;fill:none;marker-end:url(#arr)}
+  .box{fill:#e7f2f7;stroke:#176B87;stroke-width:3}
+ </style>
+</defs>
+<rect width="1100" height="650" rx="24" fill="#f7fafc"/>
+<text x="550" y="52" text-anchor="middle" class="t" font-size="30">نورون مصنوعی چگونه محاسبه می‌کند؟</text>
+<!-- input nodes -->
+<g fill="#fff" stroke="#176B87" stroke-width="3">
+ <circle cx="130" cy="190" r="43"/><circle cx="130" cy="315" r="43"/><circle cx="130" cy="440" r="43"/>
+</g>
+<g class="t" text-anchor="middle"><text x="130" y="198">x₁</text><text x="130" y="323">x₂</text><text x="130" y="448">x₃</text></g>
+<g class="s" text-anchor="middle"><text x="130" y="115">ورودی‌ها</text></g>
+<!-- weighted edges -->
+<path d="M173 190 L395 278 M173 315 L387 315 M173 440 L395 352" class="edge"/>
+<g class="s" text-anchor="middle"><text x="275" y="190">× w₁</text><text x="275" y="300">× w₂</text><text x="275" y="435">× w₃</text></g>
+<!-- summation -->
+<circle cx="440" cy="315" r="53" fill="#fff3d6" stroke="#b7791f" stroke-width="3"/>
+<text x="440" y="326" text-anchor="middle" class="t" font-size="36">Σ</text>
+<path d="M493 315 L610 315" class="edge"/>
+<!-- bias -->
+<rect x="390" y="490" width="100" height="55" rx="12" fill="#fff" stroke="#b7791f" stroke-width="3"/>
+<text x="440" y="525" text-anchor="middle" class="t">b</text>
+<path d="M440 490 L440 370" class="edge"/>
+<text x="510" y="525" class="s">بایاس</text>
+<!-- activation -->
+<rect x="615" y="265" width="190" height="100" rx="18" class="box"/>
+<text x="710" y="305" text-anchor="middle" class="t">تابع</text><text x="710" y="337" text-anchor="middle" class="t">فعال‌سازی</text>
+<path d="M805 315 L930 315" class="edge"/>
+<circle cx="980" cy="315" r="43" fill="#dff3e5" stroke="#27834a" stroke-width="3"/>
+<text x="980" y="323" text-anchor="middle" class="t">y</text>
+<text x="980" y="390" text-anchor="middle" class="s">خروجی</text>
+<!-- formula -->
+<rect x="165" y="565" width="770" height="55" rx="12" fill="#edf2f7" stroke="#cbd5e1"/>
+<text x="550" y="600" text-anchor="middle" class="t" font-size="22">z = x₁w₁ + x₂w₂ + x₃w₃ + b      y = f(z)</text>
+<text x="550" y="90" text-anchor="middle" class="s">هر ورودی در وزن خودش ضرب می‌شود؛ سپس بایاس اضافه و نتیجه از تابع فعال‌سازی عبور می‌کند.</text>
+</svg>
