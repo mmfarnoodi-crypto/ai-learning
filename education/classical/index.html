@@ -1,61 +1,859 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#10243E">
+
   <title>روش‌ها و رویکردهای کلاسیک هوش مصنوعی | آموزش هوش مصنوعی</title>
-  <meta name="description" content="معرفی موضوعات قلمرو روش‌ها و رویکردهای کلاسیک هوش مصنوعی در وب‌سایت هوش مصنوعی؛ از افسانه تا واقعیت.">
+
+  <meta name="description" content="معرفی هفت موضوع آموزشی قلمرو روش‌ها و رویکردهای کلاسیک هوش مصنوعی؛ از بازنمایی دانش و منطق تا جست‌وجو، برنامه‌ریزی، سیستم‌های خبره و استدلال احتمالاتی.">
+
+  <link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/classical/">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
-:root{--navy:#10243E;--gold:#F4B400;--orange:#F07824;--ink:#17191D;--muted:#5C6878;--bg:#F4F6F9;--line:#E1E6ED;--green:#176B45;--greenbg:#E8F5EE;--amber:#805A00;--amberbg:#FFF5D8;--gray:#596575;--graybg:#EEF1F5}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:1.9}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}.container{width:min(960px,calc(100% - 30px));margin:auto}.skip{position:absolute;top:-100px;right:10px;background:var(--gold);padding:8px 12px}.skip:focus{top:10px}.top{background:white;border-bottom:1px solid var(--line)}.nav{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:13px;font-weight:800;color:var(--navy)}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500}.back{font-size:12px;color:var(--navy);font-weight:800}.hero{padding:36px 0;background:var(--navy);color:white}.crumb{font-size:11px;color:#E0E7EF}.crumb a{color:var(--gold);text-decoration:underline}.eyebrow{color:var(--gold);font-size:11px;font-weight:800}.hero h1{font-size:clamp(24px,4vw,36px);line-height:1.5;margin:6px 0}.hero p{max-width:780px;margin:0;color:#E0E7EF;font-size:13px}.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.fact{padding:5px 9px;border:1px solid #52657A;border-radius:8px;font-size:10px}.section{padding:28px 0}.heading h2{margin:0 0 5px;color:var(--navy);font-size:21px}.heading p{margin:0 0 16px;color:var(--muted);font-size:12px}.status{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:800}.published{background:var(--greenbg);color:var(--green)}.progress{background:var(--amberbg);color:var(--amber)}.planned{background:var(--graybg);color:var(--gray)}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topic{padding:15px;border:1px solid var(--line);border-radius:12px;background:white;scroll-margin-top:100px}.topic h3{font-size:14px;color:var(--navy);margin:0 0 6px}.topic p{font-size:11px;color:var(--muted);margin:0 0 9px}.note{margin-top:14px;padding:12px;border-right:3px solid var(--orange);background:#FFF8F2;border-radius:7px;color:#5F4A38;font-size:11px}.return{display:inline-flex;align-items:center;justify-content:center;margin-top:18px;padding:9px 15px;border-radius:9px;background:var(--navy);color:white;font-size:12px;font-weight:800}.return:hover{background:#193A5A}footer{margin-top:18px;padding:17px 0;background:#0B192B;color:#C4CFDA;text-align:center;font-size:10px}footer a{color:var(--gold)}@media(max-width:600px){.topics{grid-template-columns:1fr}.hero{padding:28px 0}.section{padding:23px 0}}
-</style>
+    :root {
+      --navy: #10243E;
+      --navy2: #193A5A;
+      --gold: #F4B400;
+      --orange: #F07824;
+      --ink: #17191D;
+      --text: #263445;
+      --muted: #5C6878;
+      --bg: #F4F6F9;
+      --white: #FFFFFF;
+      --line: #E1E6ED;
+      --gray: #596575;
+      --graybg: #EEF1F5;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      line-height: 1.9;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(960px, calc(100% - 30px));
+      margin: auto;
+    }
+
+    .skip {
+      position: absolute;
+      top: -100px;
+      right: 10px;
+      z-index: 2000;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 8px 12px;
+      border-radius: 7px;
+    }
+
+    .skip:focus {
+      top: 10px;
+    }
+
+    .top {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .back {
+      font-size: 12px;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .hero {
+      padding: 36px 0;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .crumb {
+      font-size: 11px;
+      color: #E0E7EF;
+    }
+
+    .crumb a {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1.5;
+      margin: 6px 0;
+    }
+
+    .hero p {
+      max-width: 780px;
+      margin: 0;
+      color: #E0E7EF;
+      font-size: 13px;
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .fact {
+      padding: 5px 9px;
+      border: 1px solid #52657A;
+      border-radius: 8px;
+      font-size: 10px;
+    }
+
+    .section {
+      padding: 28px 0;
+    }
+
+    .heading h2 {
+      margin: 0 0 5px;
+      color: var(--navy);
+      font-size: 21px;
+    }
+
+    .heading p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .intro {
+      padding: 17px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .planned {
+      background: var(--graybg);
+      color: var(--gray);
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .topic {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      scroll-margin-top: 100px;
+    }
+
+    .topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .lesson-id {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .topic h3 {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--navy);
+      margin: 0 0 7px;
+    }
+
+    .topic p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .topic-meta {
+      display: grid;
+      gap: 5px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #F7F9FB;
+      border-radius: 8px;
+      font-size: 10px;
+      color: var(--text);
+    }
+
+    .topic-meta strong {
+      color: var(--navy);
+    }
+
+    .topic-footer {
+      border-top: 1px solid var(--line);
+      padding-top: 9px;
+    }
+
+    .note {
+      margin-top: 14px;
+      padding: 12px;
+      border-right: 3px solid var(--orange);
+      background: #FFF8F2;
+      border-radius: 7px;
+      color: #5F4A38;
+      font-size: 11px;
+    }
+
+    .return {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 18px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .return:hover {
+      background: var(--navy2);
+    }
+
+    footer {
+      margin-top: 18px;
+      padding: 20px 0;
+      background: #0B192B;
+      color: #C4CFDA;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    footer a {
+      color: var(--gold);
+    }
+
+    .teacher-contact {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 6px 13px;
+      border: 1px solid #52657A;
+      border-radius: 8px;
+    }
+
+    /* Floating page index */
+
+    .index-toggle {
+      position: fixed;
+      z-index: 1000;
+      left: 18px;
+      bottom: 18px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(16,36,62,.2);
+    }
+
+    .index-toggle:hover {
+      background: var(--navy2);
+    }
+
+    .index-panel {
+      position: fixed;
+      z-index: 999;
+      left: 18px;
+      bottom: 72px;
+      width: min(310px, calc(100vw - 36px));
+      max-height: min(70vh, 480px);
+      overflow-y: auto;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 12px 35px rgba(16,36,62,.2);
+      padding: 17px;
+      display: none;
+    }
+
+    .index-panel.open {
+      display: block;
+    }
+
+    .index-panel h2 {
+      color: var(--navy);
+      font-size: 15px;
+      margin: 0 0 10px;
+    }
+
+    .index-panel ul {
+      margin: 0;
+      padding: 0 19px 0 0;
+    }
+
+    .index-panel li {
+      margin: 7px 0;
+      font-size: 12px;
+    }
+
+    .index-panel a {
+      color: #334E68;
+    }
+
+    .index-panel a:hover {
+      color: #A36D00;
+    }
+
+    .index-close {
+      margin-top: 12px;
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #F5F7FA;
+      padding: 8px;
+      font-family: inherit;
+      cursor: pointer;
+      color: var(--navy);
+    }
+
+    @media (max-width: 600px) {
+      .topics {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 28px 0;
+      }
+
+      .section {
+        padding: 23px 0;
+      }
+
+      .nav {
+        min-height: 60px;
+      }
+
+      .index-toggle {
+        left: 12px;
+        bottom: 12px;
+      }
+
+      .index-panel {
+        left: 12px;
+        bottom: 65px;
+        width: calc(100vw - 24px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <a class="skip" href="#main">رفتن به محتوای اصلی</a>
-  <header class="top"><div class="container nav"><a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></a><a class="back" href="../index.html">بازگشت به مرکز آموزش ←</a></div></header>
-  <main id="main">
-    <section class="hero"><div class="container">
-      <div class="crumb"><a href="../index.html">مرکز آموزش</a> / روش‌ها و رویکردهای کلاسیک هوش مصنوعی</div>
-      <span class="eyebrow">قلمرو آموزشی | زمان هدف: ۲ ساعت</span>
-      <h1>روش‌ها و رویکردهای کلاسیک هوش مصنوعی</h1>
-      <p>این قلمرو نشان می‌دهد هوش مصنوعی فقط به یادگیری ماشین و شبکه‌های عصبی محدود نیست. در این بخش با روش‌هایی آشنا می‌شوید که بر بازنمایی دانش، منطق، جست‌وجو و قواعد تکیه دارند.</p>
-      <div class="facts"><span class="fact">زمان هدف: ۲ ساعت</span><span class="fact">وضعیت درس‌ها: برنامه‌ریزی‌شده</span><span class="fact">مسیر اصلی آموزش ۱۸ ساعته</span></div>
-    </div></section>
-    <section class="section"><div class="container">
-      <div class="heading"><h2>در این قلمرو چه می‌آموزیم؟</h2><p>روش‌های نمادین و قاعده‌محور در بسیاری از مسائل، به‌ویژه وقتی ساختار مسئله و دانش تخصصی روشن است، اهمیت دارند. محتوای این قلمرو برای درک تاریخی و مفهومی روش‌های کلاسیک در مسیر اصلی آموزش انتخاب شده است.</p></div>
-      <span class="status planned">درس‌های این قلمرو هنوز منتشر نشده‌اند</span>
-      <div class="note">کارت‌های زیر نقشه موضوعی این قلمرو هستند. تا زمان آماده‌شدن و کنترل کیفیت هر درس، وضعیت آن «برنامه‌ریزی‌شده» باقی می‌ماند؛ این معرفی‌ها به معنی انتشار درس کامل نیستند.</div>
-    </div></section>
-    <section class="section"><div class="container">
-      <div class="heading"><h2>موضوعات این قلمرو</h2><p>هر کارت محدوده موضوع را معرفی می‌کند. با انتشار درس، همین کارت به صفحه اختصاصی آن درس پیوند خواهد خورد.</p></div>
-      <div class="topics">
-      <article class="topic" id="symbolic">
-        <h3>هوش مصنوعی نمادین و منطق</h3>
-        <p>بازنمایی مسئله با نمادها، قواعد و روابط منطقی؛ آشنایی با استنتاج و محدودیت‌های رویکرد نمادین.</p>
-        <span class="status planned">برنامه‌ریزی‌شده</span>
-      </article>
-      <article class="topic" id="search">
-        <h3>جست‌وجو و برنامه‌ریزی</h3>
-        <p>صورت‌بندی مسئله به شکل فضای حالت، جست‌وجوی مسیر و طراحی دنباله‌ای از اعمال برای رسیدن به هدف.</p>
-        <span class="status planned">برنامه‌ریزی‌شده</span>
-      </article>
-      <article class="topic" id="expert">
-        <h3>سیستم‌های خبره</h3>
-        <p>ساختار پایگاه دانش و موتور استنتاج؛ مزیت‌ها و محدودیت‌های سامانه‌های مبتنی بر قواعد تخصصی.</p>
-        <span class="status planned">برنامه‌ریزی‌شده</span>
-      </article>
-      <article class="topic" id="probabilistic">
-        <h3>روش‌های احتمالاتی و بهینه‌سازی</h3>
-        <p>مدیریت عدم‌قطعیت و انتخاب راه‌حل مناسب در مسائلی که اطلاعات کامل یا قطعی در دسترس نیست.</p>
-        <span class="status planned">برنامه‌ریزی‌شده</span>
-      </article>
+
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+
+<header class="top">
+  <div class="container nav">
+    <a class="brand" href="../../index.html">
+      هوش مصنوعی؛ از افسانه تا واقعیت
+      <small>مرکز آموزش و یادگیری</small>
+    </a>
+
+    <a class="back" href="../index.html">
+      بازگشت به مرکز آموزش ←
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="container">
+
+      <div class="crumb">
+        <a href="../index.html">مرکز آموزش</a>
+        / روش‌ها و رویکردهای کلاسیک هوش مصنوعی
       </div>
-      <a class="return" href="../index.html">← بازگشت به مرکز آموزش</a>
-    </div></section>
-  </main>
-  <footer><div class="container"><a href="../index.html">مرکز آموزش هوش مصنوعی</a> | هوش مصنوعی؛ از افسانه تا واقعیت</div></footer>
+
+      <span class="eyebrow">قلمرو دوم آموزش</span>
+
+      <h1>روش‌ها و رویکردهای کلاسیک هوش مصنوعی</h1>
+
+      <p>
+        هوش مصنوعی فقط به یادگیری ماشین و شبکه‌های عصبی محدود نیست.
+        پیش از گسترش روش‌های یادگیری از داده، رویکردهایی بر پایه
+        بازنمایی دانش، منطق، جست‌وجو و قواعد توسعه یافته‌اند.
+        این قلمرو به شناخت مبانی، سازوکارها و محدودیت‌های این روش‌ها می‌پردازد.
+      </p>
+
+      <div class="facts">
+        <span class="fact">۷ موضوع آموزشی</span>
+        <span class="fact">وضعیت: برنامه‌ریزی‌شده</span>
+        <span class="fact">سطوح: مبتدی، متوسط و پیشرفته</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="introduction">
+    <div class="container">
+
+      <div class="heading">
+        <h2>در این قلمرو چه می‌آموزیم؟</h2>
+        <p>آشنایی با روش‌هایی که دانش، قواعد، منطق و ساختار مسئله را در حل مسائل هوش مصنوعی به کار می‌گیرند.</p>
+      </div>
+
+      <div class="intro">
+        <p>
+          در این قلمرو بررسی می‌کنیم چگونه می‌توان دانش مربوط به یک مسئله
+          را به شکل نمادها و روابط بازنمایی کرد، چگونه از قواعد منطقی
+          برای استنتاج استفاده می‌شود، و چگونه الگوریتم‌های جست‌وجو
+          و برنامه‌ریزی راه‌حل مسائل را پیدا می‌کنند.
+          همچنین با سیستم‌های خبره، استدلال احتمالاتی و برخی روش‌های
+          تصمیم‌گیری و بهینه‌سازی آشنا می‌شویم.
+          این روش‌ها در بسیاری از مسائل همچنان اهمیت دارند؛
+          به‌ویژه هنگامی که ساختار مسئله یا دانش تخصصی قابل صورت‌بندی باشد.
+        </p>
+      </div>
+
+      <div class="note">
+        کارت‌های زیر نقشه موضوعی این قلمرو هستند.
+        تا زمان آماده‌سازی و کنترل کیفیت هر درس، وضعیت آن
+        «برنامه‌ریزی‌شده» باقی می‌ماند.
+        معرفی یک موضوع به معنی انتشار درس کامل آن نیست.
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="lessons">
+    <div class="container">
+
+      <div class="heading">
+        <h2>موضوعات این قلمرو</h2>
+        <p>
+          هفت موضوع مستقل این قلمرو بر اساس شناسه‌ها و ترتیب نقشه جامع
+          محتوای بخش آموزش تنظیم شده‌اند.
+        </p>
+      </div>
+
+      <div class="topics">
+
+        <!-- CLS-01 -->
+
+        <article class="topic" id="cls-01">
+
+          <div class="topic-top">
+            <span class="lesson-id">CLS-01</span>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </div>
+
+          <h3>هوش مصنوعی نمادین و بازنمایی دانش</h3>
+
+          <p>
+            آشنایی با رویکرد نمادین در هوش مصنوعی و روش‌های نمایش
+            مفاهیم، اشیا، ویژگی‌ها و روابط میان آن‌ها.
+            بررسی نقش بازنمایی دانش در ساخت سامانه‌هایی که
+            بر پایه اطلاعات و قواعد مشخص عمل می‌کنند.
+          </p>
+
+          <div class="topic-meta">
+            <span><strong>سطح:</strong> متوسط</span>
+            <span><strong>پیش‌نیاز:</strong> FND-03 و FND-04</span>
+          </div>
+
+          <div class="topic-footer">
+            <span class="status planned">درس هنوز منتشر نشده است</span>
+          </div>
+
+        </article>
+
+        <!-- CLS-02 -->
+
+        <article class="topic" id="cls-02">
+
+          <div class="topic-top">
+            <span class="lesson-id">CLS-02</span>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </div>
+
+          <h3>منطق و استنتاج در هوش مصنوعی</h3>
+
+          <p>
+            بررسی نقش منطق در بیان گزاره‌ها، صورت‌بندی روابط
+            و استخراج نتیجه از اطلاعات موجود.
+            آشنایی با استنتاج منطقی و جایگاه آن در سامانه‌های هوشمند.
+          </p>
+
+          <div class="topic-meta">
+            <span><strong>سطح:</strong> متوسط</span>
+            <span><strong>پیش‌نیاز:</strong> CLS-01 و آشنایی مقدماتی با گزاره‌ها</span>
+          </div>
+
+          <div class="topic-footer">
+            <span class="status planned">درس هنوز منتشر نشده است</span>
+          </div>
+
+        </article>
+
+        <!-- CLS-03 -->
+
+        <article class="topic" id="cls-03">
+
+          <div class="topic-top">
+            <span class="lesson-id">CLS-03</span>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </div>
+
+          <h3>جست‌وجو و روش‌های اکتشافی</h3>
+
+          <p>
+            بررسی چگونگی صورت‌بندی مسئله به شکل فضای حالت،
+            جست‌وجوی مسیرهای ممکن و استفاده از روش‌های اکتشافی
+            برای هدایت جست‌وجو به سوی راه‌حل مناسب.
+          </p>
+
+          <div class="topic-meta">
+            <span><strong>سطح:</strong> متوسط</span>
+            <span><strong>پیش‌نیاز:</strong> FND-04 و FND-06</span>
+          </div>
+
+          <div class="topic-footer">
+            <span class="status planned">درس هنوز منتشر نشده است</span>
+          </div>
+
+        </article>
+
+        <!-- CLS-04 -->
+
+        <article class="topic" id="cls-04">
+
+          <div class="topic-top">
+            <span class="lesson-id">CLS-04</span>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </div>
+
+          <h3>برنامه‌ریزی و مسائل ارضای محدودیت</h3>
+
+          <p>
+            آشنایی با برنامه‌ریزی در هوش مصنوعی و طراحی دنباله‌ای
+            از اعمال برای رسیدن به هدف.
+            همچنین بررسی مسائلی که در آن‌ها باید مجموعه‌ای از
+            محدودیت‌ها به‌طور هم‌زمان برآورده شوند.
+          </p>
+
+          <div class="topic-meta">
+            <span><strong>سطح:</strong> پیشرفته</span>
+            <span><strong>پیش‌نیاز:</strong> CLS-03 و CLS-01</span>
+          </div>
+
+          <div class="topic-footer">
+            <span class="status planned">درس هنوز منتشر نشده است</span>
+          </div>
+
+        </article>
+
+        <!-- CLS-05 -->
+
+        <article class="topic" id="cls-05">
+
+          <div class="topic-top">
+            <span class="lesson-id">CLS-05</span>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </div>
+
+          <h3>سیستم‌های خبره و سامانه‌های قاعده‌محور</h3>
+
+          <p>
+            شناخت ساختار سیستم‌های خبره، پایگاه دانش و موتور استنتاج.
+            بررسی چگونگی استفاده از دانش تخصصی و قواعد برای
+            ارائه نتیجه یا پیشنهاد در یک حوزه مشخص.
+          </p>
+
+          <div class="topic-meta">
+            <span><strong>سطح:</strong> مبتدی</span>
+            <span><strong>پیش‌نیاز:</strong> CLS-01 و CLS-02</span>
+          </div>
+
+          <div class="topic-footer">
+            <span class="status planned">درس هنوز منتشر نشده است</span>
+          </div>
+
+        </article>
+
+        <!-- CLS-06 -->
+
+        <article class="topic" id="cls-06">
+
+          <div class="topic-top">
+            <span class="lesson-id">CLS-06</span>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </div>
+
+          <h3>استدلال احتمالاتی و شبکه‌های بیزی</h3>
+
+          <p>
+            آشنایی با نقش احتمال در استدلال تحت عدم‌قطعیت،
+            بررسی وابستگی‌های احتمالاتی و شناخت شبکه‌های بیزی
+            به‌عنوان یکی از ابزارهای مدل‌سازی و استنتاج احتمالاتی.
+          </p>
+
+          <div class="topic-meta">
+            <span><strong>سطح:</strong> متوسط</span>
+            <span><strong>پیش‌نیاز:</strong> FND-05؛ احتمال پایه مفید است</span>
+          </div>
+
+          <div class="topic-footer">
+            <span class="status planned">درس هنوز منتشر نشده است</span>
+          </div>
+
+        </article>
+
+        <!-- CLS-07 -->
+
+        <article class="topic" id="cls-07">
+
+          <div class="topic-top">
+            <span class="lesson-id">CLS-07</span>
+            <span class="status planned">برنامه‌ریزی‌شده</span>
+          </div>
+
+          <h3>بازی‌ها، تصمیم‌گیری رقابتی و روش‌های بهینه‌سازی</h3>
+
+          <p>
+            بررسی مسائل تصمیم‌گیری در محیط‌های رقابتی،
+            جست‌وجو در بازی‌ها و روش‌هایی برای انتخاب
+            راه‌حل مناسب یا بهینه در میان گزینه‌های ممکن.
+          </p>
+
+          <div class="topic-meta">
+            <span><strong>سطح:</strong> متوسط</span>
+            <span><strong>پیش‌نیاز:</strong> CLS-03؛ احتمال پایه برای بخش تصادفی مفید است</span>
+          </div>
+
+          <div class="topic-footer">
+            <span class="status planned">درس هنوز منتشر نشده است</span>
+          </div>
+
+        </article>
+
+      </div>
+
+      <a class="return" href="../index.html">
+        ← بازگشت به مرکز آموزش
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+
+    <p>هوش مصنوعی؛ از افسانه تا واقعیت</p>
+
+    <p>
+      <a href="../index.html">مرکز آموزش هوش مصنوعی</a>
+      |
+      <a href="../../index.html">صفحه اصلی وب‌سایت</a>
+    </p>
+
+    <p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p>
+
+    <p>
+      <a
+        class="teacher-contact"
+        href="https://t.me/M_Farnood"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="ارتباط با مدرس از طریق تلگرام"
+      >
+        ارتباط با مدرس
+      </a>
+    </p>
+
+  </div>
+</footer>
+
+<!-- Floating page index -->
+
+<button
+  class="index-toggle"
+  id="indexToggle"
+  type="button"
+  aria-expanded="false"
+  aria-controls="indexPanel"
+>
+  فهرست صفحه
+</button>
+
+<nav
+  class="index-panel"
+  id="indexPanel"
+  aria-label="فهرست بخش‌های صفحه"
+  aria-hidden="true"
+>
+  <h2>فهرست این صفحه</h2>
+
+  <ul>
+    <li><a href="#top">معرفی قلمرو</a></li>
+    <li><a href="#introduction">در این قلمرو چه می‌آموزیم؟</a></li>
+    <li><a href="#lessons">موضوعات این قلمرو</a></li>
+    <li><a href="#cls-01">CLS-01 ـ هوش مصنوعی نمادین</a></li>
+    <li><a href="#cls-02">CLS-02 ـ منطق و استنتاج</a></li>
+    <li><a href="#cls-03">CLS-03 ـ جست‌وجو</a></li>
+    <li><a href="#cls-04">CLS-04 ـ برنامه‌ریزی</a></li>
+    <li><a href="#cls-05">CLS-05 ـ سیستم‌های خبره</a></li>
+    <li><a href="#cls-06">CLS-06 ـ استدلال احتمالاتی</a></li>
+    <li><a href="#cls-07">CLS-07 ـ بازی‌ها و بهینه‌سازی</a></li>
+  </ul>
+
+  <button class="index-close" id="indexClose" type="button">
+    بستن فهرست
+  </button>
+</nav>
+
+<script>
+  // Floating page index
+
+  const indexToggle = document.getElementById("indexToggle");
+  const indexPanel = document.getElementById("indexPanel");
+  const indexClose = document.getElementById("indexClose");
+
+  function openIndex() {
+    indexPanel.classList.add("open");
+    indexPanel.setAttribute("aria-hidden", "false");
+    indexToggle.setAttribute("aria-expanded", "true");
+  }
+
+  function closeIndex() {
+    indexPanel.classList.remove("open");
+    indexPanel.setAttribute("aria-hidden", "true");
+    indexToggle.setAttribute("aria-expanded", "false");
+  }
+
+  indexToggle.addEventListener("click", () => {
+    const isOpen = indexPanel.classList.contains("open");
+
+    if (isOpen) {
+      closeIndex();
+    } else {
+      openIndex();
+    }
+  });
+
+  indexClose.addEventListener("click", () => {
+    closeIndex();
+    indexToggle.focus();
+  });
+
+  indexPanel.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeIndex);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeIndex();
+    }
+  });
+
+  document.addEventListener("click", event => {
+    const clickedInsidePanel = indexPanel.contains(event.target);
+    const clickedToggle = indexToggle.contains(event.target);
+
+    if (!clickedInsidePanel && !clickedToggle) {
+      closeIndex();
+    }
+  });
+</script>
+
 </body>
 </html>
