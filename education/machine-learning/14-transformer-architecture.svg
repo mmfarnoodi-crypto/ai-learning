@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+<title id="title">معماری ساده‌شده Transformer</title><desc id="desc">ورودی به بازنمایی برداری و اطلاعات موقعیت تبدیل می‌شود؛ سپس بلوک‌های توجه چندسری و شبکه پیش‌خور پردازش را انجام می‌دهند.</desc>
+<style>
+text{font-family:Vazirmatn,Tahoma,"Noto Naskh Arabic",sans-serif;fill:#20364d}
+.title{font-size:25px;font-weight:700}.label{font-size:18px}.small{font-size:15px}
+.box{fill:#eef4fa;stroke:#315d82;stroke-width:2}.accent{fill:#dcecf8;stroke:#245b91;stroke-width:2}
+.arrow{stroke:#315d82;stroke-width:2.5;fill:none;marker-end:url(#arr)}
+</style>
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#315d82"/></marker></defs>
+<text x="500" y="48" text-anchor="middle" class="title">نمای ساده‌شده Transformer</text>
+<g><rect x="350" y="85" width="300" height="55" rx="12" class="box"/><text x="500" y="120" text-anchor="middle" class="label">ورودی و توکن‌ها</text>
+<path d="M500 140V165" class="arrow"/><rect x="350" y="175" width="300" height="55" rx="12" class="box"/><text x="500" y="210" text-anchor="middle" class="label">بازنمایی + اطلاعات موقعیت</text>
+<path d="M500 230V255" class="arrow"/><rect x="300" y="265" width="400" height="75" rx="12" class="accent"/><text x="500" y="295" text-anchor="middle" class="label">توجه چندسری</text><text x="500" y="322" text-anchor="middle" class="small">Multi-Head Self-Attention</text>
+<path d="M500 340V365" class="arrow"/><rect x="350" y="375" width="300" height="55" rx="12" class="box"/><text x="500" y="410" text-anchor="middle" class="label">شبکه پیش‌خور</text>
+<path d="M500 430V455" class="arrow"/><rect x="350" y="465" width="300" height="55" rx="12" class="accent"/><text x="500" y="500" text-anchor="middle" class="label">بازنمایی / خروجی</text></g>
+<text x="840" y="295" text-anchor="middle" class="small">اتصال باقیمانده</text><path d="M710 300H790V405H660" class="arrow"/></svg>

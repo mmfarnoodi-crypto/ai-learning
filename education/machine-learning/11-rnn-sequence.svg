@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+<title id="title">شبکه بازگشتی در طول زمان</title><desc id="desc">در هر گام زمانی، ورودی فعلی و حالت پنهان منتقل‌شده از گام قبلی برای محاسبه حالت جدید استفاده می‌شوند.</desc>
+<style>
+text{font-family:Vazirmatn,Tahoma,"Noto Naskh Arabic",sans-serif;fill:#20364d}
+.title{font-size:25px;font-weight:700}.label{font-size:18px}.small{font-size:15px}
+.box{fill:#eef4fa;stroke:#315d82;stroke-width:2}.accent{fill:#dcecf8;stroke:#245b91;stroke-width:2}
+.arrow{stroke:#315d82;stroke-width:2.5;fill:none;marker-end:url(#arr)}
+</style>
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#315d82"/></marker></defs>
+<text x="500" y="55" text-anchor="middle" class="title">نمای بازشده RNN در طول زمان</text>
+<g><rect x="80" y="205" width="170" height="100" rx="14" class="box"/><rect x="415" y="205" width="170" height="100" rx="14" class="box"/><rect x="750" y="205" width="170" height="100" rx="14" class="box"/>
+<text x="165" y="245" text-anchor="middle" class="label">گام ۱</text><text x="165" y="275" text-anchor="middle" class="small">h₁</text>
+<text x="500" y="245" text-anchor="middle" class="label">گام ۲</text><text x="500" y="275" text-anchor="middle" class="small">h₂</text>
+<text x="835" y="245" text-anchor="middle" class="label">گام ۳</text><text x="835" y="275" text-anchor="middle" class="small">h₃</text>
+<path d="M250 255H405 M585 255H740" class="arrow"/>
+<path d="M165 145V195 M500 145V195 M835 145V195" class="arrow"/>
+<text x="165" y="125" text-anchor="middle" class="label">ورودی x₁</text><text x="500" y="125" text-anchor="middle" class="label">ورودی x₂</text><text x="835" y="125" text-anchor="middle" class="label">ورودی x₃</text>
+<path d="M165 315V385 M500 315V385 M835 315V385" class="arrow"/>
+<text x="165" y="420" text-anchor="middle" class="small">خروجی مرحله ۱</text><text x="500" y="420" text-anchor="middle" class="small">خروجی مرحله ۲</text><text x="835" y="420" text-anchor="middle" class="small">خروجی مرحله ۳</text></g>
+<text x="500" y="490" text-anchor="middle" class="small">حالت پنهان هر گام، بخشی از اطلاعات مراحل قبلی را به گام بعد منتقل می‌کند.</text></svg>

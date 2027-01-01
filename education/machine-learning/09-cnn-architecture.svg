@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+<title id="title">معماری ساده‌شده شبکه کانولوشنی</title><desc id="desc">تصویر ورودی از لایه‌های کانولوشن و نقشه ویژگی عبور می‌کند، ممکن است Pooling انجام شود و سپس طبقه‌بندی صورت گیرد.</desc>
+<style>
+text{font-family:Vazirmatn,Tahoma,"Noto Naskh Arabic",sans-serif;fill:#20364d}
+.title{font-size:25px;font-weight:700}.label{font-size:18px}.small{font-size:15px}
+.box{fill:#eef4fa;stroke:#315d82;stroke-width:2}.accent{fill:#dcecf8;stroke:#245b91;stroke-width:2}
+.arrow{stroke:#315d82;stroke-width:2.5;fill:none;marker-end:url(#arr)}
+</style>
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#315d82"/></marker></defs>
+<text x="500" y="48" text-anchor="middle" class="title">مسیر ساده پردازش تصویر در CNN</text>
+<g><rect x="55" y="190" width="145" height="150" rx="14" class="box"/><text x="127" y="170" text-anchor="middle" class="label">تصویر ورودی</text><path d="M78 215h100v100H78z" fill="#d7e3ed" stroke="#315d82" stroke-width="2"/><path d="M78 240h100 M78 265h100 M78 290h100 M103 215v100 M128 215v100 M153 215v100" stroke="#7895ad" stroke-width="1.5"/></g>
+<path d="M205 265H260" class="arrow"/>
+<rect x="270" y="190" width="145" height="150" rx="14" class="accent"/><text x="342" y="170" text-anchor="middle" class="label">کانولوشن</text><g fill="#8fb6d2"><rect x="295" y="215" width="25" height="25"/><rect x="330" y="215" width="25" height="25"/><rect x="365" y="215" width="25" height="25"/><rect x="295" y="250" width="25" height="25"/><rect x="330" y="250" width="25" height="25"/><rect x="365" y="250" width="25" height="25"/><rect x="295" y="285" width="25" height="25"/><rect x="330" y="285" width="25" height="25"/><rect x="365" y="285" width="25" height="25"/></g>
+<path d="M420 265H475" class="arrow"/><rect x="485" y="190" width="145" height="150" rx="14" class="box"/><text x="557" y="170" text-anchor="middle" class="label">نقشه ویژگی</text><g fill="#5f8fb5"><rect x="510" y="220" width="42" height="42"/><rect x="562" y="220" width="42" height="42"/><rect x="510" y="272" width="42" height="42"/><rect x="562" y="272" width="42" height="42"/></g>
+<path d="M635 265H690" class="arrow"/><rect x="700" y="190" width="115" height="150" rx="14" class="accent"/><text x="757" y="170" text-anchor="middle" class="label">Pooling</text><text x="757" y="275" text-anchor="middle" class="small">کاهش ابعاد</text>
+<path d="M820 265H865" class="arrow"/><rect x="875" y="190" width="100" height="150" rx="14" class="box"/><text x="925" y="170" text-anchor="middle" class="label">خروجی</text><text x="925" y="270" text-anchor="middle" class="small">طبقه‌بندی</text>
+<text x="500" y="425" text-anchor="middle" class="small">نمای آموزشی ساده‌شده؛ همه CNNها دقیقاً همین ساختار را ندارند.</text></svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+<title id="title">یادگیری انتقالی</title><desc id="desc">مدل ازپیش‌آموزش‌دیده روی وظیفه مبدأ، به‌عنوان نقطه شروع برای استخراج ویژگی یا تنظیم دقیق در وظیفه هدف استفاده می‌شود.</desc>
+<style>
+text{font-family:Vazirmatn,Tahoma,"Noto Naskh Arabic",sans-serif;fill:#20364d}
+.title{font-size:25px;font-weight:700}.label{font-size:18px}.small{font-size:15px}
+.box{fill:#eef4fa;stroke:#315d82;stroke-width:2}.accent{fill:#dcecf8;stroke:#245b91;stroke-width:2}
+.arrow{stroke:#315d82;stroke-width:2.5;fill:none;marker-end:url(#arr)}
+</style>
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#315d82"/></marker></defs>
+<text x="500" y="52" text-anchor="middle" class="title">یادگیری انتقالی: از وظیفه مبدأ به وظیفه هدف</text>
+<rect x="65" y="160" width="230" height="130" rx="16" class="box"/><text x="180" y="205" text-anchor="middle" class="label">داده مبدأ</text><text x="180" y="240" text-anchor="middle" class="small">تصاویر عمومی</text>
+<path d="M300 225H380" class="arrow"/><rect x="390" y="160" width="220" height="130" rx="16" class="accent"/><text x="500" y="205" text-anchor="middle" class="label">مدل پیش‌آموزش‌دیده</text><text x="500" y="240" text-anchor="middle" class="small">بازنمایی آموخته‌شده</text>
+<path d="M615 225H695" class="arrow"/><rect x="705" y="160" width="230" height="130" rx="16" class="box"/><text x="820" y="205" text-anchor="middle" class="label">وظیفه هدف</text><text x="820" y="240" text-anchor="middle" class="small">تشخیص عیب قطعه</text>
+<path d="M500 300V370" class="arrow"/><rect x="335" y="380" width="330" height="95" rx="15" class="accent"/><text x="500" y="418" text-anchor="middle" class="label">استخراج ویژگی یا تنظیم دقیق</text><text x="500" y="448" text-anchor="middle" class="small">Feature Extraction / Fine-Tuning</text>
+<text x="500" y="520" text-anchor="middle" class="small">انتقال دانش مفید است، اما موفقیت در مسئله جدید تضمین‌شده نیست.</text></svg>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="درس ML-07: یادگیری عمیق و خانواده معماری‌های شبکه عصبی؛ آموزش CNN، RNN، LSTM، GRU، Attention، Transformer و یادگیری انتقالی.">
+<title>ML-07 | یادگیری عمیق و خانواده معماری‌های شبکه عصبی</title>
+<link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/machine-learning/deep-learning.html">
+<style>
+:root{--navy:#17365d;--blue:#245b91;--ink:#243244;--muted:#586779;--line:#d8e0e8;--paper:#fff;--soft:#f3f6f9;--accent:#e7f0f8;--good:#176b45;--bad:#a52b35}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:#f5f7fa;color:var(--ink);font-family:Vazirmatn,Tahoma,"Noto Naskh Arabic",sans-serif;font-size:17px;line-height:2}
+a{color:#155b91;text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+.container{width:min(940px,calc(100% - 28px));margin:auto}
+header{background:linear-gradient(135deg,#153653,#245b91);color:white;padding:34px 0 28px}
+header h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.65;margin:.2rem 0}
+header p{margin:.3rem 0;color:#e9f1f8}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.meta span{border:1px solid #ffffff65;border-radius:999px;padding:2px 12px;font-size:.88rem}
+main{padding:22px 0 40px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(17px,3vw,28px);margin:18px 0;box-shadow:0 3px 14px #18334d0a}
+h2{font-size:1.42rem;color:var(--navy);line-height:1.7;margin:0 0 12px}
+h3{font-size:1.12rem;color:#244b70;margin:22px 0 8px}
+p{margin:9px 0}li{margin:5px 0}
+.lead{font-size:1.08rem}.callout{background:var(--accent);border-right:4px solid var(--blue);padding:13px 16px;border-radius:10px;margin:15px 0}
+.note{color:var(--muted);font-size:.92rem}.figure{margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.figure img{display:block;width:100%;height:auto}.figure figcaption{font-size:.9rem;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:right;vertical-align:top}
+th{background:#eaf0f6;color:#17365d}
+.quiz-question{border-top:1px solid var(--line);padding:15px 0}
+.quiz-question label{display:block;padding:5px 0;cursor:pointer}
+.feedback{display:none;margin-top:8px;padding:9px 12px;border-radius:9px}
+.feedback.show{display:block}.feedback.good{background:#e8f5ee;color:var(--good)}.feedback.bad{background:#fff0f0;color:var(--bad)}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:9px 16px;background:var(--navy);color:white}
+button.secondary{background:#e8eef4;color:#17365d;border:1px solid #cbd7e2}
+.result{font-weight:bold;margin-right:10px}
+footer{background:#e9eef3;padding:22px 0;text-align:center;color:#425365}
+.contact{display:inline-block;margin-top:8px;font-weight:bold}
+.index-toggle{position:fixed;right:14px;bottom:16px;z-index:20;background:#17365d;color:#fff;box-shadow:0 4px 15px #0003}
+.index-panel{position:fixed;right:12px;bottom:66px;width:min(340px,calc(100vw - 24px));max-height:72vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 8px 30px #0003;z-index:21;display:none}
+.index-panel.open{display:block}.index-panel h2{font-size:1.08rem}.index-panel ul{padding-right:20px}.index-panel a{font-size:.92rem}
+:focus-visible{outline:3px solid #e19b28;outline-offset:3px}
+@media(max-width:600px){body{font-size:16px;line-height:1.95}.panel{border-radius:12px}table{font-size:.84rem}th,td{padding:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="container">
+<p>قلمرو سوم آموزش | یادگیری ماشین و شبکه‌های عصبی</p>
+<h1>ML-07 | یادگیری عمیق و خانواده معماری‌های شبکه عصبی</h1>
+<p class="lead">چرا برای حل مسائل مختلف، به معماری‌های متفاوت شبکه عصبی نیاز داریم؟</p>
+<div class="meta"><span>سطح: مقدماتی تا متوسط</span><span>پیش‌نیاز: ML-06</span><span>زمان مطالعه: ۷۵ تا ۹۰ دقیقه</span></div>
+</div></header>
+<main class="container">
+<section class="panel" id="goals">
+<h2>هدف‌های یادگیری و راهنمای مطالعه</h2>
+<p>پس از مطالعه این درس، باید بتوانید مفهوم یادگیری عمیق و یادگیری بازنمایی را توضیح دهید، تفاوت ساختار داده‌های تصویری و ترتیبی را تشخیص دهید، خانواده‌های مهم CNN، RNN، LSTM، GRU و Transformer را بشناسید و برای یک مسئله ساده، گزینه‌های معماری مناسب را با دلیل پیشنهاد کنید.</p>
+<ul><li>پیش‌نیاز: آشنایی با نورون، لایه، انتشار رو به جلو، تابع زیان و آموزش شبکه در ML-06.</li><li>روش مطالعه: مثال‌های صنعتی را دنبال کنید و در پایان خودسنجی را انجام دهید.</li><li>یادآوری: معرفی معماری‌ها به معنی تضمین عملکرد آن‌ها در کاربرد واقعی نیست.</li></ul>
+</section>
+
+<section class="panel" id="s1"><h2>۱. از شبکه عصبی تا یادگیری عمیق</h2>
+<p>در درس قبل دیدیم شبکه عصبی مصنوعی از واحدهای محاسباتی متصل تشکیل می‌شود. هر نورون ورودی‌ها را با وزن‌ها ترکیب می‌کند، بایاس را می‌افزاید و پس از تابع فعال‌سازی خروجی می‌دهد. برای برآورد وضعیت یک موتور، می‌توان دما، لرزش و جریان را به‌عنوان ورودی در نظر گرفت.</p>
+<p>اما اگر بخواهیم از روی تصویر یک قطعه فلزی، ترک‌های ریز را تشخیص دهیم، با داده‌ای بسیار پیچیده‌تر از چند عدد روبه‌رو هستیم. شبکه‌های دارای لایه‌های متعدد می‌توانند بازنمایی‌های پیچیده‌تری از چنین داده‌هایی یاد بگیرند. این رویکرد را <b>یادگیری عمیق (Deep Learning یا DL)</b> می‌نامیم.</p>
+<p>یادگیری عمیق شاخه‌ای از یادگیری ماشین است که معمولاً از شبکه‌های عصبی عمیق برای یادگیری الگوها و بازنمایی‌های چندسطحی استفاده می‌کند. هر شبکه عصبی الزاماً عمیق نیست و همه روش‌های یادگیری ماشین نیز شبکه عصبی نیستند؛ درخت تصمیم و ماشین بردار پشتیبان (SVM) نمونه‌هایی از روش‌های دیگرند.</p>
+<figure class="figure"><img src="08-deep-learning-representation.svg" alt="رابطه یادگیری ماشین و یادگیری عمیق و نمونه‌ای از یادگیری بازنمایی در لایه‌های شبکه"><figcaption>یادگیری عمیق زیرمجموعه‌ای از یادگیری ماشین است؛ شبکه‌های عصبی عمیق ابزار رایج آن هستند.</figcaption></figure>
+<div class="callout"><b>نکته:</b> لایه بیشتر الزاماً به معنی عملکرد بهتر نیست. کیفیت داده، معماری، روش آموزش، منابع محاسباتی و تناسب مدل با مسئله تعیین‌کننده‌اند.</div>
+</section>
+
+<section class="panel" id="s2"><h2>۲. یادگیری عمیق چگونه ویژگی‌ها را یاد می‌گیرد؟</h2>
+<p><b>ویژگی (Feature)</b> مشخصه‌ای از داده است که برای حل مسئله اهمیت دارد. در مثال موتور، دما، لرزش و جریان ویژگی‌اند. در تصویر قطعه، الگوهای لبه، بافت، روشنایی و شکل نواحی ممکن است اطلاعات مفیدی باشند.</p>
+<p>در برخی روش‌ها، متخصص ویژگی‌ها را به‌صورت دستی طراحی و استخراج می‌کند. در <b>یادگیری بازنمایی (Representation Learning)</b>، مدل با دیدن نمونه‌های آموزشی، بازنمایی‌هایی را یاد می‌گیرد که برای وظیفه موردنظر مفیدند. در شبکه تصویری، لایه‌های اولیه ممکن است به الگوهای ساده‌تر و لایه‌های بعدی به ترکیب‌های پیچیده‌تر پاسخ دهند؛ این توصیف شهودی است و نباید هر نورون را معادل یک مفهوم انسانی مشخص دانست.</p>
+<p>شبکه خودش «نمی‌داند» چه چیزی مهم است. داده و برچسب آموزشی، تابع زیان، پس‌انتشار و الگوریتم بهینه‌سازی در کنار طراحی انسان، وزن‌ها را به‌تدریج تنظیم می‌کنند. کیفیت داده، معماری، برچسب‌ها و شیوه ارزیابی بر نتیجه اثر می‌گذارند.</p>
+<figure class="figure"><img src="08-deep-learning-representation.svg" alt="نمایش شماتیک تبدیل داده خام به بازنمایی‌های چندسطحی در شبکه عمیق"><figcaption>بازنمایی‌ها در طول لایه‌ها تغییر می‌کنند؛ شکل دقیق آن‌ها به مدل و داده وابسته است.</figcaption></figure>
+</section>
+
+<section class="panel" id="s3"><h2>۳. چرا یک معماری برای همه مسائل کافی نیست؟</h2>
+<p>تصویر قطعه، متن گزارش تعمیرکار و توالی لرزش موتور، ساختار یکسانی ندارند. در تصویر، روابط مکانی پیکسل‌ها مهم‌اند؛ در متن، ترتیب واژه‌ها و ارتباط معنایی اهمیت دارد؛ در داده زمانی، ترتیب اندازه‌گیری‌ها و وابستگی میان گذشته و حال ممکن است مهم باشد.</p>
+<p><b>معماری شبکه عصبی (Neural Network Architecture)</b> یعنی سازمان‌دهی لایه‌ها و مسیر جریان اطلاعات در شبکه. CNN، RNN و Transformer نمونه‌هایی از خانواده‌های معماری‌اند. این دسته‌بندی مطلق نیست: Transformer در تصویر نیز کاربرد دارد و CNN می‌تواند در برخی مسائل صوتی و زمانی به کار رود.</p>
+<p>معماری را با الگوریتم آموزش اشتباه نگیریم: معماری ساختار شبکه را مشخص می‌کند؛ الگوریتم آموزش روش تنظیم پارامترهای آن را تعیین می‌کند.</p>
+<table><thead><tr><th>نوع داده</th><th>ویژگی ساختاری مهم</th><th>خانواده‌های قابل بررسی</th></tr></thead><tbody>
+<tr><td>تصویر</td><td>ارتباط مکانی و الگوهای محلی</td><td>CNN، مدل‌های مبتنی بر Transformer</td></tr>
+<tr><td>متن</td><td>ترتیب و ارتباط معنایی</td><td>Transformer و معماری‌های دیگر</td></tr>
+<tr><td>داده زمانی</td><td>ترتیب و وابستگی زمانی</td><td>RNN، LSTM، GRU، CNN یک‌بعدی، Transformer و مدل‌های آماری</td></tr>
+</tbody></table>
+</section>
+
+<section class="panel" id="s4"><h2>۴. شبکه‌های عصبی کانولوشنی (CNN)</h2>
+<p>شبکه عصبی کانولوشنی (Convolutional Neural Network یا CNN) یکی از معماری‌های مهم پردازش تصویر است. این شبکه با عملیات <b>کانولوشن (Convolution)</b> الگوهای مکانی را از تصویر استخراج می‌کند.</p>
+<p>فیلتر یا هسته (Kernel) ماتریسی کوچک از ضرایب است که روی نواحی تصویر حرکت می‌کند. در هر موقعیت، مقادیر آن با مقادیر پیکسل‌های همان ناحیه ترکیب می‌شوند و یک مقدار خروجی می‌سازند. خروجی حاصل، بخشی از <b>نقشه ویژگی (Feature Map)</b> است. فیلترها در جریان آموزش تنظیم می‌شوند.</p>
+<figure class="figure"><img src="09-cnn-architecture.svg" alt="مسیر پردازش تصویر در شبکه کانولوشنی از ورودی تا نقشه ویژگی و طبقه‌بندی"><figcaption>نمای ساده‌شده اجزای رایج یک CNN؛ همه مدل‌ها دقیقاً همین چیدمان را ندارند.</figcaption></figure>
+<figure class="figure"><img src="10-convolution-filter.svg" alt="فیلتر سه در سه که روی ماتریس پیکسل حرکت می‌کند و نقشه ویژگی می‌سازد"><figcaption>فیلتر با حرکت روی تصویر، پاسخ خود به الگوهای محلی را محاسبه می‌کند.</figcaption></figure>
+<p><b>Pooling</b> روشی برای کاهش ابعاد فضایی نقشه ویژگی است. برای نمونه، Max Pooling بیشترین مقدار هر ناحیه را نگه می‌دارد. این کار می‌تواند محاسبات را کاهش دهد، اما ممکن است بخشی از جزئیات مکانی را نیز حذف کند.</p>
+</section>
+
+<section class="panel" id="s5"><h2>۵. یک CNN چگونه تصویر را پردازش می‌کند؟</h2>
+<p>فرض کنید می‌خواهیم تصاویر قطعات سالم و ترک‌دار را دسته‌بندی کنیم. تصویر وارد شبکه می‌شود؛ لایه‌های کانولوشن الگوهای تصویری را استخراج می‌کنند؛ در صورت استفاده، Pooling ابعاد برخی نقشه‌ها را کاهش می‌دهد؛ سپس بخش پایانی شبکه خروجی طبقه‌بندی را تولید می‌کند.</p>
+<p>در آموزش، پیش‌بینی مدل با برچسب نمونه مقایسه می‌شود. تابع زیان خطا را اندازه می‌گیرد و فرایند آموزش پارامترها را اصلاح می‌کند. برای کاربرد صنعتی، کیفیت دوربین، نور، زاویه تصویربرداری، تنوع نمونه‌ها و شرایط محیطی اهمیت دارند. وجود CNN به‌تنهایی تشخیص قابل‌اعتماد را تضمین نمی‌کند.</p>
+</section>
+
+<section class="panel" id="s6"><h2>۶. شبکه‌های عصبی بازگشتی (RNN)</h2>
+<p>بعضی داده‌ها ترتیبی‌اند: دمای موتور در ساعت‌های متوالی، لرزش دستگاه در طول زمان، واژه‌های جمله یا سیگنال صوتی. در این موارد، ترتیب داده‌ها اهمیت دارد.</p>
+<p><b>شبکه عصبی بازگشتی (Recurrent Neural Network یا RNN)</b> هنگام پردازش هر ورودی، از اطلاعات همان مرحله و بخشی از اطلاعات مراحل پیشین استفاده می‌کند. این اطلاعات از طریق <b>حالت پنهان (Hidden State)</b> منتقل می‌شوند.</p>
+<figure class="figure"><img src="11-rnn-sequence.svg" alt="نمایش بازشده شبکه بازگشتی در چند گام زمانی و انتقال حالت پنهان"><figcaption>در هر گام، ورودی فعلی و حالت منتقل‌شده از گام قبلی در محاسبه نقش دارند.</figcaption></figure>
+<p>در RNN ساده، یادگیری وابستگی‌های بسیار بلندمدت دشوار است. یکی از دلایل ممکن، <b>محوشدن گرادیان (Vanishing Gradient)</b> است؛ یعنی گرادیان در زنجیره محاسباتی طولانی بسیار کوچک می‌شود و اصلاح پارامترهای مرتبط با اطلاعات دور دشوارتر می‌گردد.</p>
+</section>
+
+<section class="panel" id="s7"><h2>۷. محدودیت RNN و پیدایش LSTM و GRU</h2>
+<p>برای کاهش برخی محدودیت‌های RNN، معماری‌هایی مانند <b>LSTM</b> و <b>GRU</b> توسعه یافتند. LSTM از دروازه‌هایی برای کنترل جریان اطلاعات استفاده می‌کند: چه چیزی حفظ شود، چه چیزی کنار گذاشته شود و چه اطلاعات تازه‌ای به حالت حافظه افزوده شود.</p>
+<figure class="figure"><img src="12-lstm-gates.svg" alt="ساختار مفهومی سلول LSTM شامل دروازه فراموشی، ورودی و خروجی و مسیر حالت سلولی"><figcaption>نمای مفهومی LSTM؛ جزئیات ریاضی دروازه‌ها در منابع تخصصی آمده است.</figcaption></figure>
+<p>GRU نیز از دروازه‌ها استفاده می‌کند، اما ساختار آن معمولاً ساده‌تر و دارای دروازه‌های کمتری است. هیچ‌کدام در همه مسائل برتر نیستند؛ انتخاب به داده، اندازه مجموعه آموزشی، هزینه محاسباتی و معیار ارزیابی بستگی دارد.</p>
+</section>
+
+<section class="panel" id="s8"><h2>۸. سازوکار توجه (Attention)</h2>
+<p>در جمله «موتور پس از افزایش دما متوقف شد، زیرا سیستم حفاظتی آن فعال شده بود»، برای تفسیر «آن» باید ارتباط آن را با بخش‌های دیگر جمله بررسی کنیم. سازوکار <b>توجه (Attention)</b> به مدل امکان می‌دهد میزان ارتباط بخش‌های مختلف ورودی را محاسبه کند.</p>
+<p>در این سازوکار سه بردار نقش اصلی دارند: <b>Query</b> یا پرس‌وجو، <b>Key</b> یا کلید و <b>Value</b> یا مقدار. Query و Key برای محاسبه میزان ارتباط به کار می‌روند و Value اطلاعاتی است که بر اساس وزن‌های توجه ترکیب می‌شود.</p>
+<p>در <b>خودتوجهی (Self-Attention)</b>، بخش‌های مختلف همان ورودی با یکدیگر ارتباط محاسباتی برقرار می‌کنند. این سازوکار یکی از اجزای محوری Transformer است.</p>
+<figure class="figure"><img src="13-self-attention.svg" alt="نمایش Query و Key برای محاسبه وزن توجه و ترکیب بردارهای Value"><figcaption>وزن‌های توجه تعیین می‌کنند هر Value چه سهمی در خروجی ترکیبی داشته باشد.</figcaption></figure>
+</section>
+
+<section class="panel" id="s9"><h2>۹. معماری Transformer</h2>
+<p>معماری Transformer در مقاله <i>Attention Is All You Need</i> در سال ۲۰۱۷ معرفی شد. این معماری از سازوکار توجه برای مدل‌کردن ارتباط میان بخش‌های ورودی استفاده می‌کند. برخلاف RNN ساده، پردازش بسیاری از موقعیت‌های توالی در مرحله آموزش می‌تواند موازی انجام شود.</p>
+<figure class="figure"><img src="14-transformer-architecture.svg" alt="نمای ساده معماری Transformer شامل ورودی، کدگذاری موقعیت، چندسر توجه، شبکه پیش‌خور و خروجی"><figcaption>نمای آموزشی ساده‌شده؛ پیاده‌سازی‌های جدید Transformer ممکن است با این نمودار تفاوت داشته باشند.</figcaption></figure>
+<h3>اجزای مهم</h3>
+<ul><li><b>کدگذاری موقعیت (Positional Encoding):</b> اطلاعات موقعیت را به بازنمایی ورودی می‌افزاید.</li><li><b>خودتوجهی (Self-Attention):</b> ارتباط بخش‌های مختلف ورودی را محاسبه می‌کند.</li><li><b>توجه چندسری (Multi-Head Attention):</b> امکان بررسی روابط از چند مسیر محاسباتی را فراهم می‌کند.</li><li><b>شبکه پیش‌خور (Feed-Forward Network):</b> پردازش بیشتری روی بازنمایی‌ها انجام می‌دهد.</li><li><b>اتصالات باقیمانده و نرمال‌سازی:</b> به پایداری و کارآمدی آموزش کمک می‌کنند.</li></ul>
+<p>Transformer فقط برای متن نیست و در تصویر، صوت و حوزه‌های دیگر نیز استفاده می‌شود. مدل‌های زبانی بزرگ معاصر عموماً بر پایه Transformer یا گونه‌های توسعه‌یافته آن ساخته شده‌اند. بااین‌حال، هزینه محاسباتی، طول ورودی، داده و نوع مسئله در انتخاب آن مهم‌اند؛ Transformer همیشه بهترین گزینه نیست.</p>
+</section>
+
+<section class="panel" id="s10"><h2>۱۰. یادگیری انتقالی (Transfer Learning)</h2>
+<p>آموزش یک شبکه عمیق از ابتدا ممکن است به داده فراوان و منابع محاسباتی نیاز داشته باشد. در <b>یادگیری انتقالی (Transfer Learning)</b> از دانشی استفاده می‌کنیم که مدل قبلاً در مسئله یا مجموعه‌داده دیگری آموخته است. برای نمونه، مدلی که با تصاویر عمومی آموزش دیده می‌تواند نقطه شروعی برای مسئله تشخیص عیب قطعات باشد.</p>
+<figure class="figure"><img src="15-transfer-learning.svg" alt="انتقال مدل ازپیش‌آموزش‌دیده از وظیفه مبدأ به وظیفه هدف و تنظیم نهایی"><figcaption>مدل ازپیش‌آموزش‌دیده می‌تواند برای مسئله جدید به‌عنوان نقطه شروع استفاده شود.</figcaption></figure>
+<p>در <b>استخراج ویژگی (Feature Extraction)</b> بخش عمده مدل ثابت نگه داشته می‌شود. در <b>تنظیم دقیق (Fine-Tuning)</b> بخشی از پارامترها یا همه آن‌ها با داده مسئله جدید دوباره آموزش داده می‌شوند. انتقال یادگیری می‌تواند هزینه را کاهش دهد، اما موفقیت آن تضمین‌شده نیست؛ تفاوت زیاد میان داده مبدأ و هدف ممکن است کارایی را محدود کند.</p>
+</section>
+
+<section class="panel" id="s11"><h2>۱۱. مقایسه معماری‌ها و انتخاب مدل مناسب</h2>
+<table><thead><tr><th>معماری</th><th>کاربردهای متداول</th><th>ویژگی مهم</th></tr></thead><tbody>
+<tr><td>CNN</td><td>تصویر و برخی داده‌های مکانی</td><td>استخراج الگوهای محلی</td></tr>
+<tr><td>RNN</td><td>داده‌های ترتیبی</td><td>انتقال حالت میان گام‌ها</td></tr>
+<tr><td>LSTM / GRU</td><td>برخی توالی‌های دارای وابستگی زمانی</td><td>کنترل دروازه‌ای جریان اطلاعات</td></tr>
+<tr><td>Transformer</td><td>متن، تصویر، صوت و توالی‌ها</td><td>سازوکار توجه و امکان پردازش موازی</td></tr>
+<tr><td>مدل انتقالی</td><td>مسائل مرتبط با وظیفه قبلی</td><td>استفاده مجدد از بازنمایی آموخته‌شده</td></tr>
+</tbody></table>
+<p>برای انتخاب مدل باید نوع و حجم داده، دسترسی به برچسب معتبر، منابع محاسباتی، سرعت پاسخ‌گویی، هزینه خطا، قابلیت توضیح‌پذیری و معیار ارزیابی را در نظر گرفت.</p>
+<p>در کارخانه، CNN می‌تواند برای بررسی تصویر قطعه گزینه‌ای باشد؛ Transformer برای تحلیل گزارش متنی قابل بررسی است؛ و برای توالی لرزش موتور می‌توان RNN، LSTM، GRU، CNN یک‌بعدی، Transformer یا حتی مدل‌های آماری را مقایسه کرد. تصمیم نهایی باید بر اساس آزمون روی داده واقعی گرفته شود.</p>
+</section>
+
+<section class="panel" id="s12"><h2>۱۲. جمع‌بندی و ارزیابی</h2>
+<p>یادگیری عمیق از شبکه‌های عصبی عمیق برای یادگیری بازنمایی‌های پیچیده استفاده می‌کند. CNN برای الگوهای مکانی، RNN و گونه‌های آن برای برخی داده‌های ترتیبی، و Transformer برای مدل‌کردن روابط میان بخش‌های ورودی به کار می‌روند. یادگیری انتقالی امکان استفاده مجدد از دانش مدل‌های پیش‌آموزش‌دیده را فراهم می‌کند.</p>
+<div class="callout"><b>اصل کلیدی:</b> هیچ معماری‌ای به‌تنهایی تضمین‌کننده حل درست مسئله نیست. کیفیت داده، طراحی آزمایش، روش آموزش، ارزیابی مستقل و شرایط واقعی استفاده در نتیجه نقش دارند.</div>
+<h3>تمرین موقعیتی</h3>
+<p>کارخانه‌ای می‌خواهد (۱) ترک سطحی قطعات را از تصویر تشخیص دهد، (۲) گزارش‌های متنی تعمیرکاران را تحلیل کند و (۳) وضعیت موتور را از توالی لرزش و دما پیش‌بینی کند. برای هر کار یک یا چند معماری پیشنهاد کنید و دلیل انتخاب و روش ارزیابی خود را توضیح دهید.</p>
+<details><summary><b>مشاهده پاسخ تشریحی پیشنهادی</b></summary><p>برای تصویر، CNN و مدل‌های مبتنی بر Transformer قابل بررسی‌اند. برای متن، Transformer گزینه‌ای مهم است. برای داده زمانی موتور، LSTM، GRU، CNN یک‌بعدی، Transformer و روش‌های آماری می‌توانند مقایسه شوند. انتخاب نهایی به آزمایش روی داده واقعی، معیار خطا، هزینه اجرا و شرایط محیطی وابسته است.</p></details>
+<h3>خودسنجی</h3>
+<p>برای هر پرسش یک گزینه را انتخاب کنید. پس از ثبت پاسخ، توضیح هر مورد نمایش داده می‌شود.</p>
+<form id="quiz">
+<div class="quiz-question" data-answer="b" data-explain="یادگیری عمیق معمولاً از شبکه‌های عصبی عمیق استفاده می‌کند؛ اما همه روش‌های ML شبکه عصبی نیستند."><b>۱. کدام عبارت درست‌تر است؟</b><label><input type="radio" name="q1" value="a"> همه روش‌های ML شبکه عصبی‌اند.</label><label><input type="radio" name="q1" value="b"> یادگیری عمیق معمولاً از شبکه‌های عصبی عمیق استفاده می‌کند.</label><label><input type="radio" name="q1" value="c"> هر شبکه عصبی الزاماً عمیق است.</label><div class="feedback"></div></div>
+<div class="quiz-question" data-answer="a" data-explain="CNN با کانولوشن می‌تواند الگوهای مکانی داده‌هایی مانند تصویر را استخراج کند."><b>۲. ویژگی مهم CNN چیست؟</b><label><input type="radio" name="q2" value="a"> استخراج الگوهای مکانی</label><label><input type="radio" name="q2" value="b"> کنترل حافظه با دروازه‌های LSTM</label><label><input type="radio" name="q2" value="c"> حذف نیاز به داده آموزشی</label><div class="feedback"></div></div>
+<div class="quiz-question" data-answer="c" data-explain="در RNN، حالت پنهان بخشی از اطلاعات مراحل پیشین را به مرحله بعد منتقل می‌کند."><b>۳. حالت پنهان در RNN چه نقشی دارد؟</b><label><input type="radio" name="q3" value="a"> ذخیره پاسخ صحیح نهایی</label><label><input type="radio" name="q3" value="b"> حذف ترتیب داده</label><label><input type="radio" name="q3" value="c"> انتقال بخشی از اطلاعات مراحل قبلی</label><div class="feedback"></div></div>
+<div class="quiz-question" data-answer="b" data-explain="خودتوجهی ارتباط بخش‌های مختلف همان ورودی را محاسبه می‌کند."><b>۴. Self-Attention چه می‌کند؟</b><label><input type="radio" name="q4" value="a"> داده را تصادفی می‌کند.</label><label><input type="radio" name="q4" value="b"> ارتباط میان بخش‌های ورودی را محاسبه می‌کند.</label><label><input type="radio" name="q4" value="c"> وزن‌ها را بدون آموزش ثابت می‌کند.</label><div class="feedback"></div></div>
+<div class="quiz-question" data-answer="a" data-explain="یادگیری انتقالی امکان استفاده از بازنمایی‌ها یا پارامترهای مدل ازپیش‌آموزش‌دیده را می‌دهد."><b>۵. مزیت یادگیری انتقالی چیست؟</b><label><input type="radio" name="q5" value="a"> استفاده مجدد از دانشی که مدل قبلاً آموخته است.</label><label><input type="radio" name="q5" value="b"> تضمین دقت صددرصد</label><label><input type="radio" name="q5" value="c"> حذف نیاز به ارزیابی</label><div class="feedback"></div></div>
+<div><button type="submit">بررسی پاسخ‌ها</button> <button type="reset" class="secondary">پاک‌کردن پاسخ‌ها</button> <span id="quizResult" class="result" aria-live="polite"></span></div>
+</form>
+</section>
+
+<section class="panel" id="sources"><h2>منابع علمی و مطالعه تکمیلی</h2>
+<ol>
+<li>Goodfellow, I., Bengio, Y., & Courville, A. (2016). <i>Deep Learning</i>. MIT Press. <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">کتاب برخط</a>.</li>
+<li>LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep Learning. <i>Nature</i>. <a href="https://doi.org/10.1038/nature14539" target="_blank" rel="noopener noreferrer">DOI</a>.</li>
+<li>Vaswani, A., et al. (2017). Attention Is All You Need. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">arXiv</a>.</li>
+<li>Hochreiter, S., & Schmidhuber, J. (1997). Long Short-Term Memory. <i>Neural Computation</i>. <a href="https://doi.org/10.1162/neco.1997.9.8.1735" target="_blank" rel="noopener noreferrer">DOI</a>.</li>
+<li>Google. <i>Machine Learning Crash Course</i>. <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">دوره آموزشی</a>.</li>
+</ol>
+<p class="note">منابع برای مطالعه تکمیلی‌اند و جایگزین توضیح‌های اصلی درس نیستند. پیوندها باید پیش از انتشار نهایی از نظر دسترس‌پذیری بررسی شوند.</p>
+</section>
+</main>
+<footer><div class="container"><b>هوش مصنوعی؛ از افسانه تا واقعیت</b><p><a href="index.html">قلمرو یادگیری ماشین</a> | <a href="../index.html">مرکز آموزش</a> | <a href="../../index.html">صفحه اصلی</a></p><a class="contact" href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer">ارتباط با مدرس</a></div></footer>
+<button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">فهرست درس</button>
+<nav class="index-panel" id="indexPanel" aria-label="فهرست شناور درس" aria-hidden="true"><h2>فهرست این درس</h2><ul>
+<li><a href="#goals">هدف‌ها و راهنمای مطالعه</a></li><li><a href="#s1">۱. از شبکه عصبی تا یادگیری عمیق</a></li><li><a href="#s2">۲. یادگیری ویژگی‌ها</a></li><li><a href="#s3">۳. معماری‌های متفاوت</a></li><li><a href="#s4">۴. CNN</a></li><li><a href="#s5">۵. پردازش تصویر در CNN</a></li><li><a href="#s6">۶. RNN</a></li><li><a href="#s7">۷. LSTM و GRU</a></li><li><a href="#s8">۸. Attention</a></li><li><a href="#s9">۹. Transformer</a></li><li><a href="#s10">۱۰. یادگیری انتقالی</a></li><li><a href="#s11">۱۱. مقایسه معماری‌ها</a></li><li><a href="#s12">۱۲. جمع‌بندی و خودسنجی</a></li><li><a href="#sources">منابع</a></li></ul><button id="indexClose" class="secondary">بستن فهرست</button></nav>
+<script>
+(()=>{const t=document.getElementById('indexToggle'),p=document.getElementById('indexPanel'),c=document.getElementById('indexClose');
+function close(){p.classList.remove('open');p.setAttribute('aria-hidden','true');t.setAttribute('aria-expanded','false')}
+t.addEventListener('click',()=>{const open=!p.classList.contains('open');p.classList.toggle('open',open);p.setAttribute('aria-hidden',String(!open));t.setAttribute('aria-expanded',String(open));if(open)p.querySelector('a')?.focus()});
+c.addEventListener('click',()=>{close();t.focus()});p.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const f=document.getElementById('quiz');f.addEventListener('submit',e=>{e.preventDefault();let score=0;const qs=[...f.querySelectorAll('.quiz-question')];qs.forEach(q=>{const x=q.querySelector('input:checked'),ok=x&&x.value===q.dataset.answer;if(ok)score++;const b=q.querySelector('.feedback');b.className='feedback show '+(ok?'good':'bad');b.textContent=(ok?'درست است. ':'نیاز به بازبینی دارد. ')+q.dataset.explain});document.getElementById('quizResult').textContent=`نتیجه: ${score} از ${qs.length} — `+(score>=4?'عملکرد خوب؛ می‌توانید به درس بعد بروید.':score>=3?'پاسخ‌های نادرست را مرور کنید.':'پیشنهاد می‌شود درس و مثال‌ها را دوباره مطالعه کنید.')});
+f.addEventListener('reset',()=>{f.querySelectorAll('.feedback').forEach(b=>{b.className='feedback';b.textContent='' });document.getElementById('quizResult').textContent=''});
+})();
+</script>
+</body></html>

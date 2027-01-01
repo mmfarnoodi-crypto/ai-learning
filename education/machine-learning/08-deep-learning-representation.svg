@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+<title id="title">یادگیری ماشین، یادگیری عمیق و یادگیری بازنمایی</title><desc id="desc">یادگیری عمیق زیرمجموعه یادگیری ماشین است و معمولاً از شبکه‌های عصبی عمیق استفاده می‌کند. شبکه در لایه‌ها بازنمایی‌های میانی می‌سازد.</desc>
+<style>
+text{font-family:Vazirmatn,Tahoma,"Noto Naskh Arabic",sans-serif;fill:#20364d}
+.title{font-size:25px;font-weight:700}.label{font-size:18px}.small{font-size:15px}
+.box{fill:#eef4fa;stroke:#315d82;stroke-width:2}.accent{fill:#dcecf8;stroke:#245b91;stroke-width:2}
+.arrow{stroke:#315d82;stroke-width:2.5;fill:none;marker-end:url(#arr)}
+</style>
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#315d82"/></marker></defs>
+<text x="500" y="48" text-anchor="middle" class="title">جایگاه یادگیری عمیق در یادگیری ماشین</text>
+<rect x="80" y="85" width="840" height="420" rx="28" fill="#f7f9fc" stroke="#245b91" stroke-width="3"/>
+<text x="880" y="125" text-anchor="end" class="label">یادگیری ماشین (ML)</text>
+<rect x="320" y="155" width="560" height="300" rx="24" fill="#e8f1f9" stroke="#3876a8" stroke-width="3"/>
+<text x="840" y="195" text-anchor="end" class="label">یادگیری عمیق (DL)</text>
+<rect x="390" y="230" width="420" height="165" rx="20" class="accent"/>
+<text x="600" y="265" text-anchor="middle" class="label">شبکه عصبی عمیق</text>
+<g><rect x="430" y="295" width="90" height="65" rx="10" class="box"/><rect x="555" y="295" width="90" height="65" rx="10" class="box"/><rect x="680" y="295" width="90" height="65" rx="10" class="box"/>
+<text x="475" y="335" text-anchor="middle" class="small">لایه‌ها</text><text x="600" y="335" text-anchor="middle" class="small">بازنمایی</text><text x="725" y="335" text-anchor="middle" class="small">خروجی</text>
+<path d="M520 328H550 M645 328H675" class="arrow"/></g>
+<rect x="115" y="205" width="165" height="72" rx="12" class="box"/><text x="197" y="248" text-anchor="middle" class="label">درخت تصمیم</text>
+<rect x="115" y="315" width="165" height="72" rx="12" class="box"/><text x="197" y="358" text-anchor="middle" class="label">SVM</text>
+<text x="500" y="480" text-anchor="middle" class="small">نمونه‌ای از روش‌های دیگر یادگیری ماشین در بیرون از DL</text></svg>

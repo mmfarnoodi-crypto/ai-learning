@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+<title id="title">سازوکار خودتوجهی</title><desc id="desc">Query و Key برای محاسبه وزن‌های توجه مقایسه می‌شوند؛ وزن‌ها برای ترکیب Valueها به کار می‌روند.</desc>
+<style>
+text{font-family:Vazirmatn,Tahoma,"Noto Naskh Arabic",sans-serif;fill:#20364d}
+.title{font-size:25px;font-weight:700}.label{font-size:18px}.small{font-size:15px}
+.box{fill:#eef4fa;stroke:#315d82;stroke-width:2}.accent{fill:#dcecf8;stroke:#245b91;stroke-width:2}
+.arrow{stroke:#315d82;stroke-width:2.5;fill:none;marker-end:url(#arr)}
+</style>
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#315d82"/></marker></defs>
+<text x="500" y="52" text-anchor="middle" class="title">خودتوجهی: Query، Key و Value</text>
+<rect x="80" y="150" width="220" height="95" rx="15" class="box"/><text x="190" y="188" text-anchor="middle" class="label">Query (پرس‌وجو)</text><text x="190" y="218" text-anchor="middle" class="small">دنبال چه ارتباطی هستیم؟</text>
+<rect x="390" y="150" width="220" height="95" rx="15" class="box"/><text x="500" y="188" text-anchor="middle" class="label">Key (کلید)</text><text x="500" y="218" text-anchor="middle" class="small">برای سنجش ارتباط</text>
+<path d="M305 195H380" class="arrow"/>
+<rect x="700" y="150" width="220" height="95" rx="15" class="accent"/><text x="810" y="188" text-anchor="middle" class="label">وزن توجه</text><text x="810" y="218" text-anchor="middle" class="small">میزان ارتباط</text><path d="M615 195H690" class="arrow"/>
+<rect x="390" y="330" width="220" height="95" rx="15" class="box"/><text x="500" y="368" text-anchor="middle" class="label">Value (مقدار)</text><text x="500" y="398" text-anchor="middle" class="small">اطلاعات برای ترکیب</text>
+<path d="M810 250V295H615V375" class="arrow"/>
+<path d="M500 430V475H810V435" class="arrow"/>
+<text x="500" y="520" text-anchor="middle" class="small">خروجی: ترکیب وزن‌دار Valueها</text></svg>

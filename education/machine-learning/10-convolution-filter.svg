@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+<title id="title">عملکرد فیلتر کانولوشن</title><desc id="desc">یک فیلتر کوچک روی نواحی ماتریس پیکسل حرکت می‌کند و برای هر موقعیت مقدار خروجی تولید می‌کند.</desc>
+<style>
+text{font-family:Vazirmatn,Tahoma,"Noto Naskh Arabic",sans-serif;fill:#20364d}
+.title{font-size:25px;font-weight:700}.label{font-size:18px}.small{font-size:15px}
+.box{fill:#eef4fa;stroke:#315d82;stroke-width:2}.accent{fill:#dcecf8;stroke:#245b91;stroke-width:2}
+.arrow{stroke:#315d82;stroke-width:2.5;fill:none;marker-end:url(#arr)}
+</style>
+<defs><marker id="arr" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#315d82"/></marker></defs>
+<text x="500" y="50" text-anchor="middle" class="title">فیلتر کانولوشن چگونه روی تصویر حرکت می‌کند؟</text>
+<text x="220" y="125" text-anchor="middle" class="label">بخشی از تصویر</text><text x="500" y="125" text-anchor="middle" class="label">فیلتر ۳×۳</text><text x="790" y="125" text-anchor="middle" class="label">مقدار خروجی</text>
+<g stroke="#7895ad" stroke-width="1.5">{''.join(f'<rect x="{100+c*70}" y="{165+r*70}" width="70" height="70" fill="{("#dceaf5" if (r+c)%2==0 else "#edf3f8")}"/><text x="{135+c*70}" y="{208+r*70}" text-anchor="middle" class="small">{v}</text>' for r,row in enumerate([[1,2,1,0],[0,1,2,1],[2,1,0,1],[1,0,1,2]]) for c,v in enumerate(row))}</g>
+<rect x="100" y="165" width="210" height="210" fill="none" stroke="#d16b38" stroke-width="4"/>
+<g>{''.join(f'<rect x="{425+c*55}" y="{185+r*55}" width="55" height="55" fill="#dcecf8" stroke="#315d82" stroke-width="1.5"/><text x="{452+c*55}" y="{219+r*55}" text-anchor="middle" class="small">{v}</text>' for r,row in enumerate([[1,0,1],[0,1,0],[1,0,1]]) for c,v in enumerate(row))}</g>
+<path d="M325 270H410 M600 270H700" class="arrow"/>
+<rect x="725" y="205" width="130" height="130" rx="16" class="accent"/><text x="790" y="260" text-anchor="middle" class="label">جمع وزن‌دار</text><text x="790" y="295" text-anchor="middle" class="small">یک عدد</text>
+<text x="500" y="455" text-anchor="middle" class="small">فیلتر در موقعیت‌های مختلف قرار می‌گیرد و نقشه ویژگی را می‌سازد.</text></svg>
