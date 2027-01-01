@@ -56,7 +56,7 @@ th{background:#EDF2F7;color:var(--navy)}
 details{background:#F7F9FB;border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin:10px 0}
 summary{cursor:pointer;font-weight:700;color:var(--navy)}
 .answer{padding-top:8px;color:var(--text)}
-.diagram{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:16px 0}
+.diagram{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:16px 0}.diagram svg{max-width:100%;height:auto}
 .node{border:2px solid #54718D;background:#F0F5FA;border-radius:10px;padding:10px 14px;text-align:center;font-weight:700;color:var(--navy);min-width:130px}
 .arrow{font-size:24px;color:var(--orange);font-weight:800}
 .small{font-size:15px;color:var(--muted)}
@@ -147,21 +147,32 @@ footer a{color:var(--gold)}
 <p>شبکه بیزی (Bayesian Network) یک مدل گرافی احتمالاتی است. در آن، هر گره یک متغیر را نشان می‌دهد و پیکان‌ها رابطه وابستگی مستقیم احتمالاتی میان متغیرها را نمایش می‌دهند. این شبکه کمک می‌کند مسئله‌ای با چند عامل مرتبط را به شکل منظم ببینیم.</p>
 <p>به جای آنکه برای هر حالت ممکن یک جدول بسیار بزرگ بسازیم، می‌توانیم روابط مهم میان متغیرها را مشخص کنیم و احتمال‌های لازم را در جدول‌های کوچک‌تر ثبت کنیم.</p>
 <div class="example"><h3>مثال: چرا چمن حیاط خیس شده است؟</h3>
-<p>دو علت ممکن را در نظر بگیریم: باران و روشن بودن آب‌پاش. هر کدام می‌توانند باعث خیس شدن چمن شوند.</p>
-<div class="diagram" aria-label="نمودار ساده شبکه بیزی: باران و آب‌پاش به خیس بودن چمن اثر دارند">
-<div class="node">باران</div><div class="node">آب‌پاش روشن</div>
-</div>
-<div class="diagram"><span class="arrow">↘</span><span class="arrow">↙</span><div class="node">چمن خیس</div></div>
-<p>در این تصویر، باران و آب‌پاش دو گره علت‌مانند هستند و هر دو به گره «چمن خیس» پیکان دارند. اگر چمن خیس باشد، می‌توانیم احتمال باران یا روشن بودن آب‌پاش را دوباره ارزیابی کنیم. اما خیس بودن چمن به‌تنهایی مشخص نمی‌کند کدام علت رخ داده است.</p>
+<p>دو علت ممکن را در نظر بگیریم: باران و روشن بودن آب‌پاش. هر کدام می‌توانند باعث خیس شدن چمن شوند. نمودار زیر جهت هر دو پیکان را به‌روشنی نشان می‌دهد:</p>
+<div class="diagram" role="img" aria-label="دو پیکان مستقل از گره باران و گره آب‌پاش روشن به گره چمن خیس وارد می‌شوند">
+<svg viewBox="0 0 620 230" width="100%" height="230" role="img" aria-labelledby="bnTitle bnDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="bnTitle">شبکه بیزی خیس شدن چمن</title><desc id="bnDesc">گره باران و گره آب‌پاش روشن هر دو با پیکان به گره چمن خیس متصل‌اند.</desc>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#F07824" stroke-width="1.5"/></marker></defs>
+<rect x="25" y="18" width="170" height="62" rx="12" fill="#F0F5FA" stroke="#54718D" stroke-width="2"/><text x="110" y="56" text-anchor="middle" font-family="Vazirmatn,Tahoma,sans-serif" font-size="20" fill="#10243E">باران</text>
+<rect x="425" y="18" width="170" height="62" rx="12" fill="#F0F5FA" stroke="#54718D" stroke-width="2"/><text x="510" y="56" text-anchor="middle" font-family="Vazirmatn,Tahoma,sans-serif" font-size="19" fill="#10243E">آب‌پاش روشن</text>
+<rect x="225" y="155" width="170" height="62" rx="12" fill="#FFF3DF" stroke="#F07824" stroke-width="2"/><text x="310" y="193" text-anchor="middle" font-family="Vazirmatn,Tahoma,sans-serif" font-size="20" fill="#10243E">چمن خیس</text>
+<path d="M145 82 L260 150" fill="none" stroke="#F07824" stroke-width="3" marker-end="url(#arr)"/><path d="M475 82 L360 150" fill="none" stroke="#F07824" stroke-width="3" marker-end="url(#arr)"/>
+</svg></div>
+<p>در این شبکه، دو گره «باران» و «آب‌پاش روشن» والدهای گره «چمن خیس» هستند. اگر چمن خیس باشد، می‌توانیم احتمال باران یا روشن بودن آب‌پاش را دوباره ارزیابی کنیم؛ اما این مشاهده به‌تنهایی مشخص نمی‌کند کدام علت رخ داده است.</p>
 <div class="note">پیکان در شبکه بیزی، وابستگی احتمالاتیِ تعریف‌شده در مدل را نشان می‌دهد؛ همیشه به معنای رابطه علت و معلولی اثبات‌شده در جهان واقعی نیست.</div></div>
 <h3>اجزای اصلی شبکه</h3>
 <ul><li><strong>گره (Node):</strong> متغیر مورد بررسی؛ مانند باران، آب‌پاش یا خیس بودن چمن.</li><li><strong>یال جهت‌دار (Directed Edge):</strong> نشان می‌دهد در ساختار مدل، کدام متغیر مستقیماً در توزیع احتمال متغیر دیگر نقش دارد.</li><li><strong>جدول احتمال شرطی (Conditional Probability Table یا CPT):</strong> احتمال حالت‌های هر گره را با توجه به وضعیت والدهای آن مشخص می‌کند.</li><li><strong>ساختار گرافی بدون چرخه جهت‌دار:</strong> شبکه بیزی معمولی یک گراف جهت‌دار غیرمدور (DAG) است؛ یعنی با دنبال کردن پیکان‌ها نمی‌توان به نقطه شروع برگشت.</li></ul>
 </section>
 <section id="independence"><h2>۵. استقلال شرطی؛ چه اطلاعاتی واقعاً لازم است؟</h2>
 <p>یکی از ایده‌های مهم شبکه بیزی استقلال شرطی (Conditional Independence) است. معنای ساده آن این است که وقتی یک متغیر مشخص را می‌دانیم، دانستن متغیر دیگری ممکن است دیگر اطلاعات بیشتری درباره متغیر موردنظر به ما ندهد.</p>
-<div class="example"><h3>مثال ساده: چراغ هشدار و صدای موتور</h3>
-<p>فرض کنید هر دو نشانه «چراغ هشدار روشن شده» و «صدای غیرعادی موتور» به وضعیت فنی موتور مربوط‌اند. اگر اطلاعات دقیق و قابل اعتمادی از وضعیت موتور داشته باشیم، ممکن است دانستن یکی از این دو نشانه برای پیش‌بینی دیگری اطلاعات زیادی اضافه نکند. این فقط یک مثال شهودی است؛ استقلال واقعی باید با دانش حوزه و داده بررسی شود.</p></div>
-<p>استقلال شرطی به سازنده مدل کمک می‌کند روابط غیرضروری را حذف کند. این کار می‌تواند تعداد احتمال‌هایی را که باید تعیین یا برآورد شوند کاهش دهد. اما اگر استقلالی را بی‌دلیل فرض کنیم، مدل ممکن است اطلاعات مهمی را نادیده بگیرد.</p>
+<div class="example"><h3>مثال روشن‌تر: رعدوبرق و صدای رعد</h3>
+<p>برای یک مدل آموزشی ساده، سه متغیر را در نظر بگیریم: «بارش توفانی»، «رعدوبرق» و «شنیدن صدای رعد». در این مدل فرض می‌کنیم توفان احتمال رعدوبرق را بالا می‌برد و رعدوبرق باعث شنیده شدن رعد می‌شود:</p>
+<div class="diagram" role="img" aria-label="بارش توفانی به رعدوبرق و رعدوبرق به شنیده شدن صدای رعد وابسته است">
+<div class="node">بارش توفانی</div><span class="arrow" aria-hidden="true">←</span><div class="node">رعدوبرق</div><span class="arrow" aria-hidden="true">←</span><div class="node">شنیدن صدای رعد</div>
+</div>
+<p>اگر بدانیم رعدوبرق رخ داده است، در چارچوب همین مدل ساده، دانستن اینکه توفان بوده یا نه اطلاعات بیشتری درباره شنیده شدن صدای رعد نمی‌دهد. به زبان احتمالاتی می‌نویسیم:</p>
+<div class="formula">P(رعدِ شنیده‌شده | رعدوبرق، توفان) = P(رعدِ شنیده‌شده | رعدوبرق)</div>
+<p>این همان معنای استقلال شرطی در این مثال است: با معلوم بودن رعدوبرق، متغیر «شنیدن رعد» از متغیر «توفان» مستقل فرض می‌شود. البته این یک مدل ساده‌شده است؛ فاصله، ساختمان‌ها، شدت صدا و شرایط محیطی در دنیای واقعی می‌توانند مهم باشند.</p></div>
+<p>استقلال شرطی یعنی پس از دانستن متغیر شرط، دانستن متغیر دیگری احتمال موردنظر را تغییر ندهد. این فرض باید با شناخت مسئله و در صورت امکان با داده بررسی شود؛ صرفاً برای ساده‌تر شدن محاسبات نمی‌توان آن را درست فرض کرد.</p>
 </section>
 <section id="inference"><h2>۶. استنتاج در شبکه بیزی چگونه انجام می‌شود؟</h2>
 <p>استنتاج (Inference) یعنی با داشتن بخشی از اطلاعات، احتمال وضعیت متغیرهای دیگر را محاسبه کنیم. برای مثال، اگر چمن خیس است، شبکه می‌تواند احتمال باران و آب‌پاش روشن را برآورد کند.</p>
@@ -221,16 +232,18 @@ footer a{color:var(--gold)}
 <div class="good"><strong>اگر فقط یک نکته را به خاطر بسپارید:</strong> یک نشانه به‌تنهایی معمولاً یک علت را ثابت نمی‌کند. استدلال احتمالاتی یعنی چند توضیح ممکن را در نظر بگیریم، شواهد را بسنجیم و میزان اطمینان خود را با احتیاط به‌روز کنیم.</div>
 <h3>برای ادامه مطالعه</h3>
 <p>برای فهم بهتر این درس، مرور مفاهیم «داده، مدل، ویژگی و پارامتر» در FND-05 مفید است. در قلمرو کلاسیک، درس CLS-07 به بازی‌ها، تصمیم‌گیری رقابتی و روش‌های بهینه‌سازی می‌پردازد.</p>
-<div class="lesson-nav"><a href="index.html">بازگشت به قلمرو کلاسیک ←</a><a href="game-playing-and-optimization.html">درس بعدی: CLS-07 ←</a></div>
+<div class="lesson-nav"><a href="index.html">بازگشت به قلمرو کلاسیک ←</a></div>
+<p class="small">درس CLS-07 در برنامه قلمرو کلاسیک قرار دارد. پیوند مستقیم آن پس از آماده شدن و انتشار صفحه فعال خواهد شد.</p>
 </div></section>
 <section id="sources"><h2>۱۳. منابع و مطالعه بیشتر</h2>
 <ul>
-<li>Russell, S. & Norvig, P. <em>Artificial Intelligence: A Modern Approach</em>, 4th edition. بخش‌های مربوط به probabilistic reasoning و Bayesian networks.</li>
-<li><a href="https://www.cs.cmu.edu/~15281/" target="_blank" rel="noopener noreferrer">Carnegie Mellon University — Introduction to Artificial Intelligence</a>؛ مباحث استدلال احتمالاتی و مدل‌سازی.</li>
-<li><a href="https://www.cs.cornell.edu/home/kleinber/networks-book/" target="_blank" rel="noopener noreferrer">Networks, Crowds, and Markets</a>؛ برای آشنایی تکمیلی با مدل‌های شبکه‌ای (نه جایگزین متن اصلی این درس).</li>
-<li><a href="https://www.bnlearn.com/" target="_blank" rel="noopener noreferrer">bnlearn</a>؛ مستندات و منابع تکمیلی درباره یادگیری و تحلیل شبکه‌های بیزی.</li>
+<li>Russell, S. & Norvig, P. <em>Artificial Intelligence: A Modern Approach</em>, 4th edition. فصل ۱۲، بخش‌های مربوط به احتمال و شبکه‌های بیزی. <span class="small">منبع کتابی اصلی برای مطالعه عمیق‌تر.</span></li>
+<li><a href="https://www.cs.cmu.edu/~epxing/Class/10708-19/notes/lecture-02/" target="_blank" rel="noopener noreferrer">Carnegie Mellon University — 10-708: Probabilistic Graphical Models, Lecture 2: Bayesian Networks</a>. <span class="small">تعریف شبکه بیزی، نمایش توزیع مشترک و استقلال شرطی.</span></li>
+<li><a href="https://web.mit.edu/16.410/www/lectures_fall04/learning-notes-2.pdf" target="_blank" rel="noopener noreferrer">MIT — Bayesian Belief Networks (PDF)</a>. <span class="small">یادداشت درسی درباره استقلال شرطی، ساختار شبکه و استنتاج.</span></li>
+<li><a href="https://plato.stanford.edu/entries/bayes-theorem/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy — Bayes’ Theorem</a>. <span class="small">شرح مفهومی و دقیق قضیه بیز و احتمال شرطی.</span></li>
+<li><a href="https://www.cs.cmu.edu/~15281/" target="_blank" rel="noopener noreferrer">Carnegie Mellon University — Introduction to Artificial Intelligence</a>. <span class="small">برای مرور گسترده‌تر مبانی هوش مصنوعی؛ منبع تکمیلی عمومی است.</span></li>
 </ul>
-<p class="small">این درس برای آموزش مفهومی و مقدماتیِ سطح متوسط نوشته شده است. مثال‌های عددی، فرضی و آموزشی‌اند. تاریخ بازبینی: ژانویه ۲۰۲۷.</p>
+<p class="small">این درس برای آموزش مفهومی در سطح متوسط نوشته شده است. مثال‌های عددی و نمودارها آموزشی و ساده‌سازی‌شده‌اند؛ برای کاربرد واقعی باید ساختار مدل و احتمال‌ها با داده و دانش تخصصی ارزیابی شوند. تاریخ بازبینی: ژانویه ۲۰۲۷.</p>
 </section>
 </main>
 <footer><div class="container">
