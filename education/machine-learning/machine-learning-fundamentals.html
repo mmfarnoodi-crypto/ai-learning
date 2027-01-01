@@ -6,88 +6,30 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#10243E">
 <title>مبانی یادگیری ماشین و چرخه یادگیری | ML-01</title>
-<meta name="description" content="درس ML-01 درباره مبانی یادگیری ماشین و چرخه یادگیری؛ با زبان ساده، مثال‌های ملموس و معادل انگلیسی اصطلاحات فنی.">
+<meta name="description" content="درس مقدماتی یادگیری ماشین با توضیح ساده، مثال‌های ملموس، تمرین و خودسنجی.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
- --navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;
- --ink:#17191D;--text:#263445;--muted:#596575;--bg:#F4F6F9;
- --white:#FFFFFF;--line:#E1E6ED;--green:#176B45;--greenbg:#E8F5EE;
- --soft:#FFF8F2;--bluebg:#EFF5FA;--graybg:#F5F6F8
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:17px;line-height:1.95}
-a{color:#174C79;text-decoration:underline;text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.wrap{width:min(920px,calc(100% - 32px));margin-inline:auto}
-.skip{position:absolute;top:-100px;right:12px;z-index:100;background:var(--gold);color:var(--ink);padding:8px 14px;border-radius:8px}
-.skip:focus{top:10px}
-header{background:var(--white);border-bottom:1px solid var(--line)}
-.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{font-size:16px;font-weight:800;color:var(--navy);text-decoration:none}
-.brand small{display:block;font-size:13px;color:var(--muted);font-weight:500}
-.nav .back{font-size:15px;font-weight:700;text-decoration:none;color:var(--navy)}
-.hero{background:var(--navy);color:var(--white);padding:36px 0}
-.crumb{font-size:14px;color:#DCE5EF}
-.crumb a{color:var(--gold)}
-.eyebrow{color:var(--gold);font-size:14px;font-weight:800}
-.hero h1{font-size:clamp(27px,4vw,38px);line-height:1.55;margin:8px 0 12px}
-.hero p{font-size:17px;line-height:2.05;color:#E4EAF1;max-width:830px;margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
-.chip{border:1px solid #687B90;border-radius:9px;padding:5px 10px;font-size:14px}
-main{padding:26px 0 44px}
-.block{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:21px;margin:0 0 17px}
-.block h2{margin:0 0 11px;font-size:24px;line-height:1.65;color:var(--navy)}
-.block h3{margin:19px 0 7px;font-size:19px;line-height:1.8;color:var(--navy)}
-.block p{margin:8px 0 12px}
-.block ul,.block ol{padding-right:25px;margin:8px 0}
-.block li{margin:5px 0}
-.lead{font-size:18px;color:var(--text)}
-.note{background:var(--soft);border:1px solid #F1D9C5;border-right:5px solid var(--orange);padding:13px 16px;border-radius:9px;margin:14px 0}
-.example{background:var(--bluebg);border-right:5px solid #6687A7;padding:14px 17px;border-radius:9px;margin:14px 0}
-.deep{background:var(--graybg);border:1px solid var(--line);padding:14px 17px;border-radius:9px;margin:14px 0}
-.good{background:var(--greenbg);border-right:4px solid #3A8A61;padding:13px 16px;border-radius:9px;margin:14px 0}
-.term{font-weight:700;color:var(--navy)}
-.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Arial,sans-serif;font-size:.94em;font-weight:600;color:#43566B}
-table{width:100%;border-collapse:collapse;margin:13px 0;font-size:15px}
-th,td{border:1px solid var(--line);padding:10px;text-align:right;vertical-align:top}
-th{background:#EDF2F7;color:var(--navy)}
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}
-.flow-item{border:1px solid #DCE3EC;background:#F2F6FA;border-radius:9px;padding:10px;text-align:center;font-size:14px}
-.flow-item strong{display:block;color:var(--navy);margin-bottom:4px}
-details{background:#FAFBFC;border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin:11px 0}
-summary{cursor:pointer;color:var(--navy);font-weight:700}
-.answer{padding-top:9px;color:var(--text)}
-.quiz-item{padding:13px 0;border-bottom:1px solid var(--line)}
-.quiz-item:last-of-type{border-bottom:0}
-.quiz-item label{display:block;margin:6px 0;cursor:pointer;font-size:16px}
-.quiz-item input{margin-left:7px;accent-color:var(--navy)}
-button.action{border:2px solid var(--orange);border-radius:9px;background:var(--gold);color:#17191D;padding:9px 17px;font:800 16px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
-.feedback{display:none;margin-top:13px;padding:13px;border-radius:9px}
-.feedback.show{display:block}
-.feedback.good{background:var(--greenbg);color:var(--green)}
-.feedback.retry{background:#FFF5D8;color:#765400}
-.lesson-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:18px 0}
-.lesson-nav a{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border:2px solid var(--orange);border-radius:9px;background:var(--gold);color:#17191D;text-decoration:none;font-size:16px;font-weight:800}
-.lesson-nav a:hover{background:#FFD45A}
-footer{background:#0B192B;color:#D6DEE7;padding:22px 0;text-align:center;font-size:14px}
-footer a{color:var(--gold)}
-.fab{position:fixed;right:15px;bottom:16px;z-index:40;padding:10px 15px;border:2px solid var(--orange);border-radius:10px;background:var(--gold);color:#17191D;font:800 16px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
-.panel{position:fixed;right:15px;bottom:68px;z-index:41;width:min(320px,calc(100vw - 30px));max-height:70vh;overflow:auto;padding:12px;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 9px 32px #10243E2B}
-.panel[hidden]{display:none}
-.panel a,.panel button{display:block;width:100%;padding:8px 10px;text-align:right;border:0;border-bottom:1px solid var(--line);background:var(--white);color:var(--navy);font:600 15px "Vazirmatn",Tahoma,sans-serif;text-decoration:none}
-.panel button{cursor:pointer;color:#8A3D0C}
-.small{font-size:14px;color:var(--muted)}
-@media(max-width:650px){
- .nav{align-items:flex-start;flex-direction:column;justify-content:center;padding:10px 0;gap:3px}
- .hero{padding:28px 0}.block{padding:16px}.block h2{font-size:22px}
- .flow{grid-template-columns:1fr}.flow-item{text-align:right}
- .lesson-nav{flex-direction:column}.lesson-nav a{text-align:center}
- table{font-size:14px}th,td{padding:7px}
-}
+:root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;--ink:#17191D;--text:#263445;--muted:#596575;--bg:#F4F6F9;--white:#fff;--line:#E1E6ED;--green:#176B45;--greenbg:#E8F5EE;--soft:#FFF8F2;--bluebg:#EFF5FA}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:18px;line-height:2}
+a{color:#174C79;text-decoration:underline;text-underline-offset:3px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:min(940px,calc(100% - 32px));margin:auto}.skip{position:absolute;top:-100px;right:12px;z-index:100;background:var(--gold);color:var(--ink);padding:8px 14px;border-radius:8px}.skip:focus{top:10px}
+header{background:white;border-bottom:1px solid var(--line)}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:800;color:var(--navy);text-decoration:none}.brand small{display:block;font-size:14px;color:var(--muted);font-weight:500}.back{font-size:15px;font-weight:700;text-decoration:none}
+.hero{background:var(--navy);color:white;padding:38px 0}.crumb{font-size:15px;color:#DCE5EF}.crumb a{color:var(--gold)}.eyebrow{color:var(--gold);font-size:15px;font-weight:800}.hero h1{font-size:clamp(29px,4vw,40px);line-height:1.55;margin:8px 0 12px}.hero p{font-size:18px;color:#E4EAF1;max-width:850px;margin:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chip{border:1px solid #687B90;border-radius:9px;padding:5px 11px;font-size:15px}
+main{padding:28px 0 48px}.block{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;margin:0 0 18px}.block h2{margin:0 0 12px;font-size:26px;line-height:1.65;color:var(--navy)}.block h3{margin:21px 0 7px;font-size:21px;color:var(--navy)}.block p{margin:9px 0 13px}.block ul,.block ol{padding-right:27px;margin:8px 0}.block li{margin:6px 0}.lead{font-size:20px;color:var(--text)}
+.note,.example,.deep,.good{padding:15px 18px;border-radius:10px;margin:16px 0}.note{background:var(--soft);border:1px solid #F1D9C5;border-right:5px solid var(--orange)}.example{background:var(--bluebg);border-right:5px solid #6687A7}.deep{background:#F5F6F8;border:1px solid var(--line)}.good{background:var(--greenbg);border-right:5px solid #3A8A61}
+.term{font-weight:800;color:var(--navy)}.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Arial,sans-serif;font-size:.93em;font-weight:600;color:#43566B}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:16px}th,td{border:1px solid var(--line);padding:11px;text-align:right;vertical-align:top}th{background:#EDF2F7;color:var(--navy)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:17px 0}.flow-item{border:1px solid #DCE3EC;background:#F2F6FA;border-radius:10px;padding:11px;text-align:center;font-size:15px}.flow-item strong{display:block;color:var(--navy)}
+details{background:#FAFBFC;border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:12px 0}summary{cursor:pointer;color:var(--navy);font-weight:800}.answer{padding-top:9px;color:var(--text)}
+.quiz-item{padding:14px 0;border-bottom:1px solid var(--line)}.quiz-item label{display:block;margin:7px 0;cursor:pointer}.quiz-item input{margin-left:8px;accent-color:var(--navy)}
+button.action{border:2px solid var(--orange);border-radius:9px;background:var(--gold);color:#17191D;padding:10px 18px;font:800 17px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}.feedback{display:none;margin-top:14px;padding:14px;border-radius:9px}.feedback.show{display:block}.feedback.good{background:var(--greenbg);color:var(--green)}.feedback.retry{background:#FFF5D8;color:#765400}
+.lesson-nav{display:flex;justify-content:space-between;gap:10px;margin:20px 0}.lesson-nav a{padding:9px 16px;border:2px solid var(--orange);border-radius:9px;background:var(--gold);color:#17191D;text-decoration:none;font-weight:800}
+footer{background:#0B192B;color:#D6DEE7;padding:24px 0;text-align:center;font-size:15px}footer a{color:var(--gold)}
+.fab{position:fixed;right:15px;bottom:16px;z-index:40;padding:10px 16px;border:2px solid var(--orange);border-radius:10px;background:var(--gold);color:#17191D;font:800 17px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}.panel{position:fixed;right:15px;bottom:70px;z-index:41;width:min(340px,calc(100vw - 30px));max-height:70vh;overflow:auto;padding:12px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 9px 32px #10243E2B}.panel[hidden]{display:none}.panel a,.panel button{display:block;width:100%;padding:9px 10px;text-align:right;border:0;border-bottom:1px solid var(--line);background:white;color:var(--navy);font:600 16px "Vazirmatn",Tahoma,sans-serif;text-decoration:none}.panel button{cursor:pointer;color:#8A3D0C}.small{font-size:15px;color:var(--muted)}
+@media(max-width:680px){.nav{align-items:flex-start;flex-direction:column;justify-content:center;padding:10px 0;gap:3px}.hero{padding:28px 0}.block{padding:17px}.block h2{font-size:23px}.flow{grid-template-columns:1fr}.flow-item{text-align:right}.lesson-nav{flex-direction:column}.lesson-nav a{text-align:center}table{font-size:14px}th,td{padding:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -97,273 +39,279 @@ footer a{color:var(--gold)}
 <a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></a>
 <a class="back" href="index.html">بازگشت به قلمرو یادگیری ماشین ←</a>
 </div></header>
-
 <section class="hero"><div class="wrap">
 <div class="crumb"><a href="../index.html">مرکز آموزش</a> / <a href="index.html">یادگیری ماشین و شبکه‌های عصبی</a> / درس اول</div>
 <span class="eyebrow">ML-01 | قلمرو سوم: یادگیری ماشین و شبکه‌های عصبی</span>
 <h1>مبانی یادگیری ماشین و چرخه یادگیری</h1>
-<p>چطور می‌توان به رایانه نمونه‌هایی از یک مسئله را نشان داد تا از آن‌ها الگو یاد بگیرد و درباره نمونه‌های تازه پیش‌بینی کند؟ در این درس، ایده یادگیری ماشین را با مثال‌های ساده می‌فهمیم و چرخه یادگیری ماشین (Machine Learning Workflow / Learning Cycle)؛ یعنی مسیر کلی ساخت، آموزش و به‌کارگیری مدل را قدم‌به‌قدم مرور می‌کنیم.</p>
-<div class="chips"><span class="chip">سطح: مبتدی</span><span class="chip">زمان پیشنهادی: ۳۵ تا ۴۵ دقیقه</span><span class="chip">پیش‌نیاز: FND-03 تا FND-05</span><span class="chip">متن · مثال · تمرین · خودسنجی</span></div>
+<p>چطور می‌توان به رایانه کمک کرد از نمونه‌های گذشته الگو پیدا کند و درباره یک وضعیت تازه پیش‌بینی انجام دهد؟ در این درس، بدون نیاز به برنامه‌نویسی، از یک مسئله آشنا شروع می‌کنیم و قدم‌به‌قدم می‌بینیم یادگیری ماشین چیست، با چه داده‌ای کار می‌کند، مدل چگونه آموزش می‌بیند و چرا خروجی آن همیشه درست نیست.</p>
+<div class="chips"><span class="chip">سطح: مبتدی</span><span class="chip">زمان پیشنهادی: ۴۰ تا ۵۰ دقیقه</span><span class="chip">پیش‌نیاز پیشنهادی: FND-03 تا FND-05</span><span class="chip">توضیح · مثال · تمرین · خودسنجی</span></div>
 </div></section>
-
 <main id="main" class="wrap">
 <section class="block" id="identity">
-<h2>شناسنامه درس و هدف یادگیری</h2>
+<h2>شناسنامه درس: قرار است چه چیزی یاد بگیریم؟</h2>
+<p class="lead">هدف این درس آن نیست که شما را متخصص یادگیری ماشین کند. هدف این است که وقتی کسی می‌گوید «مدل را با داده آموزش داده‌ایم»، دقیقاً بدانید منظورش چیست و بتوانید درباره کیفیت نتیجه سؤال‌های درستی بپرسید.</p>
 <p><strong>جایگاه درس:</strong> نخستین درس از قلمرو «یادگیری ماشین و شبکه‌های عصبی».</p>
-<p><strong>پیش‌نیازها:</strong> آشنایی مقدماتی با رابطه هوش مصنوعی و یادگیری ماشین در FND-03، مفهوم الگوریتم در FND-04 و مفاهیم داده، ویژگی، مدل و پارامتر در FND-05. اگر این سه درس را نخوانده‌اید، بهتر است پیش از ادامه آن‌ها را مرور کنید. برای فهم این درس به برنامه‌نویسی نیاز ندارید.</p>
-<p><strong>هدف کلی:</strong> فهم ایده یادگیری از داده و شناخت مراحل اصلی ساخت، آموزش و استفاده از یک مدل یادگیری ماشین.</p>
-<h3>پس از مطالعه باید بتوانید:</h3>
+<p><strong>پیش‌نیاز پیشنهادی:</strong> آشنایی مقدماتی با رابطه هوش مصنوعی و یادگیری ماشین در FND-03، مفهوم الگوریتم در FND-04 و مفاهیم داده، ویژگی، مدل و پارامتر در FND-05. اگر این درس‌ها را نخوانده‌اید، می‌توانید این درس را دنبال کنید؛ اما مرور آن‌ها فهم بعضی اصطلاحات را آسان‌تر می‌کند. برای مطالعه این درس به برنامه‌نویسی نیاز ندارید.</p>
+<h3>در پایان درس باید بتوانید:</h3>
 <ul>
-<li>یادگیری ماشین را با زبان ساده توضیح دهید و آن را از برنامه‌نویسی قاعده‌محور جدا کنید.</li>
-<li>در یک مثال، داده، نمونه، ویژگی، برچسب، الگوریتم و مدل را از هم تشخیص دهید.</li>
-<li>توضیح دهید الگوریتم چگونه با داده آموزشی، پارامترهای مدل را تنظیم می‌کند.</li>
-<li>تفاوت آموزش مدل، برازش مدل و استفاده از مدل آموزش‌دیده را بفهمید.</li>
-<li>چرخه کلی یادگیری ماشین را از تعریف مسئله تا استفاده از مدل شرح دهید.</li>
-<li>بفهمید چرا خروجی مدل یک پاسخ قطعی و تضمین‌شده نیست.</li>
+<li>با یک مثال توضیح دهید یادگیری ماشین چه مسئله‌ای را حل می‌کند.</li>
+<li>تفاوت برنامه‌نویسی قاعده‌محور و یادگیری از داده را بیان کنید.</li>
+<li>داده، نمونه، ویژگی، برچسب، الگوریتم و مدل را در یک مسئله واقعی تشخیص دهید.</li>
+<li>تفاوت آموزش، برازش و استنتاج را توضیح دهید.</li>
+<li>مراحل اصلی ساخت و استفاده از یک مدل را به ترتیب شرح دهید.</li>
+<li>دست‌کم چند دلیل برای اشتباه کردن مدل نام ببرید.</li>
 </ul>
-<div class="note"><strong>راهنمای اصطلاحات:</strong> در این درس هر اصطلاح فنی در نخستین کاربرد همراه با نام انگلیسی آن می‌آید. در جدول واژگان نیز معادل‌ها یک‌جا مرور شده‌اند تا اگر ترجمه فارسی در منابع مختلف کمی متفاوت بود، بتوانید اصطلاح اصلی را تشخیص دهید.</div>
+<div class="note"><strong>درباره اصطلاحات:</strong> هر اصطلاح تخصصی در نخستین کاربرد با نام انگلیسی آن معرفی می‌شود. معادل فارسی ممکن است در کتاب‌ها و ترجمه‌های مختلف کمی متفاوت باشد؛ به همین دلیل نام انگلیسی را هم می‌آوریم تا هنگام مطالعه منابع دیگر دچار سردرگمی نشوید.</div>
 </section>
 
 <section class="block" id="starting">
-<h2>۱. از یک مسئله ساده شروع کنیم</h2>
-<p>فرض کنید هر روز چند پیام الکترونیکی دریافت می‌کنید. بعضی پیام‌ها عادی‌اند و بعضی تبلیغاتی یا ناخواسته. می‌خواهید رایانه بتواند پیام‌های ناخواسته را تشخیص دهد.</p>
-<p>یک راه این است که خودمان چند قاعده بنویسیم: «اگر پیام از یک نشانی مشخص آمده بود» یا «اگر عبارت خاصی در آن تکرار شده بود»، آن را مشکوک اعلام کن. این روش در بعضی موقعیت‌ها جواب می‌دهد، اما همه پیام‌های ناخواسته شبیه هم نیستند و فرستندگان هم ممکن است روش خود را تغییر دهند.</p>
-<p>راه دیگر این است که تعدادی پیام قدیمی را که وضعیتشان مشخص است به سامانه نشان دهیم؛ یعنی نمونه‌هایی که می‌دانیم عادی بوده‌اند یا ناخواسته. سپس از یک روش محاسباتی بخواهیم از روی این نمونه‌ها الگوهایی پیدا کند. نتیجه می‌تواند مدلی باشد که پیام تازه را بررسی و درباره آن پیش‌بینی می‌کند.</p>
-<div class="example"><strong>ایده اصلی:</strong> در یادگیری ماشین، به‌جای آنکه همه قواعد را خودمان برای تک‌تک حالت‌ها بنویسیم، داده و یک روش یادگیری در اختیار رایانه می‌گذاریم تا مدلی برای انجام یک کار مشخص بسازد. انسان همچنان مسئله، داده، روش و معیار بررسی نتیجه را انتخاب می‌کند.</div>
+<h2>۱. از یک مسئله واقعی شروع کنیم: کدام پیام ناخواسته است؟</h2>
+<p>تصور کنید هر روز ده‌ها پیام الکترونیکی دریافت می‌کنید. بعضی پیام‌ها مربوط به کار و زندگی شما هستند؛ بعضی دیگر تبلیغاتی، تکراری یا فریبنده‌اند. دوست دارید رایانه پیام‌های ناخواسته را خودش تشخیص دهد و آن‌ها را از پیام‌های مهم جدا کند.</p>
+<p>اولین راهی که به ذهن می‌رسد، نوشتن چند قانون است. مثلاً بگوییم: «اگر پیام از این نشانی آمده بود، آن را ناخواسته علامت بزن» یا «اگر عبارت خاصی در متن بود، پیام را به پوشه تبلیغات بفرست». این روش را می‌توان با برنامه‌نویسی قاعده‌محور (Rule-based Programming) پیاده کرد.</p>
+<p>اما مشکل کجاست؟ پیام‌های ناخواسته همیشه از یک نشانی نمی‌آیند و همیشه عبارت‌های یکسانی ندارند. فرستنده‌ها شکل نوشتن پیام را عوض می‌کنند. ممکن است یک پیام سالم هم همان واژه‌ای را داشته باشد که در پیام‌های تبلیغاتی دیده‌ایم. بنابراین نوشتن تمام قواعد ممکن، دشوار و گاهی ناممکن می‌شود.</p>
+<p>راه دیگری را امتحان کنیم: به‌جای آنکه همه قواعد را خودمان بنویسیم، تعداد زیادی پیام قدیمی را به رایانه نشان دهیم؛ پیام‌هایی که می‌دانیم کدام عادی و کدام ناخواسته بوده‌اند. سپس از یک روش محاسباتی بخواهیم میان این نمونه‌ها الگو پیدا کند. بعد می‌توانیم یک پیام تازه را به سامانه بدهیم تا آن را بررسی کند.</p>
+<div class="example"><strong>نکته‌ای که باید از این مثال بگیریم:</strong> ما هنوز مسئله را انتخاب کرده‌ایم، داده را فراهم کرده‌ایم و نتیجه را بررسی می‌کنیم. رایانه قرار نیست خودش هدف را تعیین کند. کاری که به آن سپرده‌ایم این است که از نمونه‌های موجود، الگویی مناسب برای تشخیص پیام‌ها یاد بگیرد.</div>
 </section>
 
 <section class="block" id="definition">
 <h2>۲. یادگیری ماشین چیست؟</h2>
-<p><span class="term">یادگیری ماشین <span class="en">(Machine Learning — ML)</span></span> شاخه‌ای از هوش مصنوعی است که در آن از داده‌ها برای ساخت یا تنظیم مدلی استفاده می‌شود که بتواند کاری مشخص انجام دهد؛ مانند تشخیص پیام ناخواسته، پیش‌بینی مقدار مصرف برق یا برآورد قیمت یک کالا.</p>
-<p>در برنامه‌نویسی معمولی، برنامه‌نویس معمولاً دستورها و قواعد تصمیم‌گیری را مستقیماً می‌نویسد. در یادگیری ماشین، نمونه‌های داده به الگوریتم کمک می‌کنند تا الگوها و رابطه‌های لازم را بیاموزد.</p>
-<table><thead><tr><th>برنامه‌نویسی قاعده‌محور <span class="en">(Rule-based Programming)</span></th><th>یادگیری ماشین <span class="en">(Machine Learning)</span></th></tr></thead><tbody>
-<tr><td>انسان قاعده را مشخص می‌کند؛ مثلاً «اگر دما از ۸۰ درجه بیشتر شد، هشدار بده».</td><td>مدل از نمونه‌های گذشته می‌آموزد که ترکیب دما، لرزش و شرایط دیگر چگونه با خرابی ارتباط داشته است.</td></tr>
-<tr><td>رفتار سامانه به قواعدی وابسته است که نوشته شده‌اند.</td><td>رفتار مدل به داده، روش یادگیری و تنظیمات آن وابسته است.</td></tr>
-<tr><td>برای مسئله‌هایی با قواعد روشن و پایدار می‌تواند مناسب باشد.</td><td>برای یافتن الگو در مجموعه‌ای از نمونه‌ها می‌تواند مفید باشد.</td></tr>
+<p><span class="term">یادگیری ماشین <span class="en">(Machine Learning — ML)</span></span> یکی از شاخه‌های هوش مصنوعی است. در این روش، به‌جای اینکه تمام قواعد انجام یک کار را به‌صورت مستقیم و دستی بنویسیم، از داده‌ها استفاده می‌کنیم تا یک مدل برای انجام آن کار ساخته یا تنظیم شود.</p>
+<p>مدل ممکن است برای تشخیص پیام ناخواسته، پیش‌بینی مصرف برق، شناسایی عیب یک قطعه یا تخمین قیمت خانه به کار برود. وجه مشترک این کاربردها آن است که مدل با استفاده از نمونه‌هایی از گذشته، رابطه‌ها و الگوهایی را پیدا می‌کند که برای مسئله موردنظر مفیدند.</p>
+<h3>تفاوت با برنامه‌نویسی قاعده‌محور</h3>
+<table><thead><tr><th>قاعده‌محور</th><th>یادگیری ماشین</th></tr></thead><tbody>
+<tr><td>انسان قواعد تصمیم‌گیری را می‌نویسد؛ مثلاً اگر دمای موتور از حد مشخصی بیشتر شد، هشدار بده.</td><td>مدل از داده‌های گذشته می‌آموزد که دما، لرزش و شرایط دیگر چه ارتباطی با خرابی داشته‌اند.</td></tr>
+<tr><td>برای مسئله‌هایی مناسب است که قواعدشان روشن و نسبتاً پایدار است.</td><td>برای مسئله‌هایی مفید است که در آن‌ها الگوها را می‌توان از نمونه‌ها آموخت.</td></tr>
+<tr><td>اگر شرایط تازه‌ای پیش بیاید، ممکن است لازم باشد برنامه‌نویس قاعده جدیدی اضافه کند.</td><td>اگر شرایط یا داده‌ها تغییر کنند، ممکن است لازم باشد داده و مدل دوباره بررسی یا آموزش داده شوند.</td></tr>
 </tbody></table>
-<div class="note">این دو رویکرد دشمن یکدیگر نیستند. در سامانه‌های واقعی ممکن است بخشی از کار با قواعد روشن انجام شود و بخش دیگری به مدل یادگیری ماشین سپرده شود.</div>
-<h3>یادگیری ماشین چه چیزی را تضمین نمی‌کند؟</h3>
-<p>یادگیری از داده به معنی فهم انسانی، آگاهی یا پیدا کردن علت قطعی یک اتفاق نیست. مدل ممکن است رابطه‌ای را در داده‌ها یاد بگیرد که فقط در همان شرایط گذشته دیده شده و در شرایط تازه کار نکند. به همین دلیل باید نتیجه آن را بررسی کنیم.</p>
+<div class="note">این دو روش رقیب مطلق یکدیگر نیستند. در یک سامانه صنعتی یا تجاری ممکن است قواعد روشن در کنار مدل یادگیری ماشین استفاده شوند. انتخاب روش به ماهیت مسئله بستگی دارد.</div>
+<h3>آیا مدل واقعاً مثل انسان می‌فهمد؟</h3>
+<p>نه لزوماً. وقتی می‌گوییم مدل «یاد گرفته»، منظورمان این نیست که مثل انسان تجربه، آگاهی یا درک شخصی پیدا کرده است. منظور این است که با پردازش داده‌ها، مقادیر درونی خود را طوری تنظیم کرده که برای یک کار مشخص، خروجی مناسبی تولید کند. ممکن است این خروجی درست باشد، اما ممکن است مدل رابطه‌ای سطحی یا گمراه‌کننده را هم آموخته باشد.</p>
 </section>
 
 <section class="block" id="vocabulary">
-<h2>۳. واژه‌های اصلی را با یک مثال بشناسیم</h2>
-<p>فرض کنیم می‌خواهیم پیام‌های الکترونیکی را به دو گروه «عادی» و «ناخواسته» تقسیم کنیم. این جدول نشان می‌دهد هر اصطلاح چه معنایی دارد.</p>
-<table><thead><tr><th>اصطلاح فارسی و انگلیسی</th><th>توضیح ساده</th><th>نمونه در تشخیص پیام</th></tr></thead><tbody>
-<tr><td><strong>داده <span class="en">(Data)</span></strong></td><td>اطلاعاتی که برای بررسی یا یادگیری در اختیار داریم.</td><td>متن پیام‌ها و اطلاعات فرستنده.</td></tr>
-<tr><td><strong>مجموعه‌داده <span class="en">(Dataset)</span></strong></td><td>مجموعه‌ای از نمونه‌های گردآوری‌شده برای یک مسئله.</td><td>هزاران پیام که قبلاً دریافت شده‌اند.</td></tr>
-<tr><td><strong>نمونه <span class="en">(Example / Instance)</span></strong></td><td>یک مورد از مجموعه‌داده.</td><td>یک پیام مشخص.</td></tr>
-<tr><td><strong>ویژگی <span class="en">(Feature)</span></strong></td><td>مشخصه‌ای از نمونه که مدل برای انجام کار از آن استفاده می‌کند.</td><td>وجود پیوند اینترنتی یا نشانی فرستنده.</td></tr>
-<tr><td><strong>برچسب <span class="en">(Label)</span> یا هدف <span class="en">(Target)</span></strong></td><td>پاسخ مورد انتظار برای نمونه، در مسئله‌هایی که پاسخ نمونه‌ها از قبل معلوم است.</td><td>عادی یا ناخواسته بودن پیام.</td></tr>
-<tr><td><strong>الگوریتم <span class="en">(Algorithm)</span></strong></td><td>روش گام‌به‌گامی که برای یادگیری یا حل مسئله به کار می‌رود.</td><td>روش محاسباتی‌ای که از پیام‌های نمونه الگو می‌آموزد.</td></tr>
-<tr><td><strong>مدل <span class="en">(Model)</span></strong></td><td>ساختار آموخته‌شده‌ای که پس از آموزش برای پیش‌بینی یا تصمیم‌یار به کار می‌رود.</td><td>سامانه‌ای که پیام تازه را بررسی می‌کند.</td></tr>
-<tr><td><strong>پارامتر <span class="en">(Parameter)</span></strong></td><td>مقداری درون مدل که در فرایند یادگیری تنظیم می‌شود.</td><td>وزن‌هایی که در بعضی مدل‌ها اثر ورودی‌ها را تنظیم می‌کنند.</td></tr>
-<tr><td><strong>ابرپارامتر <span class="en">(Hyperparameter)</span></strong></td><td>تنظیمی که پیش از آموزش یا در جریان طراحی آزمایش تعیین می‌شود و شیوه یادگیری را کنترل می‌کند.</td><td>مثلاً میزان پیچیدگی مجاز یا تعداد دورهای آموزش.</td></tr>
+<h2>۳. اجزای اصلی یادگیری را با همان مثال بشناسیم</h2>
+<p>برای اینکه اصطلاحات پراکنده و مبهم نمانند، دوباره به مسئله تشخیص پیام برگردیم. فرض کنید مجموعه‌ای از پیام‌های قدیمی داریم و می‌خواهیم مدل از آن‌ها یاد بگیرد.</p>
+<table><thead><tr><th>اصطلاح</th><th>معنای ساده</th><th>در مثال پیام</th></tr></thead><tbody>
+<tr><td><strong>داده <span class="en">(Data)</span></strong></td><td>اطلاعاتی که در اختیار داریم.</td><td>متن پیام، زمان دریافت و اطلاعات فرستنده.</td></tr>
+<tr><td><strong>مجموعه‌داده <span class="en">(Dataset)</span></strong></td><td>مجموعه‌ای از داده‌ها که برای یک مسئله گردآوری شده‌اند.</td><td>آرشیو پیام‌های قدیمی.</td></tr>
+<tr><td><strong>نمونه <span class="en">(Example / Instance)</span></strong></td><td>یک مورد مشخص از مجموعه‌داده.</td><td>یک پیام مشخص.</td></tr>
+<tr><td><strong>ویژگی <span class="en">(Feature)</span></strong></td><td>اطلاعاتی از هر نمونه که مدل برای انجام کار از آن استفاده می‌کند.</td><td>وجود پیوند، نشانی فرستنده یا واژه‌های متن.</td></tr>
+<tr><td><strong>برچسب <span class="en">(Label)</span></strong></td><td>پاسخی که برای یک نمونه می‌دانیم و می‌خواهیم مدل آن را یاد بگیرد.</td><td>عادی یا ناخواسته بودن پیام.</td></tr>
+<tr><td><strong>هدف <span class="en">(Target)</span></strong></td><td>مقداری که قرار است مدل پیش‌بینی کند. در طبقه‌بندی می‌تواند همان برچسب باشد.</td><td>گروه پیام؛ در مسئله‌های عددی، مثلاً مقدار مصرف برق.</td></tr>
+<tr><td><strong>الگوریتم <span class="en">(Algorithm)</span></strong></td><td>روش محاسباتی‌ای که فرایند یادگیری را انجام می‌دهد.</td><td>روشی که از نمونه‌های پیام الگو استخراج می‌کند.</td></tr>
+<tr><td><strong>مدل <span class="en">(Model)</span></strong></td><td>ساختار محاسباتی‌ای که پس از تنظیم شدن، برای داده‌های تازه خروجی می‌دهد.</td><td>سامانه آموزش‌دیده‌ای که پیام تازه را بررسی می‌کند.</td></tr>
+<tr><td><strong>پارامتر <span class="en">(Parameter)</span></strong></td><td>مقداری درون مدل که در جریان یادگیری تنظیم می‌شود.</td><td>وزن‌هایی که در بعضی مدل‌ها میزان اثر ورودی‌ها را تعیین می‌کنند.</td></tr>
+<tr><td><strong>ابرپارامتر <span class="en">(Hyperparameter)</span></strong></td><td>تنظیمی که طراح یا فرایند آزمایش تعیین می‌کند و بر شیوه آموزش اثر می‌گذارد.</td><td>مثلاً محدودیت پیچیدگی مدل یا تعداد دورهای آموزش.</td></tr>
 </tbody></table>
-<div class="good"><strong>تمایز مهم:</strong> ویژگی، اطلاعات ورودی مدل است؛ برچسب یا هدف، پاسخی است که در داده آموزشی برای نمونه می‌دانیم. برای مثال، «وجود پیوند» می‌تواند ویژگی باشد و «ناخواسته بودن پیام» برچسب.</div>
-<p class="muted">در همه روش‌های یادگیری ماشین برچسب وجود ندارد؛ این مثال فقط یک نمونه از یادگیری با داده‌های برچسب‌دار (Labeled Data) است؛ در درس بعدی با یادگیری نظارت‌شده (Supervised Learning) و روش‌های دیگر آشنا می‌شویم. انواع دیگر یادگیری را در درس‌های بعدی بررسی می‌کنیم.</p>
+<div class="good"><strong>سه پرسش راهنما:</strong><br>چه چیزی به مدل می‌دهیم؟ ویژگی‌ها.<br>چه پاسخی برای نمونه‌های آموزشی می‌دانیم؟ برچسب یا هدف.<br>چه چیزی پس از آموزش برای استفاده باقی می‌ماند؟ مدل آموزش‌دیده.</div>
+<p>توجه کنید که در همه روش‌های یادگیری ماشین برچسب آماده نداریم. مثال پیام‌ها از نوع یادگیری با داده‌های برچسب‌دار (Labeled Data) است. در درس‌های بعدی با یادگیری نظارت‌شده (Supervised Learning) و روش‌های دیگر آشنا می‌شویم.</p>
 </section>
 
 <section class="block" id="algorithm-model">
-<h2>۴. تفاوت الگوریتم و مدل چیست؟</h2>
-<p>این دو واژه گاهی به‌جای هم استفاده می‌شوند، اما یک معنا ندارند.</p>
-<div class="example"><strong>یک تشبیه ساده:</strong> الگوریتم را مانند دستور پخت در نظر بگیرید و مدل را مانند نتیجه‌ای که پس از اجرای آن دستور با مواد اولیه مشخص به دست آمده است. دستور پخت می‌گوید چه مراحلی انجام شود؛ نتیجه نهایی به مواد و اجرای مراحل هم بستگی دارد.</div>
+<h2>۴. الگوریتم با مدل چه تفاوتی دارد؟</h2>
+<p>این دو واژه به هم مربوط‌اند، اما یکی نیستند. الگوریتم، روش انجام یادگیری است؛ مدل، چیزی است که پس از اجرای آن روش روی داده‌ها به دست می‌آید.</p>
+<div class="example"><strong>یک مثال نزدیک‌تر:</strong> دستور تهیه نان را در نظر بگیرید. دستور می‌گوید چه موادی و چه مراحلی لازم است. اما نان مشخصی که با مواد و اجرای آن دستور تهیه می‌شود، نتیجه کار است. دستور و نان یکی نیستند؛ همان‌طور که الگوریتم و مدل یکی نیستند. البته این فقط یک تشبیه برای فهم تفاوت است، نه تعریف فنی آن‌ها.</div>
 <ul>
-<li><strong>الگوریتم <span class="en">(Algorithm)</span>:</strong> روش یا دستور محاسباتی برای یادگیری.</li>
-<li><strong>مدل <span class="en">(Model)</span>:</strong> ساختار تنظیم‌شده‌ای که پس از یادگیری، ورودی تازه را پردازش می‌کند.</li>
+<li><strong>الگوریتم:</strong> روش محاسباتی‌ای که مشخص می‌کند مدل چگونه از داده‌ها تنظیم شود.</li>
+<li><strong>مدل:</strong> ساختار تنظیم‌شده‌ای که پس از یادگیری، ورودی تازه را دریافت می‌کند و خروجی می‌دهد.</li>
 </ul>
-<p>یک الگوریتم مشخص می‌تواند با مجموعه‌داده‌های متفاوت، مدل‌های متفاوتی بسازد. همچنین می‌توان برای یک مسئله از الگوریتم‌های گوناگون استفاده کرد و عملکرد آن‌ها را مقایسه کرد.</p>
+<p>اگر یک الگوریتم را با داده‌های متفاوت آموزش دهیم، ممکن است مدل‌های متفاوتی به دست آوریم. همچنین برای یک مسئله می‌توان چند الگوریتم را آزمایش کرد و دید کدام‌یک در شرایط واقعی عملکرد مناسب‌تری دارد.</p>
 </section>
 
 <section class="block" id="cycle">
-<h2>۵. چرخه یادگیری ماشین چگونه پیش می‌رود؟</h2>
-<p>ساخت یک مدل یادگیری ماشین معمولاً یک مسیر چندمرحله‌ای دارد. جزئیات هر مرحله در درس‌های بعدی کامل‌تر می‌شود؛ اینجا تصویر کلی را می‌سازیم.</p>
+<h2>۵. چرخه یادگیری ماشین: از مسئله تا استفاده از مدل</h2>
+<p>ساخت یک مدل معمولاً با انتخاب یک الگوریتم شروع نمی‌شود. نخست باید مسئله را درست بفهمیم. بعد داده مناسب فراهم کنیم، مدل را آموزش دهیم و بررسی کنیم که آیا در موقعیت‌های تازه هم کار می‌کند یا نه.</p>
 <div class="flow" aria-label="مراحل چرخه یادگیری ماشین">
-<div class="flow-item"><strong>۱. تعریف مسئله</strong>چه کاری می‌خواهیم انجام دهیم؟</div>
-<div class="flow-item"><strong>۲. گردآوری نمونه</strong>چه داده‌ای لازم داریم؟</div>
-<div class="flow-item"><strong>۳. انتخاب روش</strong>از چه الگوریتمی استفاده کنیم؟</div>
-<div class="flow-item"><strong>۴. آموزش و برازش</strong>مدل از داده‌ها تنظیم می‌شود.</div>
-<div class="flow-item"><strong>۵. بررسی و استفاده</strong>مدل روی نمونه تازه به کار می‌رود.</div>
+<div class="flow-item"><strong>۱. تعریف مسئله</strong>دقیقاً چه می‌خواهیم؟</div>
+<div class="flow-item"><strong>۲. فراهم کردن داده</strong>چه نمونه‌هایی لازم است؟</div>
+<div class="flow-item"><strong>۳. انتخاب روش</strong>چه الگوریتمی مناسب است؟</div>
+<div class="flow-item"><strong>۴. آموزش مدل</strong>مدل با داده تنظیم می‌شود.</div>
+<div class="flow-item"><strong>۵. ارزیابی و استفاده</strong>آیا در عمل قابل اتکاست؟</div>
 </div>
 <h3>گام اول: مسئله را دقیق تعریف کنیم</h3>
-<p>به‌جای پرسش کلی «می‌خواهیم خرابی موتور را پیش‌بینی کنیم»، باید روشن کنیم دقیقاً چه چیزی را می‌خواهیم بدانیم. مثلاً «آیا این موتور در هفت روز آینده به بررسی تعمیراتی نیاز پیدا می‌کند؟» تعریف دقیق مسئله روی نوع داده و خروجی مورد انتظار اثر می‌گذارد.</p>
-<h3>گام دوم: نمونه‌های مناسب گردآوری کنیم</h3>
-<p>برای یادگیری، نمونه‌هایی لازم داریم که به مسئله مربوط باشند. در مثال پیام‌ها، باید پیام‌هایی داشته باشیم که وضعیتشان مشخص شده باشد. اگر نمونه‌ها فقط از یک نوع فرستنده یا یک دوره زمانی باشند، ممکن است تصویر کاملی از پیام‌های واقعی به دست ندهند.</p>
-<p>کیفیت داده (Data Quality) و آماده‌سازی آن موضوع درس بعدی، ML-02، است. در این درس فقط به یاد داشته باشید که داده نامناسب می‌تواند مدل نامناسب بسازد.</p>
-<h3>گام سوم: الگوریتم و مدل مناسب را انتخاب کنیم</h3>
-<p>برای هر مسئله یک روش واحد و همیشگی وجود ندارد. نوع خروجی، مقدار داده، پیچیدگی مسئله و محدودیت‌های کاربردی در انتخاب روش اثر دارند. در ML-03 و درس‌های بعدی، خانواده‌های مختلف یادگیری را می‌شناسیم.</p>
-<h3>گام چهارم: آموزش و برازش مدل</h3>
-<p><span class="term">آموزش مدل <span class="en">(Model Training)</span></span> فرایندی است که در آن الگوریتم از داده‌های آموزشی استفاده می‌کند تا مدل را تنظیم کند.</p>
-<p>در بسیاری از ابزارها، برای این کار از اصطلاح <span class="term">برازش مدل <span class="en">(Model Fitting)</span></span> استفاده می‌شود. برای مثال، در کتابخانه نرم‌افزاری scikit-learn، متد <span class="en">fit</span> به ابزاری می‌گوید مدل را با داده‌های آموزشی تنظیم کن.</p>
-<div class="note"><strong>درباره ترجمه «برازش»:</strong> واژه انگلیسی <span class="en">Fitting</span> در منابع فارسی معمولاً «برازش» ترجمه می‌شود. منظور این نیست که مدل صرفاً شکل داده را تقلید کند؛ در این کاربرد، یعنی پارامترهای مدل بر اساس داده آموزشی تنظیم شوند. در این درس هرجا از «برازش» استفاده می‌کنیم، منظورمان همین <span class="en">Model Fitting</span> است.</div>
-<h3>گام پنجم: استفاده از مدل برای نمونه تازه</h3>
-<p>پس از آموزش، مدل می‌تواند اطلاعات یک نمونه تازه را دریافت کند و خروجی بدهد. به فرایند به‌کارگیری مدل آموزش‌دیده برای داده تازه <span class="term">استنتاج مدل <span class="en">(Inference)</span></span> گفته می‌شود. در این درس، منظور از استنتاج، اجرای مدل برای تولید پیش‌بینی است؛ نه استنتاج منطقی‌ای که در قلمرو کلاسیک آموختیم.</p>
-<div class="example"><strong>مثال:</strong> مدل با پیام‌های قدیمی آموزش دیده است. حالا یک پیام تازه دریافت می‌شود. ویژگی‌های آن به مدل داده می‌شود و مدل خروجی‌ای مانند «احتمالاً ناخواسته» یا «احتمالاً عادی» ارائه می‌کند. این خروجی پیش‌بینی مدل است، نه حکم قطعی.</div>
+<p>عبارت «می‌خواهیم خرابی موتور را پیش‌بینی کنیم» هنوز دقیق نیست. منظورمان چیست؟ آیا می‌خواهیم احتمال خرابی در هفت روز آینده را تخمین بزنیم؟ آیا می‌خواهیم نوع خرابی را تشخیص دهیم؟ یا می‌خواهیم زمان باقی‌مانده تا خرابی را برآورد کنیم؟ هرکدام مسئله متفاوتی است و داده و خروجی متفاوتی می‌خواهد.</p>
+<h3>گام دوم: داده مناسب فراهم کنیم</h3>
+<p>برای پیش‌بینی خرابی، شاید به سابقه دما، لرزش، جریان مصرفی، ساعت کارکرد و گزارش تعمیرات نیاز داشته باشیم. اما صرفاً زیاد بودن داده کافی نیست. داده باید درست ثبت شده باشد و شرایطی را پوشش دهد که مدل قرار است در آن‌ها استفاده شود.</p>
+<p>در مثال پیام‌ها نیز اگر فقط پیام‌های تبلیغاتی یک شرکت را داشته باشیم، ممکن است مدل برای پیام‌های کاری یا شخصی عملکرد خوبی نداشته باشد. مسئله فقط تعداد پیام‌ها نیست؛ تنوع و نمایندگی نمونه‌ها هم اهمیت دارد.</p>
+<h3>گام سوم: روش یادگیری را انتخاب کنیم</h3>
+<p>یک الگوریتم برای همه مسئله‌ها بهترین نیست. نوع خروجی، حجم و کیفیت داده، سرعت موردنیاز، هزینه خطا و محدودیت‌های اجرایی در انتخاب روش اثر دارند. انتخاب مدل پیچیده‌تر همیشه به معنی نتیجه بهتر نیست.</p>
+<h3>گام چهارم: مدل را آموزش دهیم</h3>
+<p><span class="term">آموزش مدل <span class="en">(Model Training)</span></span> فرایندی است که در آن الگوریتم با استفاده از داده‌های آموزشی، مدل را تنظیم می‌کند. در بسیاری از روش‌ها، این تنظیم با تغییر پارامترهای مدل انجام می‌شود تا خروجی آن با پاسخ‌های مورد انتظار سازگارتر شود.</p>
+<h3>گام پنجم: مدل را ارزیابی و استفاده کنیم</h3>
+<p>پس از آموزش، باید عملکرد مدل را با نمونه‌هایی بررسی کنیم که در فرایند آموزش برای تنظیم آن استفاده نشده‌اند. اگر نتیجه قابل قبول بود، می‌توان مدل را در کاربرد واقعی به کار گرفت. البته کار در همین‌جا تمام نمی‌شود؛ عملکرد مدل باید در طول زمان هم زیر نظر باشد، چون شرایط واقعی ممکن است تغییر کند.</p>
+<div class="note"><strong>نکته:</strong> چرخه یادگیری ماشین همیشه یک خط مستقیم و یک‌باره نیست. اگر نتیجه ارزیابی ضعیف باشد، ممکن است لازم شود تعریف مسئله، داده، ویژگی‌ها یا الگوریتم را دوباره بررسی کنیم. بنابراین چرخه معمولاً شامل بازگشت و اصلاح است.</div>
 </section>
 
 <section class="block" id="fitting">
-<h2>۶. مدل هنگام آموزش چه چیزی را تنظیم می‌کند؟</h2>
-<p>در بسیاری از مدل‌ها، الگوریتم مجموعه‌ای از پارامترها را تغییر می‌دهد تا خروجی مدل با پاسخ‌های مورد انتظار در داده آموزشی سازگارتر شود.</p>
-<h3>خطا یا زیان یعنی چه؟</h3>
-<p>برای سنجش فاصله پیش‌بینی مدل با پاسخ درست، از معیاری به نام <span class="term">تابع زیان <span class="en">(Loss Function)</span></span> استفاده می‌شود. این تابع به‌صورت عددی نشان می‌دهد خروجی مدل با هدف مورد انتظار چقدر اختلاف دارد. هر روش یادگیری ممکن است تابع زیان متفاوتی داشته باشد.</p>
-<div class="example"><strong>مثال خیلی ساده:</strong> فرض کنید می‌خواهیم زمان رسیدن اتوبوس را پیش‌بینی کنیم. اگر زمان واقعی ۲۰ دقیقه باشد و مدل ۲۷ دقیقه پیش‌بینی کند، بین پیش‌بینی و مقدار واقعی اختلاف وجود دارد. تابع زیان این اختلاف را بر اساس روش محاسبه خود به عدد تبدیل می‌کند تا الگوریتم بتواند مدل را بهتر تنظیم کند.</div>
-<p>این توضیح فقط تصویر کلی است. روش‌های دقیق به‌روزرسانی پارامترها، کمینه‌کردن زیان و الگوریتم‌های بهینه‌سازی در درس‌های بعدی و به‌ویژه مباحث شبکه‌های عصبی بررسی می‌شوند.</p>
-<div class="deep"><strong>یک بار دیگر سه واژه را جدا کنیم:</strong><br>
-آموزش (Training) نام فرایند کلی یادگیری از داده است؛ برازش مدل (Model Fitting) به تنظیم مدل با داده اشاره می‌کند؛ استنتاج (Inference) استفاده از مدل آموزش‌دیده برای داده تازه است. در بعضی ابزارها، دستور <span class="en">fit</span> بخش اصلی آموزش را اجرا می‌کند؛ پس این دو اصطلاح در عمل به هم نزدیک‌اند، اما با استنتاج یکی نیستند.</div>
+<h2>۶. هنگام آموزش، مدل دقیقاً چه چیزی را یاد می‌گیرد؟</h2>
+<p>در بسیاری از مدل‌ها، بخشی از ساختار مدل با تعدادی مقدار عددی کنترل می‌شود. به این مقدارها <strong>پارامتر</strong> می‌گوییم. الگوریتم در جریان آموزش، این مقدارها را تنظیم می‌کند تا مدل برای مسئله موردنظر خروجی مناسب‌تری تولید کند.</p>
+<h3>تابع زیان چه می‌کند؟</h3>
+<p><span class="term">تابع زیان <span class="en">(Loss Function)</span></span> روشی برای عددی کردن میزان نامناسب بودن پیش‌بینی مدل نسبت به پاسخ مورد انتظار است. به زبان ساده، به الگوریتم کمک می‌کند بفهمد پیش‌بینی‌های مدل تا چه اندازه با هدف فاصله دارند. نوع تابع زیان به نوع مسئله و مدل بستگی دارد.</p>
+<div class="example"><strong>مثال:</strong> فرض کنید زمان رسیدن اتوبوس واقعاً ۲۰ دقیقه است، اما مدل ۲۷ دقیقه پیش‌بینی می‌کند. بین مقدار پیش‌بینی‌شده و مقدار واقعی اختلاف وجود دارد. یک تابع زیان این اختلاف را طبق فرمول مشخصی به عدد تبدیل می‌کند. الگوریتم از این بازخورد برای تنظیم مدل استفاده می‌کند.</div>
+<p>در بسیاری از روش‌ها، هدف آموزش کاهش مقدار تابع زیان است؛ اما کم شدن زیان روی داده آموزشی به‌تنهایی ثابت نمی‌کند مدل در دنیای واقعی خوب کار خواهد کرد. برای همین ارزیابی جداگانه ضروری است.</p>
+<div class="deep"><strong>سه اصطلاحی که نباید یکی گرفته شوند:</strong>
+<ul>
+<li><strong>آموزش (Training):</strong> فرایند کلی یادگیری مدل از داده.</li>
+<li><strong>برازش مدل (Model Fitting):</strong> تنظیم پارامترهای مدل با استفاده از داده؛ در بسیاری از کتابخانه‌ها واژه fit برای اجرای این بخش به کار می‌رود.</li>
+<li><strong>استنتاج (Inference):</strong> استفاده از مدل آموزش‌دیده برای پردازش داده تازه و تولید خروجی.</li>
+</ul>
+</div>
 </section>
 
 <section class="block" id="data-split">
-<h2>۷. چرا باید مدل را با نمونه‌های تازه هم بررسی کنیم؟</h2>
-<p>اگر مدل فقط روی همان نمونه‌هایی امتحان شود که با آن‌ها آموزش دیده است، نمی‌فهمیم در مواجهه با پیام‌ها یا موقعیت‌های تازه چگونه عمل می‌کند. برای همین، در یک طرح ساده بخشی از نمونه‌ها برای آموزش و بخشی جداگانه برای بررسی کنار گذاشته می‌شوند.</p>
-<table><thead><tr><th>نام مجموعه</th><th>معادل انگلیسی</th><th>کاربرد ساده</th></tr></thead><tbody>
-<tr><td>داده آموزشی</td><td><span class="en">Training Data / Training Set</span></td><td>نمونه‌هایی که مدل با آن‌ها یاد می‌گیرد.</td></tr>
-<tr><td>داده آزمون</td><td><span class="en">Test Data / Test Set</span></td><td>نمونه‌های جداگانه‌ای که برای بررسی عملکرد مدل استفاده می‌شوند.</td></tr>
+<h2>۷. چرا داده‌های آموزش و آزمون را جدا می‌کنیم؟</h2>
+<p>فرض کنید دانش‌آموزی پاسخ تمام سؤال‌های یک آزمون را از قبل حفظ کرده باشد. اگر همان سؤال‌ها را دوباره از او بپرسیم، نمره خوبی می‌گیرد؛ اما هنوز نمی‌دانیم مطلب را فهمیده است یا نه. برای فهمیدن این موضوع باید سؤال‌های تازه‌ای هم از او بپرسیم.</p>
+<p>در یادگیری ماشین نیز اگر مدل را فقط با همان داده‌هایی بررسی کنیم که با آن‌ها آموزش دیده، ممکن است عملکردش بهتر از چیزی به نظر برسد که در عمل خواهد داشت. به همین دلیل داده‌ها را معمولاً به بخش‌هایی جدا تقسیم می‌کنیم.</p>
+<table><thead><tr><th>بخش داده</th><th>معادل انگلیسی</th><th>کاربرد</th></tr></thead><tbody>
+<tr><td>داده آموزشی</td><td><span class="en">Training Data / Training Set</span></td><td>برای یادگیری و تنظیم مدل استفاده می‌شود.</td></tr>
+<tr><td>داده اعتبارسنجی</td><td><span class="en">Validation Data / Validation Set</span></td><td>برای مقایسه و انتخاب تنظیمات مدل در فرایند توسعه به کار می‌رود.</td></tr>
+<tr><td>داده آزمون</td><td><span class="en">Test Data / Test Set</span></td><td>برای ارزیابی نهایی روی نمونه‌هایی که در تنظیم مدل دخالت نداشته‌اند استفاده می‌شود.</td></tr>
 </tbody></table>
-<p>اگر بخواهیم تنظیمات مدل را بارها تغییر دهیم، معمولاً به مجموعه اعتبارسنجی <span class="en">(Validation Set)</span> هم نیاز داریم. روش درست تقسیم و ارزیابی داده به نوع مسئله وابسته است و در درس ML-08 به‌صورت دقیق‌تر بررسی می‌شود.</p>
-<div class="note"><strong>مثال ساده:</strong> اگر قرار است مدل مصرف برق فردا را پیش‌بینی کند، نباید در آموزش از اطلاعاتی استفاده کنیم که فقط فردا یا پس از آن معلوم می‌شوند. در داده‌های زمانی، معمولاً ترتیب زمان اهمیت دارد. جزئیات این موضوع در مباحث ارزیابی و نشت داده مطرح خواهد شد.</div>
+<p>این تقسیم‌بندی همیشه با یک نسبت ثابت انجام نمی‌شود. روش مناسب به حجم داده و نوع مسئله بستگی دارد. در داده‌های زمان‌مند، مانند مصرف برق روزانه، ترتیب زمان اهمیت ویژه‌ای دارد؛ معمولاً نمی‌توان داده‌ها را بدون توجه به زمان به‌صورت تصادفی تقسیم کرد.</p>
+<div class="note"><strong>مفهوم مهم برای آینده:</strong> اگر اطلاعاتی که در زمان پیش‌بینی هنوز در دسترس نیستند به‌اشتباه وارد داده آموزش شوند، ارزیابی می‌تواند گمراه‌کننده شود. این مشکل را نشت داده (Data Leakage) می‌نامند و در درس ارزیابی مدل با جزئیات بررسی می‌کنیم.</div>
 </section>
 
 <section class="block" id="output">
-<h2>۸. خروجی مدل چه شکلی است؟</h2>
-<p>خروجی مدل به نوع مسئله بستگی دارد. گاهی یک عدد است، گاهی یک دسته یا برچسب، و گاهی نوع دیگری از نتیجه. در این درس فقط تفاوت کلی را می‌بینیم؛ آموزش روش‌های مربوط به پیش‌بینی عددی و دسته‌بندی در ML-03 انجام می‌شود.</p>
+<h2>۸. مدل چه نوع خروجی‌ای تولید می‌کند؟</h2>
+<p>مدل همیشه یک پاسخ از یک جنس تولید نمی‌کند. نوع خروجی به پرسشی بستگی دارد که از مدل می‌خواهیم پاسخ دهد.</p>
 <ul>
-<li><strong>خروجی عددی یا رگرسیون <span class="en">(Regression)</span>:</strong> مثلاً پیش‌بینی مصرف برق فردا به میزان ۳۲۰ کیلووات‌ساعت.</li>
-<li><strong>خروجی دسته‌ای یا طبقه‌بندی <span class="en">(Classification)</span>:</strong> مثلاً تشخیص اینکه یک پیام «عادی» است یا «ناخواسته».</li>
+<li><strong>پیش‌بینی عددی یا رگرسیون <span class="en">(Regression)</span>:</strong> پاسخ یک مقدار عددی است؛ مثلاً پیش‌بینی مصرف برق فردا برابر با ۳۲۰ کیلووات‌ساعت.</li>
+<li><strong>طبقه‌بندی <span class="en">(Classification)</span>:</strong> پاسخ یکی از گروه‌ها یا دسته‌های تعریف‌شده است؛ مثلاً پیام «عادی» است یا «ناخواسته».</li>
 </ul>
-<p>بعضی مدل‌ها به‌جای ارائه فقط یک برچسب، امتیاز یا احتمال تخمینی هم می‌دهند. اما عددی مانند ۷۰ درصد را نباید بی‌درنگ احتمال واقعی یا میزان اطمینان تضمین‌شده دانست. یکی از پرسش‌های مهم این است که آیا احتمال‌های اعلام‌شده با فراوانی رخدادها در دنیای واقعی سازگارند یا نه؛ این ویژگی را کالیبراسیون احتمال (Probability Calibration) می‌نامند. برای نمونه، اگر مدل برای تعداد زیادی از موارد احتمال نزدیک به ۷۰ درصد اعلام کند، در یک مدل خوب‌کالیبره‌شده باید تقریباً در ۷۰ درصد همان موارد رخداد مثبت اتفاق بیفتد. این موضوع را در درس ارزیابی مدل با جزئیات بیشتری بررسی خواهیم کرد.</p>
+<p>بعضی مدل‌ها علاوه بر دسته نهایی، یک امتیاز یا احتمال تخمینی هم ارائه می‌کنند. اما اگر مدلی بگوید «احتمال ناخواسته بودن پیام ۷۰ درصد است»، نباید تصور کنیم این عدد حتماً به معنای اطمینان قطعی مدل است.</p>
+<p>برای اینکه احتمال‌های اعلام‌شده معنا و اعتبار آماری مناسبی داشته باشند، باید بررسی کنیم آیا با فراوانی رخدادها در نمونه‌های واقعی سازگارند یا نه. این موضوع را <strong>کالیبراسیون احتمال (Probability Calibration)</strong> می‌نامند. برای مثال، اگر مدل در تعداد زیادی از موارد احتمال نزدیک به ۷۰ درصد بدهد، در یک مدل خوب‌کالیبره‌شده باید تقریباً در ۷۰ درصد همان موارد رخداد موردنظر اتفاق بیفتد.</p>
+<div class="note">در این درس فقط تفاوت کلی خروجی‌ها را می‌شناسیم. روش‌های رگرسیون و طبقه‌بندی در درس ML-03 با مثال‌های بیشتر بررسی خواهند شد.</div>
 </section>
 
 <section class="block" id="limits">
-<h2>۹. چه چیزهایی می‌توانند یادگیری را دشوار کنند؟</h2>
-<p>در این مرحله لازم نیست همه روش‌های رفع مشکل را بدانید؛ کافی است بدانید یادگیری ماشین به‌طور خودکار و جادویی مسئله را حل نمی‌کند.</p>
+<h2>۹. چرا ممکن است مدل اشتباه کند؟</h2>
+<p>یادگیری ماشین جادو نیست. مدل از داده‌هایی که در اختیارش گذاشته‌ایم الگو پیدا می‌کند؛ بنابراین اگر مسئله یا داده ایراد داشته باشد، خروجی هم ممکن است گمراه‌کننده باشد.</p>
 <ul>
-<li><strong>نمونه‌های کم یا نامناسب:</strong> اگر داده‌ها نماینده شرایط واقعی نباشند، مدل ممکن است تصویر ناقصی یاد بگیرد.</li>
-<li><strong>پاسخ‌های اشتباه در داده:</strong> اگر نمونه‌های آموزشی با برچسب نادرست ثبت شده باشند، مدل نیز از آن‌ها اثر می‌گیرد.</li>
-<li><strong>تغییر شرایط:</strong> الگویی که در گذشته دیده شده، ممکن است با تغییر رفتار کاربران، تجهیزات یا محیط دیگر معتبر نباشد.</li>
-<li><strong>تعریف اشتباه مسئله:</strong> اگر ندانیم دقیقاً چه چیزی را می‌خواهیم پیش‌بینی کنیم، حتی الگوریتم درست هم به پاسخ موردنیاز ما نمی‌رسد.</li>
+<li><strong>داده کم یا یک‌طرفه:</strong> اگر نمونه‌ها فقط بخش کوچکی از شرایط واقعی را نشان دهند، مدل ممکن است برای شرایط دیگر آماده نباشد.</li>
+<li><strong>برچسب نادرست:</strong> اگر پیام‌های عادی به‌اشتباه ناخواسته ثبت شده باشند، مدل از پاسخ‌های غلط هم یاد می‌گیرد.</li>
+<li><strong>تغییر شرایط:</strong> رفتار کاربران، شرایط محیطی یا وضعیت تجهیزات ممکن است در طول زمان عوض شود. الگویی که قبلاً مفید بوده، ممکن است دیگر معتبر نباشد.</li>
+<li><strong>تعریف مبهم مسئله:</strong> اگر دقیق ندانیم چه چیزی را پیش‌بینی می‌کنیم، نمی‌توانیم مدل را درست آموزش دهیم یا نتیجه آن را بسنجیم.</li>
+<li><strong>مدل نامتناسب:</strong> یک مدل ممکن است برای مسئله بیش از حد ساده یا بیش از حد پیچیده باشد.</li>
 </ul>
-<div class="example"><strong>مثال:</strong> اگر پیام‌های آموزشی یا کاری در داده‌های نمونه وجود نداشته باشند، ممکن است مدل بعضی پیام‌های سالم را ناخواسته تشخیص دهد. این مشکل لزوماً با انتخاب الگوریتم پیچیده‌تر حل نمی‌شود؛ ابتدا باید دید داده چه چیزی را پوشش داده و چه چیزی را نه.</div>
-<p>موضوعاتی مانند آماده‌سازی و کیفیت داده در ML-02 و ارزیابی، تعمیم و سوگیری در ML-08 با جزئیات بیشتری مطرح می‌شوند.</p>
+<div class="example"><strong>مثال:</strong> فرض کنید بیشتر پیام‌های آموزشی و کاری در داده‌های نمونه وجود ندارند. مدل ممکن است بعضی پیام‌های سالم را به دلیل داشتن واژه‌ها یا پیوندهای مشابه، ناخواسته تشخیص دهد. در این وضعیت، افزودن یک الگوریتم پیچیده‌تر لزوماً مشکل را حل نمی‌کند؛ شاید لازم باشد اول داده‌ها را بهتر و متنوع‌تر کنیم.</div>
+<p>پس وقتی مدل اشتباه می‌کند، فقط نباید پرسید «کدام الگوریتم بهتر است؟» باید پرسید «آیا مسئله را درست تعریف کرده‌ایم؟ آیا داده‌ها مناسب‌اند؟ آیا روش ارزیابی قابل اعتماد است؟»</p>
 </section>
 
 <section class="block" id="worked">
-<h2>۱۰. یک مثال حل‌شده: پیش‌بینی مصرف برق فردا</h2>
-<p>فرض کنید می‌خواهیم مقدار مصرف برق یک ساختمان را برای روز بعد تخمین بزنیم. در گذشته، مصرف روزانه و دمای هوا ثبت شده است.</p>
+<h2>۱۰. مثال گام‌به‌گام: پیش‌بینی مصرف برق فردا</h2>
+<p>فرض کنید مسئول بهره‌برداری یک ساختمان هستید و می‌خواهید مصرف برق روز بعد را تخمین بزنید تا برای تأمین انرژی و مدیریت بار آماده باشید. در گذشته، مصرف روزانه و دمای هوا ثبت شده است.</p>
 <table><thead><tr><th>روز</th><th>دمای هوا</th><th>روز کاری؟</th><th>مصرف ثبت‌شده</th></tr></thead><tbody>
 <tr><td>شنبه</td><td>۲۲ درجه</td><td>بله</td><td>۲۸۰ کیلووات‌ساعت</td></tr>
 <tr><td>یکشنبه</td><td>۲۴ درجه</td><td>بله</td><td>۲۹۵ کیلووات‌ساعت</td></tr>
 <tr><td>جمعه</td><td>۲۱ درجه</td><td>خیر</td><td>۲۱۰ کیلووات‌ساعت</td></tr>
 </tbody></table>
-<p>این جدول فقط یک نمونه آموزشی کوچک است، نه داده کافی برای ساخت مدل واقعی.</p>
+<p>این جدول کوچک فقط برای توضیح مفاهیم است. سه ردیف داده برای ساخت یک مدل قابل اتکا کافی نیست.</p>
+<h3>حالا اجزای مسئله را مشخص کنیم:</h3>
 <ol>
-<li><strong>مسئله:</strong> پیش‌بینی مصرف برق روز بعد.</li>
-<li><strong>نمونه‌ها:</strong> هر روز ثبت‌شده یک نمونه است.</li>
-<li><strong>ویژگی‌ها:</strong> دما و کاری یا تعطیل بودن روز.</li>
-<li><strong>هدف:</strong> مقدار مصرف برق ثبت‌شده.</li>
-<li><strong>آموزش:</strong> الگوریتم از نمونه‌های گذشته برای تنظیم مدل استفاده می‌کند.</li>
-<li><strong>استفاده:</strong> اطلاعات روز جدید به مدل داده می‌شود تا مقدار مصرف را تخمین بزند.</li>
+<li><strong>مسئله:</strong> می‌خواهیم مصرف برق روز بعد را پیش‌بینی کنیم.</li>
+<li><strong>نمونه:</strong> هر روزی که اطلاعات آن ثبت شده، یک نمونه است.</li>
+<li><strong>ویژگی‌ها:</strong> دمای هوا و کاری یا تعطیل بودن روز، دو ویژگی احتمالی‌اند.</li>
+<li><strong>هدف:</strong> مقدار مصرف برق ثبت‌شده برای همان روز است.</li>
+<li><strong>آموزش:</strong> الگوریتم با استفاده از روزهای گذشته، پارامترهای مدل را تنظیم می‌کند.</li>
+<li><strong>استنتاج:</strong> اطلاعات روز جدید به مدل داده می‌شود تا مصرف آن روز را تخمین بزند.</li>
 </ol>
-<div class="note">در یک پروژه واقعی، باید داده بیشتری بررسی شود؛ اطلاعاتی مانند ساعت، فصل، نوع کاربری ساختمان و کیفیت اندازه‌گیری ممکن است اهمیت داشته باشند. انتخاب و آماده‌سازی این ویژگی‌ها موضوع درس ML-02 است.</div>
+<div class="example"><strong>یک پرسش مهندسی مهم:</strong> آیا دمای هوا و روز کاری بودن برای پیش‌بینی کافی‌اند؟ احتمالاً نه. ساعت کار تجهیزات، فصل، تعداد افراد حاضر، نوع فعالیت ساختمان و وضعیت سامانه سرمایش یا گرمایش نیز ممکن است اثرگذار باشند. انتخاب و آماده‌سازی ویژگی‌های مناسب را در ML-02 بررسی می‌کنیم.</div>
+<p>این مثال یک نکته دیگر هم دارد: پیش‌بینی مصرف برق با دانستن مقدار واقعی مصرف تفاوت دارد. مدل باید پیش از مشخص شدن مصرف روز آینده، با اطلاعاتی که در آن زمان در دسترس‌اند پیش‌بینی کند. اگر اطلاعات آینده را وارد آموزش کنیم، نتیجه ارزیابی غیرواقعی می‌شود.</p>
 </section>
 
 <section class="block" id="practice">
-<h2>۱۱. تمرین کاربردی</h2>
-<p>فرض کنید یک فروشگاه اینترنتی می‌خواهد پیام‌های مشتریان را به دو گروه «درخواست پشتیبانی» و «سایر پیام‌ها» تقسیم کند. چند هزار پیام قبلی در اختیار دارد و کارکنان فروشگاه گروه هر پیام را مشخص کرده‌اند.</p>
-<h3>به این پرسش‌ها پاسخ دهید:</h3>
+<h2>۱۱. تمرین: پیام‌های مشتریان فروشگاه</h2>
+<p>یک فروشگاه اینترنتی می‌خواهد پیام‌های مشتریان را به دو گروه «درخواست پشتیبانی» و «سایر پیام‌ها» تقسیم کند. چند هزار پیام قبلی در اختیار دارد و کارکنان فروشگاه گروه هر پیام را مشخص کرده‌اند.</p>
+<h3>به پرسش‌ها پاسخ دهید:</h3>
 <ol>
 <li>در این مسئله، یک نمونه چیست؟</li>
 <li>دو ویژگی احتمالی پیام را نام ببرید.</li>
 <li>برچسب یا هدف چیست؟</li>
 <li>الگوریتم و مدل چه تفاوتی دارند؟</li>
-<li>چرا باید مدل را روی پیام‌هایی که در آموزش ندیده است نیز بررسی کنیم؟</li>
+<li>چرا نباید عملکرد مدل را فقط روی همان پیام‌هایی بسنجیم که با آن‌ها آموزش دیده است؟</li>
+<li>اگر پیام‌های مشتریان در آینده تغییر کنند، چه چیزی ممکن است برای مدل اتفاق بیفتد؟</li>
 </ol>
-<details><summary>پاسخ نمونه و راهنمای ارزیابی</summary>
+<details><summary>مشاهده پاسخ پیشنهادی و دلیل آن</summary>
 <div class="answer">
 <ol>
 <li>هر پیام مشتری یک نمونه است.</li>
-<li>برای مثال، متن پیام و موضوع یا واژه‌های موجود در آن می‌توانند ویژگی باشند. این‌ها فقط نمونه‌اند و انتخاب نهایی ویژگی‌ها نیازمند بررسی است.</li>
+<li>متن پیام، موضوع پیام، واژه‌های به‌کاررفته یا زمان ارسال می‌توانند ویژگی باشند. انتخاب نهایی باید با توجه به مسئله و داده انجام شود.</li>
 <li>گروه پیام، یعنی «درخواست پشتیبانی» یا «سایر پیام‌ها»، برچسب یا هدف است.</li>
-<li>الگوریتم روش یادگیری است؛ مدل نتیجه تنظیم‌شده‌ای است که برای بررسی پیام جدید به کار می‌رود.</li>
-<li>برای اینکه بفهمیم مدل فقط نمونه‌های قدیمی را به خاطر نسپرده و می‌تواند با پیام‌های تازه نیز کار کند.</li>
+<li>الگوریتم روش یادگیری است؛ مدل ساختار تنظیم‌شده‌ای است که پس از آموزش برای بررسی پیام تازه به کار می‌رود.</li>
+<li>چون ممکن است مدل نمونه‌های آموزشی را خوب پاسخ دهد، اما برای پیام‌های تازه عملکرد ضعیفی داشته باشد. داده جداگانه به ما تصویر واقع‌بینانه‌تری می‌دهد.</li>
+<li>الگوهایی که مدل از گذشته آموخته ممکن است دیگر به‌اندازه قبل معتبر نباشند؛ بنابراین باید عملکرد مدل پایش و در صورت نیاز به‌روزرسانی شود.</li>
 </ol>
-<p><strong>راهنمای ارزیابی ۱۰ امتیازی:</strong> تشخیص نمونه ۲ امتیاز؛ نام بردن دو ویژگی ۲ امتیاز؛ تشخیص برچسب ۲ امتیاز؛ تمایز الگوریتم و مدل ۲ امتیاز؛ توضیح ضرورت بررسی با نمونه تازه ۲ امتیاز.</p>
+<p><strong>راهنمای ارزیابی:</strong> برای هر پاسخ درست و دارای توضیح روشن، تا ۲ امتیاز؛ مجموع ۱۲ امتیاز. مهم‌تر از حفظ واژه‌ها، توانایی توضیح ارتباط میان آن‌هاست.</p>
 </div>
 </details>
 </section>
 
 <section class="block" id="selftest">
-<h2>۱۲. خودسنجی</h2>
-<p>پاسخ درست را انتخاب کنید و سپس نتیجه را ببینید. در صورت اشتباه، توضیح پاسخ کمک می‌کند بخش مربوط را دوباره مرور کنید.</p>
+<h2>۱۲. خودسنجی: آیا مفهوم را فهمیده‌اید؟</h2>
+<p>برای هر پرسش یک گزینه را انتخاب کنید. پس از پایان، دکمه «بررسی پاسخ‌ها» را بزنید. توضیح هر پاسخ را بخوانید؛ هدف فقط گرفتن نمره نیست، بلکه پیدا کردن بخش‌هایی است که نیاز به مرور دارند.</p>
 <form id="quizForm">
-<div class="quiz-item"><strong>۱. یادگیری ماشین در ساده‌ترین بیان چیست؟</strong>
-<label><input type="radio" name="q1" value="a"> نوشتن همه قواعد به‌صورت دستی</label>
-<label><input type="radio" name="q1" value="b"> استفاده از داده برای ساخت یا تنظیم مدل جهت انجام یک کار</label>
-<label><input type="radio" name="q1" value="c"> روشی که همیشه پاسخ قطعی تولید می‌کند</label></div>
-<div class="quiz-item"><strong>۲. در مثال تشخیص پیام ناخواسته، «ناخواسته بودن پیام» چه نقشی دارد؟</strong>
-<label><input type="radio" name="q2" value="a"> ویژگی</label>
-<label><input type="radio" name="q2" value="b"> برچسب یا هدف</label>
+<div class="quiz-item"><strong>۱. کدام جمله یادگیری ماشین را بهتر توضیح می‌دهد؟</strong>
+<label><input type="radio" name="q1" value="a"> رایانه همه قواعد را از قبل و به‌صورت دستی دریافت می‌کند.</label>
+<label><input type="radio" name="q1" value="b"> از داده برای ساخت یا تنظیم مدل جهت انجام یک کار استفاده می‌شود.</label>
+<label><input type="radio" name="q1" value="c"> مدل همیشه پاسخ درست و قطعی می‌دهد.</label></div>
+<div class="quiz-item"><strong>۲. در مثال پیام ناخواسته، «ناخواسته بودن پیام» چیست؟</strong>
+<label><input type="radio" name="q2" value="a"> ویژگی ورودی</label>
+<label><input type="radio" name="q2" value="b"> برچسب یا پاسخ مورد انتظار</label>
 <label><input type="radio" name="q2" value="c"> الگوریتم</label></div>
-<div class="quiz-item"><strong>۳. کدام عبارت تفاوت الگوریتم و مدل را درست‌تر بیان می‌کند؟</strong>
-<label><input type="radio" name="q3" value="a"> الگوریتم روش یادگیری است؛ مدل ساختار تنظیم‌شده‌ای است که برای خروجی به کار می‌رود.</label>
-<label><input type="radio" name="q3" value="b"> الگوریتم و مدل همیشه دقیقاً یک چیز هستند.</label>
-<label><input type="radio" name="q3" value="c"> مدل فقط مجموعه‌ای از داده‌های خام است.</label></div>
-<div class="quiz-item"><strong>۴. برازش مدل (Model Fitting) در این درس به چه معناست؟</strong>
+<div class="quiz-item"><strong>۳. کدام عبارت درست است؟</strong>
+<label><input type="radio" name="q3" value="a"> الگوریتم روش یادگیری است و مدل ساختار تنظیم‌شده‌ای است که به کار می‌رود.</label>
+<label><input type="radio" name="q3" value="b"> الگوریتم و مدل همیشه یک چیز هستند.</label>
+<label><input type="radio" name="q3" value="c"> مدل همان مجموعه داده خام است.</label></div>
+<div class="quiz-item"><strong>۴. برازش مدل به چه معناست؟</strong>
 <label><input type="radio" name="q4" value="a"> نمایش مدل روی صفحه</label>
 <label><input type="radio" name="q4" value="b"> تنظیم مدل با استفاده از داده آموزشی</label>
-<label><input type="radio" name="q4" value="c"> حذف همه داده‌های آموزشی</label></div>
-<div class="quiz-item"><strong>۵. استنتاج مدل (Inference) در این درس به چه کاری اشاره دارد؟</strong>
+<label><input type="radio" name="q4" value="c"> حذف داده‌های آموزشی</label></div>
+<div class="quiz-item"><strong>۵. استنتاج مدل چیست؟</strong>
 <label><input type="radio" name="q5" value="a"> استفاده از مدل آموزش‌دیده برای داده تازه</label>
-<label><input type="radio" name="q5" value="b"> گردآوری داده‌های گذشته</label>
-<label><input type="radio" name="q5" value="c"> انتخاب نام پروژه</label></div>
+<label><input type="radio" name="q5" value="b"> گردآوری داده‌های قدیمی</label>
+<label><input type="radio" name="q5" value="c"> انتخاب نام مدل</label></div>
+<div class="quiz-item"><strong>۶. چرا داده آزمون باید از داده آموزش جدا باشد؟</strong>
+<label><input type="radio" name="q6" value="a"> برای اینکه تعداد فایل‌ها بیشتر شود.</label>
+<label><input type="radio" name="q6" value="b"> برای اینکه عملکرد مدل را روی نمونه‌هایی بررسی کنیم که در تنظیم آن دخالت نداشته‌اند.</label>
+<label><input type="radio" name="q6" value="c"> چون مدل فقط با داده آزمون آموزش می‌بیند.</label></div>
 <button class="action" type="button" id="checkQuiz">بررسی پاسخ‌ها</button>
 <div id="quizFeedback" class="feedback" role="status" aria-live="polite"></div>
 </form>
-<details><summary>نمایش پاسخ‌های درست با دلیل</summary>
-<div class="answer">
-<ol>
-<li>گزینه ب؛ داده‌ها برای ساخت یا تنظیم مدل به کار می‌روند.</li>
-<li>گزینه ب؛ ناخواسته بودن، پاسخ مورد انتظار برای هر پیام است.</li>
-<li>گزینه الف؛ الگوریتم روش است و مدل ساختار آموخته‌شده.</li>
-<li>گزینه ب؛ برازش یعنی تنظیم پارامترهای مدل با داده آموزشی.</li>
-<li>گزینه الف؛ در این کاربرد، استنتاج استفاده از مدل آموزش‌دیده برای نمونه تازه است.</li>
-</ol>
-</div>
-</details>
+<details><summary>نمایش پاسخ‌های درست</summary><div class="answer">
+<ol><li>گزینه ب؛ داده برای ساخت یا تنظیم مدل به کار می‌رود.</li><li>گزینه ب؛ ناخواسته بودن، پاسخ مورد انتظار برای پیام است.</li><li>گزینه الف؛ الگوریتم روش است و مدل ساختار تنظیم‌شده.</li><li>گزینه ب؛ برازش به تنظیم مدل با داده آموزشی اشاره دارد.</li><li>گزینه الف؛ استنتاج استفاده از مدل آموزش‌دیده برای داده تازه است.</li><li>گزینه ب؛ داده جداگانه کمک می‌کند عملکرد مدل را واقع‌بینانه‌تر بسنجیم.</li></ol>
+</div></details>
 </section>
 
 <section class="block" id="glossary">
-<h2>۱۳. واژه‌نامه کوتاه این درس</h2>
-<p>این جدول برای مرور سریع اصطلاحات است. در درس‌های بعدی نیز هر اصطلاح تازه در نخستین کاربرد با معادل انگلیسی معرفی خواهد شد.</p>
+<h2>۱۳. واژه‌نامه کوتاه</h2>
 <table><thead><tr><th>اصطلاح فارسی</th><th>معادل انگلیسی</th></tr></thead><tbody>
 <tr><td>یادگیری ماشین</td><td><span class="en">Machine Learning (ML)</span></td></tr>
-<tr><td>مجموعه‌داده</td><td><span class="en">Dataset</span></td></tr>
-<tr><td>نمونه</td><td><span class="en">Example / Instance</span></td></tr>
-<tr><td>ویژگی</td><td><span class="en">Feature</span></td></tr>
-<tr><td>برچسب / هدف</td><td><span class="en">Label / Target</span></td></tr>
-<tr><td>الگوریتم</td><td><span class="en">Algorithm</span></td></tr>
-<tr><td>مدل</td><td><span class="en">Model</span></td></tr>
+<tr><td>برنامه‌نویسی قاعده‌محور</td><td><span class="en">Rule-based Programming</span></td></tr>
+<tr><td>داده / مجموعه‌داده / نمونه</td><td><span class="en">Data / Dataset / Example</span></td></tr>
+<tr><td>ویژگی / برچسب / هدف</td><td><span class="en">Feature / Label / Target</span></td></tr>
+<tr><td>الگوریتم / مدل</td><td><span class="en">Algorithm / Model</span></td></tr>
 <tr><td>پارامتر / ابرپارامتر</td><td><span class="en">Parameter / Hyperparameter</span></td></tr>
-<tr><td>آموزش مدل</td><td><span class="en">Model Training</span></td></tr>
-<tr><td>برازش مدل</td><td><span class="en">Model Fitting</span></td></tr>
-<tr><td>داده آموزشی / داده آزمون</td><td><span class="en">Training Data / Test Data</span></td></tr>
+<tr><td>آموزش / برازش مدل</td><td><span class="en">Training / Model Fitting</span></td></tr>
 <tr><td>تابع زیان</td><td><span class="en">Loss Function</span></td></tr>
-<tr><td>استنتاج مدل</td><td><span class="en">Inference</span></td></tr>
-<tr><td>پیش‌بینی</td><td><span class="en">Prediction</span></td></tr>
-<tr><td>مجموعه اعتبارسنجی</td><td><span class="en">Validation Set</span></td></tr>
+<tr><td>استنتاج</td><td><span class="en">Inference</span></td></tr>
+<tr><td>داده آموزشی / اعتبارسنجی / آزمون</td><td><span class="en">Training / Validation / Test Data</span></td></tr>
+<tr><td>رگرسیون / طبقه‌بندی</td><td><span class="en">Regression / Classification</span></td></tr>
+<tr><td>کالیبراسیون احتمال</td><td><span class="en">Probability Calibration</span></td></tr>
+<tr><td>نشت داده</td><td><span class="en">Data Leakage</span></td></tr>
 </tbody></table>
 </section>
 
 <section class="block" id="summary">
-<h2>۱۴. جمع‌بندی و ادامه مسیر</h2>
-<ul>
-<li>یادگیری ماشین روشی برای ساخت یا تنظیم مدل با استفاده از داده است.</li>
-<li>ویژگی‌ها اطلاعات ورودی مدل‌اند و برچسب یا هدف، پاسخ مورد انتظار برای نمونه‌های آموزشی است.</li>
-<li>الگوریتم روش یادگیری را مشخص می‌کند؛ مدل ساختار تنظیم‌شده‌ای است که پس از آموزش به کار می‌رود.</li>
-<li>آموزش و برازش به تنظیم مدل با داده مربوط‌اند؛ استنتاج به استفاده از مدل آموزش‌دیده برای داده تازه گفته می‌شود.</li>
-<li>کیفیت خروجی به تعریف مسئله، نمونه‌های داده و روش یادگیری وابسته است؛ هیچ مدلی صرفاً به دلیل یادگیری از داده بی‌خطا نمی‌شود.</li>
-</ul>
-<div class="good"><strong>پیام اصلی درس:</strong> مدل یادگیری ماشین از نمونه‌های گذشته الگو می‌گیرد تا درباره نمونه‌های تازه خروجی تولید کند. ارزش آن را باید با مسئله واقعی و داده‌های مناسب سنجید، نه فقط با ظاهر هوشمندانه خروجی.</div>
-<h3>در درس‌های بعدی چه می‌آموزیم؟</h3>
+<h2>۱۴. جمع‌بندی: پنج نکته‌ای که باید با خود ببرید</h2>
+<ol>
+<li>یادگیری ماشین راهی برای استفاده از داده‌ها به‌منظور ساخت یا تنظیم مدل است؛ نه جادویی برای حل خودکار هر مسئله.</li>
+<li>ویژگی‌ها اطلاعات ورودی‌اند؛ برچسب یا هدف، چیزی است که می‌خواهیم مدل پیش‌بینی کند.</li>
+<li>الگوریتم روش یادگیری است؛ مدل ساختاری است که با داده تنظیم شده و برای نمونه‌های تازه خروجی می‌دهد.</li>
+<li>آموزش و برازش به فرایند تنظیم مدل مربوط‌اند؛ استنتاج یعنی استفاده از مدل آموزش‌دیده برای داده جدید.</li>
+<li>عملکرد خوب روی داده آموزشی کافی نیست. مدل باید با داده‌های جداگانه و در شرایط واقعی هم بررسی شود.</li>
+</ol>
+<div class="good"><strong>پیام اصلی:</strong> مدل از گذشته الگو می‌گیرد تا درباره وضعیت تازه خروجی تولید کند. اما کیفیت این خروجی به تعریف مسئله، کیفیت داده، روش یادگیری و ارزیابی درست وابسته است. هیچ مدلی صرفاً به دلیل آموزش دیدن، قابل اعتماد و بی‌خطا نمی‌شود.</div>
+<h3>مسیر ادامه یادگیری</h3>
 <ul>
 <li><strong>ML-02:</strong> آماده‌سازی داده و مهندسی ویژگی (Data Preparation and Feature Engineering).</li>
 <li><strong>ML-03:</strong> یادگیری نظارت‌شده؛ رگرسیون و طبقه‌بندی (Supervised Learning: Regression and Classification).</li>
@@ -375,62 +323,51 @@ footer a{color:var(--gold)}
 <section class="block" id="sources">
 <h2>۱۵. منابع و مطالعه بیشتر</h2>
 <ul>
-<li>Google for Developers, <a href="https://developers.google.com/machine-learning/glossary/fundamentals" target="_blank" rel="noopener noreferrer">Machine Learning Glossary: ML Fundamentals</a> — واژگان پایه مانند Feature، Label، Model و Training.</li>
-<li>Google for Developers, <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Machine Learning Crash Course</a> — دوره مقدماتی همراه با مثال و تمرین.</li>
-<li>scikit-learn, <a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener noreferrer">Common pitfalls and recommended practices</a> — نکات عملی درباره جداسازی داده و جلوگیری از نشت داده.</li>
-<li>scikit-learn, <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html" target="_blank" rel="noopener noreferrer">TimeSeriesSplit</a> — نمونه‌ای از تقسیم داده‌های زمان‌مند با رعایت ترتیب زمان.</li>
-<li>James, G., Witten, D., Hastie, T. & Tibshirani, R., <em>An Introduction to Statistical Learning</em>, 2nd Edition, 2021. <a href="https://www.statlearning.com/" target="_blank" rel="noopener noreferrer">وب‌سایت رسمی کتاب و نسخه‌های آموزشی</a>.</li>
+<li>Google for Developers، <a href="https://developers.google.com/machine-learning/glossary/fundamentals" target="_blank" rel="noopener noreferrer">Machine Learning Glossary: ML Fundamentals</a> — برای آشنایی با واژه‌های پایه مانند ویژگی، برچسب، مدل و آموزش.</li>
+<li>Google for Developers، <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Machine Learning Crash Course</a> — دوره مقدماتی همراه با مثال و تمرین.</li>
+<li>scikit-learn، <a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener noreferrer">Common pitfalls and recommended practices</a> — برای آشنایی با خطاهای رایج در آماده‌سازی و ارزیابی مدل.</li>
+<li>James, G., Witten, D., Hastie, T. & Tibshirani, R., <em>An Introduction to Statistical Learning</em>, 2nd Edition, 2021. <a href="https://www.statlearning.com/" target="_blank" rel="noopener noreferrer">وب‌سایت رسمی کتاب</a>.</li>
 </ul>
-<p class="small">منابع برای پشتیبانی از مفاهیم درس انتخاب شده‌اند؛ برای مطالعه عمیق‌تر، بخش‌های مقدماتی هر منبع کافی است. موضوعات تخصصی‌تر آن‌ها پیش‌نیاز این درس نیستند.</p>
-<p class="small"><strong>شناسه:</strong> ML-01 | <strong>تاریخ تدوین و بازبینی این نسخه:</strong> ۱ ژانویه ۲۰۲۷ | <strong>وضعیت:</strong> نسخه اصلاحی برای بررسی؛ هنوز در مخزن منتشر نشده است.</p>
+<p class="small">برای این درس، مرور بخش‌های مقدماتی منابع کافی است. مباحث ریاضی و تخصصی‌تر آن‌ها پیش‌نیاز مطالعه این صفحه نیستند.</p>
+<p class="small"><strong>شناسه درس:</strong> ML-01 | <strong>عنوان:</strong> مبانی یادگیری ماشین و چرخه یادگیری | <strong>وضعیت:</strong> نسخه بازنویسی‌شده برای بازبینی محتوایی؛ هنوز در مخزن منتشر نشده است.</p>
 </section>
 </main>
-
 <footer><div class="wrap"><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong>
 <p><a href="index.html">قلمرو یادگیری ماشین</a> | <a href="../index.html">مرکز آموزش</a> | ارتباط با مدرس: <a href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer">تلگرام مدرس</a></p>
 </div></footer>
-
 <button class="fab" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">فهرست درس</button>
 <nav class="panel" id="indexPanel" aria-label="فهرست بخش‌های درس" hidden>
 <button id="indexClose" type="button">بستن فهرست</button>
-<a href="#identity">شناسنامه و هدف یادگیری</a><a href="#starting">۱. شروع با یک مسئله</a><a href="#definition">۲. یادگیری ماشین چیست؟</a><a href="#vocabulary">۳. واژه‌های اصلی</a><a href="#algorithm-model">۴. الگوریتم و مدل</a><a href="#cycle">۵. چرخه یادگیری ماشین</a><a href="#fitting">۶. آموزش و برازش</a><a href="#data-split">۷. داده آموزشی و آزمون</a><a href="#output">۸. خروجی مدل</a><a href="#limits">۹. محدودیت‌ها</a><a href="#worked">۱۰. مثال حل‌شده</a><a href="#practice">۱۱. تمرین</a><a href="#selftest">۱۲. خودسنجی</a><a href="#glossary">۱۳. واژه‌نامه</a><a href="#summary">۱۴. جمع‌بندی</a><a href="#sources">۱۵. منابع</a>
+<a href="#identity">شناسنامه و هدف یادگیری</a><a href="#starting">۱. شروع با مسئله</a><a href="#definition">۲. یادگیری ماشین چیست؟</a><a href="#vocabulary">۳. واژه‌های اصلی</a><a href="#algorithm-model">۴. الگوریتم و مدل</a><a href="#cycle">۵. چرخه یادگیری ماشین</a><a href="#fitting">۶. آموزش و برازش</a><a href="#data-split">۷. داده آموزشی و آزمون</a><a href="#output">۸. خروجی مدل</a><a href="#limits">۹. محدودیت‌ها</a><a href="#worked">۱۰. مثال مصرف برق</a><a href="#practice">۱۱. تمرین</a><a href="#selftest">۱۲. خودسنجی</a><a href="#glossary">۱۳. واژه‌نامه</a><a href="#summary">۱۴. جمع‌بندی</a><a href="#sources">۱۵. منابع</a>
 </nav>
-
 <script>
 (function(){
- const toggle=document.getElementById('indexToggle');
- const panel=document.getElementById('indexPanel');
- const close=document.getElementById('indexClose');
- function setOpen(open){
-  panel.hidden=!open;
-  toggle.setAttribute('aria-expanded',String(open));
-  if(open){const first=panel.querySelector('a');if(first)first.focus();}
-  else toggle.focus();
- }
- toggle.addEventListener('click',()=>setOpen(panel.hidden));
- close.addEventListener('click',()=>setOpen(false));
- panel.addEventListener('click',event=>{if(event.target.closest('a'))setOpen(false);});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden)setOpen(false);});
+ const toggle=document.getElementById('indexToggle'),panel=document.getElementById('indexPanel'),close=document.getElementById('indexClose');
+ function setOpen(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open){const first=panel.querySelector('a');if(first)first.focus()}else toggle.focus()}
+ toggle.addEventListener('click',()=>setOpen(panel.hidden));close.addEventListener('click',()=>setOpen(false));
+ panel.addEventListener('click',event=>{if(event.target.closest('a'))setOpen(false)});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden)setOpen(false)});
 })();
 document.getElementById('checkQuiz').addEventListener('click',function(){
- const answers={q1:'b',q2:'b',q3:'a',q4:'b',q5:'a'};
+ const answers={q1:'b',q2:'b',q3:'a',q4:'b',q5:'a',q6:'b'};
  const reasons={
  q1:'یادگیری ماشین از داده برای ساخت یا تنظیم مدل استفاده می‌کند.',
- q2:'ناخواسته بودن پیام، پاسخ مورد انتظار یا برچسب نمونه است.',
- q3:'الگوریتم روش یادگیری است و مدل ساختار تنظیم‌شده‌ای است که به کار می‌رود.',
- q4:'برازش مدل یعنی تنظیم پارامترهای آن با داده آموزشی.',
- q5:'استنتاج در این درس یعنی استفاده از مدل آموزش‌دیده برای داده تازه.'
+ q2:'ناخواسته بودن پیام پاسخ مورد انتظار یا برچسب است.',
+ q3:'الگوریتم روش یادگیری است؛ مدل ساختار تنظیم‌شده‌ای است که به کار می‌رود.',
+ q4:'برازش یعنی تنظیم مدل با استفاده از داده آموزشی.',
+ q5:'استنتاج یعنی استفاده از مدل آموزش‌دیده برای داده تازه.',
+ q6:'داده جداگانه کمک می‌کند عملکرد مدل را روی نمونه‌هایی بسنجیم که در تنظیم آن دخالت نداشته‌اند.'
  };
- let score=0,unanswered=0,details=[];
+ let score=0,details=[];
  for(const [q,correct] of Object.entries(answers)){
   const selected=document.querySelector('input[name="'+q+'"]:checked');
-  if(!selected){unanswered++;details.push('به پرسش '+q.slice(1)+' پاسخ نداده‌اید.');}
+  if(!selected)details.push('پرسش '+q.slice(1)+': بی‌پاسخ. '+reasons[q]);
   else if(selected.value===correct){score++;details.push('پرسش '+q.slice(1)+': درست. '+reasons[q]);}
-  else{details.push('پرسش '+q.slice(1)+': پاسخ درست نبود. '+reasons[q]);}
+  else details.push('پرسش '+q.slice(1)+': پاسخ درست نبود. '+reasons[q]);
  }
  const box=document.getElementById('quizFeedback');
- box.className='feedback show '+(score===5?'good':'retry');
- box.innerHTML='<strong>نتیجه: '+score+' از ۵</strong><ul>'+details.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+ box.className='feedback show '+(score===6?'good':'retry');
+ box.innerHTML='<strong>نتیجه: '+score+' از ۶</strong><ul>'+details.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 });
 </script>
 </body>
