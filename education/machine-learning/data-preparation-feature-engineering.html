@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#10243E">
+<title>آماده‌سازی داده و مهندسی ویژگی | ML-02</title>
+<meta name="description" content="درس ML-02 درباره آماده‌سازی داده، پاک‌سازی، داده‌های گمشده، داده‌های پرت، مقیاس‌بندی و مهندسی ویژگی با مثال‌های ساده و مهندسی.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;--ink:#17191D;--text:#263445;--muted:#596575;--bg:#F4F6F9;--white:#fff;--line:#E1E6ED;--green:#176B45;--greenbg:#E8F5EE;--soft:#FFF8F2;--bluebg:#EFF5FA;--graybg:#F5F6F8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:18px;line-height:2}
+a{color:#174C79;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:min(960px,calc(100% - 34px));margin-inline:auto}
+.skip{position:absolute;top:-100px;right:12px;z-index:100;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:8px}
+.skip:focus{top:10px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:18px;font-weight:800;color:var(--navy);text-decoration:none}
+.brand small{display:block;font-size:15px;color:var(--muted);font-weight:500}
+.back{font-size:17px;font-weight:700;text-decoration:none;color:var(--navy)}
+.hero{background:var(--navy);color:#fff;padding:40px 0}
+.crumb{font-size:16px;color:#DCE5EF}
+.crumb a{color:var(--gold)}
+.eyebrow{color:var(--gold);font-size:16px;font-weight:800}
+.hero h1{font-size:clamp(30px,4vw,42px);line-height:1.55;margin:10px 0 13px}
+.hero p{font-size:19px;line-height:2.05;color:#E4EAF1;max-width:880px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px}
+.chip{border:1px solid #687B90;border-radius:9px;padding:7px 13px;font-size:16px}
+main{padding:30px 0 48px}
+.block{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin:0 0 19px}
+.block h2{margin:0 0 13px;font-size:27px;line-height:1.65;color:var(--navy)}
+.block h3{margin:21px 0 9px;font-size:22px;line-height:1.8;color:var(--navy)}
+.block p{margin:9px 0 14px}
+.block ul,.block ol{padding-right:28px;margin:10px 0}
+.block li{margin:7px 0}
+.lead{font-size:19px;color:var(--text)}
+.note{background:var(--soft);border:1px solid #F1D9C5;border-right:6px solid var(--orange);padding:16px 19px;border-radius:10px;margin:17px 0}
+.example{background:var(--bluebg);border-right:6px solid #6687A7;padding:16px 19px;border-radius:10px;margin:17px 0}
+.deep{background:var(--graybg);border:1px solid var(--line);padding:16px 19px;border-radius:10px;margin:17px 0}
+.good{background:var(--greenbg);border-right:5px solid #3A8A61;padding:15px 18px;border-radius:10px;margin:17px 0}
+.term{font-weight:800;color:var(--navy)}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Arial,sans-serif;font-size:.96em;font-weight:700;color:#43566B}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:17px}
+th,td{border:1px solid var(--line);padding:12px;text-align:right;vertical-align:top}
+th{background:#EDF2F7;color:var(--navy);font-size:17px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.flow-item{border:1px solid #DCE3EC;background:#F2F6FA;border-radius:10px;padding:13px;text-align:center;font-size:16px}
+.flow-item strong{display:block;color:var(--navy);margin-bottom:5px}
+details{background:#FAFBFC;border:1px solid var(--line);border-radius:10px;padding:14px 17px;margin:13px 0}
+summary{cursor:pointer;color:var(--navy);font-weight:800;font-size:18px}
+.answer{padding-top:11px;color:var(--text)}
+.quiz-item{padding:16px 0;border-bottom:1px solid var(--line)}
+.quiz-item:last-of-type{border-bottom:0}
+.quiz-item label{display:block;margin:8px 0;cursor:pointer;font-size:17px}
+.quiz-item input{margin-left:8px;accent-color:var(--navy)}
+button.action{border:2px solid var(--orange);border-radius:10px;background:var(--gold);color:#17191D;padding:11px 19px;font:800 18px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.feedback{display:none;margin-top:15px;padding:15px;border-radius:10px}
+.feedback.show{display:block}
+.feedback.good{background:var(--greenbg);color:var(--green)}
+.feedback.retry{background:#FFF5D8;color:#765400}
+.lesson-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:20px 0}
+.lesson-nav a{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border:2px solid var(--orange);border-radius:10px;background:var(--gold);color:#17191D;text-decoration:none;font-size:18px;font-weight:800}
+.lesson-nav a:hover{background:#FFD45A}
+footer{background:#0B192B;color:#D6DEE7;padding:25px 0;text-align:center;font-size:17px}
+footer a{color:var(--gold)}
+.fab{position:fixed;left:16px;bottom:16px;z-index:40;padding:12px 17px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:800 18px "Vazirmatn",Tahoma,sans-serif;cursor:pointer;box-shadow:0 5px 18px #10243e33}
+.panel{position:fixed;left:16px;bottom:75px;z-index:41;width:min(370px,calc(100vw - 32px));max-height:72vh;overflow:auto;padding:15px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 9px 32px #10243E2B}
+.panel[hidden]{display:none}
+.panel a,.panel button{display:block;width:100%;padding:10px 12px;text-align:right;border:0;border-bottom:1px solid var(--line);background:#fff;color:var(--navy);font:700 17px "Vazirmatn",Tahoma,sans-serif;text-decoration:none}
+.panel button{cursor:pointer;color:#8A3D0C}
+.small{font-size:16px;color:var(--muted)}
+@media(max-width:700px){
+ .nav{align-items:flex-start;flex-direction:column;justify-content:center;padding:12px 0;gap:5px}
+ .hero{padding:30px 0}.block{padding:18px}.block h2{font-size:24px}
+ .flow{grid-template-columns:1fr 1fr}.flow-item{text-align:right}
+ .lesson-nav{flex-direction:column}.lesson-nav a{text-align:center}
+ table{font-size:16px}th,td{padding:9px}
+}
+@media(max-width:430px){.flow{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header><div class="wrap nav">
+<a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></a>
+<a class="back" href="index.html">بازگشت به قلمرو یادگیری ماشین ←</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">مرکز آموزش</a> / <a href="index.html">یادگیری ماشین و شبکه‌های عصبی</a> / درس دوم</div>
+<span class="eyebrow">ML-02 | قلمرو سوم: یادگیری ماشین و شبکه‌های عصبی</span>
+<h1>آماده‌سازی داده و مهندسی ویژگی</h1>
+<p>مدل یادگیری ماشین از داده یاد می‌گیرد؛ اما داده خام همیشه آماده یادگیری نیست. ممکن است بخشی از اطلاعات ثبت نشده باشد، یک مقدار چند بار تکرار شده باشد، واحدها متفاوت باشند یا داده‌ها تصویری نادرست از واقعیت نشان دهند. در این درس می‌آموزیم پیش از آموزش مدل، داده را چگونه بررسی و آماده کنیم.</p>
+<div class="chips"><span class="chip">سطح: متوسط</span><span class="chip">زمان پیشنهادی: ۵۰ تا ۶۵ دقیقه</span><span class="chip">پیش‌نیاز: ML-01 و FND-05</span><span class="chip">مثال مهندسی · تمرین · خودسنجی</span></div>
+</div></section>
+
+<main id="main" class="wrap">
+<section class="block" id="identity">
+<h2>شناسنامه درس و هدف یادگیری</h2>
+<p><strong>جایگاه درس:</strong> دومین درس از قلمرو «یادگیری ماشین و شبکه‌های عصبی» و ادامه مستقیم درس ML-01.</p>
+<p><strong>پیش‌نیازها:</strong> آشنایی با داده، نمونه، ویژگی، مدل و چرخه یادگیری ماشین. اگر این مفاهیم هنوز روشن نیستند، ابتدا درس <a href="machine-learning-fundamentals.html">ML-01 | مبانی یادگیری ماشین و چرخه یادگیری</a> را مرور کنید. برای مطالعه این درس به برنامه‌نویسی نیاز ندارید؛ آشنایی مقدماتی با جدول‌ها و داده‌های عددی کمک‌کننده است.</p>
+<p><strong>هدف کلی:</strong> شناخت کارهایی که برای تبدیل داده خام به داده قابل استفاده در آموزش و ارزیابی مدل انجام می‌شوند و فهم اثر انتخاب ویژگی‌ها بر نتیجه.</p>
+<h3>پس از مطالعه باید بتوانید:</h3>
+<ul>
+<li>توضیح دهید چرا داده خام پیش از آموزش مدل باید بررسی شود.</li>
+<li>نمونه‌هایی از داده ناقص، تکراری، ناسازگار و پرت را تشخیص دهید.</li>
+<li>چند روش برخورد با داده‌های گمشده را با توجه به شرایط مقایسه کنید.</li>
+<li>تفاوت پاک‌سازی داده، تبدیل داده و مقیاس‌بندی را توضیح دهید.</li>
+<li>مفهوم مهندسی ویژگی و تفاوت انتخاب ویژگی با ساخت ویژگی را بفهمید.</li>
+<li>نشت داده را بشناسید و توضیح دهید چرا می‌تواند ارزیابی مدل را گمراه کند.</li>
+</ul>
+<div class="note"><strong>راهنمای اصطلاحات:</strong> هر اصطلاح فنی در نخستین کاربرد همراه با معادل انگلیسی آمده است. ترجمه فارسی بعضی اصطلاح‌ها در منابع مختلف یکسان نیست؛ بنابراین نام انگلیسی را نیز یاد می‌گیریم تا هنگام مطالعه منابع دیگر دچار سردرگمی نشویم.</div>
+</section>
+
+<section class="block" id="why">
+<h2>۱. چرا باید داده را آماده کنیم؟</h2>
+<p>فرض کنید می‌خواهیم با کمک داده حسگرهای یک پمپ صنعتی، وضعیت عملکرد آن را بررسی کنیم. حسگرها ممکن است دما، لرزش، فشار و جریان برق موتور را ثبت کنند. اگر این اطلاعات دقیق و منظم باشند، می‌توانند برای شناخت رفتار پمپ مفید باشند؛ اما در عمل همیشه چنین نیست.</p>
+<p>ممکن است حسگر دما برای چند دقیقه از کار افتاده باشد، ساعت دستگاه با ساعت سامانه ثبت اطلاعات هماهنگ نباشد، یک رکورد دوبار ذخیره شده باشد یا دمایی غیرواقعی به دلیل خرابی حسگر ثبت شده باشد.</p>
+<div class="example"><strong>مثال ساده:</strong> اگر دمای واقعی پمپ حدود ۶۰ درجه باشد اما به دلیل خطای حسگر عدد ۶۰۰ ثبت شود، مدل ممکن است این عدد را به‌عنوان یک وضعیت واقعی یاد بگیرد. مسئله فقط انتخاب الگوریتم نیست؛ ابتدا باید اعتبار داده را بررسی کنیم.</div>
+<p>آماده‌سازی داده (Data Preparation) مجموعه کارهایی است که داده را برای تحلیل، آموزش یا ارزیابی آماده می‌کند. این کار به معنی زیباتر کردن جدول نیست؛ هدف آن کاهش خطاهای قابل پیشگیری و حفظ اطلاعات مفید است.</p>
+</section>
+
+<section class="block" id="workflow">
+<h2>۲. مسیر معمول آماده‌سازی داده</h2>
+<p>ترتیب دقیق کارها به مسئله و نوع داده بستگی دارد، اما یک مسیر کلی می‌تواند چنین باشد:</p>
+<div class="flow">
+<div class="flow-item"><strong>۱. شناخت داده</strong>منبع، واحد، زمان و معنای ستون‌ها</div>
+<div class="flow-item"><strong>۲. بررسی کیفیت</strong>مقادیر گمشده، تکراری و ناسازگار</div>
+<div class="flow-item"><strong>۳. پاک‌سازی و تبدیل</strong>اصلاح خطاها و آماده‌کردن قالب‌ها</div>
+<div class="flow-item"><strong>۴. ساخت ویژگی</strong>انتخاب یا ایجاد ورودی‌های مفید</div>
+</div>
+<p>پس از این مراحل، داده‌ها باید به شکل مناسبی برای آموزش و ارزیابی جدا شوند. یک نکته بسیار مهم این است که برخی عملیات آماده‌سازی، مانند محاسبه میانگین برای جایگزینی داده گمشده یا تعیین مقیاس، باید فقط با داده آموزشی یاد گرفته شوند؛ در غیر این صورت ممکن است اطلاعات بخش آزمون ناخواسته وارد فرایند آموزش شود. این خطا را نشت داده می‌نامند که در ادامه توضیح می‌دهیم.</p>
+</section>
+
+<section class="block" id="quality">
+<h2>۳. کیفیت داده: چه چیزهایی را بررسی می‌کنیم؟</h2>
+<p>کیفیت داده یک ویژگی تک‌بعدی نیست. داده ممکن است از نظر کامل بودن مناسب باشد اما از نظر دقت یا به‌روز بودن مشکل داشته باشد.</p>
+<table><thead><tr><th>بُعد کیفیت</th><th>معنای ساده</th><th>نمونه در داده پمپ</th></tr></thead><tbody>
+<tr><td><strong>کامل بودن (Completeness)</strong></td><td>آیا اطلاعات لازم ثبت شده‌اند؟</td><td>دمای چند بازه زمانی ثبت نشده است.</td></tr>
+<tr><td><strong>دقت (Accuracy)</strong></td><td>آیا مقدار ثبت‌شده به واقعیت نزدیک است؟</td><td>حسگر معیوب دما را اشتباه نشان می‌دهد.</td></tr>
+<tr><td><strong>سازگاری (Consistency)</strong></td><td>آیا قالب و معنای داده‌ها با هم هماهنگ است؟</td><td>بخشی از دماها با سانتی‌گراد و بخشی با فارنهایت ثبت شده‌اند، اما واحد مشخص نیست.</td></tr>
+<tr><td><strong>به‌موقع بودن (Timeliness)</strong></td><td>آیا داده در زمان مناسب و با تأخیر قابل قبول در دسترس است؟</td><td>اطلاعات وضعیت پمپ چند ساعت دیرتر ثبت شده است.</td></tr>
+<tr><td><strong>یکتایی (Uniqueness)</strong></td><td>آیا رکورد تکراری ناخواسته وجود دارد؟</td><td>یک اندازه‌گیری به دلیل خطای سامانه دوبار ذخیره شده است.</td></tr>
+<tr><td><strong>اعتبار (Validity)</strong></td><td>آیا مقدار با قواعد و دامنه تعریف‌شده سازگار است؟</td><td>سرعت چرخش با مقدار منفی ثبت شده، در حالی که چنین مقداری در آن ستون مجاز نیست.</td></tr>
+</tbody></table>
+<div class="note"><strong>توجه:</strong> هر مقدار غیرمعمول الزاماً اشتباه نیست. برای مثال، دمای بسیار بالا ممکن است نشانه واقعی خرابی باشد. حذف شتاب‌زده آن می‌تواند مهم‌ترین نمونه‌های مسئله را از بین ببرد.</div>
+</section>
+
+<section class="block" id="missing">
+<h2>۴. داده‌های گمشده: وقتی بعضی خانه‌ها خالی‌اند</h2>
+<p>داده گمشده (Missing Data) یعنی مقداری که برای یک ویژگی یا نمونه باید در دسترس باشد، اما ثبت نشده یا در اختیار ما نیست.</p>
+<p>فرض کنید در جدول اندازه‌گیری پمپ، دمای ساعت ۱۰ ثبت شده اما مقدار لرزش همان ساعت خالی است. این خانه خالی ممکن است به علت خرابی حسگر، قطع ارتباط یا خطای ثبت رخ داده باشد.</p>
+<h3>چه راه‌هایی برای برخورد با داده گمشده داریم؟</h3>
+<table><thead><tr><th>روش</th><th>توضیح</th><th>چه زمانی ممکن است مناسب باشد؟</th><th>خطر یا محدودیت</th></tr></thead><tbody>
+<tr><td><strong>حذف رکورد (Row Deletion)</strong></td><td>حذف نمونه‌ای که مقدار لازم را ندارد.</td><td>وقتی تعداد موارد ناقص کم است و حذف آن‌ها سوگیری مهمی ایجاد نمی‌کند.</td><td>ممکن است داده ارزشمند یا گروه خاصی از نمونه‌ها حذف شود.</td></tr>
+<tr><td><strong>جایگزینی با مقدار ساده (Imputation)</strong></td><td>جایگزینی مقدار گمشده با میانگین، میانه یا مقدار پرتکرار، بسته به نوع داده.</td><td>وقتی روش جایگزینی با توزیع داده و مسئله سازگار است.</td><td>ممکن است پراکندگی واقعی داده را کم کند یا رابطه‌ها را تغییر دهد.</td></tr>
+<tr><td><strong>روش مبتنی بر زمان یا مدل</strong></td><td>برآورد مقدار با توجه به اندازه‌گیری‌های مجاور یا رابطه با متغیرهای دیگر.</td><td>در داده‌های زمان‌مند یا مجموعه‌هایی با اطلاعات کمکی مناسب.</td><td>اگر فرض‌ها نادرست باشند، مقدار ساختگی گمراه‌کننده می‌شود.</td></tr>
+<tr><td><strong>حفظ وضعیت گمشدگی</strong></td><td>افزودن ویژگی‌ای که نشان دهد مقدار اصلی گمشده بوده است.</td><td>وقتی خودِ گمشدن اطلاعات معناداری درباره فرایند ثبت دارد.</td><td>ممکن است الگوی خطای ثبت را به‌جای واقعیت مسئله به مدل منتقل کند.</td></tr>
+</tbody></table>
+<div class="example"><strong>مثال روزمره:</strong> اگر در فرم ثبت سفارش، شماره تلفن بعضی مشتریان خالی باشد، جایگزین کردن همه شماره‌های خالی با یک شماره فرضی کار درستی نیست. شاید بتوان رکورد را بدون شماره نگه داشت، یا آن را برای کاری که به شماره تلفن نیاز دارد کنار گذاشت. تصمیم باید به هدف استفاده از داده وابسته باشد.</div>
+<p>پیش از انتخاب روش باید پرسید: چرا مقدار گم شده است؟ آیا گمشدگی تصادفی است؟ چه تعداد از داده‌ها ناقص‌اند؟ آیا حذف یا جایگزینی، گروهی از نمونه‌ها را بیشتر تحت تأثیر قرار می‌دهد؟</p>
+</section>
+
+<section class="block" id="duplicates">
+<h2>۵. رکوردهای تکراری و داده‌های ناسازگار</h2>
+<p>رکورد تکراری (Duplicate Record) زمانی رخ می‌دهد که یک نمونه به‌اشتباه بیش از یک بار در داده ثبت شده باشد. اما تکرار یک مقدار در دو نمونه متفاوت لزوماً خطا نیست.</p>
+<div class="example"><strong>مثال:</strong> اگر یک حسگر در دو زمان متفاوت دمای ۵۸ درجه را ثبت کند، این دو رکورد تکراری نیستند؛ زمان آن‌ها متفاوت است. اما اگر یک اندازه‌گیری با شناسه و زمان یکسان دوبار وارد جدول شده باشد، احتمالاً رکورد تکراری داریم.</div>
+<p>برای شناسایی تکرار باید مشخص کنیم چه ستون‌هایی یک رکورد را یکتا می‌کنند؛ مثلاً شناسه حسگر، زمان ثبت و شناسه دستگاه. حذف رکوردها بدون شناخت این منطق ممکن است اطلاعات واقعی را از بین ببرد.</p>
+<h3>ناسازگاری واحد و قالب</h3>
+<p>فرض کنید دمای یک دستگاه در بخشی از داده با درجه سانتی‌گراد و در بخشی دیگر با درجه فارنهایت ثبت شده باشد. اگر واحد مشخص نباشد، عددها قابل مقایسه نیستند. پیش از تحلیل باید واحدها را شناسایی و در صورت لزوم به یک واحد مشترک تبدیل کنیم.</p>
+<p>همین مسئله درباره تاریخ، ساعت، جداکننده اعشار، نام دسته‌ها و شیوه نوشتن مقادیر متنی نیز رخ می‌دهد.</p>
+</section>
+
+<section class="block" id="outliers">
+<h2>۶. داده پرت: مقدار دورافتاده را حذف کنیم؟</h2>
+<p>داده پرت (Outlier) مقداری است که نسبت به بخش عمده داده‌ها فاصله غیرمعمولی دارد. برای مثال، اگر بیشتر اندازه‌گیری‌های لرزش بین ۲ تا ۴ واحد باشند و یک مقدار ۳۰ ثبت شود، آن مقدار نیازمند بررسی است.</p>
+<p>اما داده پرت می‌تواند یکی از سه حالت را داشته باشد:</p>
+<ul>
+<li><strong>خطای ثبت یا حسگر:</strong> مقدار به دلیل خرابی یا خطای انتقال اشتباه است.</li>
+<li><strong>رخداد واقعی و نادر:</strong> دستگاه واقعاً لرزش شدیدی داشته و شاید در آستانه خرابی بوده است.</li>
+<li><strong>تفاوت طبیعی گروه‌ها:</strong> مقدار برای دستگاهی با ظرفیت یا شرایط کاری متفاوت طبیعی است.</li>
+</ul>
+<div class="note"><strong>قاعده مهم:</strong> پرت بودن، دلیل کافی برای حذف نیست. ابتدا باید با دانش حوزه، واحد اندازه‌گیری، زمان ثبت و شرایط دستگاه بررسی کنیم که مقدار خطاست یا رخداد واقعی.</div>
+<h3>چند روش شناسایی</h3>
+<p>نمودار جعبه‌ای (Box Plot)، بررسی دامنه‌های مجاز، مقایسه با سوابق همان دستگاه و روش‌های آماری مانند فاصله از چارک‌ها می‌توانند به شناسایی مقادیر غیرمعمول کمک کنند. هیچ‌کدام به‌تنهایی ثابت نمی‌کنند که مقدار باید حذف شود.</p>
+</section>
+
+<section class="block" id="scaling">
+<h2>۷. تبدیل داده و مقیاس‌بندی</h2>
+<p>ویژگی‌ها ممکن است واحدها و دامنه‌های عددی متفاوتی داشته باشند. برای مثال، دمای پمپ ممکن است حدود ۲۰ تا ۱۰۰ درجه باشد، در حالی که سرعت چرخش چند هزار دور در دقیقه و لرزش عددی کوچک‌تر داشته باشد.</p>
+<p>در بعضی الگوریتم‌ها، بزرگی مقیاس ویژگی‌ها بر نتیجه اثر می‌گذارد. مقیاس‌بندی ویژگی (Feature Scaling) یعنی تبدیل مقادیر عددی به مقیاس‌هایی قابل مقایسه‌تر.</p>
+<h3>دو روش رایج</h3>
+<p><strong>نرمال‌سازی کمینه ـ بیشینه (Min-Max Scaling):</strong> مقدارها را معمولاً به بازه‌ای مانند صفر تا یک تبدیل می‌کند:</p>
+<div class="deep">
+<p>\[x' = \frac{x-x_{\min}}{x_{\max}-x_{\min}}\]</p>
+<p>در این رابطه، \(x\) مقدار اصلی، \(x_{\min}\) کمترین مقدار و \(x_{\max}\) بیشترین مقدار در داده مرجع است.</p>
+<p><strong>مثال:</strong> اگر مقدار ۳۰ در بازه ۱۰ تا ۵۰ باشد، مقدار مقیاس‌بندی‌شده برابر است با \((۳۰-۱۰)/(۵۰-۱۰)=۰٫۵\).</p>
+</div>
+<p><strong>استانداردسازی (Standardization):</strong> مقدار را نسبت به میانگین و انحراف معیار بیان می‌کند:</p>
+<div class="deep">
+<p>\[z = \frac{x-\mu}{\sigma}\]</p>
+<p>در این رابطه، \(\mu\) میانگین و \(\sigma\) انحراف معیار داده مرجع است. پس از استانداردسازی، داده معمولاً میانگین صفر و انحراف معیار یک خواهد داشت؛ البته این ویژگی به داده و شیوه محاسبه وابسته است.</p>
+</div>
+<p>مقیاس‌بندی برای همه الگوریتم‌ها به یک اندازه ضروری نیست. روش‌هایی مانند نزدیک‌ترین همسایه و بسیاری از روش‌های مبتنی بر فاصله به مقیاس حساس‌اند؛ درخت تصمیم معمولاً به این تبدیل نیاز مشابهی ندارد.</p>
+<div class="note"><strong>نکته اجرایی مهم:</strong> کمینه، بیشینه، میانگین و انحراف معیار را از داده آموزشی محاسبه می‌کنیم و همان تبدیل را بدون محاسبه دوباره روی داده اعتبارسنجی و آزمون اعمال می‌کنیم. اگر از داده آزمون برای تعیین این مقادیر استفاده کنیم، اطلاعات آزمون به فرایند آموزش نشت کرده است.</div>
+</section>
+
+<section class="block" id="encoding">
+<h2>۸. تبدیل داده‌های دسته‌ای به شکل قابل استفاده</h2>
+<p>بعضی ویژگی‌ها عددی نیستند؛ مانند نوع پمپ، جنس قطعه یا وضعیت روز کاری. بسیاری از الگوریتم‌ها برای کار با این اطلاعات به نمایش عددی نیاز دارند. این فرایند کدگذاری داده دسته‌ای (Categorical Encoding) نام دارد.</p>
+<table><thead><tr><th>روش</th><th>توضیح</th><th>مثال</th><th>احتیاط</th></tr></thead><tbody>
+<tr><td><strong>کدگذاری یک‌داغ (One-Hot Encoding)</strong></td><td>برای هر دسته یک ستون صفر و یک ساخته می‌شود.</td><td>نوع پمپ: گریز از مرکز، دنده‌ای یا پیستونی.</td><td>برای تعداد بسیار زیاد دسته‌ها ممکن است ستون‌های زیادی ایجاد کند.</td></tr>
+<tr><td><strong>کدگذاری ترتیبی (Ordinal Encoding)</strong></td><td>به دسته‌ها عدد اختصاص داده می‌شود، وقتی ترتیب معناداری وجود دارد.</td><td>کم، متوسط، زیاد.</td><td>برای دسته‌های بدون ترتیب، عددگذاری ممکن است رابطه ترتیبی کاذب ایجاد کند.</td></tr>
+</tbody></table>
+<div class="example"><strong>مثال:</strong> اگر «نوع پمپ» فقط سه دسته متفاوت داشته باشد، می‌توان سه ستون جدا ساخت و برای هر پمپ در ستون مربوط به نوع خودش عدد یک و در دو ستون دیگر صفر قرار داد. این کار به معنی برتر بودن یک نوع پمپ از نوع دیگر نیست.</div>
+</section>
+
+<section class="block" id="features">
+<h2>۹. مهندسی ویژگی چیست؟</h2>
+<p><span class="term">مهندسی ویژگی (Feature Engineering)</span> یعنی با شناخت مسئله و داده، ویژگی‌های ورودی مدل را انتخاب، تبدیل یا از داده‌های موجود ایجاد کنیم تا اطلاعات مرتبط‌تری در اختیار مدل قرار گیرد.</p>
+<p>برای مثال، در بررسی وضعیت پمپ ممکن است داده خام شامل اندازه‌گیری‌های لحظه‌ای دما و لرزش باشد. اما برای فهم رفتار دستگاه، ویژگی‌هایی مانند میانگین لرزش در پنج دقیقه گذشته یا تغییر دما نسبت به بازه قبلی نیز مفید باشند.</p>
+<h3>سه فعالیت متفاوت</h3>
+<table><thead><tr><th>فعالیت</th><th>نام انگلیسی</th><th>مثال</th></tr></thead><tbody>
+<tr><td>انتخاب ویژگی</td><td><span class="en">Feature Selection</span></td><td>از میان دما، لرزش، فشار و جریان، ویژگی‌های مرتبط با مسئله را انتخاب کنیم.</td></tr>
+<tr><td>ساخت ویژگی</td><td><span class="en">Feature Construction</span></td><td>از زمان و تاریخ، ویژگی «روز کاری یا تعطیل» بسازیم.</td></tr>
+<tr><td>استخراج ویژگی</td><td><span class="en">Feature Extraction</span></td><td>از یک سیگنال پیچیده، چند شاخص خلاصه مانند دامنه یا انرژی استخراج کنیم.</td></tr>
+</tbody></table>
+<p>ویژگی بیشتر همیشه به معنی مدل بهتر نیست. ویژگی‌های نامرتبط یا تکراری می‌توانند پیچیدگی را افزایش دهند، سرعت را کم کنند یا مدل را به الگوهای نامناسب وابسته کنند.</p>
+<div class="example"><strong>مثال قابل لمس:</strong> برای پیش‌بینی مصرف برق فردا، «دمای هوا» ممکن است ویژگی مفیدی باشد. اما شناسه داخلی اپراتوری که فایل را بارگذاری کرده، احتمالاً ارتباط واقعی با مصرف برق ندارد. انتخاب ویژگی باید بر اساس منطق مسئله و شواهد داده باشد، نه صرفاً در دسترس بودن ستون.</div>
+</section>
+
+<section class="block" id="leakage">
+<h2>۱۰. نشت داده: خطایی که نتیجه را بیش از حد خوب نشان می‌دهد</h2>
+<p><span class="term">نشت داده (Data Leakage)</span> زمانی رخ می‌دهد که اطلاعاتی که در زمان پیش‌بینی واقعی نباید در اختیار مدل باشد، به‌طور مستقیم یا غیرمستقیم وارد آموزش یا ارزیابی شود. در این حالت، نتیجه آزمایش ممکن است بسیار خوب به نظر برسد، اما در استفاده واقعی تکرار نشود.</p>
+<div class="example"><strong>مثال ساده:</strong> می‌خواهیم خرابی پمپ را یک روز زودتر پیش‌بینی کنیم. اگر در ویژگی‌های ورودی، گزارشی قرار دهیم که فقط پس از خرابی ثبت می‌شود، مدل عملاً از آینده خبر گرفته است. عملکرد آزمایشگاهی آن دیگر نشان‌دهنده توانایی پیش‌بینی یک روز زودتر نیست.</div>
+<p>نمونه دیگر، محاسبه میانگین کل داده‌ها برای جایگزینی مقادیر گمشده، پیش از جدا کردن داده آموزش و آزمون است. در این کار، اطلاعات آماری داده آزمون وارد مرحله آماده‌سازی آموزش شده است.</p>
+<h3>چگونه از این خطا دوری کنیم؟</h3>
+<ul>
+<li>ابتدا داده‌ها را به بخش‌های آموزش و آزمون تقسیم کنیم.</li>
+<li>پارامترهای تبدیل و پاک‌سازی را فقط با داده آموزشی یاد بگیریم.</li>
+<li>همان تبدیل‌های آموخته‌شده را روی داده‌های دیگر اعمال کنیم.</li>
+<li>در داده‌های زمان‌مند، ترتیب زمان را حفظ کنیم و از اطلاعات آینده برای پیش‌بینی گذشته استفاده نکنیم.</li>
+<li>ویژگی‌ها را از نظر زمان دسترس‌پذیری بررسی کنیم: آیا هنگام پیش‌بینی واقعی وجود خواهند داشت؟</li>
+</ul>
+<div class="good"><strong>قاعده طلایی:</strong> هر اطلاعاتی که مدل در آزمایش می‌بیند باید در زمان استفاده واقعی نیز، با همان شرایط، در دسترس باشد.</div>
+</section>
+
+<section class="block" id="pipeline">
+<h2>۱۱. خط لوله آماده‌سازی داده</h2>
+<p>در پروژه‌های واقعی، مراحل آماده‌سازی بهتر است به‌صورت یک فرایند منظم و تکرارپذیر اجرا شوند. به این زنجیره خط لوله (Pipeline) می‌گویند.</p>
+<div class="flow">
+<div class="flow-item"><strong>داده ورودی</strong>اندازه‌گیری‌ها و سوابق</div>
+<div class="flow-item"><strong>پاک‌سازی</strong>بررسی خطا و گمشدگی</div>
+<div class="flow-item"><strong>تبدیل</strong>مقیاس‌بندی و کدگذاری</div>
+<div class="flow-item"><strong>مدل</strong>آموزش و ارزیابی</div>
+</div>
+<p>مزیت خط لوله این است که مراحل با ترتیب مشخص و یکسان اجرا می‌شوند. این کار احتمال فراموشی یک تبدیل یا اجرای متفاوت آن روی داده آزمون را کاهش می‌دهد. البته طراحی خط لوله به‌تنهایی کیفیت داده را تضمین نمی‌کند؛ قواعد آن باید درست انتخاب و آزمایش شوند.</p>
+</section>
+
+<section class="block" id="worked">
+<h2>۱۲. مثال حل‌شده: آماده‌سازی داده حسگر پمپ</h2>
+<p>فرض کنید بخشی از داده یک پمپ چنین ثبت شده است. جدول صرفاً آموزشی است و داده واقعی صنعتی محسوب نمی‌شود.</p>
+<table><thead><tr><th>زمان</th><th>دمای پمپ (°C)</th><th>لرزش (واحد فرضی)</th><th>فشار (bar)</th><th>وضعیت</th></tr></thead><tbody>
+<tr><td>۰۹:۰۰</td><td>۵۸</td><td>۲٫۴</td><td>۴٫۱</td><td>عادی</td></tr>
+<tr><td>۰۹:۰۵</td><td>۵۹</td><td>۲٫۶</td><td>۴٫۰</td><td>عادی</td></tr>
+<tr><td>۰۹:۱۰</td><td>—</td><td>۲٫۷</td><td>۴٫۲</td><td>عادی</td></tr>
+<tr><td>۰۹:۱۵</td><td>۶۰۰</td><td>۲٫۸</td><td>۴٫۱</td><td>نامشخص</td></tr>
+<tr><td>۰۹:۲۰</td><td>۶۱</td><td>۲٫۹</td><td>۴٫۱</td><td>عادی</td></tr>
+</tbody></table>
+<h3>چه پرسش‌هایی مطرح می‌کنیم؟</h3>
+<ol>
+<li>مقدار دمای ساعت ۰۹:۱۰ گمشده است؛ علت آن چیست و چه روشی برای برخورد مناسب است؟</li>
+<li>دمای ۶۰۰ درجه بسیار غیرمعمول است؛ آیا خطای حسگر است یا رخداد واقعی؟ باید با محدوده فنی دستگاه و سوابق حسگر بررسی شود.</li>
+<li>وضعیت ردیف ۰۹:۱۵ نامشخص است؛ نباید بدون بررسی آن را «عادی» فرض کنیم.</li>
+<li>اگر قرار است وضعیت آینده پمپ پیش‌بینی شود، آیا اطلاعاتی که پس از زمان پیش‌بینی ثبت شده‌اند وارد ویژگی‌ها نشده‌اند؟</li>
+<li>اگر ویژگی‌ها مقیاس‌های متفاوتی دارند، باید بررسی کنیم الگوریتم انتخابی به مقیاس‌بندی نیاز دارد یا نه.</li>
+</ol>
+<div class="note">این مثال عمداً پاسخ قطعی برای همه خانه‌ها نمی‌دهد. در کار واقعی، تصمیم پاک‌سازی باید با شناخت دستگاه، سازنده حسگر، واحدها و هدف پیش‌بینی گرفته شود. پر کردن خودکار خانه خالی یا حذف عدد غیرعادی بدون بررسی، تصمیم علمی محسوب نمی‌شود.</div>
+</section>
+
+<section class="block" id="practice">
+<h2>۱۳. تمرین کاربردی</h2>
+<p>یک شرکت می‌خواهد با داده‌های گذشته، مصرف برق روز بعد یک ساختمان را پیش‌بینی کند. در جدول داده‌ها این ستون‌ها وجود دارند: دمای هوا، روز هفته، مصرف برق روز جاری، نام ثبت‌کننده اطلاعات و مصرف برق روز بعد.</p>
+<h3>به پرسش‌ها پاسخ دهید:</h3>
+<ol>
+<li>کدام ستون می‌تواند هدف یا برچسب مدل باشد؟</li>
+<li>دو ویژگی احتمالی برای پیش‌بینی نام ببرید.</li>
+<li>اگر دمای بعضی روزها ثبت نشده باشد، پیش از انتخاب روش جایگزینی چه چیزی را باید بررسی کنیم؟</li>
+<li>آیا نام ثبت‌کننده اطلاعات حتماً ویژگی مفیدی است؟ چرا؟</li>
+<li>اگر «مصرف برق روز بعد» را به‌عنوان ورودی مدل استفاده کنیم، چه مشکلی ممکن است رخ دهد؟</li>
+</ol>
+<details><summary>پاسخ نمونه و راهنمای ارزیابی ۱۰ امتیازی</summary>
+<div class="answer">
+<ol>
+<li>مصرف برق روز بعد هدف یا برچسب است؛ ۲ امتیاز.</li>
+<li>دمای هوا، روز هفته و مصرف برق روز جاری می‌توانند ویژگی‌های احتمالی باشند؛ ۲ امتیاز.</li>
+<li>باید علت گمشدگی، تعداد موارد ناقص و الگوی آن را بررسی کنیم؛ ۲ امتیاز.</li>
+<li>نه؛ باید ارتباط واقعی آن با مسئله و احتمال ایجاد سوگیری یا یادگیری الگوی تصادفی بررسی شود؛ ۲ امتیاز.</li>
+<li>اگر هنگام پیش‌بینی واقعی مقدار مصرف روز بعد هنوز معلوم نیست، استفاده از آن نشت داده و استفاده از اطلاعات آینده است؛ ۲ امتیاز.</li>
+</ol>
+<p><strong>معیار ارزیابی:</strong> پاسخ کامل به هر پرسش ۲ امتیاز؛ پاسخ ناقص یا بدون استدلال می‌تواند ۱ امتیاز بگیرد.</p>
+</div>
+</details>
+</section>
+
+<section class="block" id="selftest">
+<h2>۱۴. خودسنجی</h2>
+<p>گزینه درست را انتخاب کنید و نتیجه را ببینید. توضیح هر پاسخ برای مرور مفهوم مربوط به آن نمایش داده می‌شود.</p>
+<form id="quizForm">
+<div class="quiz-item"><strong>۱. هدف اصلی آماده‌سازی داده چیست؟</strong>
+<label><input type="radio" name="q1" value="a"> حذف همه مقادیر غیرمعمول</label>
+<label><input type="radio" name="q1" value="b"> آماده کردن داده برای تحلیل، آموزش و ارزیابی با حفظ اطلاعات معتبر</label>
+<label><input type="radio" name="q1" value="c"> افزایش تعداد ستون‌ها به هر شکل</label></div>
+<div class="quiz-item"><strong>۲. آیا هر داده پرت باید حذف شود؟</strong>
+<label><input type="radio" name="q2" value="a"> بله، چون همیشه خطاست</label>
+<label><input type="radio" name="q2" value="b"> خیر؛ ممکن است خطا یا رخداد واقعی و مهم باشد</label>
+<label><input type="radio" name="q2" value="c"> فقط اگر عدد منفی باشد</label></div>
+<div class="quiz-item"><strong>۳. مقیاس‌بندی ویژگی چیست؟</strong>
+<label><input type="radio" name="q3" value="a"> تبدیل ویژگی‌های عددی به مقیاس مناسب‌تر</label>
+<label><input type="radio" name="q3" value="b"> حذف همه ویژگی‌های متنی</label>
+<label><input type="radio" name="q3" value="c"> تقسیم داده به آموزش و آزمون</label></div>
+<div class="quiz-item"><strong>۴. نشت داده چه زمانی رخ می‌دهد؟</strong>
+<label><input type="radio" name="q4" value="a"> وقتی فایل داده بزرگ باشد</label>
+<label><input type="radio" name="q4" value="b"> وقتی اطلاعاتی که نباید در دسترس مدل باشد وارد آموزش یا ارزیابی شود</label>
+<label><input type="radio" name="q4" value="c"> وقتی یک ستون نام فارسی داشته باشد</label></div>
+<div class="quiz-item"><strong>۵. مهندسی ویژگی شامل کدام کار است؟</strong>
+<label><input type="radio" name="q5" value="a"> انتخاب، تبدیل یا ساخت ویژگی‌های مفید برای مدل</label>
+<label><input type="radio" name="q5" value="b"> نوشتن نتیجه نهایی مدل در گزارش</label>
+<label><input type="radio" name="q5" value="c"> حذف همیشگی داده‌های دسته‌ای</label></div>
+<button class="action" type="button" id="checkQuiz">بررسی پاسخ‌ها</button>
+<div id="quizFeedback" class="feedback" role="status" aria-live="polite"></div>
+</form>
+<details><summary>نمایش پاسخ‌های درست با دلیل</summary><div class="answer"><ol>
+<li>گزینه ب؛ هدف آماده‌سازی داده قابل استفاده و معتبر است، نه حذف بی‌دلیل اطلاعات.</li>
+<li>گزینه ب؛ مقدار پرت ممکن است خطا یا رخداد واقعی باشد و باید بررسی شود.</li>
+<li>گزینه الف؛ مقیاس‌بندی دامنه عددی ویژگی‌ها را به شکل مناسب‌تری تبدیل می‌کند.</li>
+<li>گزینه ب؛ ورود اطلاعات غیرمجاز یا اطلاعات آینده می‌تواند نتیجه را غیرواقعی خوب نشان دهد.</li>
+<li>گزینه الف؛ مهندسی ویژگی به انتخاب، تبدیل و ساخت ویژگی‌ها مربوط است.</li>
+</ol></div></details>
+</section>
+
+<section class="block" id="glossary">
+<h2>۱۵. واژه‌نامه درس</h2>
+<table><thead><tr><th>اصطلاح فارسی</th><th>معادل انگلیسی</th><th>یادآوری کوتاه</th></tr></thead><tbody>
+<tr><td>آماده‌سازی داده</td><td><span class="en">Data Preparation</span></td><td>آماده کردن داده برای استفاده.</td></tr>
+<tr><td>پاک‌سازی داده</td><td><span class="en">Data Cleaning</span></td><td>شناسایی و رسیدگی به خطاها و ناسازگاری‌ها.</td></tr>
+<tr><td>داده گمشده</td><td><span class="en">Missing Data</span></td><td>مقداری که ثبت یا در دسترس نیست.</td></tr>
+<tr><td>جایگزینی مقدار</td><td><span class="en">Imputation</span></td><td>برآورد یا جایگزین کردن مقدار گمشده.</td></tr>
+<tr><td>داده پرت</td><td><span class="en">Outlier</span></td><td>مقدار دورافتاده نسبت به الگوی معمول داده.</td></tr>
+<tr><td>مقیاس‌بندی ویژگی</td><td><span class="en">Feature Scaling</span></td><td>تبدیل دامنه عددی ویژگی‌ها.</td></tr>
+<tr><td>نرمال‌سازی کمینه ـ بیشینه</td><td><span class="en">Min-Max Scaling</span></td><td>تبدیل مقدارها به بازه‌ای مانند صفر تا یک.</td></tr>
+<tr><td>استانداردسازی</td><td><span class="en">Standardization</span></td><td>بیان مقدار نسبت به میانگین و انحراف معیار.</td></tr>
+<tr><td>کدگذاری دسته‌ای</td><td><span class="en">Categorical Encoding</span></td><td>تبدیل دسته‌ها به نمایش قابل استفاده برای مدل.</td></tr>
+<tr><td>مهندسی ویژگی</td><td><span class="en">Feature Engineering</span></td><td>انتخاب، تبدیل و ساخت ویژگی‌های مفید.</td></tr>
+<tr><td>انتخاب ویژگی</td><td><span class="en">Feature Selection</span></td><td>انتخاب زیرمجموعه‌ای از ویژگی‌های موجود.</td></tr>
+<tr><td>ساخت ویژگی</td><td><span class="en">Feature Construction</span></td><td>ایجاد ویژگی تازه از داده‌های موجود.</td></tr>
+<tr><td>نشت داده</td><td><span class="en">Data Leakage</span></td><td>ورود اطلاعاتی که نباید در آموزش یا ارزیابی باشد.</td></tr>
+<tr><td>خط لوله</td><td><span class="en">Pipeline</span></td><td>زنجیره منظم و تکرارپذیر مراحل آماده‌سازی و مدل.</td></tr>
+</tbody></table>
+</section>
+
+<section class="block" id="summary">
+<h2>۱۶. جمع‌بندی و ادامه مسیر</h2>
+<ul>
+<li>داده خام ممکن است ناقص، تکراری، ناسازگار یا دارای خطا باشد؛ پیش از آموزش باید آن را بشناسیم.</li>
+<li>برای داده گمشده، پرت یا تکراری یک راه‌حل همیشگی وجود ندارد؛ تصمیم به علت و زمینه مسئله وابسته است.</li>
+<li>مقیاس‌بندی و کدگذاری، داده را برای بعضی الگوریتم‌ها قابل استفاده‌تر می‌کنند؛ اما همه مدل‌ها به یک تبدیل یکسان نیاز ندارند.</li>
+<li>مهندسی ویژگی یعنی انتخاب، تبدیل یا ساخت ورودی‌های معنادار با شناخت مسئله.</li>
+<li>نشت داده می‌تواند ارزیابی را غیرواقعی خوب نشان دهد؛ داده آزمون نباید در یادگیری مراحل آماده‌سازی یا آموزش دخالت کند.</li>
+</ul>
+<div class="good"><strong>پیام اصلی درس:</strong> کیفیت مدل فقط به الگوریتم وابسته نیست. داده‌ای که وارد مدل می‌شود و تصمیم‌هایی که برای آماده‌سازی آن می‌گیریم، می‌توانند به اندازه انتخاب الگوریتم اهمیت داشته باشند.</div>
+<h3>گام بعدی</h3>
+<p>در درس ML-03 با یادگیری نظارت‌شده (Supervised Learning) آشنا می‌شویم و دو مسئله مهم آن، یعنی رگرسیون (Regression) و طبقه‌بندی (Classification) را با مثال بررسی می‌کنیم.</p>
+<div class="lesson-nav"><a href="machine-learning-fundamentals.html">← مرور درس ML-01</a><a href="index.html">بازگشت به قلمرو یادگیری ماشین</a></div>
+</section>
+
+<section class="block" id="sources">
+<h2>۱۷. منابع و مطالعه بیشتر</h2>
+<ul>
+<li>Google for Developers, <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Machine Learning Crash Course</a> — مباحث داده، ویژگی‌ها و آماده‌سازی.</li>
+<li>scikit-learn, <a href="https://scikit-learn.org/stable/modules/impute.html" target="_blank" rel="noopener noreferrer">Imputation of missing values</a> — روش‌های برخورد با داده‌های گمشده.</li>
+<li>scikit-learn, <a href="https://scikit-learn.org/stable/modules/preprocessing.html" target="_blank" rel="noopener noreferrer">Preprocessing data</a> — مقیاس‌بندی و کدگذاری داده.</li>
+<li>scikit-learn, <a href="https://scikit-learn.org/stable/common_pitfalls.html" target="_blank" rel="noopener noreferrer">Common pitfalls and recommended practices</a> — نشت داده و شیوه درست آماده‌سازی.</li>
+<li>James, G., Witten, D., Hastie, T. & Tibshirani, R., <em>An Introduction to Statistical Learning</em>, 2nd Edition, 2021. <a href="https://www.statlearning.com/" target="_blank" rel="noopener noreferrer">وب‌سایت رسمی کتاب</a>.</li>
+</ul>
+<p class="small">منابع بالا برای مطالعه بیشتر و بررسی فنی انتخاب شده‌اند. اصطلاحات انگلیسی داخل متن امکان جست‌وجوی دقیق‌تر در این منابع را فراهم می‌کنند.</p>
+<p class="small"><strong>شناسه:</strong> ML-02 | <strong>وضعیت:</strong> نسخه اولیه HTML برای بررسی علمی و آموزشی؛ هنوز در مخزن منتشر نشده است.</p>
+</section>
+</main>
+
+<footer><div class="wrap"><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong>
+<p><a href="index.html">قلمرو یادگیری ماشین</a> | <a href="../index.html">مرکز آموزش</a> | ارتباط با مدرس: <a href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer">تلگرام مدرس</a></p>
+</div></footer>
+
+<button class="fab" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">فهرست درس</button>
+<nav class="panel" id="indexPanel" aria-label="فهرست بخش‌های درس" hidden>
+<button id="indexClose" type="button">بستن فهرست</button>
+<a href="#identity">شناسنامه و هدف یادگیری</a><a href="#why">۱. چرا آماده‌سازی داده؟</a><a href="#workflow">۲. مسیر آماده‌سازی</a><a href="#quality">۳. کیفیت داده</a><a href="#missing">۴. داده‌های گمشده</a><a href="#duplicates">۵. داده تکراری و ناسازگار</a><a href="#outliers">۶. داده پرت</a><a href="#scaling">۷. مقیاس‌بندی</a><a href="#encoding">۸. کدگذاری دسته‌ای</a><a href="#features">۹. مهندسی ویژگی</a><a href="#leakage">۱۰. نشت داده</a><a href="#pipeline">۱۱. خط لوله</a><a href="#worked">۱۲. مثال حل‌شده</a><a href="#practice">۱۳. تمرین</a><a href="#selftest">۱۴. خودسنجی</a><a href="#glossary">۱۵. واژه‌نامه</a><a href="#summary">۱۶. جمع‌بندی</a><a href="#sources">۱۷. منابع</a>
+</nav>
+<script>
+(function(){
+ const toggle=document.getElementById('indexToggle');
+ const panel=document.getElementById('indexPanel');
+ const close=document.getElementById('indexClose');
+ function setOpen(open){
+  panel.hidden=!open;
+  toggle.setAttribute('aria-expanded',String(open));
+  if(open){const first=panel.querySelector('a');if(first)first.focus();}
+  else toggle.focus();
+ }
+ toggle.addEventListener('click',()=>setOpen(panel.hidden));
+ close.addEventListener('click',()=>setOpen(false));
+ panel.addEventListener('click',event=>{if(event.target.closest('a'))setOpen(false);});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden)setOpen(false);});
+})();
+document.getElementById('checkQuiz').addEventListener('click',function(){
+ const answers={q1:'b',q2:'b',q3:'a',q4:'b',q5:'a'};
+ const reasons={
+ q1:'آماده‌سازی باید داده معتبر و مناسب برای تحلیل و مدل فراهم کند.',
+ q2:'مقدار پرت ممکن است خطا یا رخداد واقعی باشد و باید بررسی شود.',
+ q3:'مقیاس‌بندی دامنه عددی ویژگی‌ها را به شکل مناسب‌تری تبدیل می‌کند.',
+ q4:'نشت داده یعنی ورود اطلاعاتی که در زمان واقعی پیش‌بینی نباید در دسترس باشد.',
+ q5:'مهندسی ویژگی شامل انتخاب، تبدیل و ساخت ویژگی‌های معنادار است.'
+ };
+ let score=0,details=[];
+ for(const [q,correct] of Object.entries(answers)){
+  const selected=document.querySelector('input[name="'+q+'"]:checked');
+  if(!selected)details.push('پرسش '+q.slice(1)+': بی‌پاسخ. '+reasons[q]);
+  else if(selected.value===correct){score++;details.push('پرسش '+q.slice(1)+': درست. '+reasons[q]);}
+  else details.push('پرسش '+q.slice(1)+': نادرست. '+reasons[q]);
+ }
+ const box=document.getElementById('quizFeedback');
+ box.className='feedback show '+(score===5?'good':'retry');
+ box.innerHTML='<strong>نتیجه: '+score+' از ۵</strong><ul>'+details.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+});
+</script>
+</body>
+</html>
