@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="درس FND-06: آشنایی با عامل هوشمند، محیط، ادراک، عمل، عقلانیت و ویژگی‌های محیط در هوش مصنوعی.">
+<meta name="theme-color" content="#10243E">
+<link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/foundations/intelligent-agents-environments.html">
+<title>عامل هوشمند، محیط و عقلانیت | مبانی هوش مصنوعی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--ink:#17191D;--text:#263445;--muted:#596779;--bg:#F4F6F9;--white:#fff;--border:#DDE3EA;--blue:#EDF3F8;--goldbg:#FFF7DF;--orangebg:#FFF3EA;--green:#176B4B;--greenbg:#EAF5EF;--radius:16px;--shadow:0 7px 24px rgba(16,36,62,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.95}
+a{color:#174F7A;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #A65A00;outline-offset:3px}
+.container{width:min(980px,calc(100% - 32px));margin:auto}
+.skip{position:absolute;top:-100px;right:12px;background:var(--gold);padding:8px 12px;z-index:1100}
+.skip:focus{top:8px}
+.topbar{background:white;border-bottom:1px solid var(--border)}
+.nav{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--navy);text-decoration:none}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+.hero{background:linear-gradient(115deg,#10243E,#193A5A);border-bottom:4px solid var(--gold);color:white;padding:36px 0}
+.breadcrumb{font-size:12px;color:#E0E8F0}
+.breadcrumb a{color:#FFE08A}
+.eyebrow{color:#FFE08A;font-size:12px;font-weight:700}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.55;margin:8px 0}
+.hero p{max-width:790px;color:#E8EEF4}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:11px;border:1px solid #ffffff55;border-radius:30px;padding:4px 10px;background:#ffffff12}
+main{padding:28px 0 50px}
+.card,.section{background:white;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:18px;padding:22px}
+.kicker{color:#8A4B00;font-size:11px;font-weight:800}
+h2{font-size:21px;color:var(--navy);margin:0 0 12px}
+h3{font-size:17px;color:var(--navy);margin:22px 0 8px}
+h4{color:var(--navy);margin:16px 0 5px}
+p{margin:8px 0 13px}
+.muted,.small{color:var(--muted)}
+.small{font-size:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{background:var(--blue);border:1px solid #D6E2EC;border-radius:12px;padding:14px}
+.box.gold{background:var(--goldbg);border-color:#E9D99D}
+.box.orange{background:var(--orangebg);border-color:#F0D4C2}
+.box.green{background:var(--greenbg);border-color:#B9D9C8}
+.box strong{color:var(--navy)}
+.objectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;list-style:none}
+.objectives li{background:#F7F9FB;border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:13px}
+.objectives li:before{content:'✓';color:var(--green);font-weight:800;margin-left:8px}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.toc a{background:#F7F9FB;border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-size:12px;text-decoration:none}
+.toc a:hover{background:var(--goldbg)}
+.diagram{border:1px solid var(--border);border-radius:14px;background:#FAFBFC;padding:18px;margin:16px 0}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center}
+.node{border:2px solid #8BA5BC;border-radius:12px;padding:12px;text-align:center;background:white}
+.node strong{color:var(--navy)}
+.arrow{text-align:center;color:#8A4B00;font-weight:800}
+.callout{border-right:4px solid var(--gold);background:#FFF9E8;padding:12px 15px;border-radius:8px;margin:14px 0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}
+th,td{border:1px solid var(--border);padding:10px;text-align:right;vertical-align:top}
+th{background:var(--blue);color:var(--navy)}
+.formula{direction:ltr;text-align:center;background:#10243E;color:#F4F7FA;border-radius:12px;padding:15px;margin:14px 0;font:16px/1.8 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.quiz{background:#F7F9FB;border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0}
+.quiz fieldset{border:0;padding:0;margin:0 0 15px}
+.quiz legend{font-weight:700;color:var(--navy);margin-bottom:7px}
+.quiz label{display:block;padding:4px 0;font-size:14px}
+.quiz button{font:700 13px Vazirmatn;background:var(--navy);color:white;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.feedback{display:none;background:var(--greenbg);border:1px solid #B9D9C8;border-radius:10px;padding:12px;margin-top:12px}
+.navcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.navcards a,.future{border:1px solid var(--border);background:#F7F9FB;border-radius:10px;padding:12px;text-decoration:none}
+footer{background:var(--navy);color:white;padding:24px 0;font-size:13px}
+footer a{color:#FFE08A}
+.index-toggle{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:1001;border:0;border-radius:999px;padding:10px 16px;background:var(--navy);color:white;box-shadow:0 5px 18px #10243e38;font:700 13px Vazirmatn;cursor:pointer}
+.index-panel{position:fixed;left:14px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:1000;width:min(350px,calc(100vw - 28px));max-height:65vh;overflow:auto;padding:14px;border:1px solid var(--border);border-radius:14px;background:white;box-shadow:0 8px 28px #10243e33}
+.index-panel[hidden]{display:none}
+.index-panel a{display:block;padding:7px 9px;margin:5px 0;border:1px solid var(--border);border-radius:7px;text-decoration:none;font-size:12px}
+.index-panel button{font:600 12px Vazirmatn;padding:5px 9px}
+@media(max-width:620px){.grid2,.objectives,.flow,.navcards,.toc{grid-template-columns:1fr}.card,.section{padding:17px}.nav{padding:8px 0}.index-toggle{left:10px;bottom:calc(10px + env(safe-area-inset-bottom))}.index-panel{left:10px;bottom:calc(62px + env(safe-area-inset-bottom));width:calc(100vw - 20px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">رفتن به محتوای اصلی</a>
+<header class="topbar"><div class="container nav">
+<a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت</a>
+<nav class="navlinks" aria-label="ناوبری اصلی"><a href="../index.html">مرکز آموزش</a><a href="index.html">قلمرو مبانی</a><a href="../../index.html">صفحه اصلی</a></nav>
+</div></header>
+
+<header class="hero" id="top"><div class="container">
+<div class="breadcrumb"><a href="../index.html">مرکز آموزش</a> ← <a href="index.html">مبانی و مفاهیم پایه</a> ← درس ششم</div>
+<div class="eyebrow">FND-06 | مبانی و مفاهیم پایه</div>
+<h1>عامل هوشمند، محیط و عقلانیت</h1>
+<p>یک سامانه هوشمند فقط پاسخ نمی‌دهد؛ گاهی باید وضعیت پیرامونش را دریافت کند، تصمیم بگیرد و کاری انجام دهد. در این درس می‌بینیم «عامل هوشمند» دقیقاً به چه معناست، محیط چه نقشی دارد و چرا عقلانی‌بودن با انسان‌مانندبودن یا دانستن همه‌چیز یکی نیست.</p>
+<div class="chips"><span class="chip">سطح: مبتدی</span><span class="chip">زمان تقریبی: ۳۰ تا ۳۵ دقیقه</span><span class="chip">پیش‌نیاز: FND-02 و FND-04</span><span class="chip">شناسه: FND-06</span></div>
+</div></header>
+
+<main id="main-content" class="container">
+<section class="card" id="profile">
+<span class="kicker">شناسنامه درس</span><h2>در این درس چه یاد می‌گیریم؟</h2>
+<div class="grid2">
+<div class="box"><strong>جایگاه درس</strong><p>ششمین مدخل قلمرو مبانی؛ جمع‌بندی مفاهیم پایه و پلی برای ورود به بحث عامل‌های هوشمند معاصر.</p></div>
+<div class="box"><strong>پیش‌نیاز واقعی</strong><p>آشنایی مقدماتی با مفهوم هوش مصنوعی و الگوریتم. برای فهم این درس به برنامه‌نویسی یا ریاضی پیشرفته نیاز ندارید.</p></div>
+</div>
+<ul class="objectives">
+<li>تعریف عامل هوشمند با یک مثال ملموس</li><li>تشخیص عامل، محیط، ادراک و عمل</li>
+<li>آشنایی با حسگرها و عملگرها</li><li>درک نقش معیار عملکرد در تصمیم‌گیری</li>
+<li>فهم معنای عقلانیت و محدودیت اطلاعات</li><li>شناخت چند ویژگی مهم محیط</li>
+<li>تمایز عامل هوشمند از چت‌بات و مدل زبانی</li><li>تشخیص نیاز به نظارت و کنترل انسانی</li>
+</ul>
+</section>
+
+<section class="card" id="toc"><span class="kicker">راهنمای مطالعه</span><h2>فهرست مطالب</h2>
+<nav class="toc" aria-label="فهرست مطالب">
+<a href="#agent">۱. عامل هوشمند یعنی چه؟</a><a href="#loop">۲. ادراک، تصمیم و عمل</a>
+<a href="#sensors">۳. حسگر و عملگر</a><a href="#rationality">۴. عقلانیت؛ تصمیم مناسب با اطلاعات موجود</a>
+<a href="#environment">۵. محیط و ویژگی‌های آن</a><a href="#types">۶. چند نمونه از عامل‌ها</a>
+<a href="#llm">۷. آیا هر چت‌باتی یک عامل هوشمند است؟</a><a href="#limits">۸. محدودیت‌ها و نظارت انسانی</a>
+<a href="#practice">۹. تمرین و خودسنجی</a><a href="#summary">۱۰. جمع‌بندی و ادامه مسیر</a>
+<a href="#sources">۱۱. منابع</a>
+</nav></section>
+
+<section class="section" id="agent"><span class="kicker">بخش اول | یک مفهوم پایه</span>
+<h2>۱. عامل هوشمند یعنی چه؟</h2>
+<p>فرض کنید یک ربات جاروبرقی در خانه حرکت می‌کند. ربات باید بفهمد کجاست، اطرافش چه مانعی وجود دارد، کدام قسمت‌ها تمیز شده‌اند و برای ادامه کار به کدام سمت برود. بعد از بررسی وضعیت، موتورهایش را به حرکت درمی‌آورد و مسیرش را تغییر می‌دهد.</p>
+<p>در هوش مصنوعی، به سامانه‌ای که از محیط اطلاعات دریافت می‌کند و بر اساس آن عمل انجام می‌دهد، <strong>عامل (Agent)</strong> می‌گوییم. اگر این سامانه انتخاب‌هایش را با توجه به اطلاعات، هدف‌ها و معیارهای عملکرد انجام دهد، می‌توان آن را عامل هوشمند دانست.</p>
+<div class="box gold"><strong>تعریف ساده:</strong> عامل هوشمند سامانه‌ای است که محیط خود را از راه دریافت اطلاعات می‌سنجد و با انتخاب عمل مناسب، برای رسیدن به هدف یا عملکرد بهتر تلاش می‌کند.</div>
+<p>عامل لزوماً شبیه انسان نیست. ممکن است یک نرم‌افزار، ربات، سامانه کنترل صنعتی یا حتی یک برنامه ساده باشد. آنچه اهمیت دارد، رابطه منظم میان دریافت اطلاعات از محیط و انجام عمل است؛ نه ظاهر انسانی یا داشتن احساسات.</p>
+<h3>عامل و محیط دو سوی یک رابطه‌اند</h3>
+<p>عامل را نمی‌توان جدا از محیطی که در آن کار می‌کند به‌درستی شناخت. برای مثال، ربات جاروبرقی در یک اتاق خلوت با همان ربات در خانه‌ای شلوغ، پر از پله و دارای حیوان خانگی با شرایط یکسانی روبه‌رو نیست. محیط تعیین می‌کند عامل چه اطلاعاتی می‌تواند دریافت کند و چه کارهایی برایش ممکن یا مناسب است.</p>
+</section>
+
+<section class="section" id="loop"><span class="kicker">بخش دوم | چرخه کار</span>
+<h2>۲. ادراک، تصمیم و عمل چگونه به هم وصل می‌شوند؟</h2>
+<p>کار عامل را می‌توان در یک چرخه ساده دید: از محیط اطلاعات می‌گیرد، وضعیت را بر پایه اطلاعات موجود ارزیابی می‌کند، عملی را انتخاب می‌کند و نتیجه عمل دوباره در محیط ظاهر می‌شود. سپس عامل اطلاعات تازه‌ای دریافت می‌کند و چرخه ادامه می‌یابد.</p>
+<div class="diagram" role="img" aria-label="نمودار چرخه عامل هوشمند: محیط، ادراک، عامل و انتخاب عمل، سپس اثر عمل بر محیط">
+<div class="flow">
+<div class="node"><strong>محیط</strong><br><span class="small">وضعیت پیرامون عامل</span></div>
+<div class="node"><strong>ادراک</strong><br><span class="small">دریافت اطلاعات</span></div>
+<div class="node"><strong>عامل</strong><br><span class="small">ارزیابی و انتخاب</span></div>
+</div>
+<div class="arrow">اطلاعات از محیط به عامل می‌رسد ←</div>
+<div class="flow">
+<div class="node"><strong>اثر عمل</strong><br><span class="small">تغییر در محیط</span></div>
+<div class="node"><strong>عمل</strong><br><span class="small">اجرای انتخاب</span></div>
+<div class="node"><strong>عامل</strong><br><span class="small">انتخاب اقدام مناسب</span></div>
+</div>
+<p class="small">این نمودار، تصویر مفهومی چرخه است؛ در سامانه واقعی ممکن است چند حسگر، چند عملگر و چند مرحله پردازش وجود داشته باشد.</p>
+</div>
+<h3>ادراک (Percept) چیست؟</h3>
+<p>هر اطلاعاتی که عامل در یک لحظه از محیط دریافت می‌کند، یک ادراک یا ورودی ادراکی است. برای ربات جاروبرقی، این اطلاعات می‌تواند شامل وجود مانع، میزان شارژ باتری یا تشخیص لبه پله باشد. عامل معمولاً با یک ادراک تنها تصمیم نمی‌گیرد؛ ممکن است تاریخچه‌ای از اطلاعات قبلی را هم در نظر بگیرد.</p>
+<h3>عمل (Action) چیست؟</h3>
+<p>عمل، کاری است که عامل انجام می‌دهد و می‌تواند وضعیت محیط را تغییر دهد. حرکت به جلو، توقف، چرخیدن، ارسال یک پیام، ثبت یک سفارش یا روشن‌کردن یک شیر برقی نمونه‌هایی از عمل‌اند. در یک سامانه نرم‌افزاری، عمل ممکن است فقط یک خروجی دیجیتال یا فراخوانی ابزار باشد.</p>
+<div class="callout"><strong>یک نکته مهم:</strong> دریافت اطلاعات به‌تنهایی عمل هوشمندانه نیست؛ همان‌طور که انجام یک حرکت بدون توجه به وضعیت محیط هم لزوماً تصمیم مناسبی به شمار نمی‌آید. ارزش عامل در پیوند میان اطلاعات، انتخاب و پیامد عمل است.</div>
+</section>
+
+<section class="section" id="sensors"><span class="kicker">بخش سوم | ابزار ارتباط با محیط</span>
+<h2>۳. حسگر و عملگر چه تفاوتی دارند؟</h2>
+<p>در ربات‌ها و سامانه‌های فیزیکی، ارتباط با محیط معمولاً از طریق دو دسته ابزار برقرار می‌شود:</p>
+<div class="grid2">
+<div class="box"><h3>حسگر (Sensor)</h3><p>اطلاعاتی از محیط دریافت می‌کند؛ مانند دوربین، میکروفون، حسگر دما، فشار، فاصله یا سرعت.</p></div>
+<div class="box"><h3>عملگر (Actuator)</h3><p>فرمان عامل را به یک اثر فیزیکی تبدیل می‌کند؛ مانند موتور، بازوی رباتیک، شیر برقی، ترمز یا بلندگو.</p></div>
+</div>
+<p>برای نمونه، در یک سامانه کنترل دمای گلخانه، حسگر دما وضعیت محیط را اندازه می‌گیرد. کنترل‌کننده با توجه به دمای مطلوب تصمیم می‌گیرد و از طریق عملگرهایی مانند فن یا شیر گرمایش، وضعیت را تغییر می‌دهد.</p>
+<p>در نرم‌افزارها، مرز این دو همیشه به شکل قطعه فیزیکی دیده نمی‌شود. دریافت داده از یک پایگاه اطلاعاتی می‌تواند نقش حسگر را داشته باشد و ارسال فرمان به یک سرویس یا دستگاه، نقش عملگر را ایفا کند.</p>
+</section>
+
+<section class="section" id="rationality"><span class="kicker">بخش چهارم | معیار تصمیم مناسب</span>
+<h2>۴. عقلانیت؛ تصمیم مناسب با اطلاعات موجود</h2>
+<p>در گفت‌وگوی روزمره، «عاقلانه» گاهی به معنای تصمیمی است که انسان باتجربه یا خردمند می‌گیرد. اما در هوش مصنوعی، <strong>عقلانیت (Rationality)</strong> معنای دقیق‌تری دارد: عامل عقلانی با توجه به اطلاعاتی که در اختیار دارد، دانسته‌های قبلی، عمل‌های ممکن و معیار عملکرد، عملی را انتخاب می‌کند که انتظار می‌رود نتیجه بهتری به همراه داشته باشد.</p>
+<p>فرض کنید یک سامانه آبیاری هوشمند برای گلخانه طراحی شده است. هدف فقط روشن‌کردن پمپ نیست. سامانه باید با توجه به رطوبت خاک، نوع گیاه، برنامه آبیاری، وضعیت مخزن و محدودیت مصرف آب تصمیم بگیرد. اگر خاک به‌اندازه کافی مرطوب است، روشن‌کردن پمپ شاید نه‌تنها لازم نباشد، بلکه به مصرف بی‌دلیل آب و انرژی منجر شود.</p>
+<h3>معیار عملکرد (Performance Measure)</h3>
+<p>برای اینکه بگوییم عملکرد عامل خوب بوده یا نه، باید روشن کنیم «خوب» را با چه معیاری می‌سنجیم. این معیار می‌تواند ترکیبی از چند هدف باشد: کیفیت نتیجه، زمان انجام کار، هزینه، مصرف انرژی، ایمنی یا میزان خطا.</p>
+<div class="box green"><strong>مثال:</strong> برای ربات جاروبرقی، فقط مقدار سطح تمیزشده کافی نیست. اگر ربات سریع کار کند اما از پله سقوط کند یا به وسایل خانه آسیب بزند، عملکرد خوبی نداشته است. بنابراین معیار عملکرد باید کیفیت تمیزکاری، زمان، مصرف باتری و ایمنی را با هم در نظر بگیرد.</div>
+<h3>عقلانی‌بودن به معنای دانای کل بودن نیست</h3>
+<p>عامل عقلانی آینده را با قطعیت نمی‌داند و به اطلاعات کامل دسترسی ندارد. تصمیم مناسب، تصمیمی است که با توجه به اطلاعات موجود در همان زمان و محدودیت‌های واقعی گرفته می‌شود. ممکن است عامل با تصمیمی منطقی به نتیجه نامطلوب برسد؛ مثلاً مانعی ناگهانی وارد مسیر شود یا حسگری اطلاعات اشتباه بدهد.</p>
+<p>پس نباید نتیجه را به‌تنهایی معیار قضاوت درباره عقلانی‌بودن تصمیم قرار داد. باید دید عامل هنگام تصمیم‌گیری چه اطلاعاتی داشته، چه گزینه‌هایی در دسترسش بوده و معیار عملکرد چه چیزی را مهم می‌دانسته است.</p>
+<div class="callout"><strong>تفاوت سه مفهوم:</strong> عقلانیت یعنی انتخاب مناسب با اطلاعات و معیارهای موجود؛ دانایی کامل یعنی داشتن همه اطلاعات؛ موفقیت یعنی رسیدن به نتیجه مطلوب. این سه مفهوم یکی نیستند.</div>
+</section>
+
+<section class="section" id="environment"><span class="kicker">بخش پنجم | شناخت شرایط مسئله</span>
+<h2>۵. محیط چیست و چه ویژگی‌هایی دارد؟</h2>
+<p>محیط (Environment) هر چیزی است که عامل در آن فعالیت می‌کند و از آن اطلاعات می‌گیرد یا بر آن اثر می‌گذارد. محیط یک بازی رایانه‌ای، فضای یک انبار رباتیک، شبکه برق یا گلخانه می‌تواند محیط یک عامل باشد.</p>
+<p>برای طراحی عامل مناسب، باید ویژگی‌های محیط را بشناسیم. این ویژگی‌ها مشخص می‌کنند عامل به چه نوع اطلاعات، حافظه، برنامه‌ریزی و توان تصمیم‌گیری نیاز دارد.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>ویژگی محیط</th><th>معنای ساده</th><th>نمونه</th></tr></thead>
+<tbody>
+<tr><td>کاملاً مشاهده‌پذیر / ناقص‌مشاهده‌پذیر</td><td>آیا عامل می‌تواند همه اطلاعات مهم وضعیت را ببیند یا بخشی از آن پنهان است؟</td><td>صفحه شطرنج در برابر رانندگی در مه</td></tr>
+<tr><td>قطعی / تصادفی یا نامطمئن</td><td>آیا نتیجه یک عمل مشخص و قابل پیش‌بینی است یا عوامل ناشناخته و تصادفی اثر دارند؟</td><td>محاسبه یک عبارت در برابر حرکت دیگر رانندگان</td></tr>
+<tr><td>اپیزودیک / پی‌درپی</td><td>آیا هر تصمیم مستقل است یا بر تصمیم‌ها و وضعیت‌های بعدی اثر می‌گذارد؟</td><td>تشخیص جداگانه یک تصویر در برابر مسیریابی ربات</td></tr>
+<tr><td>ایستا / پویا</td><td>آیا محیط هنگام تصمیم‌گیری ثابت می‌ماند یا ممکن است تغییر کند؟</td><td>حل جدول ثابت در برابر حرکت در خیابان</td></tr>
+<tr><td>گسسته / پیوسته</td><td>آیا وضعیت‌ها و عمل‌ها شمارش‌پذیر و جدا از هم‌اند یا در بازه‌ای پیوسته تغییر می‌کنند؟</td><td>خانه‌های شطرنج در برابر سرعت و زاویه فرمان خودرو</td></tr>
+<tr><td>تک‌عاملی / چندعاملی</td><td>آیا فقط یک عامل تصمیم‌گیر وجود دارد یا عامل‌های دیگری هم رفتارشان اثرگذار است؟</td><td>حل جدول انفرادی در برابر ترافیک شهری</td></tr>
+</tbody></table></div>
+<h3>چرا این دسته‌بندی مهم است؟</h3>
+<p>فرض کنید رباتی باید در یک انبار میان قفسه‌ها حرکت کند. اگر مسیرها ثابت و خالی باشند، مسئله ساده‌تر است. اما اگر کارگران، لیفتراک‌ها و ربات‌های دیگر در مسیر رفت‌وآمد کنند، محیط پویا و چندعاملی می‌شود. ربات باید اطلاعات تازه‌تری دریافت کند، احتمال تغییر مسیر را در نظر بگیرد و برای جلوگیری از برخورد، تصمیم‌هایش را اصلاح کند.</p>
+<p>این ویژگی‌ها همیشه دوگانه‌های کاملاً جدا و ساده نیستند. یک محیط واقعی می‌تواند از بعضی جنبه‌ها مشاهده‌پذیر و از جنبه‌های دیگر ناقص‌مشاهده‌پذیر باشد؛ یا بخشی از آن قطعی و بخش دیگر نامطمئن باشد. دسته‌بندی‌ها ابزار تحلیل‌اند، نه برچسب‌هایی که تمام پیچیدگی جهان را حذف کنند.</p>
+</section>
+
+<section class="section" id="types"><span class="kicker">بخش ششم | نمونه‌های کاربردی</span>
+<h2>۶. چند نمونه از عامل‌های هوشمند</h2>
+<div class="grid2">
+<div class="box"><h3>ربات جاروبرقی</h3><p>اطلاعات فاصله و موانع را دریافت می‌کند، مسیر را انتخاب می‌کند و با موتورهایش حرکت می‌کند. معیار عملکرد می‌تواند تمیزی، زمان، مصرف باتری و ایمنی باشد.</p></div>
+<div class="box"><h3>سامانه کنترل گلخانه</h3><p>دما و رطوبت را می‌سنجد و با کنترل فن، پمپ یا شیرها تلاش می‌کند شرایط را در محدوده مطلوب نگه دارد.</p></div>
+<div class="box"><h3>خودروی کمک‌راننده</h3><p>از دوربین‌ها و حسگرهای دیگر اطلاعات می‌گیرد و می‌تواند درباره هشدار یا برخی اقدامات کنترلی تصمیم بگیرد. میزان خودکاربودن آن به قابلیت و سطح سامانه بستگی دارد.</p></div>
+<div class="box"><h3>عامل نرم‌افزاری</h3><p>ممکن است وضعیت یک سامانه را بررسی کند، اطلاعات لازم را از ابزارها بگیرد و پس از ارزیابی، کاری مانند ثبت درخواست یا تهیه گزارش را انجام دهد.</p></div>
+</div>
+<p>این مثال‌ها از نظر پیچیدگی، میزان استقلال و خطر احتمالی یکسان نیستند. یک کنترل‌کننده ساده دما را نباید هم‌سطح ربات خودمختار یا سامانه تصمیم‌یار پیچیده دانست. مفهوم عامل، چارچوبی برای تحلیل رفتار هر دو است؛ نه ادعایی مبنی بر اینکه همه آن‌ها به یک اندازه هوشمندند.</p>
+</section>
+
+<section class="section" id="llm"><span class="kicker">بخش هفتم | تمایز مهم در فناوری امروز</span>
+<h2>۷. آیا هر چت‌باتی یک عامل هوشمند است؟</h2>
+<p>چت‌بات معمولی عمدتاً با دریافت پیام کاربر، پاسخی تولید می‌کند. مدل زبانی بزرگ (Large Language Model یا LLM) نیز مدلی است که الگوهای زبان را آموخته و می‌تواند متن تولید یا تحلیل کند. این توانایی به‌تنهایی به معنای داشتن همه اجزای یک عامل نیست.</p>
+<p>وقتی یک مدل زبانی به ابزارها، منابع اطلاعاتی، حافظه یا امکان اجرای عملیات متصل می‌شود و بر اساس هدف، میان چند گام تصمیم می‌گیرد و نتیجه را بررسی می‌کند، می‌تواند بخشی از یک سامانه عامل‌محور باشد. اما باید دید واقعاً چه اختیارهایی دارد، چه چیزهایی را می‌تواند مشاهده کند و کدام عمل‌ها را مجاز است انجام دهد.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>سامانه</th><th>کار اصلی</th><th>آیا لزوماً عامل کامل است؟</th></tr></thead>
+<tbody>
+<tr><td>مدل زبانی</td><td>پردازش و تولید متن بر اساس ورودی</td><td>خیر؛ به‌تنهایی ممکن است فقط مدل باشد.</td></tr>
+<tr><td>چت‌بات ساده</td><td>گفت‌وگو و پاسخ‌گویی به کاربر</td><td>خیر؛ معمولاً عمل مستقل در محیط انجام نمی‌دهد.</td></tr>
+<tr><td>سامانه متصل به ابزار</td><td>گرفتن اطلاعات یا اجرای عملیات از طریق ابزارها</td><td>ممکن است؛ به طراحی، هدف، چرخه تصمیم و میزان اختیار بستگی دارد.</td></tr>
+<tr><td>عامل چندمرحله‌ای</td><td>برنامه‌ریزی، اجرای گام‌ها، بررسی نتیجه و اصلاح مسیر</td><td>معمولاً در چارچوب تعریف عامل قرار می‌گیرد؛ کیفیت و ایمنی آن جداگانه باید سنجیده شود.</td></tr>
+</tbody></table></div>
+<p>برای مثال، اگر از یک مدل زبانی بپرسید «وضعیت آب‌وهوای فردا چیست؟» و فقط یک پاسخ متنی دریافت کنید، مدل لزوماً کاری در محیط انجام نداده است. اما اگر سامانه‌ای مجاز باشد داده هواشناسی را از یک سرویس بگیرد، آن را بررسی کند، بر اساس قواعد از پیش تعیین‌شده گزارشی بسازد و برای تأیید به شما ارائه دهد، با رفتاری عامل‌محورتر روبه‌رو هستیم.</p>
+<div class="callout"><strong>مرز این درس:</strong> اینجا فقط مفهوم عامل، محیط و عمل را می‌شناسیم. معماری عامل‌های معاصر، برنامه‌ریزی چندمرحله‌ای، حافظه، استفاده از ابزار و طراحی عامل‌های مبتنی بر مدل‌های زبانی در درس CON-08 با جزئیات بیشتری بررسی می‌شود. ساخت و پیاده‌سازی دستیارها نیز در بخش «پروژه‌ها» قرار دارد.</div>
+</section>
+
+<section class="section" id="limits"><span class="kicker">بخش هشتم | واقع‌بینی و مسئولیت</span>
+<h2>۸. محدودیت‌ها و ضرورت نظارت انسانی</h2>
+<p>عامل هوشمند ممکن است اطلاعات ناقص دریافت کند، وضعیت را اشتباه تشخیص دهد، هدف را نادرست تفسیر کند یا پیامد یک عمل را دقیق پیش‌بینی نکند. حتی اگر در شرایط آزمایشگاهی عملکرد خوبی داشته باشد، تغییر محیط می‌تواند نتیجه را عوض کند.</p>
+<p>هرچه عمل عامل پیامد مهم‌تری داشته باشد، طراحی ایمنی و نظارت جدی‌تر لازم است. پیشنهاد یک فیلم با کنترل شیر صنعتی یا تصمیم درباره ترمز خودرو یکسان نیست. در کاربردهای حساس باید اختیار عامل محدود و روشن باشد، عملکرد آن آزموده شود، امکان توقف یا بازگشت وجود داشته باشد و مسئولیت نهایی به شکل مبهم به سامانه واگذار نشود.</p>
+<ul>
+<li><strong>محدودکردن اختیار:</strong> عامل فقط به ابزارها و عملیات ضروری دسترسی داشته باشد.</li>
+<li><strong>تأیید انسانی:</strong> عملیات حساس یا برگشت‌ناپذیر پیش از اجرا به تأیید فرد مسئول نیاز داشته باشد.</li>
+<li><strong>ثبت و پایش:</strong> ورودی‌ها، تصمیم‌ها و عملیات مهم قابل بررسی و ردگیری باشند.</li>
+<li><strong>حالت امن:</strong> در صورت خطا یا ابهام، سامانه بتواند متوقف شود یا به وضعیت کم‌خطر برگردد.</li>
+<li><strong>آزمون در شرایط واقعی:</strong> عملکرد فقط با چند مثال موفق یا نمایش تبلیغاتی سنجیده نشود.</li>
+</ul>
+<div class="box orange"><strong>یادآوری:</strong> خودمختاری بیشتر همیشه به معنای کیفیت بهتر نیست. در بسیاری از کاربردها، عامل محدودتر و قابل نظارت، انتخاب مسئولانه‌تری است.</div>
+</section>
+
+<section class="section" id="practice"><span class="kicker">بخش نهم | یادگیری با انجام‌دادن</span>
+<h2>۹. تمرین و خودسنجی</h2>
+<h3>تمرین تحلیلی: سامانه آبیاری گلخانه</h3>
+<p>یک گلخانه را در نظر بگیرید که سامانه‌ای برای کنترل آبیاری آن طراحی شده است. سامانه از حسگر رطوبت خاک و دمای محیط داده می‌گیرد و می‌تواند پمپ آب را روشن یا خاموش کند.</p>
+<div class="box"><strong>پیش از دیدن پاسخ، خودتان مشخص کنید:</strong>
+<ol><li>عامل در این مثال کدام سامانه است؟</li><li>محیط آن چیست؟</li><li>دو نمونه از ادراک‌ها را نام ببرید.</li><li>عملگر و عمل‌های ممکن کدام‌اند؟</li><li>دو معیار برای سنجش عملکرد مناسب پیشنهاد کنید.</li><li>یک دلیل بیاورید که چرا سامانه ممکن است تصمیم اشتباه بگیرد.</li></ol></div>
+<details class="box"><summary><strong>مشاهده پاسخ پیشنهادی و دلیل آن</strong></summary>
+<p><strong>عامل:</strong> کنترل‌کننده هوشمند آبیاری، شامل بخش دریافت داده و منطق تصمیم‌گیری.</p>
+<p><strong>محیط:</strong> گلخانه، خاک، گیاهان، شرایط آب‌وهوایی و سامانه تأمین آب.</p>
+<p><strong>ادراک‌ها:</strong> مقدار رطوبت خاک و دمای محیط. اگر اطلاعات سطح آب مخزن هم دریافت شود، آن نیز یک ادراک است.</p>
+<p><strong>عملگر و عمل:</strong> پمپ یا شیر برقی؛ روشن‌کردن، خاموش‌کردن یا تنظیم جریان آب، بسته به امکانات سامانه.</p>
+<p><strong>معیار عملکرد:</strong> حفظ رطوبت در محدوده مناسب و جلوگیری از مصرف بی‌رویه آب. می‌توان مصرف انرژی و سلامت گیاه را نیز در معیارها وارد کرد.</p>
+<p><strong>علت خطا:</strong> خرابی یا کالیبره‌نبودن حسگر، قرارگرفتن حسگر در نقطه‌ای غیرنماینده، گرفتگی لوله یا تغییر ناگهانی شرایط محیط.</p>
+<p>پاسخ‌های دیگری هم می‌توانند درست باشند؛ مهم این است که اجزای پاسخ با تعریف عامل و شرایط مسئله سازگار باشند.</p>
+</details>
+
+<div class="quiz" id="quiz">
+<h3>آزمون کوتاه</h3>
+<form id="quizForm">
+<fieldset><legend>۱. کدام گزینه تعریف مناسب‌تری از عامل هوشمند است؟</legend>
+<label><input type="radio" name="q1" value="a"> سامانه‌ای که حتماً مانند انسان فکر و احساس می‌کند.</label>
+<label><input type="radio" name="q1" value="b"> سامانه‌ای که از محیط اطلاعات می‌گیرد و بر اساس آن عمل انتخاب می‌کند.</label>
+<label><input type="radio" name="q1" value="c"> هر دستگاهی که برق مصرف می‌کند.</label></fieldset>
+<fieldset><legend>۲. در سامانه کنترل دمای گلخانه، حسگر دما چه نقشی دارد؟</legend>
+<label><input type="radio" name="q2" value="a"> عملگر است و دما را تغییر می‌دهد.</label>
+<label><input type="radio" name="q2" value="b"> معیار عملکرد است.</label>
+<label><input type="radio" name="q2" value="c"> اطلاعاتی از محیط دریافت می‌کند.</label></fieldset>
+<fieldset><legend>۳. کدام جمله درباره عقلانیت درست‌تر است؟</legend>
+<label><input type="radio" name="q3" value="a"> عامل عقلانی همیشه نتیجه مطلوب می‌گیرد.</label>
+<label><input type="radio" name="q3" value="b"> عامل عقلانی با اطلاعات و معیارهای موجود، عمل مناسب را انتخاب می‌کند.</label>
+<label><input type="radio" name="q3" value="c"> عامل عقلانی باید همه اطلاعات جهان را بداند.</label></fieldset>
+<fieldset><legend>۴. چرا یک مدل زبانی به‌تنهایی لزوماً عامل کامل نیست؟</legend>
+<label><input type="radio" name="q4" value="a"> چون ممکن است فقط متن تولید کند و دسترسی یا اختیار انجام عمل در محیط نداشته باشد.</label>
+<label><input type="radio" name="q4" value="b"> چون مدل‌های زبانی هیچ کاربردی ندارند.</label>
+<label><input type="radio" name="q4" value="c"> چون هر عامل باید بدن رباتیک داشته باشد.</label></fieldset>
+<button type="submit">بررسی پاسخ‌ها</button>
+</form>
+<div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="section" id="summary"><span class="kicker">بخش دهم | جمع‌بندی</span>
+<h2>۱۰. جمع‌بندی و ادامه مسیر</h2>
+<p>عامل هوشمند سامانه‌ای است که اطلاعاتی از محیط دریافت می‌کند و بر پایه آن‌ها عمل انجام می‌دهد. حسگرها یا سازوکارهای ورودی، اطلاعات را فراهم می‌کنند و عملگرها یا سازوکارهای خروجی، امکان اثرگذاری بر محیط را به وجود می‌آورند.</p>
+<p>عقلانیت در این بحث به معنای انتخاب عمل مناسب با توجه به اطلاعات در دسترس، دانسته‌های قبلی و معیار عملکرد است؛ نه دانستن همه‌چیز یا تضمین موفقیت در هر شرایط. شناخت ویژگی‌های محیط نیز برای طراحی عامل ضروری است، زیرا محیط‌های متفاوت به روش‌های متفاوتی از ادراک و تصمیم‌گیری نیاز دارند.</p>
+<div class="box green"><strong>اگر بخواهید فقط یک نکته را به خاطر بسپارید:</strong> عامل هوشمند را با چرخه «دریافت اطلاعات از محیط، انتخاب عمل و بررسی پیامد» بشناسید؛ نه با ظاهر انسانی یا صرفاً توانایی گفت‌وگو.</div>
+<h3>گام بعدی در مسیر آموزش</h3>
+<p>با پایان این درس، شش مدخل قلمرو مبانی را پشت سر گذاشته‌اید. برای ورود به مباحث روش‌های کلاسیک، موضوع «جست‌وجو و روش‌های اکتشافی» از جمله درس‌هایی است که مفهوم عامل و محیط در فهم آن کمک می‌کند. در ادامه مسیر، درس CON-08 نیز به عامل‌های هوشمند معاصر و استفاده از ابزارها می‌پردازد؛ آن درس در سطح متوسط است و جایگزین این آشنایی مقدماتی نیست.</p>
+<div class="navcards">
+<a href="data-model-features-parameters.html"><strong>درس قبلی: FND-05</strong><br>داده، مدل، ویژگی و پارامتر</a>
+<a href="index.html"><strong>بازگشت به قلمرو مبانی</strong><br>مشاهده همه موضوعات این قلمرو</a>
+</div>
+</section>
+
+<section class="section" id="sources"><span class="kicker">برای مطالعه بیشتر</span>
+<h2>۱۱. منابع</h2>
+<ul>
+<li>Russell, S. J., &amp; Norvig, P. <em>Artificial Intelligence: A Modern Approach</em>, 4th Edition. Pearson, 2021. به‌ویژه فصل‌های عامل‌های هوشمند و محیط‌ها.</li>
+<li><a href="https://cs221.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford University — CS221: Artificial Intelligence: Principles and Techniques</a>.</li>
+<li><a href="https://inst.eecs.berkeley.edu/~cs188/" target="_blank" rel="noopener noreferrer">UC Berkeley — CS188: Introduction to Artificial Intelligence</a>.</li>
+<li><a href="https://www.acm.org/education/curricula-recommendations" target="_blank" rel="noopener noreferrer">ACM — Computing Curricula Recommendations</a>.</li>
+</ul>
+<p class="small">این درس برای آموزش مقدماتی و مفهومی تنظیم شده است. منابع بالا پشتوانه علمی موضوع‌اند؛ برای مطالعه دانشگاهی عمیق‌تر، به متن اصلی کتاب و درس‌گفتارهای دانشگاهی مراجعه کنید.</p>
+</section>
+</main>
+
+<footer><div class="container">
+<p>هوش مصنوعی؛ از افسانه تا واقعیت</p>
+<p><a href="../index.html">بازگشت به مرکز آموزش</a> | <a href="index.html">بازگشت به قلمرو مبانی</a> | <a href="../../index.html">صفحه اصلی</a></p>
+<p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p>
+<p><a class="teacher-contact" href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer" aria-label="ارتباط با مدرس از طریق تلگرام">ارتباط با مدرس</a></p>
+</div></footer>
+
+<button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">فهرست صفحه</button>
+<nav class="index-panel" id="indexPanel" aria-label="فهرست شناور بخش‌های صفحه" aria-hidden="true" hidden>
+<h2>فهرست این صفحه</h2>
+<a href="#top">معرفی درس</a><a href="#profile">شناسنامه و هدف‌ها</a><a href="#toc">فهرست مطالب</a>
+<a href="#agent">عامل هوشمند</a><a href="#loop">ادراک، تصمیم و عمل</a><a href="#sensors">حسگر و عملگر</a>
+<a href="#rationality">عقلانیت</a><a href="#environment">ویژگی‌های محیط</a><a href="#types">نمونه عامل‌ها</a>
+<a href="#llm">عامل و مدل زبانی</a><a href="#limits">محدودیت و نظارت</a><a href="#practice">تمرین و خودسنجی</a>
+<a href="#summary">جمع‌بندی</a><a href="#sources">منابع</a>
+<button class="index-close" id="indexClose" type="button">بستن فهرست</button>
+</nav>
+
+<script>
+(function(){
+  const toggle=document.getElementById("indexToggle");
+  const panel=document.getElementById("indexPanel");
+  const closeButton=document.getElementById("indexClose");
+  function openIndex(){panel.hidden=false;panel.setAttribute("aria-hidden","false");toggle.setAttribute("aria-expanded","true");}
+  function closeIndex(){panel.hidden=true;panel.setAttribute("aria-hidden","true");toggle.setAttribute("aria-expanded","false");}
+  toggle.addEventListener("click",()=>panel.hidden?openIndex():closeIndex());
+  closeButton.addEventListener("click",()=>{closeIndex();toggle.focus();});
+  panel.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeIndex));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!panel.hidden){closeIndex();toggle.focus();}});
+  document.addEventListener("click",event=>{if(!panel.hidden&&!panel.contains(event.target)&&!toggle.contains(event.target))closeIndex();});
+
+  const quiz=document.getElementById("quizForm");
+  const feedback=document.getElementById("quizFeedback");
+  const answers={q1:"b",q2:"c",q3:"b",q4:"a"};
+  const explanations={
+    q1:"عامل اطلاعاتی از محیط دریافت می‌کند و بر پایه آن عمل انتخاب می‌کند؛ انسان‌مانندبودن شرط تعریف نیست.",
+    q2:"حسگر دما وضعیت محیط را اندازه می‌گیرد؛ فن یا شیر گرمایش نمونه عملگر است.",
+    q3:"عقلانیت به انتخاب مناسب با اطلاعات و معیارهای موجود مربوط است، نه تضمین نتیجه یا دانستن همه‌چیز.",
+    q4:"مدل زبانی ممکن است فقط متن تولید کند. برای رفتار عامل‌محور، اتصال به ابزار، امکان عمل و چرخه تصمیم اهمیت دارد."
+  };
+  quiz.addEventListener("submit",event=>{
+    event.preventDefault();
+    let score=0;
+    let detail="";
+    Object.keys(answers).forEach((key,index)=>{
+      const selected=quiz.querySelector('input[name="'+key+'"]:checked');
+      const correct=selected&&selected.value===answers[key];
+      if(correct)score++;
+      detail+="<p><strong>پرسش "+(index+1)+" — "+(correct?"درست":"نیازمند بازبینی")+"</strong><br>"+explanations[key]+"</p>";
+    });
+    feedback.innerHTML="<strong>نتیجه: "+score+" از ۴ پاسخ درست</strong>"+detail;
+    feedback.style.display="block";
+  });
+})();
+</script>
+</body>
+</html>
