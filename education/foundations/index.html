@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -32,9 +31,7 @@
       --radius: 18px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
@@ -49,10 +46,7 @@
       line-height: 1.9;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     a:focus-visible,
     button:focus-visible,
@@ -61,10 +55,7 @@
       outline-offset: 3px;
     }
 
-    .container {
-      width: min(1120px, 92%);
-      margin: auto;
-    }
+    .container { width: min(1120px, 92%); margin: auto; }
 
     header {
       background: var(--navy);
@@ -99,20 +90,9 @@
       padding: 3px;
     }
 
-    nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-
-    nav a {
-      color: #e5edf7;
-    }
-
-    nav a:hover {
-      color: var(--gold);
-    }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; }
+    nav a { color: #e5edf7; }
+    nav a:hover { color: var(--gold); }
 
     .hero {
       background:
@@ -122,15 +102,8 @@
       padding: 58px 0 52px;
     }
 
-    .breadcrumb {
-      font-size: 13px;
-      color: #d3deeb;
-      margin-bottom: 22px;
-    }
-
-    .breadcrumb a {
-      color: var(--gold);
-    }
+    .breadcrumb { font-size: 13px; color: #d3deeb; margin-bottom: 22px; }
+    .breadcrumb a { color: var(--gold); }
 
     .hero-label {
       display: inline-block;
@@ -143,25 +116,10 @@
       margin-bottom: 14px;
     }
 
-    h1 {
-      font-size: clamp(26px, 4vw, 39px);
-      line-height: 1.6;
-      margin: 0 0 12px;
-    }
+    h1 { font-size: clamp(26px, 4vw, 39px); line-height: 1.6; margin: 0 0 12px; }
+    .hero p { max-width: 760px; color: #e1e9f2; margin: 0; font-size: 15px; }
 
-    .hero p {
-      max-width: 760px;
-      color: #e1e9f2;
-      margin: 0;
-      font-size: 15px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 26px;
-    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
 
     .btn {
       display: inline-block;
@@ -172,27 +130,12 @@
       transition: .2s;
     }
 
-    .btn-primary {
-      background: var(--gold);
-      color: var(--navy);
-    }
+    .btn-primary { background: var(--gold); color: var(--navy); }
+    .btn-secondary { border: 1px solid rgba(255,255,255,.5); color: white; }
+    .btn:hover { transform: translateY(-2px); }
 
-    .btn-secondary {
-      border: 1px solid rgba(255,255,255,.5);
-      color: white;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    main {
-      padding: 35px 0 60px;
-    }
-
-    section[id] {
-      scroll-margin-top: 25px;
-    }
+    main { padding: 35px 0 60px; }
+    section[id] { scroll-margin-top: 25px; }
 
     .intro-box {
       background: white;
@@ -204,33 +147,11 @@
       box-shadow: var(--shadow);
     }
 
-    .intro-box h2 {
-      margin: 0 0 10px;
-      color: var(--navy);
-      font-size: 20px;
-    }
-
-    .intro-box p {
-      margin: 0;
-      color: #526174;
-      font-size: 14px;
-    }
-
-    .section-heading {
-      margin-bottom: 20px;
-    }
-
-    .section-heading h2 {
-      color: var(--navy);
-      font-size: 23px;
-      margin: 0 0 5px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      margin: 0;
-      font-size: 13px;
-    }
+    .intro-box h2 { margin: 0 0 10px; color: var(--navy); font-size: 20px; }
+    .intro-box p { margin: 0; color: #526174; font-size: 14px; }
+    .section-heading { margin-bottom: 20px; }
+    .section-heading h2 { color: var(--navy); font-size: 23px; margin: 0 0 5px; }
+    .section-heading p { color: var(--muted); margin: 0; font-size: 13px; }
 
     .learning-path {
       display: grid;
@@ -263,25 +184,10 @@
       font-weight: 800;
     }
 
-    .path-note {
-      color: var(--muted);
-      font-size: 12px;
-      margin: -20px 0 38px;
-      padding-right: 4px;
-    }
+    .path-note { color: var(--muted); font-size: 12px; margin: -20px 0 38px; padding-right: 4px; }
 
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 20px 0;
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 190px;
-    }
+    .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+    .search-box { flex: 1; min-width: 190px; }
 
     .search-box input {
       width: 100%;
@@ -293,11 +199,7 @@
       background: white;
     }
 
-    .filters {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+    .filters { display: flex; gap: 7px; flex-wrap: wrap; }
 
     .filter-btn {
       border: 1px solid var(--border);
@@ -310,17 +212,9 @@
       font-size: 12px;
     }
 
-    .filter-btn.active {
-      background: var(--navy);
-      border-color: var(--navy);
-      color: white;
-    }
+    .filter-btn.active { background: var(--navy); border-color: var(--navy); color: white; }
 
-    .course-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 17px;
-    }
+    .course-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
 
     .course-card {
       background: white;
@@ -333,24 +227,9 @@
       transition: .2s;
     }
 
-    .course-card:hover {
-      transform: translateY(-3px);
-      border-color: #c5a64b;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .lesson-number {
-      color: var(--orange);
-      font-size: 12px;
-      font-weight: 800;
-    }
+    .course-card:hover { transform: translateY(-3px); border-color: #c5a64b; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .lesson-number { color: var(--orange); font-size: 12px; font-weight: 800; }
 
     .level {
       background: #eef2f7;
@@ -361,17 +240,8 @@
       white-space: nowrap;
     }
 
-    .course-card h3 {
-      color: var(--navy);
-      font-size: 17px;
-      margin: 0 0 8px;
-    }
-
-    .course-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 0 0 15px;
-    }
+    .course-card h3 { color: var(--navy); font-size: 17px; margin: 0 0 8px; }
+    .course-card p { color: var(--muted); font-size: 13px; margin: 0 0 15px; }
 
     .meta {
       border-top: 1px solid var(--border);
@@ -384,9 +254,7 @@
       color: #526174;
     }
 
-    .meta strong {
-      color: var(--navy);
-    }
+    .meta strong { color: var(--navy); }
 
     .card-footer {
       margin-top: 16px;
@@ -397,29 +265,10 @@
       flex-wrap: wrap;
     }
 
-    .status {
-      color: #805d00;
-      background: #fff4d1;
-      border-radius: 7px;
-      padding: 5px 9px;
-      font-size: 11px;
-    }
-
-    .status.published {
-      color: #176b45;
-      background: #e5f5ec;
-    }
-
-    .status.planned {
-      color: #596579;
-      background: #edf0f4;
-    }
-
-    .disabled-link {
-      color: #7b8795;
-      font-size: 12px;
-      cursor: default;
-    }
+    .status { color: #805d00; background: #fff4d1; border-radius: 7px; padding: 5px 9px; font-size: 11px; }
+    .status.published { color: #176b45; background: #e5f5ec; }
+    .status.planned { color: #596579; background: #edf0f4; }
+    .disabled-link { color: #7b8795; font-size: 12px; cursor: default; }
 
     .no-results {
       display: none;
@@ -440,35 +289,11 @@
       padding: 23px;
     }
 
-    .levels-box h2 {
-      color: var(--navy);
-      font-size: 20px;
-      margin: 0 0 12px;
-    }
-
-    .level-list {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .level-item {
-      background: #f5f7fa;
-      border-radius: 12px;
-      padding: 13px;
-    }
-
-    .level-item strong {
-      display: block;
-      color: var(--navy);
-      font-size: 13px;
-      margin-bottom: 5px;
-    }
-
-    .level-item span {
-      color: var(--muted);
-      font-size: 11px;
-    }
+    .levels-box h2 { color: var(--navy); font-size: 20px; margin: 0 0 12px; }
+    .level-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .level-item { background: #f5f7fa; border-radius: 12px; padding: 13px; }
+    .level-item strong { display: block; color: var(--navy); font-size: 13px; margin-bottom: 5px; }
+    .level-item span { color: var(--muted); font-size: 11px; }
 
     .learning-note {
       background: #edf4fa;
@@ -480,52 +305,16 @@
       font-size: 13px;
     }
 
-    .next-step {
-      margin-top: 25px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
+    .next-step { margin-top: 25px; background: white; border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .next-step h2 { margin: 0 0 8px; color: var(--navy); font-size: 18px; }
+    .next-step p { margin: 0; color: #526174; font-size: 13px; }
 
-    .next-step h2 {
-      margin: 0 0 8px;
-      color: var(--navy);
-      font-size: 18px;
-    }
-
-    .next-step p {
-      margin: 0;
-      color: #526174;
-      font-size: 13px;
-    }
-
-    footer {
-      background: var(--navy);
-      color: #dbe5ef;
-      padding: 25px 0;
-      text-align: center;
-      font-size: 12px;
-    }
-
-    footer p {
-      margin: 7px 0;
-    }
-
-    footer a {
-      color: var(--gold);
-    }
-
-    .teacher-contact {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 7px 13px;
-      border: 1px solid rgba(244,180,0,.5);
-      border-radius: 8px;
-    }
+    footer { background: var(--navy); color: #dbe5ef; padding: 25px 0; text-align: center; font-size: 12px; }
+    footer p { margin: 7px 0; }
+    footer a { color: var(--gold); }
+    .teacher-contact { display: inline-block; margin-top: 8px; padding: 7px 13px; border: 1px solid rgba(244,180,0,.5); border-radius: 8px; }
 
     /* Floating page index */
-
     .index-toggle {
       position: fixed;
       z-index: 1000;
@@ -543,9 +332,7 @@
       cursor: pointer;
     }
 
-    .index-toggle:hover {
-      background: var(--navy-light);
-    }
+    .index-toggle:hover { background: var(--navy-light); }
 
     .index-panel {
       position: fixed;
@@ -563,33 +350,12 @@
       display: none;
     }
 
-    .index-panel.open {
-      display: block;
-    }
-
-    .index-panel h2 {
-      color: var(--navy);
-      font-size: 15px;
-      margin: 0 0 10px;
-    }
-
-    .index-panel ul {
-      margin: 0;
-      padding: 0 19px 0 0;
-    }
-
-    .index-panel li {
-      margin: 7px 0;
-      font-size: 12px;
-    }
-
-    .index-panel a {
-      color: #334e68;
-    }
-
-    .index-panel a:hover {
-      color: #a36d00;
-    }
+    .index-panel.open { display: block; }
+    .index-panel h2 { color: var(--navy); font-size: 15px; margin: 0 0 10px; }
+    .index-panel ul { margin: 0; padding: 0 19px 0 0; }
+    .index-panel li { margin: 7px 0; font-size: 12px; }
+    .index-panel a { color: #334e68; }
+    .index-panel a:hover { color: #a36d00; }
 
     .index-close {
       margin-top: 12px;
@@ -604,72 +370,26 @@
     }
 
     @media (max-width: 760px) {
-      .learning-path {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .course-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .level-list {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .hero {
-        padding: 38px 0;
-      }
-
-      .header-inner {
-        justify-content: center;
-      }
-
-      nav {
-        justify-content: center;
-      }
+      .learning-path { grid-template-columns: 1fr 1fr; }
+      .course-grid { grid-template-columns: 1fr; }
+      .level-list { grid-template-columns: 1fr 1fr; }
+      .hero { padding: 38px 0; }
+      .header-inner { justify-content: center; }
+      nav { justify-content: center; }
     }
 
     @media (max-width: 420px) {
-      .learning-path {
-        grid-template-columns: 1fr;
-      }
-
-      .level-list {
-        grid-template-columns: 1fr;
-      }
-
-      .meta {
-        grid-template-columns: 1fr;
-      }
-
-      .intro-box,
-      .course-card,
-      .levels-box {
-        padding: 17px;
-      }
-
-      .index-toggle {
-        left: 12px;
-        bottom: 12px;
-      }
-
-      .index-panel {
-        left: 12px;
-        bottom: 65px;
-        width: calc(100vw - 24px);
-      }
+      .learning-path { grid-template-columns: 1fr; }
+      .level-list { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr; }
+      .intro-box, .course-card, .levels-box { padding: 17px; }
+      .index-toggle { left: 12px; bottom: 12px; }
+      .index-panel { left: 12px; bottom: 65px; width: calc(100vw - 24px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: .01ms !important;
-      }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
@@ -678,13 +398,8 @@
 
 <header>
   <div class="container header-inner">
-
     <a class="brand" href="../../index.html">
-      <img
-        class="logo"
-        src="../../course-logo.png"
-        alt="نشان دوره هوش مصنوعی؛ از افسانه تا واقعیت">
-
+      <img class="logo" src="../../course-logo.png" alt="نشان دوره هوش مصنوعی؛ از افسانه تا واقعیت">
       <span>هوش مصنوعی؛ از افسانه تا واقعیت</span>
     </a>
 
@@ -693,13 +408,11 @@
       <a href="../index.html">آموزش</a>
       <a href="../../projects/index.html">پروژه‌ها</a>
     </nav>
-
   </div>
 </header>
 
 <section class="hero" id="top">
   <div class="container">
-
     <div class="breadcrumb">
       <a href="../../index.html">خانه</a>
       /
@@ -709,7 +422,6 @@
     </div>
 
     <span class="hero-label">قلمرو اول آموزش</span>
-
     <h1>مبانی و مفاهیم پایه هوش مصنوعی</h1>
 
     <p>
@@ -719,15 +431,9 @@
     </p>
 
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#lessons">
-        مشاهده موضوعات آموزشی
-      </a>
-
-      <a class="btn btn-secondary" href="../index.html">
-        بازگشت به آموزش
-      </a>
+      <a class="btn btn-primary" href="#lessons">مشاهده موضوعات آموزشی</a>
+      <a class="btn btn-secondary" href="../index.html">بازگشت به آموزش</a>
     </div>
-
   </div>
 </section>
 
@@ -735,7 +441,6 @@
 
   <section class="intro-box" id="introduction">
     <h2>در این قلمرو چه می‌آموزیم؟</h2>
-
     <p>
       هدف این بخش صرفاً حفظ چند تعریف نیست. می‌خواهیم بفهمیم هوش چیست،
       هوش مصنوعی چه مسئله‌ای را دنبال می‌کند، الگوریتم چگونه مسئله را
@@ -746,10 +451,8 @@
   </section>
 
   <section id="learning-path" aria-labelledby="path-title">
-
     <div class="section-heading">
       <h2 id="path-title">مسیر پیشنهادی یادگیری</h2>
-
       <p>
         این ترتیب برای ایجاد پیوستگی مفهومی پیشنهاد شده است؛
         اما پیمودن همه موضوعات به همین ترتیب برای همه مخاطبان الزامی نیست.
@@ -757,366 +460,210 @@
     </div>
 
     <div class="learning-path">
-
-      <div class="path-item">
-        <span class="path-number">۱</span>
-        <span>شناخت مفهوم هوش، تفکر و یادگیری</span>
-      </div>
-
-      <div class="path-item">
-        <span class="path-number">۲</span>
-        <span>آشنایی با هوش مصنوعی</span>
-      </div>
-
-      <div class="path-item">
-        <span class="path-number">۳</span>
-        <span>شناخت رابطه AI، ML، DL و GenAI</span>
-      </div>
-
-      <div class="path-item">
-        <span class="path-number">۴</span>
-        <span>درک الگوریتم و حل مسئله</span>
-      </div>
-
-      <div class="path-item">
-        <span class="path-number">۵</span>
-        <span>آشنایی با داده و مدل</span>
-      </div>
-
-      <div class="path-item">
-        <span class="path-number">۶</span>
-        <span>شناخت عامل هوشمند و محیط</span>
-      </div>
-
+      <div class="path-item"><span class="path-number">۱</span><span>شناخت مفهوم هوش، تفکر و یادگیری</span></div>
+      <div class="path-item"><span class="path-number">۲</span><span>آشنایی با هوش مصنوعی</span></div>
+      <div class="path-item"><span class="path-number">۳</span><span>شناخت رابطه AI، ML، DL و GenAI</span></div>
+      <div class="path-item"><span class="path-number">۴</span><span>درک الگوریتم و حل مسئله</span></div>
+      <div class="path-item"><span class="path-number">۵</span><span>آشنایی با داده و مدل</span></div>
+      <div class="path-item"><span class="path-number">۶</span><span>شناخت عامل هوشمند و محیط</span></div>
     </div>
 
     <p class="path-note">
-      برای آشنایی عمومی می‌توان پس از FND-03، موضوع FND-05 را نیز
-      در سطح مقدماتی مطالعه کرد. مسیرهای تخصصی‌تر در صفحات مربوط معرفی می‌شوند.
+      پس از آشنایی با FND-03، می‌توانید FND-05 را نیز در سطح مقدماتی مطالعه کنید.
+      مسیرهای تخصصی‌تر در صفحات مربوط معرفی می‌شوند.
     </p>
-
   </section>
 
   <section id="lessons" aria-labelledby="lessons-title">
-
     <div class="section-heading">
-
       <h2 id="lessons-title">موضوعات این قلمرو</h2>
-
       <p>
         این قلمرو شامل شش مدخل آموزشی است. هر موضوع یک سطح اصلی دارد
         و در صورت نیاز، توضیحات عمیق‌تر نیز در همان درس ارائه می‌شود.
       </p>
-
     </div>
 
     <div class="toolbar">
-
       <div class="search-box">
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="جست‌وجو در موضوعات..."
-          aria-label="جست‌وجو در موضوعات آموزشی">
+        <input type="search" id="searchInput" placeholder="جست‌وجو در موضوعات..." aria-label="جست‌وجو در موضوعات آموزشی">
       </div>
 
       <div class="filters" aria-label="فیلتر وضعیت انتشار">
-
-        <button
-          class="filter-btn active"
-          data-status="all"
-          type="button"
-          aria-pressed="true">
-          همه موضوعات
-        </button>
-
-        <button
-          class="filter-btn"
-          data-status="published"
-          type="button"
-          aria-pressed="false">
-          منتشرشده
-        </button>
-
-        <button
-          class="filter-btn"
-          data-status="planned"
-          type="button"
-          aria-pressed="false">
-          برنامه‌ریزی‌شده
-        </button>
-
+        <button class="filter-btn active" data-status="all" type="button" aria-pressed="true">همه موضوعات</button>
+        <button class="filter-btn" data-status="published" type="button" aria-pressed="false">منتشرشده</button>
+        <button class="filter-btn" data-status="planned" type="button" aria-pressed="false">برنامه‌ریزی‌شده</button>
       </div>
-
     </div>
 
     <div class="course-grid" id="courseGrid">
 
       <!-- FND-01 -->
-
-      <article
-        class="course-card"
-        data-status="published">
-
+      <article class="course-card" data-status="published">
         <div class="card-top">
           <span class="lesson-number">FND-01</span>
           <span class="level">مبتدی</span>
         </div>
-
         <h3>هوش، تفکر و یادگیری</h3>
-
         <p>
           هوش چیست؟ انسان چگونه فکر می‌کند و یاد می‌گیرد؟
           توانایی‌هایی مانند حافظه، استدلال، حل مسئله و خلاقیت
           چه ارتباطی با مفهوم هوش دارند؟
         </p>
-
         <div class="meta">
           <span><strong>پیش‌نیاز:</strong> ندارد</span>
           <span><strong>نوع محتوا:</strong> مفهومی و تحلیلی</span>
           <span><strong>سطح:</strong> مبتدی</span>
           <span><strong>شناسه:</strong> FND-01</span>
         </div>
-
         <div class="card-footer">
           <span class="status published">منتشرشده</span>
-
-          <a
-            class="btn btn-primary"
-            href="intelligence-thinking-learning.html">
-            مطالعه درس ←
-          </a>
+          <a class="btn btn-primary" href="intelligence-thinking-learning.html">مطالعه درس ←</a>
         </div>
-
       </article>
 
       <!-- FND-02 -->
-
-      <article
-        class="course-card"
-        data-status="published">
-
+      <article class="course-card" data-status="published">
         <div class="card-top">
           <span class="lesson-number">FND-02</span>
           <span class="level">مبتدی</span>
         </div>
-
         <h3>هوش مصنوعی چیست؟</h3>
-
         <p>
           تعریف هوش مصنوعی، هدف از ساخت آن، توانایی‌ها،
           محدودیت‌ها و تفاوت آن با هوش انسانی.
           آشنایی با قلمرو کلی این دانش و مسئله‌هایی که دنبال می‌کند.
         </p>
-
         <div class="meta">
           <span><strong>پیش‌نیاز:</strong> FND-01 توصیه می‌شود</span>
           <span><strong>نوع محتوا:</strong> مفهومی و تحلیلی</span>
           <span><strong>سطح:</strong> مبتدی</span>
           <span><strong>شناسه:</strong> FND-02</span>
         </div>
-
         <div class="card-footer">
           <span class="status published">منتشرشده</span>
-
-          <a
-            class="btn btn-primary"
-            href="what-is-artificial-intelligence.html">
-            مطالعه درس ←
-          </a>
+          <a class="btn btn-primary" href="what-is-artificial-intelligence.html">مطالعه درس ←</a>
         </div>
-
       </article>
 
       <!-- FND-03 -->
-
-      <article
-        class="course-card"
-        data-status="published">
-
+      <article class="course-card" data-status="published">
         <div class="card-top">
           <span class="lesson-number">FND-03</span>
           <span class="level">مبتدی</span>
         </div>
-
-        <h3>
-          رابطه هوش مصنوعی، یادگیری ماشین، یادگیری عمیق و هوش مصنوعی مولد
-        </h3>
-
+        <h3>رابطه هوش مصنوعی، یادگیری ماشین، یادگیری عمیق و هوش مصنوعی مولد</h3>
         <p>
           شناخت رابطه میان هوش مصنوعی، یادگیری ماشین،
           یادگیری عمیق و هوش مصنوعی مولد؛ و درک جایگاه
           هر یک در خانواده فناوری‌های هوشمند.
         </p>
-
         <div class="meta">
           <span><strong>پیش‌نیاز:</strong> FND-02</span>
           <span><strong>نوع محتوا:</strong> مفهومی و تصویری</span>
           <span><strong>سطح:</strong> مبتدی</span>
           <span><strong>شناسه:</strong> FND-03</span>
         </div>
-
         <div class="card-footer">
           <span class="status published">منتشرشده</span>
-
-          <a
-            class="btn btn-primary"
-            href="ai-ml-dl.html">
-            مطالعه درس ←
-          </a>
+          <a class="btn btn-primary" href="ai-ml-dl.html">مطالعه درس ←</a>
         </div>
-
       </article>
 
       <!-- FND-04 -->
-
-      <article
-        class="course-card"
-        data-status="published">
-
+      <article class="course-card" data-status="published">
         <div class="card-top">
           <span class="lesson-number">FND-04</span>
           <span class="level">مبتدی</span>
         </div>
-
         <h3>الگوریتم و حل مسئله</h3>
-
         <p>
           الگوریتم چیست؟ چگونه می‌توان یک مسئله را به مراحل
           مشخص و قابل اجرا تقسیم کرد؟ آشنایی با ورودی،
           خروجی، مراحل حل، کارایی و روش‌های اکتشافی.
         </p>
-
         <div class="meta">
           <span><strong>پیش‌نیاز:</strong> FND-02 و FND-03</span>
           <span><strong>نوع محتوا:</strong> مفهومی و کاربردی</span>
           <span><strong>سطح:</strong> مبتدی</span>
           <span><strong>شناسه:</strong> FND-04</span>
         </div>
-
         <div class="card-footer">
           <span class="status published">منتشرشده</span>
-
-          <a
-            class="btn btn-primary"
-            href="algorithms-problem-solving.html">
-            مطالعه درس ←
-          </a>
+          <a class="btn btn-primary" href="algorithms-problem-solving.html">مطالعه درس ←</a>
         </div>
-
       </article>
 
       <!-- FND-05 -->
-
-      <article
-        class="course-card"
-        data-status="planned">
-
+      <article class="course-card" data-status="published">
         <div class="card-top">
           <span class="lesson-number">FND-05</span>
           <span class="level">مبتدی</span>
         </div>
-
         <h3>داده، مدل، ویژگی و پارامتر</h3>
-
         <p>
           داده چه نقشی در هوش مصنوعی دارد؟ مدل چیست و چگونه
           از داده برای یادگیری یا پیش‌بینی استفاده می‌کند؟
           ویژگی و پارامتر چه تفاوتی با یکدیگر دارند؟
         </p>
-
         <div class="meta">
           <span><strong>پیش‌نیاز:</strong> FND-03 و FND-04</span>
           <span><strong>نوع محتوا:</strong> مفهومی و فنی</span>
           <span><strong>سطح:</strong> مبتدی</span>
           <span><strong>شناسه:</strong> FND-05</span>
         </div>
-
         <div class="card-footer">
-          <span class="status planned">برنامه‌ریزی‌شده</span>
-          <span class="disabled-link">درس هنوز منتشر نشده است</span>
+          <span class="status published">منتشرشده</span>
+          <a class="btn btn-primary" href="data-model-features-parameters.html">مطالعه درس ←</a>
         </div>
-
       </article>
 
       <!-- FND-06 -->
-
-      <article
-        class="course-card"
-        data-status="planned">
-
+      <article class="course-card" data-status="planned">
         <div class="card-top">
           <span class="lesson-number">FND-06</span>
           <span class="level">مبتدی</span>
         </div>
-
         <h3>عامل هوشمند، محیط و عقلانیت</h3>
-
         <p>
           عامل هوشمند چیست؟ چگونه محیط را درک می‌کند،
           اطلاعات را دریافت می‌کند و برای رسیدن به هدف
           تصمیم می‌گیرد و اقدام می‌کند؟
         </p>
-
         <div class="meta">
           <span><strong>پیش‌نیاز:</strong> FND-02 و FND-04</span>
           <span><strong>نوع محتوا:</strong> مفهومی و تحلیلی</span>
           <span><strong>سطح:</strong> مبتدی</span>
           <span><strong>شناسه:</strong> FND-06</span>
         </div>
-
         <div class="card-footer">
           <span class="status planned">برنامه‌ریزی‌شده</span>
           <span class="disabled-link">درس هنوز منتشر نشده است</span>
         </div>
-
       </article>
 
     </div>
 
-    <div
-      class="no-results"
-      id="noResults"
-      role="status"
-      aria-live="polite">
+    <div class="no-results" id="noResults" role="status" aria-live="polite">
       موضوعی با این مشخصات پیدا نشد.
     </div>
-
   </section>
 
-  <section
-    class="levels-box"
-    id="learning-levels"
-    aria-labelledby="levels-title">
-
+  <section class="levels-box" id="learning-levels" aria-labelledby="levels-title">
     <h2 id="levels-title">سطوح یادگیری در وب‌سایت</h2>
 
     <div class="level-list">
-
       <div class="level-item">
         <strong>مبتدی</strong>
-        <span>
-          آشنایی با مفاهیم پایه و مثال‌های ساده،
-          بدون نیاز به پیش‌زمینه تخصصی.
-        </span>
+        <span>آشنایی با مفاهیم پایه و مثال‌های ساده، بدون نیاز به پیش‌زمینه تخصصی.</span>
       </div>
-
       <div class="level-item">
         <strong>متوسط</strong>
-        <span>
-          درک سازوکارها، روش‌ها و ارتباط میان
-          مفاهیم و فناوری‌ها.
-        </span>
+        <span>درک سازوکارها، روش‌ها و ارتباط میان مفاهیم و فناوری‌ها.</span>
       </div>
-
       <div class="level-item">
         <strong>پیشرفته</strong>
-        <span>
-          مطالعه فنی، معماری، تحلیل تخصصی
-          و مباحث عمیق‌تر علمی.
-        </span>
+        <span>مطالعه فنی، معماری، تحلیل تخصصی و مباحث عمیق‌تر علمی.</span>
       </div>
-
     </div>
 
     <div class="learning-note">
@@ -1125,70 +672,44 @@
       مخاطب باید بتواند مفاهیم را بفهمد، توانایی‌ها و محدودیت‌ها را تشخیص دهد
       و درباره عملکرد سامانه‌های هوشمند پرسشگر و نقاد باشد.
     </div>
-
   </section>
 
   <section class="next-step" id="next-step">
-
     <h2>پس از آشنایی با مبانی چه کنیم؟</h2>
-
     <p>
       پس از شناخت مفاهیم پایه، می‌توانید با توجه به علاقه و هدف خود
       وارد قلمروهای دیگر شوید؛ از روش‌های کلاسیک هوش مصنوعی و یادگیری ماشین
       تا فناوری‌های معاصر و کاربردهای عملی. لازم نیست همه مخاطبان
       مسیر یکسانی را طی کنند.
     </p>
-
   </section>
 
 </main>
 
 <footer>
   <div class="container">
-
     <p>هوش مصنوعی؛ از افسانه تا واقعیت</p>
-
     <p>
       <a href="../index.html">بازگشت به قلمروهای اصلی آموزش</a>
       |
       <a href="../../index.html">صفحه اصلی وب‌سایت</a>
     </p>
-
     <p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p>
-
     <p>
-      <a
-        class="teacher-contact"
-        href="https://t.me/M_Farnood"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="ارتباط با مدرس از طریق تلگرام">
+      <a class="teacher-contact" href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer" aria-label="ارتباط با مدرس از طریق تلگرام">
         ارتباط با مدرس
       </a>
     </p>
-
   </div>
 </footer>
 
 <!-- Floating page index -->
-
-<button
-  class="index-toggle"
-  id="indexToggle"
-  type="button"
-  aria-expanded="false"
-  aria-controls="indexPanel">
+<button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">
   فهرست صفحه
 </button>
 
-<nav
-  class="index-panel"
-  id="indexPanel"
-  aria-label="فهرست بخش‌های صفحه"
-  aria-hidden="true">
-
+<nav class="index-panel" id="indexPanel" aria-label="فهرست بخش‌های صفحه" aria-hidden="true">
   <h2>فهرست این صفحه</h2>
-
   <ul>
     <li><a href="#top">معرفی قلمرو</a></li>
     <li><a href="#introduction">در این قلمرو چه می‌آموزیم؟</a></li>
@@ -1197,27 +718,15 @@
     <li><a href="#learning-levels">سطوح یادگیری</a></li>
     <li><a href="#next-step">ادامه مسیر یادگیری</a></li>
   </ul>
-
-  <button
-    class="index-close"
-    id="indexClose"
-    type="button">
-    بستن فهرست
-  </button>
-
+  <button class="index-close" id="indexClose" type="button">بستن فهرست</button>
 </nav>
 
 <script>
   // Search and status filters
-
   const searchInput = document.getElementById("searchInput");
-  const cards = Array.from(
-    document.querySelectorAll(".course-card")
-  );
-
+  const cards = Array.from(document.querySelectorAll(".course-card"));
   const filterButtons = document.querySelectorAll(".filter-btn");
   const noResults = document.getElementById("noResults");
-
   let selectedStatus = "all";
 
   function filterCourses() {
@@ -1227,24 +736,15 @@
     cards.forEach(card => {
       const text = card.textContent.toLowerCase();
       const status = card.dataset.status;
-
       const matchesText = text.includes(query);
-
-      const matchesStatus =
-        selectedStatus === "all" ||
-        status === selectedStatus;
-
+      const matchesStatus = selectedStatus === "all" || status === selectedStatus;
       const visible = matchesText && matchesStatus;
 
       card.style.display = visible ? "flex" : "none";
-
-      if (visible) {
-        visibleCount++;
-      }
+      if (visible) visibleCount++;
     });
 
-    noResults.style.display =
-      visibleCount === 0 ? "block" : "none";
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
   }
 
   searchInput.addEventListener("input", filterCourses);
@@ -1260,13 +760,11 @@
 
       button.classList.add("active");
       button.setAttribute("aria-pressed", "true");
-
       filterCourses();
     });
   });
 
   // Floating page index
-
   const indexToggle = document.getElementById("indexToggle");
   const indexPanel = document.getElementById("indexPanel");
   const indexClose = document.getElementById("indexClose");
@@ -1285,12 +783,8 @@
 
   indexToggle.addEventListener("click", () => {
     const isOpen = indexPanel.classList.contains("open");
-
-    if (isOpen) {
-      closeIndex();
-    } else {
-      openIndex();
-    }
+    if (isOpen) closeIndex();
+    else openIndex();
   });
 
   indexClose.addEventListener("click", () => {
@@ -1299,24 +793,17 @@
   });
 
   indexPanel.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      closeIndex();
-    });
+    link.addEventListener("click", closeIndex);
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      closeIndex();
-    }
+    if (event.key === "Escape") closeIndex();
   });
 
   document.addEventListener("click", event => {
     const clickedInsidePanel = indexPanel.contains(event.target);
     const clickedToggle = indexToggle.contains(event.target);
-
-    if (!clickedInsidePanel && !clickedToggle) {
-      closeIndex();
-    }
+    if (!clickedInsidePanel && !clickedToggle) closeIndex();
   });
 </script>
 
