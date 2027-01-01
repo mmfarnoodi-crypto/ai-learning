@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>مبانی یادگیری ماشین | قلمرو یادگیری ماشین و شبکه‌های عصبی</title>
+<meta name="description" content="درس مقدماتی مبانی یادگیری ماشین؛ آشنایی با یادگیری از داده، مدل، آموزش، ارزیابی، تعمیم و محدودیت‌ها با مثال‌های کاربردی.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;--ink:#17191D;--muted:#596575;--bg:#F4F6F9;--line:#E1E6ED;--green:#176B45;--greenbg:#E8F5EE;--amber:#805A00;--amberbg:#FFF5D8;--red:#8A3434;--redbg:#FFF0F0}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:17px;line-height:1.95}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:min(920px,calc(100% - 32px));margin:auto}.skip{position:absolute;top:-100px;right:12px;z-index:50;padding:8px 14px;background:var(--gold);color:var(--ink)}.skip:focus{top:8px}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:800;color:var(--navy)}.brand small{display:block;font-size:13px;color:var(--muted);font-weight:500}.nav a:last-child{font-size:15px;font-weight:700;color:var(--navy)}
+.hero{background:var(--navy);color:white;padding:35px 0}.crumb{font-size:14px;color:#D8E1EC}.crumb a{color:var(--gold);text-decoration:underline}.eyebrow{color:var(--gold);font-weight:800;font-size:14px}.hero h1{font-size:clamp(27px,4vw,37px);line-height:1.5;margin:8px 0}.hero p{margin:0;max-width:820px;color:#E2E8F0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.chip{border:1px solid #64758A;border-radius:9px;padding:4px 10px;font-size:14px}
+main{padding:26px 0 45px}.block{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 18px}.block h2{font-size:23px;color:var(--navy);margin:0 0 12px;line-height:1.6}.block h3{font-size:19px;color:var(--navy);margin:20px 0 8px}.block p{margin:9px 0}.block ul,.block ol{padding-right:25px}.block li{margin:5px 0}.muted{color:var(--muted);font-size:15px}
+.notice{background:#FFF9F1;border:2px solid var(--orange);border-right-width:7px;border-radius:11px;padding:15px 18px;margin:16px 0}.notice strong{color:var(--navy)}.example{background:#F1F6FB;border-right:4px solid var(--navy2);padding:14px 17px;border-radius:9px;margin:15px 0}.deep{background:#F7F7F8;border:1px solid var(--line);padding:14px 17px;border-radius:9px;margin:15px 0}.formula{direction:ltr;text-align:center;background:#F4F6F9;padding:12px;border-radius:8px;font-family:Tahoma,Arial,sans-serif;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}th,td{border:1px solid var(--line);padding:10px;text-align:right;vertical-align:top}th{background:#EEF2F7;color:var(--navy)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}.step{background:#EEF2F7;border:1px solid #DCE3EC;border-radius:9px;padding:10px;text-align:center;font-size:14px}.step b{display:block;color:var(--navy)}
+details{border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin:10px 0;background:#fff}summary{font-weight:700;color:var(--navy);cursor:pointer}
+.quiz-item{padding:13px 0;border-bottom:1px solid var(--line)}.quiz-item:last-child{border:0}.quiz-item label{display:block;margin:6px 0;font-size:16px;cursor:pointer}.quiz-item input{margin-left:7px;accent-color:var(--navy)}.feedback{padding:12px;border-radius:8px;margin-top:12px;display:none}.feedback.show{display:block}.good{background:var(--greenbg);color:var(--green)}.bad{background:var(--amberbg);color:var(--amber)}button.action{border:2px solid var(--orange);background:var(--gold);color:#17191D;padding:9px 17px;border-radius:9px;font:800 16px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:20px}.lesson-nav a{display:inline-block;padding:9px 15px;border:2px solid var(--orange);background:var(--gold);color:#17191D;border-radius:9px;font-weight:800}
+footer{background:#0B192B;color:#D5DDE6;padding:22px 0;text-align:center;font-size:14px}footer a{color:var(--gold)}
+.fab{position:fixed;right:15px;bottom:16px;z-index:40;background:var(--gold);border:2px solid var(--orange);color:#17191D;border-radius:10px;padding:10px 15px;font:800 16px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}.panel{position:fixed;right:15px;bottom:68px;z-index:41;width:min(310px,calc(100vw - 30px));max-height:68vh;overflow:auto;background:white;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 8px 30px #10243E2B}.panel[hidden]{display:none}.panel a,.panel button{display:block;width:100%;text-align:right;padding:7px 9px;border:0;border-bottom:1px solid var(--line);background:white;color:var(--navy);font:600 15px "Vazirmatn",Tahoma,sans-serif}.panel button{cursor:pointer;color:#8A3D0C}
+@media(max-width:650px){.nav{align-items:flex-start;flex-direction:column;padding:10px 0;gap:3px}.hero{padding:27px 0}.block{padding:16px}.flow{grid-template-columns:1fr}.step{text-align:right}.lesson-nav{flex-direction:column}.lesson-nav a{text-align:center}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header><div class="wrap nav"><a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></a><a href="index.html">بازگشت به قلمرو یادگیری ماشین ←</a></div></header>
+<section class="hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">مرکز آموزش</a> / <a href="index.html">یادگیری ماشین و شبکه‌های عصبی</a> / درس اول</div>
+<span class="eyebrow">ML-01 | درس اول قلمرو سوم</span>
+<h1>مبانی یادگیری ماشین</h1>
+<p>یادگیری ماشین به ما امکان می‌دهد به‌جای نوشتن همه قواعد به‌صورت دستی، از نمونه‌های داده برای ساخت مدلی استفاده کنیم که بتواند در موقعیت‌های تازه پیش‌بینی یا تصمیم‌یار ارائه کند. در این درس می‌بینیم این فرایند چگونه انجام می‌شود و کجا ممکن است اشتباه کند.</p>
+<div class="chips"><span class="chip">سطح: مبتدی</span><span class="chip">زمان تقریبی: ۴۵ تا ۵۵ دقیقه</span><span class="chip">متن · مثال · تمرین · خودسنجی</span><span class="chip">وضعیت: در حال تدوین</span></div>
+</div></section>
+<main id="main" class="wrap">
+<section class="block" id="identity"><h2>شناسنامه درس و هدف یادگیری</h2>
+<p><strong>جایگاه درس:</strong> نخستین درس قلمرو «یادگیری ماشین و شبکه‌های عصبی»؛ پس از مبانی هوش مصنوعی، الگوریتم و مفاهیم داده و مدل.</p>
+<p><strong>پیش‌نیاز پیشنهادی:</strong> آشنایی مقدماتی با داده، مدل، ویژگی و پارامتر در FND-05 و مفهوم الگوریتم در FND-04. اگر این اصطلاح‌ها برایتان ناآشنا هستند، پیش از ادامه آن دو درس را مرور کنید. برای فهم این درس به برنامه‌نویسی نیاز ندارید.</p>
+<p><strong>هدف کلی:</strong> درک این‌که یادگیری ماشین چیست، یک مدل چگونه از داده آموزش می‌بیند، عملکرد آن چگونه سنجیده می‌شود و چرا عملکرد خوب روی داده‌های آموزشی به‌تنهایی کافی نیست.</p>
+<h3>پس از مطالعه باید بتوانید:</h3><ul>
+<li>یادگیری ماشین را با زبان ساده تعریف کنید و آن را از برنامه‌نویسی قاعده‌محور متمایز سازید.</li>
+<li>داده، نمونه، ویژگی، برچسب، مدل و پارامتر را در یک مثال تشخیص دهید.</li>
+<li>مراحل کلی ساخت و ارزیابی یک مدل را توضیح دهید.</li>
+<li>تفاوت آموزش مدل و استفاده از مدل آموزش‌دیده را بیان کنید.</li>
+<li>مفهوم تعمیم، بیش‌برازش و کم‌برازش را با مثال توضیح دهید.</li>
+<li>چند محدودیت مهم و منبع خطای مدل را شناسایی کنید.</li>
+</ul></section>
+
+<section class="block" id="problem"><h2>۱. مسئله از کجا شروع می‌شود؟</h2>
+<p>فرض کنید مسئول نگهداری چند موتور صنعتی هستید. می‌خواهید پیش از آن‌که موتوری از کار بیفتد، نشانه‌های خطر را تشخیص دهید. یک راه این است که متخصصان چند قاعده بنویسند؛ مثلاً اگر دما از حدی بالاتر رفت و لرزش هم زیاد شد، موتور بررسی شود.</p>
+<p>این روش می‌تواند مفید باشد، اما همه خرابی‌ها یکسان نیستند. گاهی ترکیب دما، لرزش، فشار، عمر قطعه و شرایط کاری معنای مهمی دارد که نوشتن تمام حالت‌ها به شکل قواعد دستی دشوار است.</p>
+<p>راه دیگر این است که سوابق تعداد زیادی موتور را بررسی کنیم: اندازه‌گیری‌های آن‌ها و این‌که در ادامه سالم مانده‌اند یا دچار خرابی شده‌اند. الگوریتم یادگیری ماشین می‌تواند از این نمونه‌ها رابطه‌ها و الگوهایی بیاموزد و مدلی بسازد که برای داده‌های جدید، احتمال خرابی را تخمین بزند.</p>
+<div class="example"><strong>نکته اصلی:</strong> در یادگیری ماشین، به‌جای آن‌که انسان همه قواعد تصمیم‌گیری را مستقیماً بنویسد، نمونه‌های داده و روش یادگیری را فراهم می‌کند تا مدل، الگوهای مفید را از داده استخراج کند. این به معنی یادگیری مانند انسان یا فهم قطعی علت‌ها نیست.</div>
+</section>
+
+<section class="block" id="definition"><h2>۲. یادگیری ماشین چیست؟</h2>
+<p>یادگیری ماشین (Machine Learning یا ML) شاخه‌ای از هوش مصنوعی است که در آن الگوریتم‌ها با استفاده از داده، مدلی می‌سازند یا تنظیم می‌کنند تا یک کار مشخص را انجام دهد؛ مانند پیش‌بینی یک مقدار، دسته‌بندی یک نمونه یا پیدا کردن الگوها.</p>
+<p>برای نمونه، سامانه تشخیص پیام ناخواسته با بررسی پیام‌هایی که قبلاً به‌عنوان «ناخواسته» یا «عادی» شناخته شده‌اند، الگوهایی می‌آموزد. سپس می‌تواند درباره پیام تازه پیش‌بینی کند. پیش‌بینی آن ممکن است اشتباه باشد؛ بنابراین امکان بررسی و اصلاح لازم است.</p>
+<div class="deep"><strong>تعریف فنی‌تر:</strong> در بسیاری از روش‌ها، یادگیری به معنای تنظیم پارامترهای یک مدل بر اساس داده و یک معیار یا تابع هدف است؛ به‌گونه‌ای که عملکرد مدل روی داده‌های مورد نظر بهتر شود. همه روش‌های یادگیری ماشین دقیقاً یک سازوکار ندارند، اما ایده یادگیری الگو از داده در آن‌ها محوری است.</div>
+<h3>تفاوت با برنامه‌نویسی قاعده‌محور</h3>
+<table><thead><tr><th>برنامه‌نویسی قاعده‌محور</th><th>یادگیری ماشین</th></tr></thead><tbody>
+<tr><td>انسان قواعد تصمیم‌گیری را صریح می‌نویسد.</td><td>الگوریتم از داده برای تنظیم مدل استفاده می‌کند.</td></tr>
+<tr><td>برای تغییر رفتار، معمولاً باید قواعد تغییر کنند.</td><td>با داده یا هدف تازه، ممکن است مدل دوباره آموزش ببیند.</td></tr>
+<tr><td>در مسائل با قواعد روشن و پایدار مناسب است.</td><td>در مسائل دارای الگوهای پیچیده و نمونه‌های کافی می‌تواند مفید باشد.</td></tr>
+<tr><td>مثال: اگر دما از حد مشخص گذشت، هشدار بده.</td><td>مثال: از چندین نشانه، احتمال خرابی را تخمین بزن.</td></tr>
+</tbody></table>
+<p class="muted">این مقایسه برای فهم اولیه است؛ در سامانه‌های واقعی، قواعد دستی و مدل‌های یادگیری ماشین می‌توانند در کنار هم استفاده شوند.</p></section>
+
+<section class="block" id="elements"><h2>۳. اجزای اصلی: داده، ویژگی، برچسب و مدل</h2>
+<p>برای فهم یادگیری ماشین، چند واژه کلیدی را با همان مثال موتور صنعتی مرور کنیم.</p>
+<table><thead><tr><th>اصطلاح</th><th>معنی ساده</th><th>نمونه در مسئله موتور</th></tr></thead><tbody>
+<tr><td>داده (Data)</td><td>اطلاعات ثبت‌شده درباره نمونه‌ها</td><td>سوابق دما، لرزش، فشار و وضعیت موتور</td></tr>
+<tr><td>نمونه (Example / Instance)</td><td>یک مورد از مجموعه داده</td><td>اطلاعات یک موتور در یک بازه زمانی</td></tr>
+<tr><td>ویژگی (Feature)</td><td>مشخصه‌ای که مدل برای یادگیری یا پیش‌بینی دریافت می‌کند</td><td>میانگین دما، شدت لرزش، فشار</td></tr>
+<tr><td>برچسب (Label)</td><td>پاسخ درست یا نتیجه‌ای که در آموزش نظارت‌شده در اختیار مدل است</td><td>خرابی رخ داده است / خرابی رخ نداده است</td></tr>
+<tr><td>مدل (Model)</td><td>ساختاری که رابطه‌های آموخته‌شده را برای تولید خروجی به کار می‌برد</td><td>مدلی که احتمال خرابی را تخمین می‌زند</td></tr>
+<tr><td>پارامتر (Parameter)</td><td>مقدار قابل تنظیم درون مدل که طی آموزش تغییر می‌کند</td><td>وزن‌هایی که اهمیت ترکیب نشانه‌ها را تنظیم می‌کنند</td></tr>
+<tr><td>الگوریتم یادگیری</td><td>روش تنظیم مدل با استفاده از داده</td><td>روشی که پارامترها را برای کاهش خطا تغییر می‌دهد</td></tr>
+</tbody></table>
+<div class="notice"><strong>ویژگی با برچسب یکی نیست.</strong> ویژگی چیزی است که مدل برای پیش‌بینی از آن استفاده می‌کند؛ برچسب، پاسخ مورد انتظار در داده آموزشی است. در مثال موتور، دما می‌تواند ویژگی باشد و «خرابی در هفته آینده» برچسب.</div>
+<p>در همه مسائل برچسب وجود ندارد. بعضی روش‌ها از داده‌های بدون برچسب برای پیدا کردن گروه‌ها یا ساختارهای پنهان استفاده می‌کنند؛ در درس بعدی انواع یادگیری را دقیق‌تر بررسی خواهیم کرد.</p>
+</section>
+
+<section class="block" id="workflow"><h2>۴. مسیر کلی ساخت یک مدل یادگیری ماشین</h2>
+<p>ساخت مدل فقط اجرای یک الگوریتم نیست. کیفیت داده، تعریف درست مسئله و ارزیابی منصفانه به همان اندازه اهمیت دارند.</p>
+<div class="flow" aria-label="مراحل کلی یادگیری ماشین">
+<div class="step"><b>۱. تعریف مسئله</b>چه چیزی را می‌خواهیم پیش‌بینی کنیم؟</div>
+<div class="step"><b>۲. گردآوری داده</b>نمونه‌های مناسب و قابل اعتماد</div>
+<div class="step"><b>۳. آماده‌سازی</b>بررسی خطا، کمبود و ویژگی‌ها</div>
+<div class="step"><b>۴. آموزش مدل</b>تنظیم پارامترها با داده آموزشی</div>
+<div class="step"><b>۵. ارزیابی</b>آزمون روی داده ندیده</div>
+</div>
+<h3>گام اول: تعریف دقیق مسئله</h3><p>«پیش‌بینی خرابی» هنوز به‌اندازه کافی دقیق نیست. باید مشخص کنیم خرابی در چه بازه‌ای؟ مثلاً آیا می‌خواهیم احتمال خرابی در هفت روز آینده را تخمین بزنیم؟ خروجی مدل چه تصمیمی را پشتیبانی می‌کند؟ هزینه هشدار اشتباه و از دست دادن خرابی چقدر است؟</p>
+<h3>گام دوم: گردآوری و آماده‌سازی داده</h3><p>داده باید تا حد امکان نماینده شرایط واقعی باشد. واحدهای اندازه‌گیری، زمان ثبت، داده‌های گمشده، خطاهای حسگر و تفاوت شرایط کاری باید بررسی شوند. داده زیاد، اگر نامربوط یا نادرست باشد، لزوماً نتیجه خوبی نمی‌دهد.</p>
+<h3>گام سوم: آموزش (Training)</h3><p>در آموزش، الگوریتم با استفاده از داده آموزشی پارامترهای مدل را تنظیم می‌کند. مدل خروجی‌های خود را با هدف یا معیار مورد نظر مقایسه می‌کند و در بسیاری از روش‌ها پارامترها طوری تغییر می‌کنند که خطا کمتر شود.</p>
+<h3>گام چهارم: ارزیابی (Evaluation)</h3><p>مدل را باید با داده‌ای بررسی کرد که در تنظیم آن استفاده نشده است. در غیر این صورت ممکن است فقط حفظ کردن یا سازگار شدن با نمونه‌های قبلی را با یادگیری قابل تعمیم اشتباه بگیریم.</p>
+<h3>گام پنجم: استفاده و پایش</h3><p>پس از ارزیابی مناسب، مدل می‌تواند برای داده‌های تازه خروجی تولید کند. اما کار تمام نشده است: شرایط محیط، تجهیزات یا رفتار کاربران ممکن است تغییر کند و عملکرد مدل افت کند. بنابراین در کاربردهای واقعی باید عملکرد آن در طول زمان پایش شود.</p>
+</section>
+
+<section class="block" id="splits"><h2>۵. چرا داده را به بخش‌های جدا تقسیم می‌کنیم؟</h2>
+<p>اگر مدل را با یک مجموعه داده آموزش دهیم و همان داده را برای سنجش موفقیتش به کار ببریم، ارزیابی معمولاً خوش‌بینانه خواهد بود. برای همین، داده‌ها را معمولاً به چند بخش جدا تقسیم می‌کنند.</p>
+<table><thead><tr><th>بخش داده</th><th>کاربرد</th><th>مثال ساده</th></tr></thead><tbody>
+<tr><td>آموزش (Training)</td><td>مدل پارامترهای خود را با آن تنظیم می‌کند.</td><td>نمونه‌هایی که مدل با آن‌ها تمرین می‌کند.</td></tr>
+<tr><td>اعتبارسنجی (Validation)</td><td>برای انتخاب تنظیمات و مقایسه نسخه‌های مدل استفاده می‌شود.</td><td>بررسی می‌کنیم کدام تنظیم بهتر عمل می‌کند.</td></tr>
+<tr><td>آزمون (Test)</td><td>برای برآورد نهایی عملکرد روی داده‌ای که در تصمیم‌های آموزش دخالت نداشته استفاده می‌شود.</td><td>امتحان پایانی با نمونه‌های تازه.</td></tr>
+</tbody></table>
+<p>این تقسیم‌بندی همیشه با یک نسبت ثابت انجام نمی‌شود؛ اندازه داده، نوع مسئله و وابستگی زمانی نمونه‌ها مهم‌اند. برای داده‌های زمانی، تقسیم تصادفی ممکن است اطلاعات آینده را ناخواسته وارد آموزش کند. باید ترتیب زمان رعایت شود.</p>
+<div class="example"><strong>مثال:</strong> اگر هدف پیش‌بینی خرابی هفته آینده باشد، نمی‌توان داده‌های ماه آینده را به‌گونه‌ای وارد آموزش کرد که مدل در زمان پیش‌بینی به اطلاعاتی دسترسی داشته باشد که در واقع هنوز رخ نداده‌اند. چنین کاری ارزیابی را غیرواقعی می‌کند.</div>
+</section>
+
+<section class="block" id="prediction"><h2>۶. مدل چه نوع خروجی‌هایی می‌تواند بدهد؟</h2>
+<p>دو مسئله رایج را بشناسیم؛ جزئیات الگوریتم‌ها و انواع یادگیری در درس‌های بعدی می‌آید.</p>
+<h3>پیش‌بینی عددی (Regression)</h3><p>وقتی خروجی مورد نظر یک عدد است؛ مثلاً پیش‌بینی دمای یک تجهیز در ساعت آینده یا تخمین مصرف برق فردا.</p>
+<h3>دسته‌بندی (Classification)</h3><p>وقتی مدل باید نمونه را در یکی از گروه‌ها قرار دهد؛ مثلاً پیام «ناخواسته» یا «عادی»، یا وضعیت «نیازمند بررسی» و «فعلاً بدون هشدار».</p>
+<div class="notice"><strong>نکته:</strong> خروجی مدل با تصمیم نهایی یکی نیست. مثلاً مدل ممکن است احتمال خرابی را ۷۰ درصد تخمین بزند؛ اما این‌که چه زمانی هشدار صادر شود به هزینه خطا، شرایط عملیاتی و سیاست تصمیم‌گیری بستگی دارد.</div>
+</section>
+
+<section class="block" id="generalization"><h2>۷. مهم‌ترین پرسش: آیا مدل روی داده تازه هم خوب عمل می‌کند؟</h2>
+<p>هدف فقط این نیست که مدل نمونه‌های آموزشی را درست پاسخ دهد. می‌خواهیم روی نمونه‌هایی که قبلاً ندیده نیز عملکرد قابل قبولی داشته باشد. به این توانایی <strong>تعمیم (Generalization)</strong> می‌گویند.</p>
+<h3>بیش‌برازش (Overfitting)</h3><p>مدل بیش از اندازه به جزئیات و حتی نویز داده آموزشی وابسته می‌شود. ممکن است روی نمونه‌های تمرین بسیار خوب و روی داده تازه ضعیف عمل کند.</p>
+<div class="example"><strong>مثال:</strong> دانش‌آموزی را تصور کنید که پاسخ پرسش‌های یک برگه تمرین را کلمه‌به‌کلمه حفظ کرده است. در همان پرسش‌ها نمره خوبی می‌گیرد، اما با تغییر صورت سؤال نمی‌تواند از آموخته‌هایش استفاده کند. این تشبیه کامل نیست، ولی ایده بیش‌برازش را روشن می‌کند.</div>
+<h3>کم‌برازش (Underfitting)</h3><p>مدل آن‌قدر ساده یا آموزش آن‌قدر ناکافی است که حتی الگوهای اصلی داده آموزشی را هم خوب یاد نمی‌گیرد؛ در نتیجه روی داده آموزشی و داده تازه هر دو ضعیف است.</p>
+<table><thead><tr><th>وضعیت</th><th>عملکرد روی داده آموزش</th><th>عملکرد روی داده تازه</th></tr></thead><tbody>
+<tr><td>مدل مناسب</td><td>خوب</td><td>خوب و نزدیک به عملکرد آموزش</td></tr>
+<tr><td>بیش‌برازش</td><td>خیلی خوب</td><td>ضعیف‌تر یا ناپایدار</td></tr>
+<tr><td>کم‌برازش</td><td>ضعیف</td><td>ضعیف</td></tr>
+</tbody></table>
+<p>هیچ مدل یا الگوریتمی صرفاً با نامش تضمین نمی‌کند که تعمیم خوبی داشته باشد. کیفیت داده، پیچیدگی مدل، روش آموزش و شیوه ارزیابی همگی اثرگذارند.</p>
+</section>
+
+<section class="block" id="metrics"><h2>۸. عملکرد مدل را چگونه می‌سنجیم؟</h2>
+<p>معیار ارزیابی باید با نوع مسئله و هزینه خطا متناسب باشد. یک عدد به‌تنهایی همیشه تصویر کاملی از کیفیت مدل نمی‌دهد.</p>
+<ul>
+<li><strong>دقت کلی (Accuracy):</strong> چه سهمی از پیش‌بینی‌ها درست بوده‌اند؟ در داده‌های نامتوازن ممکن است گمراه‌کننده باشد.</li>
+<li><strong>صحت پیش‌بینی مثبت (Precision):</strong> از مواردی که مدل مثبت اعلام کرده، چه سهمی واقعاً مثبت بوده‌اند؟</li>
+<li><strong>بازخوانی (Recall):</strong> از همه موارد مثبت واقعی، چه سهمی را مدل پیدا کرده است؟</li>
+<li><strong>خطای عددی:</strong> در پیش‌بینی مقدار، فاصله پیش‌بینی از مقدار واقعی را با معیارهایی مانند MAE یا RMSE می‌سنجند.</li>
+</ul>
+<div class="example"><strong>مثال هشدار خرابی:</strong> اگر مدل هشدارهای زیادی بدهد و بیشترشان اشتباه باشند، تیم نگهداری به هشدارها بی‌اعتماد می‌شود؛ اینجا Precision اهمیت دارد. اگر مدل بیشتر خرابی‌های واقعی را از دست بدهد، Recall پایین است و ممکن است خسارت رخ دهد. انتخاب معیار به پیامد عملی هر نوع خطا وابسته است.</div>
+<div class="deep"><strong>نکته فنی:</strong> معیارها باید روی داده ارزیابی مناسب محاسبه شوند. انتخاب آستانه تصمیم نیز می‌تواند Precision و Recall را تغییر دهد؛ بنابراین «بهترین مدل» بدون مشخص کردن هدف و هزینه خطا معنای دقیقی ندارد.</div>
+</section>
+
+<section class="block" id="limits"><h2>۹. محدودیت‌ها و خطاهای رایج</h2>
+<ul>
+<li><strong>داده نامناسب:</strong> داده ناقص، نادرست یا نامرتبط می‌تواند یادگیری را منحرف کند.</li>
+<li><strong>سوگیری داده (Data Bias):</strong> اگر بعضی شرایط یا گروه‌ها در داده کم‌نمایی شده باشند، مدل ممکن است برای آن‌ها عملکرد ضعیف‌تری داشته باشد.</li>
+<li><strong>نشت داده (Data Leakage):</strong> اطلاعاتی که در زمان واقعی در دسترس نیست، مستقیم یا غیرمستقیم وارد آموزش یا ارزیابی می‌شود و نتیجه را بیش از حد خوب نشان می‌دهد.</li>
+<li><strong>تغییر توزیع داده (Distribution Shift):</strong> شرایط واقعی با داده‌های گذشته فرق می‌کند؛ مثلاً نوع تجهیزات یا الگوی مصرف تغییر می‌کند.</li>
+<li><strong>همبستگی به‌جای علت:</strong> مدل ممکن است رابطه آماری پیدا کند، اما این به‌تنهایی ثابت نمی‌کند یک ویژگی علت رخداد است.</li>
+<li><strong>قطعیت کاذب:</strong> خروجی عددی یا احتمال‌مانند مدل همیشه به معنی اطمینان واقعی و کالیبره‌شده نیست.</li>
+</ul>
+<div class="notice"><strong>اصل واقع‌بینانه:</strong> مدل یادگیری ماشین ابزار تصمیم‌یار است، نه داور خطاناپذیر. در کاربردهای حساس مانند تجهیزات صنعتی، پزشکی یا ایمنی، باید اعتبارسنجی تخصصی، پایش و نظارت انسانی متناسب وجود داشته باشد.</div>
+</section>
+
+<section class="block" id="worked"><h2>۱۰. یک نمونه حل‌شده: تشخیص پیام ناخواسته</h2>
+<p>فرض کنید می‌خواهیم مدلی بسازیم که پیام‌های الکترونیکی را به دو گروه «ناخواسته» و «عادی» تقسیم کند.</p>
+<ol>
+<li><strong>تعریف مسئله:</strong> برای هر پیام تازه، یکی از دو برچسب را پیش‌بینی کنیم.</li>
+<li><strong>داده:</strong> مجموعه‌ای از پیام‌های قبلی که وضعیت آن‌ها مشخص شده است.</li>
+<li><strong>ویژگی‌ها:</strong> برخی واژه‌ها، فرستنده، الگوی پیوندها و ویژگی‌های دیگر پیام. انتخاب ویژگی باید با رعایت حریم خصوصی و امنیت انجام شود.</li>
+<li><strong>برچسب:</strong> ناخواسته یا عادی.</li>
+<li><strong>آموزش:</strong> الگوریتم از پیام‌های برچسب‌خورده الگو می‌آموزد و مدل را تنظیم می‌کند.</li>
+<li><strong>ارزیابی:</strong> مدل روی پیام‌هایی سنجیده می‌شود که در آموزش استفاده نشده‌اند.</li>
+<li><strong>استفاده:</strong> پیام تازه بررسی می‌شود و مدل احتمال یا برچسب پیش‌بینی‌شده را ارائه می‌کند.</li>
+</ol>
+<p>اگر پیام‌های کاری مهم به اشتباه ناخواسته تشخیص داده شوند، پیامد منفی دارد. اگر پیام‌های ناخواسته عبور کنند نیز مشکل ایجاد می‌شود. پس باید معیارها و آستانه تصمیم متناسب با نیاز انتخاب شوند و امکان اصلاح خطا وجود داشته باشد.</p>
+</section>
+
+<section class="block" id="practice"><h2>۱۱. تمرین کاربردی</h2>
+<p>یک شرکت می‌خواهد مصرف برق روز بعد را بر اساس اطلاعات گذشته پیش‌بینی کند. داده‌های موجود شامل مصرف روزهای قبل، دمای هوا، روز هفته و تعطیل بودن یا نبودن آن روز است.</p>
+<h3>وظیفه شما</h3>
+<ol>
+<li>خروجی مورد پیش‌بینی چیست؟</li>
+<li>سه ویژگی مناسب را نام ببرید.</li>
+<li>آیا مسئله دسته‌بندی است یا پیش‌بینی عددی؟ چرا؟</li>
+<li>چرا نباید داده روزهای آینده را در آموزش مدل وارد کنیم؟</li>
+<li>اگر مدل روی داده آموزشی بسیار خوب و روی داده روزهای جدید ضعیف باشد، چه مشکلی ممکن است رخ داده باشد؟</li>
+</ol>
+<details><summary>مشاهده پاسخ نمونه و توضیح</summary>
+<ol>
+<li>مقدار مصرف برق روز بعد، مثلاً بر حسب کیلووات‌ساعت.</li>
+<li>مصرف روزهای گذشته، دمای پیش‌بینی‌شده هوا و روز هفته؛ تعطیل بودن نیز می‌تواند ویژگی دیگری باشد.</li>
+<li>پیش‌بینی عددی یا رگرسیون است، چون خروجی یک مقدار عددی است.</li>
+<li>چون در زمان واقعی پیش‌بینی، آن اطلاعات هنوز در دسترس نیست؛ استفاده از آن‌ها نشت داده و ارزیابی غیرواقعی ایجاد می‌کند.</li>
+<li>ممکن است مدل بیش‌برازش کرده باشد؛ البته باید کیفیت داده، تغییر شرایط و شیوه تقسیم داده نیز بررسی شود.</li>
+</ol>
+<p><strong>معیار پیشنهادی نمره‌دهی (۱۰ امتیاز):</strong> تشخیص خروجی (۲)، انتخاب ویژگی‌های مناسب (۲)، تشخیص رگرسیون (۲)، توضیح نشت داده (۲)، تشخیص و تحلیل بیش‌برازش (۲).</p>
+</details>
+</section>
+
+<section class="block" id="selftest"><h2>۱۲. خودسنجی</h2><p>پاسخ هر پرسش را انتخاب کنید و در پایان نتیجه و توضیح را ببینید.</p>
+<form id="quiz">
+<div class="quiz-item"><strong>۱. یادگیری ماشین در ساده‌ترین بیان چه می‌کند؟</strong>
+<label><input type="radio" name="q1" value="a"> همه قواعد را به‌صورت دستی و ثابت اجرا می‌کند.</label>
+<label><input type="radio" name="q1" value="b"> از داده برای ساخت یا تنظیم مدلی جهت انجام یک کار استفاده می‌کند.</label>
+<label><input type="radio" name="q1" value="c"> همیشه مانند انسان فکر می‌کند.</label></div>
+<div class="quiz-item"><strong>۲. در مسئله پیش‌بینی خرابی موتور، «دمای موتور» معمولاً چه نقشی دارد؟</strong>
+<label><input type="radio" name="q2" value="a"> ویژگی</label>
+<label><input type="radio" name="q2" value="b"> برچسب نهایی</label>
+<label><input type="radio" name="q2" value="c"> الگوریتم یادگیری</label></div>
+<div class="quiz-item"><strong>۳. چرا داده آزمون باید از آموزش جدا باشد؟</strong>
+<label><input type="radio" name="q3" value="a"> برای زیاد شدن حجم داده</label>
+<label><input type="radio" name="q3" value="b"> برای آن‌که مدل فقط نام فایل‌ها را یاد نگیرد</label>
+<label><input type="radio" name="q3" value="c"> برای برآورد منصفانه‌تر عملکرد روی داده ندیده</label></div>
+<div class="quiz-item"><strong>۴. کدام توصیف به بیش‌برازش نزدیک‌تر است؟</strong>
+<label><input type="radio" name="q4" value="a"> مدل روی داده آموزش و داده تازه هر دو ضعیف است.</label>
+<label><input type="radio" name="q4" value="b"> مدل روی داده آموزش عالی و روی داده تازه ضعیف‌تر است.</label>
+<label><input type="radio" name="q4" value="c"> مدل هیچ داده‌ای دریافت نکرده است.</label></div>
+<div class="quiz-item"><strong>۵. اگر مدل احتمال خرابی را ۷۰ درصد اعلام کند، کدام برداشت درست‌تر است؟</strong>
+<label><input type="radio" name="q5" value="a"> خرابی حتماً رخ می‌دهد.</label>
+<label><input type="radio" name="q5" value="b"> مدل علت قطعی خرابی را پیدا کرده است.</label>
+<label><input type="radio" name="q5" value="c"> این خروجی تخمین مدل است و باید با اعتبار مدل و شرایط تصمیم‌گیری تفسیر شود.</label></div>
+<button class="action" type="button" id="checkQuiz">بررسی پاسخ‌ها</button>
+<div id="quizFeedback" class="feedback" role="status" aria-live="polite"></div>
+</form>
+<details><summary>پاسخ‌های درست و توضیح کوتاه</summary>
+<ul><li>۱: گزینه ب؛ مدل از داده برای انجام کار مشخصی تنظیم می‌شود.</li><li>۲: گزینه الف؛ دما ورودی یا ویژگی است و وضعیت خرابی می‌تواند برچسب باشد.</li><li>۳: گزینه ج؛ داده جداگانه کمک می‌کند عملکرد روی نمونه‌های ندیده برآورد شود.</li><li>۴: گزینه ب؛ فاصله زیاد عملکرد آموزش و داده تازه نشانه محتمل بیش‌برازش است.</li><li>۵: گزینه ج؛ خروجی مدل قطعیت یا توضیح علّی را تضمین نمی‌کند.</li></ul>
+</details>
+</section>
+
+<section class="block" id="summary"><h2>۱۳. جمع‌بندی</h2>
+<ul>
+<li>یادگیری ماشین روشی برای ساخت یا تنظیم مدل با استفاده از داده است.</li>
+<li>ویژگی‌ها ورودی مدل‌اند؛ برچسب پاسخ هدف در یادگیری نظارت‌شده است.</li>
+<li>آموزش، تنظیم پارامترهای مدل با داده است؛ استفاده از مدل آموزش‌دیده مرحله‌ای جداگانه است.</li>
+<li>ارزیابی باید با داده مناسب و جدا از آموزش انجام شود.</li>
+<li>هدف، عملکرد قابل قبول روی داده تازه یا تعمیم است؛ نه فقط موفقیت روی نمونه‌های تمرین.</li>
+<li>سوگیری، نشت داده، تغییر شرایط و کیفیت پایین داده می‌توانند نتیجه را گمراه‌کننده کنند.</li>
+</ul>
+<div class="notice"><strong>اگر فقط یک نکته را به خاطر بسپارید:</strong> مدل خوب، مدلی نیست که صرفاً داده‌های گذشته را خوب به خاطر بسپارد؛ باید در مسئله واقعی و روی داده‌های تازه نیز عملکرد قابل اعتماد و قابل سنجشی داشته باشد.</div>
+</section>
+
+<section class="block" id="sources"><h2>۱۴. منابع و مطالعه بیشتر</h2>
+<ul>
+<li>Google for Developers, <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Machine Learning Crash Course</a> — آموزش مفاهیم پایه، داده، مدل و ارزیابی.</li>
+<li>scikit-learn, <a href="https://scikit-learn.org/stable/supervised_learning.html" target="_blank" rel="noopener noreferrer">Supervised learning</a> — مرجع فنی برای آشنایی با مدل‌های نظارت‌شده.</li>
+<li>scikit-learn, <a href="https://scikit-learn.org/stable/modules/cross_validation.html" target="_blank" rel="noopener noreferrer">Cross-validation: evaluating estimator performance</a> — ارزیابی و جداسازی داده.</li>
+<li>James, G., Witten, D., Hastie, T., Tibshirani, R. & Taylor, J. <em>An Introduction to Statistical Learning</em>, 2nd ed., Springer, 2021 — متن آموزشی برای درک آماری و مفهومی یادگیری ماشین.</li>
+<li>Mitchell, T. M. <em>Machine Learning</em>, McGraw-Hill, 1997 — مرجع کلاسیک برای مبانی یادگیری ماشین.</li>
+</ul>
+<p class="muted">منابع برای مطالعه تکمیلی‌اند. برای استفاده پژوهشی یا تدریس پیشرفته، نسخه و جزئیات هر منبع را در وب‌سایت ناشر بررسی کنید.</p>
+<p><strong>تاریخ تدوین نسخه:</strong> ۱ ژانویه ۲۰۲۷. <strong>وضعیت:</strong> پیش‌نویس آموزشی برای ممیزی علمی و فنی؛ هنوز منتشرشده محسوب نمی‌شود.</p>
+</section>
+
+<div class="lesson-nav"><a href="index.html">← بازگشت به قلمرو سوم</a><a href="../classical/index.html">قلمرو قبلی: روش‌های کلاسیک</a></div>
+</main>
+<footer><div class="wrap"><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong><p><a href="../index.html">مرکز آموزش</a> | <a href="index.html">قلمرو یادگیری ماشین</a> | ارتباط با مدرس: <a href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer">تلگرام مدرس</a></p></div></footer>
+<button class="fab" id="toggle" type="button" aria-expanded="false" aria-controls="panel">فهرست درس</button>
+<nav class="panel" id="panel" aria-label="فهرست درس" hidden><button id="close" type="button">بستن فهرست</button><a href="#identity">شناسنامه و اهداف</a><a href="#problem">۱. مسئله از کجا شروع می‌شود؟</a><a href="#definition">۲. یادگیری ماشین چیست؟</a><a href="#elements">۳. اجزای اصلی</a><a href="#workflow">۴. مسیر ساخت مدل</a><a href="#splits">۵. تقسیم داده</a><a href="#prediction">۶. نوع خروجی‌ها</a><a href="#generalization">۷. تعمیم و بیش‌برازش</a><a href="#metrics">۸. ارزیابی عملکرد</a><a href="#limits">۹. محدودیت‌ها</a><a href="#worked">۱۰. نمونه حل‌شده</a><a href="#practice">۱۱. تمرین</a><a href="#selftest">۱۲. خودسنجی</a><a href="#summary">۱۳. جمع‌بندی</a><a href="#sources">۱۴. منابع</a></nav>
+<script>
+(function(){const t=document.getElementById('toggle'),p=document.getElementById('panel'),c=document.getElementById('close');function setOpen(v){p.hidden=!v;t.setAttribute('aria-expanded',String(v));if(v)p.querySelector('a').focus();else t.focus()}t.addEventListener('click',()=>setOpen(p.hidden));c.addEventListener('click',()=>setOpen(false));p.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)setOpen(false)});})();
+document.getElementById('checkQuiz').addEventListener('click',function(){const correct={q1:'b',q2:'a',q3:'c',q4:'b',q5:'c'};let score=0,missing=0;for(const [q,a] of Object.entries(correct)){const v=document.querySelector('input[name="'+q+'"]:checked');if(!v)missing++;else if(v.value===a)score++;}const box=document.getElementById('quizFeedback');box.className='feedback show '+(score===5&&missing===0?'good':'bad');box.textContent=missing?`به ${missing} پرسش هنوز پاسخ نداده‌اید. فعلاً ${score} پاسخ درست از ${5-missing} پاسخ داده‌شده دارید.`:`نتیجه شما: ${score} از ۵ پاسخ درست. `+(score>=4?'درک پایه خوبی دارید؛ برای تثبیت، تمرین کاربردی را هم انجام دهید.':'بخش‌های مربوط به پاسخ‌های نادرست را دوباره مرور کنید و سپس دوباره تلاش کنید.');});
+</script>
+</body>
+</html>
