@@ -84,6 +84,129 @@ header img {
   font-weight: 600;
 }
 
+/* دسترسی سریع به محتوای اصلی */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2000;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-weight: 700;
+  transform: translateY(-160%);
+  transition: transform .15s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  color: #FFFFFF;
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* فهرست شناور درس */
+.floating-toc-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1100;
+  min-height: 46px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #FFFFFF;
+  box-shadow: 0 5px 18px rgba(16,36,62,.25);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.floating-toc-toggle:hover {
+  background: var(--navy-light);
+}
+
+.floating-toc-toggle:focus-visible,
+.floating-toc-panel a:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.floating-toc-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  z-index: 1099;
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(68vh, 520px);
+  overflow-y: auto;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 10px 32px rgba(16,36,62,.2);
+}
+
+.floating-toc-panel[hidden] {
+  display: none !important;
+}
+
+.floating-toc-panel h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.floating-toc-panel ol {
+  margin: 0;
+  padding-right: 22px;
+}
+
+.floating-toc-panel li {
+  margin-bottom: 5px;
+}
+
+.floating-toc-panel a {
+  display: block;
+  padding: 4px 2px;
+  color: var(--navy-light);
+  font-size: 14px;
+}
+
+@media(max-width:600px) {
+  .floating-toc-toggle {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .floating-toc-panel {
+    right: 12px;
+    bottom: 68px;
+    width: calc(100vw - 24px);
+    max-height: 65vh;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skip-link {
+    transition: none;
+  }
+}
+
+@media print {
+  .floating-toc-toggle,
+  .floating-toc-panel,
+  .skip-link {
+    display: none !important;
+  }
+}
+
 main {
   width: 100%;
   max-width: 960px;
@@ -418,12 +541,14 @@ footer {
 
 <body>
 
+<a class="skip-link" href="#main-content">پرش به محتوای اصلی</a>
+
 <header>
   <a class="header-link" href="../">صفحه اصلی</a>
   <img src="../course-logo.png" alt="لوگوی دوره هوش مصنوعی از افسانه تا واقعیت">
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
 
 <!-- معرفی درس -->
 
@@ -1543,12 +1668,52 @@ footer {
 
 </main>
 
+<!-- فهرست شناور برای پیمایش سریع در درس -->
+<button
+  class="floating-toc-toggle"
+  id="floating-toc-toggle"
+  type="button"
+  aria-expanded="false"
+  aria-controls="floating-toc-panel"
+  aria-label="باز کردن فهرست مطالب درس">
+  ☰ فهرست درس
+</button>
+
+<div
+  class="floating-toc-panel"
+  id="floating-toc-panel"
+  role="region"
+  aria-labelledby="floating-toc-title"
+  hidden>
+  <h2 id="floating-toc-title">رفتن به بخش موردنظر</h2>
+  <nav aria-label="فهرست شناور درس">
+    <ol>
+      <li><a href="#s1">شناخت مسئله و تعریف هدف</a></li>
+      <li><a href="#s2">تعیین محدوده وظایف و حدود اختیار</a></li>
+      <li><a href="#s3">شناسایی و ارزیابی منابع اطلاعاتی</a></li>
+      <li><a href="#s4">آشنایی با ChatGPT Projects</a></li>
+      <li><a href="#s5">طراحی دستورالعمل پروژه</a></li>
+      <li><a href="#s6">طراحی گردش کار گزارش پیشرفت</a></li>
+      <li><a href="#s7">تحلیل تأخیر و مسیر بحرانی</a></li>
+      <li><a href="#s8">تفکیک داده، فرض، برآورد و پیش‌بینی</a></li>
+      <li><a href="#s9">امنیت و حفاظت از اطلاعات</a></li>
+      <li><a href="#s10">آزمایش و اعتبارسنجی دستیار</a></li>
+      <li><a href="#s11">کارگاه عملی</a></li>
+      <li><a href="#quiz">آزمون پایانی</a></li>
+    </ol>
+  </nav>
+</div>
+
 <footer>
   <strong>آزمایشگاه دستیارهای هوشمند</strong>
   <br>
   هوش مصنوعی؛ از افسانه تا واقعیت
   <br>
   فهم درست، استفاده نقادانه و مسئولانه
+  <br>
+  <a href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer">
+    ارتباط با مدرس در تلگرام
+  </a>
 </footer>
 
 <script>
@@ -1587,7 +1752,7 @@ quizForm.addEventListener("submit", function(event) {
   let score = 0;
   let unanswered = 0;
 
-  questions.forEach((question, index) => {
+  questions.forEach((question) => {
     const selected = question.querySelector("input:checked");
     const correct = question.dataset.answer;
     const feedback = question.querySelector(".quiz-feedback");
@@ -1648,6 +1813,62 @@ quizForm.addEventListener("reset", function() {
   resultBox.style.display = "none";
   resultBox.textContent = "";
 });
+
+// کنترل دسترس‌پذیر فهرست شناور درس
+const floatingTocToggle = document.getElementById("floating-toc-toggle");
+const floatingTocPanel = document.getElementById("floating-toc-panel");
+
+function closeFloatingToc(returnFocus = false) {
+  if (!floatingTocToggle || !floatingTocPanel) return;
+
+  floatingTocPanel.hidden = true;
+  floatingTocToggle.setAttribute("aria-expanded", "false");
+
+  if (returnFocus) {
+    floatingTocToggle.focus();
+  }
+}
+
+if (floatingTocToggle && floatingTocPanel) {
+  floatingTocToggle.addEventListener("click", function() {
+    const isOpen = floatingTocToggle.getAttribute("aria-expanded") === "true";
+
+    if (isOpen) {
+      closeFloatingToc();
+      return;
+    }
+
+    floatingTocPanel.hidden = false;
+    floatingTocToggle.setAttribute("aria-expanded", "true");
+
+    const firstLink = floatingTocPanel.querySelector("a");
+    if (firstLink) firstLink.focus();
+  });
+
+  floatingTocPanel.addEventListener("click", function(event) {
+    if (event.target.closest("a")) {
+      closeFloatingToc();
+    }
+  });
+
+  document.addEventListener("click", function(event) {
+    const clickedInsidePanel = floatingTocPanel.contains(event.target);
+    const clickedToggle = floatingTocToggle.contains(event.target);
+
+    if (!clickedInsidePanel && !clickedToggle) {
+      closeFloatingToc();
+    }
+  });
+
+  document.addEventListener("keydown", function(event) {
+    if (
+      event.key === "Escape" &&
+      floatingTocToggle.getAttribute("aria-expanded") === "true"
+    ) {
+      closeFloatingToc(true);
+    }
+  });
+}
 </script>
 
 </body>
