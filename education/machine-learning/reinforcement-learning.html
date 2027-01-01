@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#10243E">
+<title>ML-05 | یادگیری تقویتی | آموزش هوش مصنوعی</title>
+<meta name="description" content="آموزش یادگیری تقویتی؛ عامل، محیط، حالت، عمل، پاداش، بازده تجمعی، MDP، Q-learning و خطر طراحی نامناسب پاداش.">
+<link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/machine-learning/reinforcement-learning.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;--ink:#17191D;--text:#263445;--muted:#596575;--bg:#F4F6F9;--white:#fff;--line:#E1E6ED;--green:#176B45;--greenbg:#E8F5EE;--amber:#805A00;--amberbg:#FFF5D8;--shadow:0 8px 28px rgba(16,36,62,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:18px;line-height:2}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.container{width:min(940px,calc(100% - 36px));margin-inline:auto}
+.skip{position:absolute;top:-100px;right:12px;z-index:100;background:var(--gold);padding:9px 15px;border-radius:8px}
+.skip:focus{top:10px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-weight:800;color:var(--navy)}.brand small{display:block;font-size:14px;color:var(--muted);font-weight:500}
+.back{font-size:16px;color:var(--navy);font-weight:700}
+.hero{padding:40px 0;background:var(--navy);color:#fff}
+.crumb{font-size:15px;color:#e0e7ef}.crumb a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.eyebrow{color:var(--gold);font-size:15px;font-weight:800}
+h1{font-size:clamp(29px,4vw,40px);line-height:1.55;margin:8px 0 10px}
+.hero p{max-width:850px;margin:0;color:#e0e7ef}
+.facts{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.fact{border:1px solid #607188;border-radius:9px;padding:5px 12px;font-size:15px}
+main{padding-bottom:25px}
+.block{margin:25px auto;padding:24px 27px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);scroll-margin-top:90px}
+.block h2{margin:0 0 13px;color:var(--navy);font-size:25px;line-height:1.7}
+.block h3{margin:20px 0 8px;color:var(--navy);font-size:20px}
+.block p{margin:9px 0;color:var(--text)}
+.block ul,.block ol{padding-right:25px}.block li{margin:5px 0;color:var(--text)}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:.92em;color:#42566d}
+.callout,.good,.warning,.example{margin:17px 0;padding:16px 19px;border-radius:10px}
+.callout{background:#f1f5f9;border-right:5px solid var(--navy2)}
+.good{background:var(--greenbg);border-right:5px solid var(--green)}
+.warning{background:#fff8f1;border:1px solid #efc49d;border-right:6px solid var(--orange)}
+.example{background:#fffaf0;border:1px solid #f0dfb5}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:16px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top}
+th{background:#edf2f7;color:var(--navy)}
+.math{direction:ltr;text-align:center;overflow-x:auto;padding:13px 8px;margin:14px 0;background:#f6f8fa;border:1px solid var(--line);border-radius:9px;font-family:Georgia,serif;font-size:clamp(16px,2.5vw,21px);color:#182b43}
+.small{font-size:15px;color:var(--muted)!important}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:25px}
+.lesson-nav a,.action{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:9px 17px;border:1px solid var(--navy);border-radius:9px;background:var(--navy);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.lesson-nav a:hover,.action:hover{background:var(--navy2)}
+.quiz-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.quiz-item b{display:block;margin-bottom:8px;color:var(--navy)}
+.quiz-item label{display:block;margin:5px 0;padding:5px 8px;border-radius:7px;cursor:pointer}
+.quiz-item label:hover{background:#f4f6f9}
+.quiz-item input{accent-color:var(--navy);margin-left:8px;transform:scale(1.15)}
+.feedback{display:none;margin-top:15px;padding:14px;border-radius:9px}.feedback.show{display:block}
+details{margin:15px 0;border:1px solid var(--line);border-radius:9px;padding:12px 15px;background:#fafbfd}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+footer{margin-top:25px;padding:25px 0;background:#0b192b;color:#d5dde6;text-align:center;font-size:16px}
+footer p{margin:7px 0}footer a{color:var(--gold)}
+.fab{position:fixed;z-index:1000;left:18px;bottom:18px;border:0;border-radius:10px;background:var(--navy);color:#fff;padding:12px 18px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 5px 18px #10243e33}
+.panel{position:fixed;z-index:999;left:18px;bottom:78px;width:min(350px,calc(100vw - 36px));max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 35px #10243e33;padding:16px}
+.panel[hidden]{display:none}.panel strong{display:block;color:var(--navy);font-size:19px;margin-bottom:8px}
+.panel a{display:block;padding:6px 4px;border-bottom:1px solid #edf0f3;color:#334e68;font-size:15px}
+@media(max-width:650px){body{font-size:17px}.nav{align-items:flex-start;flex-direction:column;justify-content:center;padding:10px 0;gap:2px}.hero{padding:29px 0}.block{padding:19px 16px;margin:17px auto}.block h2{font-size:22px}.block h3{font-size:19px}table{font-size:14px}.fab{left:12px;bottom:12px}.panel{left:12px;bottom:70px;width:calc(100vw - 24px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header><div class="container nav">
+<a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></a>
+<a class="back" href="index.html">بازگشت به فهرست یادگیری ماشین ←</a>
+</div></header>
+<section class="hero" id="top"><div class="container">
+<div class="crumb"><a href="../index.html">مرکز آموزش</a> / <a href="index.html">یادگیری ماشین و شبکه‌های عصبی</a> / ML-05</div>
+<span class="eyebrow">درس پنجم از قلمرو یادگیری ماشین</span>
+<h1>یادگیری تقویتی</h1>
+<p>چگونه یک عامل با تعامل با محیط، مشاهده پیامد تصمیم‌ها و دریافت بازخورد، راهبرد تصمیم‌گیری خود را بهبود می‌دهد؟ در این درس با مفاهیم پایه، چارچوب MDP و الگوریتم Q-learning آشنا می‌شویم.</p>
+<div class="facts"><span class="fact">سطح پیشنهادی: پیشرفته</span><span class="fact">مثال محوری: ربات متحرک کارخانه</span><span class="fact">مطالعه مفهومی و کاربردی</span></div>
+</div></section>
+<main id="main" class="container">
+<section class="block" id="identity"><h2>هدف درس و پیش‌نیازها</h2>
+<p>پس از مطالعه این درس انتظار می‌رود بتوانید یک مسئله ساده را با مفاهیم عامل، محیط، حالت، عمل و پاداش صورت‌بندی کنید؛ تفاوت پاداش و بازده تجمعی را توضیح دهید؛ ایده کلی Q-learning را درک کنید و خطر طراحی نامناسب پاداش را تشخیص دهید.</p>
+<p><strong>پیش‌نیاز پیشنهادی:</strong> FND-06 و CLS-06؛ آشنایی پایه با احتمال مفید است. برای فهم مقدماتی این درس، تسلط به برنامه‌نویسی یا ریاضیات پیشرفته الزامی نیست.</p>
+</section>
+<section class="block" id="intro"><h2>۱. یادگیری تقویتی چیست؟</h2>
+<p>فرض کنید در یک کارخانه، رباتی متحرک وظیفه دارد قطعه‌ای را از محل دریافت به محل تحویل منتقل کند. ربات باید مسیر مناسبی انتخاب کند، از برخورد با تجهیزات و موانع جلوگیری کند و در نهایت قطعه را سالم به مقصد برساند.</p>
+<p>اما از ابتدا تمام مسیرها و شرایط محیط برای ربات مشخص نیست. ممکن است مسیر انتخاب‌شده به مانع برسد، راهی طولانی‌تر از حد انتظار باشد یا شرایط محیط تغییر کند. ربات چگونه می‌تواند به‌تدریج تصمیم‌های بهتری بگیرد؟</p>
+<p><strong>یادگیری تقویتی (Reinforcement Learning)</strong> روشی در یادگیری ماشین است که در آن یک سامانه، از طریق تعامل با محیط و دریافت بازخورد درباره پیامد تصمیم‌هایش، یاد می‌گیرد در موقعیت‌های مختلف چه عملی انجام دهد.</p>
+<p>در این روش، برخلاف یادگیری نظارت‌شده (Supervised Learning)، برای هر ورودی لزوماً پاسخ صحیح و از پیش تعیین‌شده‌ای در اختیار سامانه قرار نمی‌گیرد. سامانه عمل می‌کند، پیامد آن را مشاهده می‌کند و بر اساس پاداش یا جریمه دریافتی، تصمیم‌های آینده خود را بهبود می‌دهد.</p>
+<table><thead><tr><th>روش یادگیری</th><th>منبع اصلی یادگیری</th><th>مثال</th></tr></thead><tbody>
+<tr><td>نظارت‌شده</td><td>داده همراه با پاسخ صحیح</td><td>تشخیص عیب قطعه از تصاویر برچسب‌گذاری‌شده</td></tr>
+<tr><td>بدون نظارت</td><td>الگوهای موجود در داده</td><td>گروه‌بندی قطعات مشابه</td></tr>
+<tr><td>تقویتی</td><td>تعامل با محیط و پیامد تصمیم‌ها</td><td>یادگیری مسیر مناسب توسط ربات</td></tr>
+</tbody></table>
+<div class="callout"><strong>نکته اصلی:</strong> هدف یادگیری تقویتی صرفاً پیدا کردن پاسخ درست برای یک موقعیت نیست؛ بلکه یادگیری یک روش تصمیم‌گیری است که در طول زمان، مجموع پیامدهای مطلوب‌تری ایجاد کند.</div>
+</section>
+<section class="block" id="elements"><h2>۲. اجزای اصلی یادگیری تقویتی</h2>
+<h3>عامل (Agent)</h3><p>عامل، سامانه‌ای است که تصمیم می‌گیرد و عمل می‌کند. در مثال ما، ربات متحرک عامل است. عامل می‌تواند یک ربات، نرم‌افزار کنترل‌کننده یا سامانه هوشمند باشد.</p>
+<h3>محیط (Environment)</h3><p>محیط، فضایی است که عامل در آن فعالیت می‌کند و تصمیم‌هایش بر آن اثر می‌گذارند. در مثال کارخانه، محیط شامل سالن تولید، مسیرهای حرکت، تجهیزات، موانع، محل دریافت و محل تحویل قطعه است.</p>
+<h3>حالت (State)</h3><p>حالت، توصیفی از وضعیت فعلی محیط است که عامل برای تصمیم‌گیری از آن استفاده می‌کند. برای ربات، حالت می‌تواند شامل موقعیت فعلی، محل و وضعیت موانع، موقعیت مقصد، میزان شارژ باتری و وضعیت قطعه باشد.</p>
+<p>حالت باید اطلاعات کافی برای تصمیم‌گیری و پیش‌بینی پیامدهای آینده را در اختیار عامل قرار دهد. اگر مانعی متحرک در مسیر باشد، دانستن موقعیت فعلی آن ممکن است کافی نباشد؛ جهت و سرعت حرکت مانع نیز می‌تواند اهمیت داشته باشد.</p>
+<h3>عمل (Action)</h3><p>عمل، انتخابی است که عامل در یک وضعیت انجام می‌دهد؛ مانند حرکت به جلو، پیچیدن به چپ یا راست، توقف یا کاهش سرعت.</p>
+<h3>پاداش (Reward)</h3><p>پاداش، بازخوردی است که عامل پس از انجام یک عمل و مشاهده پیامد آن دریافت می‌کند. برای مثال، رسیدن ایمن به مقصد می‌تواند پاداش مثبت، برخورد با مانع پاداش منفی و تحویل سالم قطعه پاداش مثبت قابل‌توجه داشته باشد.</p>
+<div class="warning"><strong>توجه:</strong> پاداش به‌تنهایی به معنای موفقیت واقعی نیست. کیفیت یادگیری به این بستگی دارد که پاداش تا چه اندازه هدف واقعی سامانه را درست نمایندگی کند.</div>
+</section>
+<section class="block" id="policy-value"><h2>۳. سیاست، ارزش و بازده تجمعی</h2>
+<h3>سیاست (Policy)</h3><p>سیاست، روش یا قاعده تصمیم‌گیری عامل است و مشخص می‌کند در هر وضعیت چه عملی انتخاب شود. برای مثال، اگر مسیر مستقیم باز است حرکت کند؛ اگر مانعی دیده می‌شود مسیر جایگزین برگزیند؛ و اگر احتمال برخورد وجود دارد توقف کند. سیاست همان راهبردی است که عامل در فرایند یادگیری به دنبال بهبود آن است.</p>
+<h3>ارزش (Value)</h3><p>عامل فقط پاداش همین لحظه را در نظر نمی‌گیرد؛ باید پیامدهای احتمالی تصمیم‌هایش در آینده را نیز ارزیابی کند. برای همین مفهوم ارزش مطرح می‌شود.</p>
+<p><strong>ارزش حالت (State Value):</strong> نشان می‌دهد قرار گرفتن در یک وضعیت، با توجه به تصمیم‌گیری مناسب در ادامه، در بلندمدت چقدر مطلوب است.</p>
+<p><strong>ارزش عمل (Action Value):</strong> نشان می‌دهد انجام یک عمل مشخص در یک وضعیت معین، با در نظر گرفتن پیامدهای آینده، چقدر مطلوب است.</p>
+<div class="example"><strong>مثال:</strong> ربات در نقطه‌ای از کارخانه قرار دارد که از آنجا چند مسیر امن و کوتاه به مقصد وجود دارد. این وضعیت می‌تواند ارزش بالایی داشته باشد. اما اگر ربات از همان نقطه وارد مسیری شود که ظاهراً کوتاه است ولی احتمال مسدودشدن آن زیاد است، ممکن است ارزش آن عمل خاص پایین باشد.<br>پس ارزش حالت می‌پرسد «این وضعیت در مجموع چقدر خوب است؟» و ارزش عمل می‌پرسد «انجام این عمل در این وضعیت چقدر انتخاب مناسبی است؟»</div>
+<h3>بازده تجمعی (Return)</h3><p>پاداش (Reward) معمولاً بازخورد مربوط به یک گام از تعامل عامل با محیط است. بازده تجمعی (Return) مجموع پاداش‌هایی است که عامل در ادامه یک مسیر یا دوره فعالیت دریافت می‌کند؛ با در نظر گرفتن اهمیت زمانی آن‌ها.</p>
+<table><thead><tr><th>رویداد</th><th>پاداش نمونه</th></tr></thead><tbody><tr><td>حرکت عادی در مسیر</td><td>۰</td></tr><td>انتخاب مسیر طولانی‌تر</td><td>۱-</td></tr><tr><td>برخورد با مانع</td><td>۱۰-</td></tr><tr><td>تحویل ایمن قطعه</td><td>۲۰+</td></tr></tbody></table>
+<p>اگر ربات در مسیر خود دو بار جریمه ۱- دریافت کند و در پایان قطعه را با موفقیت تحویل دهد، مجموع ساده پاداش‌ها برابر با ۱۸ خواهد بود. در بسیاری از مسائل، پاداش‌های آینده دقیقاً به اندازه پاداش‌های فعلی وزن ندارند؛ برای همین از ضریب تنزیل استفاده می‌شود.</p>
+<p><strong>ضریب تنزیل (Discount Factor)</strong> با نماد γ نمایش داده می‌شود و معمولاً عددی بین صفر و یک است. اگر γ نزدیک صفر باشد، پاداش‌های نزدیک اهمیت بیشتری پیدا می‌کنند؛ اگر نزدیک یک باشد، عامل اهمیت بیشتری به پیامدهای دورتر می‌دهد.</p>
+<div class="math">G<sub>t</sub> = R<sub>t+1</sub> + γR<sub>t+2</sub> + γ²R<sub>t+3</sub> + …</div>
+<p class="small">G بازده تجمعی، R پاداش دریافتی در گام‌های بعدی و γ ضریب تنزیل است.</p>
+<p>بنابراین هدف عامل معمولاً بیشینه‌کردن بازده تجمعی مورد انتظار است، نه صرفاً گرفتن بیشترین پاداش در یک لحظه.</p>
+</section>
+<section class="block" id="exploration"><h2>۴. اکتشاف و بهره‌برداری</h2>
+<p><strong>اکتشاف (Exploration):</strong> عامل راه‌ها و تصمیم‌های جدید را امتحان می‌کند تا اطلاعات بیشتری درباره محیط به دست آورد.</p>
+<p><strong>بهره‌برداری (Exploitation):</strong> عامل از تجربه‌های قبلی استفاده می‌کند و عملی را انتخاب می‌کند که بر اساس اطلاعات فعلی، بهترین گزینه به نظر می‌رسد.</p>
+<div class="example">فرض کنید ربات دو مسیر را تجربه کرده است: مسیر اول معمولاً امن اما کمی طولانی‌تر است؛ مسیر دوم کوتاه‌تر است اما گاهی با مانع روبه‌رو می‌شود. اگر ربات همیشه مسیر اول را انتخاب کند، ممکن است فرصت شناخت مسیر بهتر را از دست بدهد. از طرف دیگر، اگر دائماً مسیرهای جدید را امتحان کند، ممکن است زمان و انرژی زیادی تلف کند.</div>
+<p>عامل باید میان اکتشاف و بهره‌برداری تعادل برقرار کند. این مسئله یکی از چالش‌های اساسی طراحی الگوریتم‌های یادگیری تقویتی است.</p>
+</section>
+<section class="block" id="mdp"><h2>۵. فرایند تصمیم‌گیری مارکوف (MDP)</h2>
+<p>یکی از چارچوب‌های ریاضی پرکاربرد برای مدل‌سازی مسائل یادگیری تقویتی، <strong>فرایند تصمیم‌گیری مارکوف (Markov Decision Process – MDP)</strong> است. در این چارچوب، مسئله معمولاً با پنج جزء توصیف می‌شود: حالت‌ها، عمل‌ها، احتمال انتقال بین حالت‌ها، پاداش‌ها و ضریب تنزیل.</p>
+<p>فرض کنید ربات در یک نقطه کارخانه قرار دارد و می‌خواهد به سمت راست حرکت کند. نتیجه حرکت همیشه قطعی نیست: ممکن است به مسیر موردنظر برسد، به دلیل وجود مانع متوقف شود یا وارد موقعیتی شود که نیازمند تغییر مسیر است. MDP این وضعیت‌ها و احتمال وقوع آن‌ها را در قالب یک مدل ریاضی توصیف می‌کند.</p>
+<h3>ویژگی مارکوف به چه معناست؟</h3>
+<p>ویژگی مارکوف (Markov Property) می‌گوید اگر حالت فعلی به‌درستی تعریف شده باشد، برای پیش‌بینی وضعیت بعدی و پاداش آینده، اطلاعات موجود در همان حالت کافی است و لازم نیست تاریخچه کامل گذشته جداگانه در اختیار عامل باشد.</p>
+<p>این موضوع به معنای نادیده گرفتن گذشته یا فراموش‌کردن کامل تاریخچه نیست. اطلاعات مهم گذشته باید در تعریف حالت فعلی خلاصه شده باشد.</p>
+<div class="example">اگر مانع متحرکی در مسیر ربات وجود دارد، صرفاً دانستن موقعیت آن ممکن است کافی نباشد. سرعت و جهت حرکت آن نیز می‌تواند برای پیش‌بینی وضعیت بعدی ضروری باشد. اگر این اطلاعات در حالت فعلی لحاظ نشوند، مدل ممکن است نتواند رفتار محیط را به‌درستی پیش‌بینی کند.</div>
+<p>در محیط‌هایی که عامل به تمام وضعیت واقعی دسترسی ندارد، ممکن است حسگر ربات فقط بخشی از محیط را نشان دهد. در چنین شرایطی، میان وضعیت واقعی محیط و مشاهداتی که عامل دریافت می‌کند تفاوت وجود دارد. این نوع مسائل را می‌توان با چارچوب گسترده‌تری به نام <strong>فرایند تصمیم‌گیری مارکوف با مشاهده‌پذیری ناقص (Partially Observable Markov Decision Process – POMDP)</strong> مدل‌سازی کرد.</p>
+</section>
+<section class="block" id="qlearning"><h2>۶. الگوریتم Q-learning به زبان ساده</h2>
+<p>یکی از الگوریتم‌های شناخته‌شده یادگیری تقویتی، <strong>Q-learning</strong> است. فرض کنید ربات در یک نقطه کارخانه قرار دارد و دو مسیر برای رسیدن به مقصد پیش روی آن است. ربات در ابتدا نمی‌داند کدام مسیر بهتر است؛ بنابراین بر اساس تجربه‌های قبلی خود تخمینی از مطلوبیت هر انتخاب دارد.</p>
+<p>هر بار که عملی انجام می‌دهد، نتیجه آن را مشاهده می‌کند و تخمین قبلی خود را اصلاح می‌کند. به زبان ساده، ربات می‌پرسد: «با توجه به تجربه جدیدی که به دست آوردم، آیا هنوز فکر می‌کنم انتخاب قبلی‌ام مناسب بوده است؟ اگر نه، تخمینم را چقدر باید تغییر دهم؟»</p>
+<p>این اصلاح با کمک <strong>نرخ یادگیری (Learning Rate)</strong> انجام می‌شود. نرخ یادگیری مشخص می‌کند تجربه جدید تا چه اندازه روی تخمین قبلی اثر بگذارد.</p>
+<div class="math">Q(s,a) ← Q(s,a) + α [ r + γ max<sub>a′</sub> Q(s′,a′) − Q(s,a) ]</div>
+<ul><li>Q(s,a): تخمین فعلی ارزش انجام عمل a در حالت s؛</li><li>α: نرخ یادگیری؛</li><li>r: پاداش دریافت‌شده پس از انجام عمل؛</li><li>γ: ضریب تنزیل؛</li><li>s′: حالت بعدی؛</li><li>max Q(s′,a′): بهترین ارزش تخمینی عمل‌های ممکن در حالت بعدی.</li></ul>
+<p>عبارت داخل کروشه، اختلاف میان تخمین قبلی و مقدار هدف جدید را نشان می‌دهد. الگوریتم تخمین قبلی را به اندازه‌ای که نرخ یادگیری تعیین می‌کند، به سمت مقدار هدف اصلاح می‌کند.</p>
+<h3>مثال عددی</h3>
+<p>فرض کنیم تخمین قبلی ارزش یک عمل ۱۰، پاداش جدید ۵، ضریب تنزیل ۰٫۹، بهترین ارزش تخمینی در حالت بعدی ۲۰ و نرخ یادگیری ۰٫۵ باشد.</p>
+<div class="math">مقدار هدف = ۵ + (۰٫۹ × ۲۰) = ۲۳</div>
+<div class="math">اختلاف = ۲۳ − ۱۰ = ۱۳</div>
+<div class="math">Q<sub>new</sub> = ۱۰ + (۰٫۵ × ۱۳) = ۱۶٫۵</div>
+<p>یعنی تخمین ارزش این انتخاب از ۱۰ به ۱۶٫۵ افزایش پیدا می‌کند. در این مثال، الگوریتم تخمین خود را با استفاده از تجربه جدید اصلاح کرده است.</p>
+<div class="callout"><strong>نکته علمی:</strong> Q-learning در شکل استاندارد خود یک الگوریتم بدون مدل (Model-Free) است؛ یعنی برای یادگیری، لازم نیست مدل کامل انتقال‌های محیط از قبل در اختیار عامل باشد.</div>
+</section>
+<section class="block" id="model"><h2>۷. یادگیری مبتنی بر مدل و بدون مدل</h2>
+<h3>یادگیری مبتنی بر مدل (Model-Based)</h3><p>در این روش، عامل از مدلی برای پیش‌بینی پیامد عمل‌های مختلف استفاده می‌کند. ربات می‌تواند بر اساس مدل محیط پیش‌بینی کند اگر به راست بپیچد به کدام نقطه می‌رسد، آیا مسیر پیش رو مسدود است و کدام مسیر احتمال برخورد کمتری دارد. سپس با استفاده از این پیش‌بینی‌ها برنامه‌ریزی می‌کند.</p>
+<h3>یادگیری بدون مدل (Model-Free)</h3><p>در این روش، عامل بدون نیاز به داشتن مدل کامل از رفتار محیط، از تجربه و بازخورد حاصل از تعامل با آن یاد می‌گیرد. ربات مسیرهای مختلف را تجربه می‌کند و به‌تدریج می‌آموزد کدام انتخاب‌ها معمولاً به نتیجه بهتری منجر می‌شوند.</p>
+<table><thead><tr><th>ویژگی</th><th>مبتنی بر مدل</th><th>بدون مدل</th></tr></thead><tbody><tr><td>نیاز به مدل محیط</td><td>به مدل یا تخمین آن نیاز دارد</td><td>لزوماً خیر</td></tr><tr><td>شیوه تصمیم‌گیری</td><td>پیش‌بینی پیامد و برنامه‌ریزی</td><td>یادگیری از تجربه و بازخورد</td></tr><tr><td>مثال ربات</td><td>پیش‌بینی نتیجه حرکت در مسیرهای مختلف</td><td>یادگیری ارزش انتخاب مسیرها از تجربه</td></tr></tbody></table>
+<p>هیچ‌کدام در همه شرایط بر دیگری برتری مطلق ندارند. انتخاب رویکرد به پیچیدگی محیط، دسترسی به اطلاعات، هزینه محاسبات و کیفیت مدل بستگی دارد.</p>
+</section>
+<section class="block" id="applications"><h2>۸. کاربردها، محدودیت‌ها و خطر طراحی نامناسب پاداش</h2>
+<p>یادگیری تقویتی در حوزه‌های مختلفی مورد استفاده قرار می‌گیرد یا برای آن‌ها پژوهش می‌شود:</p>
+<ul><li><strong>ربات‌های صنعتی:</strong> یادگیری روش مناسب حرکت و انجام عملیات؛</li><li><strong>چراغ‌های راهنمایی هوشمند:</strong> تنظیم زمان چراغ‌ها برای بهبود جریان ترافیک؛</li><li><strong>سامانه‌های کنترل صنعتی:</strong> تنظیم پارامترهای عملیاتی با توجه به شرایط متغیر؛</li><li><strong>آسانسورهای هوشمند:</strong> بهبود راهبرد پاسخ‌گویی به درخواست‌ها؛</li><li><strong>بازی‌های رایانه‌ای:</strong> یادگیری راهبردهای مؤثر از طریق تعامل با محیط بازی.</li></ul>
+<p>استفاده عملی از یادگیری تقویتی به معنای مناسب بودن آن برای هر مسئله کنترلی نیست. ایمنی، هزینه آزمون، محدودیت داده و امکان ارزیابی در محیط واقعی اهمیت زیادی دارند.</p>
+<h3>خطر مهم: پاداش نامناسب</h3>
+<p>یکی از مشکلات جدی در یادگیری تقویتی، طراحی نامناسب تابع پاداش است. فرض کنید هدف واقعی ربات کارخانه، تحویل سالم قطعه در کوتاه‌ترین زمان معقول و بدون ایجاد خطر است؛ اما طراح فقط برای سرعت حرکت پاداش در نظر بگیرد.</p>
+<p>در این حالت ممکن است ربات یاد بگیرد با سرعت زیاد حرکت کند، از مسیرهای خطرناک عبور کند یا توقف‌های ضروری را نادیده بگیرد. ربات در واقع معیار تعریف‌شده را بهینه کرده است، اما به هدف واقعی نرسیده است.</p>
+<div class="warning"><strong>بهره‌برداری از نقص معیار یا بازی‌دادن مشخصات (Reward Hacking / Specification Gaming)</strong><p>یک سامانه ممکن است دقیقاً همان چیزی را بهینه کند که طراح از آن خواسته است، اما چون معیار تعریف‌شده نماینده کامل هدف واقعی نیست، نتیجه‌ای نامطلوب ایجاد کند.</p></div>
+<p>بنابراین طراحی پاداش فقط یک مسئله ریاضی نیست؛ به شناخت درست هدف، محدودیت‌ها و پیامدهای واقعی رفتار سامانه نیاز دارد.</p>
+</section>
+<section class="block" id="deep"><h2>۹. آشنایی مقدماتی با یادگیری تقویتی عمیق</h2>
+<p>در مسائل ساده، می‌توان ارزش انتخاب‌ها را با جدول‌هایی مانند جدول Q نگهداری کرد. اما اگر محیط بسیار پیچیده باشد و تعداد حالت‌ها و عمل‌ها به‌شدت افزایش پیدا کند، نگهداری چنین جدولی دشوار یا غیرعملی می‌شود.</p>
+<p>در این شرایط می‌توان از شبکه‌های عصبی مصنوعی برای تخمین ارزش حالت‌ها یا عمل‌ها استفاده کرد. ترکیب یادگیری تقویتی با شبکه‌های عصبی عمیق، <strong>یادگیری تقویتی عمیق (Deep Reinforcement Learning)</strong> نامیده می‌شود.</p>
+<p>برای مثال، رباتی که در محیط کارخانه حرکت می‌کند، ممکن است با کمک دوربین و شبکه عصبی موانع را تشخیص دهد و با استفاده از الگوریتم یادگیری تقویتی، راهبرد حرکت خود را بهبود دهد.</p>
+<p>این روش‌ها پیچیده‌ترند و معمولاً به داده، توان محاسباتی و طراحی دقیق‌تری نیاز دارند. یادگیری در محیط شبیه‌سازی‌شده الزاماً به معنای عملکرد ایمن و قابل‌اعتماد در محیط واقعی نیست.</p>
+</section>
+<section class="block" id="practice"><h2>۱۰. تمرین کاربردی</h2>
+<p>فرض کنید قرار است یک ربات متحرک در انبار کارخانه فعالیت کند. وظیفه آن انتقال قطعات از محل دریافت به محل تحویل است. ربات باید از برخورد با موانع جلوگیری کند، انرژی خود را مدیریت کند و قطعات را سالم به مقصد برساند.</p>
+<ol><li>در این مسئله عامل و محیط کدام‌اند؟</li><li>سه نمونه از حالت‌هایی را که ربات برای تصمیم‌گیری به آن‌ها نیاز دارد، نام ببرید.</li><li>سه عمل ممکن برای ربات چیست؟</li><li>برای این مسئله چه پاداش‌ها و جریمه‌هایی می‌توان تعریف کرد؟</li><li>اگر ربات همیشه کوتاه‌ترین مسیر را انتخاب کند، چه مشکلی ممکن است به وجود بیاید؟</li><li>اگر ربات فقط بر اساس سرعت پاداش بگیرد، چه رفتار نامطلوبی ممکن است یاد بگیرد؟</li></ol>
+<details><summary>مشاهده راهنمای پاسخ</summary><ul><li>عامل، ربات است و محیط، فضای انبار و موانع و مسیرهای آن.</li><li>موقعیت ربات، موقعیت موانع، مقصد و میزان شارژ باتری از نمونه‌های حالت‌اند.</li><li>حرکت، توقف و تغییر جهت از عمل‌های ممکن‌اند.</li><li>تحویل ایمن می‌تواند پاداش مثبت و برخورد یا مصرف انرژی غیرضروری جریمه داشته باشد.</li><li>کوتاه‌ترین مسیر ممکن است ناامن یا مسدود باشد.</li><li>ربات ممکن است سرعت را به بهای ایمنی بهینه کند.</li></ul></details>
+</section>
+<section class="block" id="selftest"><h2>۱۱. خودسنجی</h2>
+<p>برای هر پرسش یک گزینه را انتخاب کنید. پس از پاسخ به هر هشت پرسش، نتیجه و توضیح پاسخ‌ها نمایش داده می‌شود.</p>
+<form id="quiz">
+<div class="quiz-item"><b>۱. در یادگیری تقویتی، عامل چیست؟</b><label><input type="radio" name="q1" value="a"> محیطی که سامانه در آن فعالیت می‌کند</label><label><input type="radio" name="q1" value="b"> سامانه‌ای که تصمیم می‌گیرد و عمل می‌کند</label><label><input type="radio" name="q1" value="c"> مجموعه داده‌های آموزشی</label><label><input type="radio" name="q1" value="d"> پاداشی که سامانه دریافت می‌کند</label></div>
+<div class="quiz-item"><b>۲. پاداش در یادگیری تقویتی چه نقشی دارد؟</b><label><input type="radio" name="q2" value="a"> ارائه پاسخ صحیح برای تمام ورودی‌ها</label><label><input type="radio" name="q2" value="b"> اندازه‌گیری مستقیم هوش عامل</label><label><input type="radio" name="q2" value="c"> ارائه بازخورد درباره پیامد عمل</label><label><input type="radio" name="q2" value="d"> حذف نیاز به تعامل با محیط</label></div>
+<div class="quiz-item"><b>۳. سیاست (Policy) چیست؟</b><label><input type="radio" name="q3" value="a"> قاعده انتخاب عمل در وضعیت‌های مختلف</label><label><input type="radio" name="q3" value="b"> مجموعه تمام داده‌های محیط</label><label><input type="radio" name="q3" value="c"> مقدار پاداش نهایی</label><label><input type="radio" name="q3" value="d"> مدل فیزیکی ربات</label></div>
+<div class="quiz-item"><b>۴. تفاوت اصلی پاداش و بازده تجمعی چیست؟</b><label><input type="radio" name="q4" value="a"> هیچ تفاوتی ندارند</label><label><input type="radio" name="q4" value="b"> پاداش مربوط به یک گام است؛ بازده مجموع پاداش‌های آینده را در نظر می‌گیرد</label><label><input type="radio" name="q4" value="c"> بازده فقط پاداش منفی است</label><label><input type="radio" name="q4" value="d"> پاداش فقط در پایان کار محاسبه می‌شود</label></div>
+<div class="quiz-item"><b>۵. اکتشاف در یادگیری تقویتی به چه معناست؟</b><label><input type="radio" name="q5" value="a"> انتخاب همیشگی بهترین عمل شناخته‌شده</label><label><input type="radio" name="q5" value="b"> توقف فعالیت عامل</label><label><input type="radio" name="q5" value="c"> امتحان‌کردن گزینه‌های جدید برای کسب اطلاعات</label><label><input type="radio" name="q5" value="d"> حذف پاداش‌های منفی</label></div>
+<div class="quiz-item"><b>۶. ویژگی مارکوف چه می‌گوید؟</b><label><input type="radio" name="q6" value="a"> عامل باید تمام گذشته را فراموش کند</label><label><input type="radio" name="q6" value="b"> حالت فعلیِ درست تعریف‌شده برای پیش‌بینی آینده اطلاعات کافی دارد</label><label><input type="radio" name="q6" value="c"> محیط همیشه قطعی است</label><label><input type="radio" name="q6" value="d"> پاداش آینده اهمیتی ندارد</label></div>
+<div class="quiz-item"><b>۷. Q-learning در شکل استاندارد خود از چه نوع الگوریتمی است؟</b><label><input type="radio" name="q7" value="a"> یادگیری نظارت‌شده</label><label><input type="radio" name="q7" value="b"> یادگیری مبتنی بر مدل</label><label><input type="radio" name="q7" value="c"> یادگیری بدون مدل</label><label><input type="radio" name="q7" value="d"> خوشه‌بندی</label></div>
+<div class="quiz-item"><b>۸. اگر پاداش فقط بر اساس سرعت تعریف شود، چه خطری وجود دارد؟</b><label><input type="radio" name="q8" value="a"> عامل حتماً ایمن‌تر می‌شود</label><label><input type="radio" name="q8" value="b"> عامل ممکن است سرعت را به قیمت ایمنی بهینه کند</label><label><input type="radio" name="q8" value="c"> عامل دیگر عمل نمی‌کند</label><label><input type="radio" name="q8" value="d"> عامل به مدل محیط نیاز پیدا می‌کند</label></div>
+<button type="button" class="action" id="check">ثبت پاسخ‌ها و مشاهده نتیجه</button>
+<div id="feedback" class="feedback" aria-live="polite"></div>
+</form>
+</section>
+<section class="block" id="summary"><h2>۱۲. جمع‌بندی درس</h2>
+<p>یادگیری تقویتی روشی برای یادگیری تصمیم‌گیری از طریق تعامل با محیط و دریافت بازخورد است. در این درس با عامل و محیط، حالت و عمل و پاداش، سیاست تصمیم‌گیری، ارزش حالت و ارزش عمل، بازده تجمعی و ضریب تنزیل، اکتشاف و بهره‌برداری، فرایند تصمیم‌گیری مارکوف، الگوریتم Q-learning، یادگیری مبتنی بر مدل و بدون مدل و یادگیری تقویتی عمیق آشنا شدیم.</p>
+<div class="good"><strong>پیام اصلی:</strong> یادگیری تقویتی به عامل کمک می‌کند تصمیم‌هایی بگیرد که نه فقط در یک لحظه، بلکه در طول زمان پیامدهای مطلوب‌تری داشته باشند. کیفیت این تصمیم‌ها به طراحی درست مسئله، پاداش و محدودیت‌های محیط وابسته است.</div>
+<div class="lesson-nav"><a href="unsupervised-learning.html">← درس قبل: ML-04</a><a href="index.html">بازگشت به فهرست قلمرو</a></div>
+</section>
+<section class="block" id="sources"><h2>۱۳. منابع و مطالعه بیشتر</h2>
+<ul>
+<li>Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement Learning: An Introduction</em> (2nd ed.). MIT Press. <a href="http://incompleteideas.net/book/the-book-2nd.html" target="_blank" rel="noopener noreferrer">صفحه کتاب</a></li>
+<li><a href="https://inst.eecs.berkeley.edu/~cs188/" target="_blank" rel="noopener noreferrer">UC Berkeley — CS188: Introduction to Artificial Intelligence</a>؛ مباحث Markov Decision Processes و Reinforcement Learning.</li>
+<li><a href="https://cs229.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford University — CS229: Machine Learning</a>؛ مباحث مرتبط با یادگیری تقویتی.</li>
+</ul>
+<p class="small">این منابع برای مطالعه بیشتر معرفی شده‌اند. متن درس، معرفی مقدماتی است و جایگزین مطالعه تخصصی کتاب‌ها و دوره‌های دانشگاهی نیست.</p>
+</section>
+</main>
+<footer><div class="container"><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong><p><a href="../index.html">مرکز آموزش</a> | <a href="../../index.html">صفحه اصلی</a></p><p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p><p>ارتباط با مدرس: <a href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer">تلگرام مدرس</a></p></div></footer>
+<button class="fab" id="navToggle" type="button" aria-expanded="false" aria-controls="lessonPanel">فهرست درس</button>
+<nav class="panel" id="lessonPanel" aria-label="فهرست بخش‌های درس" hidden>
+<strong>فهرست درس ML-05</strong>
+<a href="#identity">هدف درس و پیش‌نیازها</a><a href="#intro">۱. یادگیری تقویتی چیست؟</a><a href="#elements">۲. اجزای اصلی</a><a href="#policy-value">۳. سیاست، ارزش و بازده تجمعی</a><a href="#exploration">۴. اکتشاف و بهره‌برداری</a><a href="#mdp">۵. فرایند تصمیم‌گیری مارکوف</a><a href="#qlearning">۶. الگوریتم Q-learning</a><a href="#model">۷. یادگیری مبتنی بر مدل و بدون مدل</a><a href="#applications">۸. کاربردها و خطر پاداش نامناسب</a><a href="#deep">۹. یادگیری تقویتی عمیق</a><a href="#practice">۱۰. تمرین کاربردی</a><a href="#selftest">۱۱. خودسنجی</a><a href="#summary">۱۲. جمع‌بندی</a><a href="#sources">۱۳. منابع</a>
+</nav>
+<script>
+(function(){
+const b=document.getElementById('navToggle'),p=document.getElementById('lessonPanel');
+b.addEventListener('click',()=>{const open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',String(open));});
+p.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{p.hidden=true;b.setAttribute('aria-expanded','false');}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus();}});
+const key={q1:'b',q2:'c',q3:'a',q4:'b',q5:'c',q6:'b',q7:'c',q8:'b'};
+const explanations={
+q1:'عامل، سامانه‌ای است که در محیط تصمیم می‌گیرد و عمل می‌کند.',
+q2:'پاداش بازخوردی درباره پیامد عمل است و به یادگیری راهبرد تصمیم‌گیری کمک می‌کند.',
+q3:'سیاست مشخص می‌کند عامل در هر وضعیت چه عملی را انتخاب کند.',
+q4:'بازده تجمعی، پاداش‌های متوالی را با توجه به ضریب تنزیل در نظر می‌گیرد.',
+q5:'اکتشاف به عامل کمک می‌کند درباره گزینه‌های ناشناخته اطلاعات بیشتری کسب کند.',
+q6:'حالت باید اطلاعات مرتبط گذشته را به اندازه کافی خلاصه کند؛ نه اینکه گذشته بی‌اهمیت باشد.',
+q7:'Q-learning برای یادگیری به مدل کامل انتقال‌های محیط نیاز ندارد.',
+q8:'اگر معیار پاداش ناقص باشد، عامل ممکن است همان معیار را بهینه کند اما هدف واقعی را نقض کند.'
+};
+document.getElementById('check').addEventListener('click',()=>{
+let score=0,missing=0,html='';
+Object.keys(key).forEach((k,i)=>{
+const v=document.querySelector('input[name="'+k+'"]:checked');
+if(!v){missing++;return;}
+const ok=v.value===key[k];if(ok)score++;
+html+='<p><strong>'+ (i+1)+'. '+(ok?'درست':'نادرست')+'؛ پاسخ صحیح: '+key[k].toUpperCase()+'</strong> — '+explanations[k]+'</p>';
+});
+const f=document.getElementById('feedback');f.className='feedback show';
+if(missing){f.style.background='#fff5d8';f.innerHTML='هنوز به '+missing+' پرسش پاسخ نداده‌اید. برای دریافت نتیجه، هر هشت پرسش را پاسخ دهید.';return;}
+f.style.background=score>=7?'#e8f5ee':'#fff5d8';
+f.innerHTML='<strong>نتیجه: '+score+' از ۸</strong><p>'+(score>=7?'نتیجه مطلوب؛ مفاهیم اصلی درس را به‌خوبی فرا گرفته‌اید.':'برای تثبیت یادگیری، بخش‌هایی را که پاسخ نادرست داده‌اید دوباره مطالعه کنید.')+'</p>'+html;
+});
+})();
+</script>
+</body>
+</html>
