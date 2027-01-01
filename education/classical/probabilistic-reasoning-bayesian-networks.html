@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#10243E">
+<title>استدلال احتمالاتی و شبکه‌های بیزی | آموزش هوش مصنوعی</title>
+<meta name="description" content="آموزش ساده و دقیق استدلال احتمالاتی و شبکه‌های بیزی با مثال‌های ملموس، احتمال شرطی، قضیه بیز، استقلال شرطی و تمرین کاربردی.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;--ink:#17191D;--text:#263445;--muted:#5C6878;--bg:#F4F6F9;--white:#FFF;--line:#E1E6ED;--green:#176B45;--greenbg:#E8F5EE;--bluebg:#EDF4FA;--warm:#FFF8F2;--radius:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:17px;line-height:2}
+a{color:#174D79;text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.container{width:min(900px,calc(100% - 30px));margin:auto}
+.skip{position:absolute;top:-100px;right:10px;z-index:2000;background:var(--gold);color:var(--navy);padding:10px 14px;border-radius:7px;font-size:16px}
+.skip:focus{top:10px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;color:var(--navy);text-decoration:none;font-size:16px}
+.brand small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.back{font-size:15px;font-weight:700}
+.hero{background:var(--navy);color:#fff;padding:36px 0}
+.crumb{font-size:14px;color:#DCE5EF}
+.crumb a{color:var(--gold)}
+.eyebrow{color:var(--gold);font-size:15px;font-weight:800}
+h1{font-size:clamp(29px,4.4vw,40px);line-height:1.55;margin:8px 0 12px}
+.hero p{margin:0;max-width:780px;color:#E5EBF2;font-size:18px;line-height:2.05}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.meta span{border:1px solid #64758A;border-radius:8px;padding:5px 11px;font-size:15px}
+main{padding-bottom:30px}
+section{padding:28px 0}
+h2{font-size:26px;line-height:1.7;color:var(--navy);margin:0 0 10px}
+h3{font-size:20px;line-height:1.8;color:var(--navy);margin:20px 0 8px}
+p{margin:8px 0 13px}
+.lead,.panel,.example,.deep,.exercise,.quiz,.summary{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:19px;margin:14px 0}
+.lead{border-right:5px solid var(--gold)}
+.panel h2,.example h3,.deep h3,.exercise h3,.quiz h3{margin-top:0}
+.note{background:var(--warm);border-right:4px solid var(--orange);padding:13px 16px;border-radius:7px;color:#584735;margin:14px 0}
+.good{background:var(--greenbg);border-right:4px solid #2C8B5C;padding:13px 16px;border-radius:7px;margin:14px 0}
+.blue{background:var(--bluebg);border-right:4px solid #467DA7;padding:13px 16px;border-radius:7px;margin:14px 0}
+ul,ol{padding-right:25px;margin:8px 0}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:13px 0;font-size:16px;background:#fff}
+th,td{border:1px solid var(--line);padding:10px;text-align:right;vertical-align:top}
+th{background:#EDF2F7;color:var(--navy)}
+.formula{direction:ltr;text-align:center;font-family:Georgia,serif;font-size:20px;background:#F4F6F9;border-radius:8px;padding:13px;margin:12px 0;overflow-x:auto}
+.steps{counter-reset:step;list-style:none;padding:0}
+.steps li{counter-increment:step;position:relative;padding:8px 48px 8px 8px;margin:8px 0;background:#F7F9FB;border-radius:8px}
+.steps li:before{content:counter(step);position:absolute;right:10px;top:8px;background:var(--navy);color:#fff;border-radius:50%;width:27px;height:27px;text-align:center;line-height:27px;font-size:14px}
+details{background:#F7F9FB;border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.answer{padding-top:8px;color:var(--text)}
+.diagram{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:16px 0}
+.node{border:2px solid #54718D;background:#F0F5FA;border-radius:10px;padding:10px 14px;text-align:center;font-weight:700;color:var(--navy);min-width:130px}
+.arrow{font-size:24px;color:var(--orange);font-weight:800}
+.small{font-size:15px;color:var(--muted)}
+.lesson-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.lesson-nav a{display:inline-block;border:2px solid var(--orange);background:var(--gold);color:#17191D;border-radius:9px;padding:8px 16px;font-weight:800;text-decoration:none}
+.lesson-nav a:hover{background:#FFD05A}
+footer{background:#0B192B;color:#C4CFDA;text-align:center;padding:23px 0;font-size:16px}
+footer a{color:var(--gold)}
+.contact{display:inline-block;border:1px solid #64758A;border-radius:8px;padding:7px 14px;margin-top:8px;text-decoration:none}
+.index-toggle{position:fixed;z-index:1000;left:16px;bottom:16px;border:0;border-radius:10px;background:var(--navy);color:#fff;padding:12px 17px;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 5px 18px #10243e33}
+.index-panel{display:none;position:fixed;z-index:999;left:16px;bottom:75px;width:min(340px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 10px 30px #10243e33}
+.index-panel.open{display:block}
+.index-panel h2{font-size:21px;margin:0 0 8px}
+.index-panel ul{margin:0}
+.index-panel li{font-size:16px;margin:6px 0}
+.index-panel a{text-decoration:none}
+.close{width:100%;margin-top:12px;border:1px solid var(--line);background:#F3F5F8;border-radius:8px;padding:9px;font:inherit;color:var(--navy);cursor:pointer}
+@media(max-width:600px){.nav{min-height:62px}.brand{font-size:15px}.back{font-size:14px}.hero{padding:28px 0}section{padding:22px 0}.lead,.panel,.example,.deep,.exercise,.quiz,.summary{padding:15px}table{font-size:14px}th,td{padding:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header><div class="container nav">
+<a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></a>
+<a class="back" href="index.html">بازگشت به قلمرو کلاسیک ←</a>
+</div></header>
+<div class="hero"><div class="container">
+<div class="crumb"><a href="../index.html">آموزش</a> / <a href="index.html">روش‌ها و رویکردهای کلاسیک</a> / CLS-06</div>
+<div class="eyebrow">درس ششم از قلمرو روش‌های کلاسیک</div>
+<h1>استدلال احتمالاتی و شبکه‌های بیزی</h1>
+<p>در دنیای واقعی معمولاً با اطلاعات کامل و قطعی روبه‌رو نیستیم. گاهی چند نشانه داریم، اما نمی‌دانیم دقیقاً چه اتفاقی افتاده است. استدلال احتمالاتی به ما کمک می‌کند با همین اطلاعات ناقص، سنجیده‌تر فکر کنیم و میزان اطمینان خود را به‌روز کنیم.</p>
+<div class="meta"><span>سطح: متوسط</span><span>پیش‌نیاز: FND-05</span><span>زمان پیشنهادی: ۴۵ تا ۶۰ دقیقه</span><span>مطالعه بدون برنامه‌نویسی</span></div>
+</div></div>
+<main id="main" class="container">
+<section id="start">
+<div class="lead"><h2>از کجا شروع کنیم؟</h2>
+<p>فرض کنید صبح از خانه بیرون می‌روید و زمین خیس است. آیا حتماً باران باریده؟ نه. شاید ماشین آب‌پاش خیابان را شسته باشد، یا لوله‌ای ترکیده باشد. زمین خیس یک <strong>نشانه</strong> است، نه اثبات قطعی باران.</p>
+<p>ذهن ما با کنار هم گذاشتن نشانه‌ها، تجربه‌های قبلی و شرایط محیطی حدس می‌زند کدام توضیح محتمل‌تر است. استدلال احتمالاتی می‌کوشد همین کار را به شکلی روشن، منظم و قابل محاسبه انجام دهد.</p></div>
+<div class="panel"><h2>هدف‌های یادگیری</h2>
+پس از مطالعه این درس، انتظار می‌رود بتوانید:
+<ul><li>تفاوت قطعیت و احتمال را با یک مثال توضیح دهید.</li><li>احتمال شرطی و نقش اطلاعات تازه را بفهمید.</li><li>قضیه بیز را در یک مسئله ساده به کار ببرید.</li><li>اجزای اصلی یک شبکه بیزی را تشخیص دهید.</li><li>بفهمید شبکه بیزی چه چیزی را نشان می‌دهد و چه چیزی را تضمین نمی‌کند.</li></ul></div>
+</section>
+<section id="uncertainty"><h2>۱. چرا به استدلال احتمالاتی نیاز داریم؟</h2>
+<p>بسیاری از روش‌های منطقی کلاسیک با گزاره‌هایی سروکار دارند که در چارچوب مسئله درست یا نادرست در نظر گرفته می‌شوند. اما اطلاعات واقعی همیشه چنین تمیزی ندارند. حسگر ممکن است خطا کند، شاهد ممکن است چیزی را ندیده باشد، و یک نشانه می‌تواند چند علت متفاوت داشته باشد.</p>
+<div class="example"><h3>مثال: چرا خودرو روشن نمی‌شود؟</h3>
+<p>صبح سوئیچ را می‌چرخانید و موتور روشن نمی‌شود. چند احتمال به ذهن می‌رسد: باتری ضعیف است، اتصالات مشکل دارند، سوخت‌رسانی ایراد دارد یا استارت خراب شده است. هنوز هیچ‌کدام قطعی نیست.</p>
+<p>اگر چراغ‌های داشبورد هم کم‌نور باشند، احتمال مشکل باتری بیشتر می‌شود. اگر چراغ‌ها عادی‌اند اما فقط صدای کلیک می‌شنوید، ممکن است مسیر استارت یا اتصالات مطرح باشد. هر نشانه، وزن احتمال توضیح‌های مختلف را تغییر می‌دهد.</p>
+<div class="note">احتمال، جای بررسی فنی و اندازه‌گیری را نمی‌گیرد؛ کمک می‌کند بدانیم با شواهد فعلی کدام فرضیه‌ها جدی‌ترند.</div></div>
+<h3>احتمال یعنی چه؟</h3>
+<p>احتمال عددی بین صفر و یک است که میزان امکان رخ دادن یک رویداد را بیان می‌کند. صفر یعنی در مدل موردنظر ناممکن و یک یعنی قطعی. برای نمونه، احتمال ۰٫۷۰ یا ۷۰ درصد یعنی بر اساس اطلاعات و فرض‌های مدل، رویداد موردنظر با این میزان احتمال برآورد شده است؛ نه اینکه حتماً در هفت مورد از هر ده مورد بعدی رخ دهد.</p>
+<table><thead><tr><th>بیان</th><th>معنا</th><th>مثال</th></tr></thead><tbody>
+<tr><td>۰</td><td>ناممکن در مدل</td><td>رخدادی که با فرض‌های مسئله نمی‌تواند رخ دهد.</td></tr>
+<tr><td>۰٫۵</td><td>احتمال پنجاه‌درصد</td><td>دو نتیجه هم‌احتمال، مانند پرتاب سکه سالم.</td></tr>
+<tr><td>۱</td><td>قطعی در مدل</td><td>رویدادی که با فرض‌های مسئله حتماً رخ می‌دهد.</td></tr>
+</tbody></table>
+</section>
+<section id="conditional"><h2>۲. احتمال شرطی؛ وقتی یک چیز را از قبل می‌دانیم</h2>
+<p>احتمال شرطی (Conditional Probability) یعنی احتمال یک رویداد را با فرض اینکه از رویداد یا اطلاعات دیگری خبر داریم محاسبه کنیم.</p>
+<p>مثلاً احتمال بارانی بودن هوا در یک روز معمولی با احتمال بارانی بودن هوا در روزی که ابرهای تیره و رطوبت بالا دیده‌ایم یکسان نیست. اطلاعات تازه، پرسش ما را دقیق‌تر می‌کند.</p>
+<div class="formula">P(A | B) = P(A ∩ B) / P(B)</div>
+<p class="small">خوانش فرمول: احتمال A به شرط دانستن B، برابر است با احتمال رخ دادن هم‌زمان A و B تقسیم بر احتمال B؛ به شرط آنکه احتمال B صفر نباشد.</p>
+<div class="example"><h3>مثال عددی ساده: روزهای بارانی</h3>
+<p>فرض کنید در یک مجموعه ۱۰۰ روزه، در ۲۰ روز باران باریده است. در ۱۵ روز از آن ۲۰ روز، ابرهای تیره هم دیده شده‌اند. پس در این مجموعه، وقتی می‌دانیم ابر تیره وجود داشته، احتمال باران را باید از میان روزهای ابری محاسبه کنیم؛ نه از میان تمام روزها.</p>
+<p>اگر در مجموع ۳۰ روز ابر تیره ثبت شده باشد، احتمال باران به شرط ابر تیره برابر است با ۱۵ تقسیم بر ۳۰، یعنی ۵۰ درصد.</p>
+<div class="good">نکته کلیدی: «احتمال باران وقتی ابر تیره است» با «احتمال ابر تیره وقتی باران می‌بارد» یکی نیست. جهت شرط اهمیت دارد.</div></div>
+</section>
+<section id="bayes"><h2>۳. قضیه بیز؛ به‌روزرسانی باور با رسیدن شواهد تازه</h2>
+<p>قضیه بیز (Bayes’ Theorem) راهی برای به‌روزرسانی احتمال یک فرضیه پس از مشاهده یک شاهد است. به زبان ساده: ابتدا یک برآورد اولیه داریم؛ سپس شاهدی می‌بینیم و بررسی می‌کنیم این شاهد چقدر با فرضیه ما سازگار است. در پایان، برآورد را اصلاح می‌کنیم.</p>
+<div class="formula">P(H | E) = [P(E | H) × P(H)] / P(E)</div>
+<ul><li><strong>H:</strong> فرضیه؛ مثلاً «باتری خودرو ضعیف است».</li><li><strong>E:</strong> شاهد؛ مثلاً «چراغ‌ها کم‌نور شده‌اند».</li><li><strong>P(H):</strong> احتمال اولیه فرضیه، پیش از دیدن شاهد.</li><li><strong>P(E | H):</strong> احتمال دیدن این شاهد، اگر فرضیه درست باشد.</li><li><strong>P(H | E):</strong> احتمال فرضیه پس از مشاهده شاهد.</li></ul>
+<div class="example"><h3>مثال عددی: یک آزمون غربالگری فرضی</h3>
+<p>برای فهم قضیه بیز، یک مثال آموزشی فرضی در نظر بگیریم. فرض کنید در یک جمعیت، یک وضعیت خاص در ۱ درصد افراد وجود دارد. یک آزمون در صورت وجود وضعیت، در ۹۰ درصد موارد مثبت می‌شود. اما در افرادی که آن وضعیت را ندارند نیز در ۵ درصد موارد نتیجه مثبت کاذب می‌دهد.</p>
+<p>پرسش: اگر نتیجه آزمون یک نفر مثبت شود، احتمال اینکه واقعاً آن وضعیت را داشته باشد چقدر است؟</p>
+<table><thead><tr><th>گروه فرضی از ۱۰٬۰۰۰ نفر</th><th>تعداد</th></tr></thead><tbody>
+<tr><td>افرادی که واقعاً وضعیت را دارند (۱٪)</td><td>۱۰۰ نفر</td></tr>
+<tr><td>از این ۱۰۰ نفر، نتیجه مثبت (۹۰٪)</td><td>۹۰ نفر</td></tr>
+<tr><td>افرادی که وضعیت را ندارند</td><td>۹٬۹۰۰ نفر</td></tr>
+<tr><td>از این ۹٬۹۰۰ نفر، مثبت کاذب (۵٪)</td><td>۴۹۵ نفر</td></tr>
+<tr><td>مجموع نتیجه‌های مثبت</td><td>۵۸۵ نفر</td></tr>
+</tbody></table>
+<p>از میان ۵۸۵ نتیجه مثبت، فقط ۹۰ مورد واقعاً وضعیت را دارند. بنابراین احتمال موردنظر تقریباً ۹۰ تقسیم بر ۵۸۵، یعنی <strong>۱۵٫۴ درصد</strong> است.</p>
+<div class="note">این مثال برای آموزش ریاضی است و درباره هیچ آزمون یا بیماری واقعی ادعایی نمی‌کند. در کاربرد پزشکی، تفسیر نتیجه به ویژگی‌های آزمون، جمعیت، شرایط فرد و نظر متخصص وابسته است.</div>
+<p>چرا نتیجه فقط ۱۵٫۴ درصد شد؟ چون آن وضعیت در جمعیت از ابتدا کم‌یاب فرض شده بود. حتی با آزمونی نسبتاً خوب، تعداد افراد زیادی که وضعیت را ندارند می‌تواند باعث شود مثبت‌های کاذب از مثبت‌های واقعی بیشتر شوند.</p></div>
+<div class="blue"><strong>درس مهم:</strong> مثبت شدن یک آزمون، به‌تنهایی به معنی احتمال بسیار زیاد وجود وضعیت نیست. باید شیوع اولیه و نرخ خطای آزمون را هم در نظر گرفت.</div>
+</section>
+<section id="bayes-network"><h2>۴. شبکه بیزی چیست؟</h2>
+<p>شبکه بیزی (Bayesian Network) یک مدل گرافی احتمالاتی است. در آن، هر گره یک متغیر را نشان می‌دهد و پیکان‌ها رابطه وابستگی مستقیم احتمالاتی میان متغیرها را نمایش می‌دهند. این شبکه کمک می‌کند مسئله‌ای با چند عامل مرتبط را به شکل منظم ببینیم.</p>
+<p>به جای آنکه برای هر حالت ممکن یک جدول بسیار بزرگ بسازیم، می‌توانیم روابط مهم میان متغیرها را مشخص کنیم و احتمال‌های لازم را در جدول‌های کوچک‌تر ثبت کنیم.</p>
+<div class="example"><h3>مثال: چرا چمن حیاط خیس شده است؟</h3>
+<p>دو علت ممکن را در نظر بگیریم: باران و روشن بودن آب‌پاش. هر کدام می‌توانند باعث خیس شدن چمن شوند.</p>
+<div class="diagram" aria-label="نمودار ساده شبکه بیزی: باران و آب‌پاش به خیس بودن چمن اثر دارند">
+<div class="node">باران</div><div class="node">آب‌پاش روشن</div>
+</div>
+<div class="diagram"><span class="arrow">↘</span><span class="arrow">↙</span><div class="node">چمن خیس</div></div>
+<p>در این تصویر، باران و آب‌پاش دو گره علت‌مانند هستند و هر دو به گره «چمن خیس» پیکان دارند. اگر چمن خیس باشد، می‌توانیم احتمال باران یا روشن بودن آب‌پاش را دوباره ارزیابی کنیم. اما خیس بودن چمن به‌تنهایی مشخص نمی‌کند کدام علت رخ داده است.</p>
+<div class="note">پیکان در شبکه بیزی، وابستگی احتمالاتیِ تعریف‌شده در مدل را نشان می‌دهد؛ همیشه به معنای رابطه علت و معلولی اثبات‌شده در جهان واقعی نیست.</div></div>
+<h3>اجزای اصلی شبکه</h3>
+<ul><li><strong>گره (Node):</strong> متغیر مورد بررسی؛ مانند باران، آب‌پاش یا خیس بودن چمن.</li><li><strong>یال جهت‌دار (Directed Edge):</strong> نشان می‌دهد در ساختار مدل، کدام متغیر مستقیماً در توزیع احتمال متغیر دیگر نقش دارد.</li><li><strong>جدول احتمال شرطی (Conditional Probability Table یا CPT):</strong> احتمال حالت‌های هر گره را با توجه به وضعیت والدهای آن مشخص می‌کند.</li><li><strong>ساختار گرافی بدون چرخه جهت‌دار:</strong> شبکه بیزی معمولی یک گراف جهت‌دار غیرمدور (DAG) است؛ یعنی با دنبال کردن پیکان‌ها نمی‌توان به نقطه شروع برگشت.</li></ul>
+</section>
+<section id="independence"><h2>۵. استقلال شرطی؛ چه اطلاعاتی واقعاً لازم است؟</h2>
+<p>یکی از ایده‌های مهم شبکه بیزی استقلال شرطی (Conditional Independence) است. معنای ساده آن این است که وقتی یک متغیر مشخص را می‌دانیم، دانستن متغیر دیگری ممکن است دیگر اطلاعات بیشتری درباره متغیر موردنظر به ما ندهد.</p>
+<div class="example"><h3>مثال ساده: چراغ هشدار و صدای موتور</h3>
+<p>فرض کنید هر دو نشانه «چراغ هشدار روشن شده» و «صدای غیرعادی موتور» به وضعیت فنی موتور مربوط‌اند. اگر اطلاعات دقیق و قابل اعتمادی از وضعیت موتور داشته باشیم، ممکن است دانستن یکی از این دو نشانه برای پیش‌بینی دیگری اطلاعات زیادی اضافه نکند. این فقط یک مثال شهودی است؛ استقلال واقعی باید با دانش حوزه و داده بررسی شود.</p></div>
+<p>استقلال شرطی به سازنده مدل کمک می‌کند روابط غیرضروری را حذف کند. این کار می‌تواند تعداد احتمال‌هایی را که باید تعیین یا برآورد شوند کاهش دهد. اما اگر استقلالی را بی‌دلیل فرض کنیم، مدل ممکن است اطلاعات مهمی را نادیده بگیرد.</p>
+</section>
+<section id="inference"><h2>۶. استنتاج در شبکه بیزی چگونه انجام می‌شود؟</h2>
+<p>استنتاج (Inference) یعنی با داشتن بخشی از اطلاعات، احتمال وضعیت متغیرهای دیگر را محاسبه کنیم. برای مثال، اگر چمن خیس است، شبکه می‌تواند احتمال باران و آب‌پاش روشن را برآورد کند.</p>
+<ol class="steps"><li>متغیرها و حالت‌های ممکن آن‌ها را مشخص می‌کنیم.</li><li>روابط احتمالاتی را در قالب گراف تعریف می‌کنیم.</li><li>برای گره‌ها، احتمال‌های اولیه و جدول‌های احتمال شرطی را وارد می‌کنیم.</li><li>شواهد مشاهده‌شده را به شبکه می‌دهیم؛ مثلاً «چمن خیس است».</li><li>شبکه احتمال‌های به‌روزشده متغیرهای موردنظر را محاسبه می‌کند.</li></ol>
+<p>در شبکه‌های کوچک، محاسبه ممکن است با روش‌های دقیق انجام شود. در شبکه‌های بزرگ‌تر، بسته به ساختار و پیچیدگی مدل، ممکن است به روش‌های محاسباتی تقریبی نیاز باشد. بنابراین «داشتن شبکه» به معنی محاسبه فوری و آسان همه احتمال‌ها نیست.</p>
+</section>
+<section id="applications"><h2>۷. شبکه‌های بیزی کجا کاربرد دارند؟</h2>
+<table><thead><tr><th>حوزه</th><th>نمونه کاربرد</th><th>نکته احتیاطی</th></tr></thead><tbody>
+<tr><td>عیب‌یابی فنی</td><td>برآورد احتمال خرابی قطعه با توجه به نشانه‌های دستگاه</td><td>کیفیت حسگر و کامل بودن فهرست علت‌ها مهم است.</td></tr>
+<tr><td>پزشکی و سلامت</td><td>ترکیب نشانه‌ها و نتایج آزمایش برای پشتیبانی از ارزیابی</td><td>جایگزین تشخیص و تصمیم پزشک نیست.</td></tr>
+<tr><td>هواشناسی</td><td>مدل‌سازی وابستگی میان شرایط جوی و رویدادها</td><td>پیش‌بینی به داده و فرض‌های مدل وابسته است.</td></tr>
+<tr><td>مدیریت ریسک</td><td>بررسی ارتباط میان عوامل خطر و پیامدهای احتمالی</td><td>رابطه آماری به‌تنهایی علیت را ثابت نمی‌کند.</td></tr>
+<tr><td>کنترل و پایش</td><td>برآورد وضعیت پنهان سامانه از روی چند مشاهده</td><td>تغییر شرایط محیطی می‌تواند دقت مدل را کاهش دهد.</td></tr>
+</tbody></table>
+</section>
+<section id="limits"><h2>۸. توانایی‌ها و محدودیت‌ها</h2>
+<div class="panel"><h3>چه کارهایی را خوب انجام می‌دهند؟</h3><ul><li>ترکیب چند نشانه و اطلاعات ناقص در یک مدل روشن.</li><li>نمایش وابستگی‌های احتمالاتی به شکلی قابل بررسی.</li><li>به‌روزرسانی احتمال‌ها با ورود شواهد جدید.</li><li>کمک به تحلیل حساسیت: اینکه تغییر یک فرض یا شاهد چه اثری بر نتیجه دارد.</li></ul>
+<h3>چه محدودیت‌هایی دارند؟</h3><ul><li>ساختار و احتمال‌های نادرست، نتیجه گمراه‌کننده می‌سازند.</li><li>داده کم یا جانبدارانه می‌تواند برآوردها را ضعیف کند.</li><li>فرض استقلال شرطی ممکن است در دنیای واقعی درست نباشد.</li><li>شبکه معمولی لزوماً رابطه علّی را اثبات نمی‌کند.</li><li>در شبکه‌های بزرگ، یادگیری ساختار و محاسبه استنتاج می‌تواند دشوار و پرهزینه شود.</li></ul></div>
+<div class="note">احتمال بالا مساوی یقین نیست. خروجی شبکه را باید همراه با فرض‌ها، کیفیت داده، محدوده کاربرد و هزینه خطا تفسیر کرد.</div>
+</section>
+<section id="comparison"><h2>۹. تفاوت استدلال احتمالاتی با منطق قطعی</h2>
+<table><thead><tr><th>ویژگی</th><th>منطق کلاسیک</th><th>استدلال احتمالاتی</th></tr></thead><tbody>
+<tr><td>نوع نتیجه</td><td>در چارچوب مدل، درست یا نادرست</td><td>دارای درجه احتمال یا عدم‌قطعیت</td></tr>
+<tr><td>اطلاعات ناقص</td><td>ممکن است برای نتیجه‌گیری کافی نباشد</td><td>می‌تواند با شواهد ناقص کار کند</td></tr>
+<tr><td>مثال</td><td>اگر همه انسان‌ها فانی‌اند و علی انسان است، علی فانی است.</td><td>با دیدن دود، احتمال آتش را افزایش می‌دهیم؛ اما علت‌های دیگر را هم در نظر می‌گیریم.</td></tr>
+<tr><td>محدودیت</td><td>وابسته به درستی مقدمات و قواعد</td><td>وابسته به مدل، داده و برآورد احتمال‌ها</td></tr>
+</tbody></table>
+<p>این دو رویکرد الزاماً رقیب یکدیگر نیستند. در یک سامانه واقعی ممکن است قواعد قطعی برای برخی بخش‌ها و مدل احتمالاتی برای بخش‌هایی با عدم‌قطعیت به کار رود.</p>
+</section>
+<section id="practice"><div class="exercise"><h2>۱۰. تمرین کاربردی</h2>
+<h3>مسئله: عیب‌یابی یک پمپ آب</h3>
+<p>پمپی روشن نمی‌شود. سه فرضیه اولیه در نظر گرفته شده است: قطع برق، خرابی خازن و گیرپاژ مکانیکی. نشانه مشاهده‌شده این است که هنگام فرمان روشن شدن، هیچ صدایی از پمپ شنیده نمی‌شود.</p>
+<p><strong>وظیفه شما:</strong></p>
+<ol><li>آیا این نشانه به‌تنهایی خرابی خازن را ثابت می‌کند؟ چرا؟</li><li>دو علت دیگر را نام ببرید که می‌توانند همین نشانه را ایجاد کنند.</li><li>یک نشانه یا آزمون ایمن و مرتبط پیشنهاد کنید که بتواند میان فرضیه‌ها تمایز ایجاد کند.</li><li>توضیح دهید چرا برای محاسبه احتمال عددی هر فرضیه به داده یا تجربه ثبت‌شده نیاز داریم.</li></ol>
+<details><summary>مشاهده پاسخ نمونه و راهنمای ارزیابی</summary><div class="answer">
+<p>۱. خیر. بی‌صدا بودن پمپ می‌تواند با قطع برق، خرابی مدار فرمان، اتصال نامناسب، خرابی خازن در برخی موتور‌ها یا عوامل دیگر سازگار باشد؛ یک نشانه معمولاً چند توضیح ممکن دارد.</p>
+<p>۲. قطع برق ورودی یا مشکل مدار فرمان دو احتمال دیگرند. گیرپاژ مکانیکی نیز ممکن است در بعضی شرایط با نشانه‌های دیگری مانند صدای وزوز یا عمل کردن حفاظت همراه شود، اما نباید از روی یک علامت حکم قطعی داد.</p>
+<p>۳. بررسی وجود ولتاژ ورودی توسط فرد واجد صلاحیت، بررسی وضعیت حفاظت و مدار فرمان، و سپس آزمون‌های تخصصی مطابق دستورالعمل سازنده می‌تواند کمک کند. کار با برق و تجهیزات دوار باید با رعایت ایمنی و توسط فرد صلاحیت‌دار انجام شود.</p>
+<p>۴. برای عدد دادن باید بدانیم در شرایط مشابه، هر علت چند بار رخ داده و این نشانه در هر حالت با چه فراوانی دیده شده است. بدون چنین داده یا برآورد مستندی، درصدها صرفاً حدس خواهند بود.</p>
+<p><strong>راهنمای ارزیابی (۱۰ امتیاز):</strong> تشخیص غیرقطعی بودن نشانه ۲؛ ارائه دو فرضیه جایگزین ۲؛ پیشنهاد بررسی ایمن و تمایزبخش ۳؛ توضیح نیاز به داده برای احتمال عددی ۳.</p>
+</div></details></div></section>
+<section id="quiz"><div class="quiz"><h2>۱۱. خودسنجی</h2>
+<p>برای هر پرسش ابتدا خودتان پاسخ دهید و سپس پاسخ تشریحی را باز کنید.</p>
+<h3>پرسش ۱</h3><p>احتمال شرطی چه چیزی را بیان می‌کند؟</p>
+<details><summary>پاسخ و توضیح</summary><div class="answer">احتمال یک رویداد با فرض دانستن رویداد یا اطلاعات دیگر. شرط، فضای اطلاعاتی مسئله را تغییر می‌دهد.</div></details>
+<h3>پرسش ۲</h3><p>چرا مثبت شدن یک آزمون لزوماً به معنی احتمال بسیار زیاد وجود وضعیت موردنظر نیست؟</p>
+<details><summary>پاسخ و توضیح</summary><div class="answer">زیرا باید احتمال اولیه یا شیوع، حساسیت آزمون و نرخ مثبت کاذب را هم در نظر گرفت. قضیه بیز این اطلاعات را با هم ترکیب می‌کند.</div></details>
+<h3>پرسش ۳</h3><p>در شبکه بیزی، گره و پیکان چه چیزی را نمایش می‌دهند؟</p>
+<details><summary>پاسخ و توضیح</summary><div class="answer">گره یک متغیر را نشان می‌دهد و پیکان وابستگی مستقیم احتمالاتی تعریف‌شده در مدل را میان دو متغیر نشان می‌دهد؛ نه لزوماً علیت اثبات‌شده.</div></details>
+<h3>پرسش ۴</h3><p>جدول احتمال شرطی چه کاربردی دارد؟</p>
+<details><summary>پاسخ و توضیح</summary><div class="answer">احتمال حالت‌های یک گره را با توجه به حالت گره‌های والد آن مشخص می‌کند.</div></details>
+<h3>پرسش ۵</h3><p>اگر ساختار شبکه یا احتمال‌های آن نادرست باشند، آیا خروجی می‌تواند گمراه‌کننده شود؟</p>
+<details><summary>پاسخ و توضیح</summary><div class="answer">بله. محاسبه دقیق روی مدل نادرست، نتیجه درست درباره جهان واقعی را تضمین نمی‌کند. اعتبار مدل و داده‌های آن باید ارزیابی شود.</div></details>
+</div></section>
+<section id="summary"><div class="summary"><h2>۱۲. جمع‌بندی</h2>
+<ul><li>استدلال احتمالاتی برای فکر کردن در شرایط اطلاعات ناقص و عدم‌قطعیت به کار می‌رود.</li><li>احتمال شرطی، احتمال را با توجه به اطلاعاتی که از قبل داریم بیان می‌کند.</li><li>قضیه بیز کمک می‌کند باور یا برآورد خود را با مشاهده شواهد تازه به‌روزرسانی کنیم.</li><li>شبکه بیزی مجموعه‌ای از متغیرها و وابستگی‌های احتمالاتی آن‌ها را در قالب یک گراف جهت‌دار غیرمدور نمایش می‌دهد.</li><li>کیفیت نتیجه به کیفیت ساختار، داده‌ها و فرض‌های مدل وابسته است.</li></ul>
+<div class="good"><strong>اگر فقط یک نکته را به خاطر بسپارید:</strong> یک نشانه به‌تنهایی معمولاً یک علت را ثابت نمی‌کند. استدلال احتمالاتی یعنی چند توضیح ممکن را در نظر بگیریم، شواهد را بسنجیم و میزان اطمینان خود را با احتیاط به‌روز کنیم.</div>
+<h3>برای ادامه مطالعه</h3>
+<p>برای فهم بهتر این درس، مرور مفاهیم «داده، مدل، ویژگی و پارامتر» در FND-05 مفید است. در قلمرو کلاسیک، درس CLS-07 به بازی‌ها، تصمیم‌گیری رقابتی و روش‌های بهینه‌سازی می‌پردازد.</p>
+<div class="lesson-nav"><a href="index.html">بازگشت به قلمرو کلاسیک ←</a><a href="game-playing-and-optimization.html">درس بعدی: CLS-07 ←</a></div>
+</div></section>
+<section id="sources"><h2>۱۳. منابع و مطالعه بیشتر</h2>
+<ul>
+<li>Russell, S. & Norvig, P. <em>Artificial Intelligence: A Modern Approach</em>, 4th edition. بخش‌های مربوط به probabilistic reasoning و Bayesian networks.</li>
+<li><a href="https://www.cs.cmu.edu/~15281/" target="_blank" rel="noopener noreferrer">Carnegie Mellon University — Introduction to Artificial Intelligence</a>؛ مباحث استدلال احتمالاتی و مدل‌سازی.</li>
+<li><a href="https://www.cs.cornell.edu/home/kleinber/networks-book/" target="_blank" rel="noopener noreferrer">Networks, Crowds, and Markets</a>؛ برای آشنایی تکمیلی با مدل‌های شبکه‌ای (نه جایگزین متن اصلی این درس).</li>
+<li><a href="https://www.bnlearn.com/" target="_blank" rel="noopener noreferrer">bnlearn</a>؛ مستندات و منابع تکمیلی درباره یادگیری و تحلیل شبکه‌های بیزی.</li>
+</ul>
+<p class="small">این درس برای آموزش مفهومی و مقدماتیِ سطح متوسط نوشته شده است. مثال‌های عددی، فرضی و آموزشی‌اند. تاریخ بازبینی: ژانویه ۲۰۲۷.</p>
+</section>
+</main>
+<footer><div class="container">
+<div>هوش مصنوعی؛ از افسانه تا واقعیت</div>
+<div><a href="index.html">قلمرو روش‌ها و رویکردهای کلاسیک</a> | <a href="../index.html">مرکز آموزش</a></div>
+<a class="contact" href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer">ارتباط با مدرس</a>
+</div></footer>
+<button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">فهرست درس</button>
+<nav class="index-panel" id="indexPanel" aria-label="فهرست بخش‌های درس" aria-hidden="true">
+<h2>فهرست درس</h2><ul>
+<li><a href="#start">شروع و هدف‌های یادگیری</a></li><li><a href="#uncertainty">نیاز به استدلال احتمالاتی</a></li><li><a href="#conditional">احتمال شرطی</a></li><li><a href="#bayes">قضیه بیز</a></li><li><a href="#bayes-network">شبکه بیزی</a></li><li><a href="#independence">استقلال شرطی</a></li><li><a href="#inference">استنتاج در شبکه</a></li><li><a href="#applications">کاربردها</a></li><li><a href="#limits">توانایی‌ها و محدودیت‌ها</a></li><li><a href="#comparison">مقایسه با منطق قطعی</a></li><li><a href="#practice">تمرین کاربردی</a></li><li><a href="#quiz">خودسنجی</a></li><li><a href="#summary">جمع‌بندی</a></li><li><a href="#sources">منابع</a></li>
+</ul><button class="close" id="indexClose" type="button">بستن فهرست</button>
+</nav>
+<script>
+(function(){
+ const toggle=document.getElementById("indexToggle"),panel=document.getElementById("indexPanel"),close=document.getElementById("indexClose");
+ function openPanel(){panel.classList.add("open");panel.setAttribute("aria-hidden","false");toggle.setAttribute("aria-expanded","true");}
+ function closePanel(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");toggle.setAttribute("aria-expanded","false");}
+ toggle.addEventListener("click",()=>panel.classList.contains("open")?closePanel():openPanel());
+ close.addEventListener("click",()=>{closePanel();toggle.focus();});
+ panel.querySelectorAll("a").forEach(a=>a.addEventListener("click",closePanel));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open")){closePanel();toggle.focus();}});
+ document.addEventListener("click",e=>{if(!panel.contains(e.target)&&!toggle.contains(e.target))closePanel();});
+})();
+</script>
+</body>
+</html>
