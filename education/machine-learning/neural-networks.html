@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="درس ML-06 درباره مبانی شبکه‌های عصبی مصنوعی؛ نورون، وزن، بایاس، تابع فعال‌سازی، انتشار رو به جلو، تابع زیان، پس‌انتشار خطا و گرادیان نزولی.">
+<meta name="theme-color" content="#10243e">
+<title>ML-06 | مبانی شبکه‌های عصبی مصنوعی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy:#10243e;--navy2:#1c3858;--ink:#202a36;--text:#344255;--muted:#5c6b7b;
+ --gold:#f3c45d;--orange:#d97722;--line:#dce3ea;--paper:#fff;--soft:#f4f7fa;
+ --bluebg:#edf4fb;--green:#176344;--greenbg:#eaf5ef;--amber:#82520c;--amberbg:#fff5df;
+ --red:#8c3030;--redbg:#fff0ef;--shadow:0 5px 18px rgba(16,36,62,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#f7f9fb;color:var(--text);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:18px;line-height:2.05}
+a{color:#174f7c;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button,input{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e18a28;outline-offset:3px}
+.skip{position:absolute;right:12px;top:-70px;z-index:2000;background:#fff;color:#111;padding:10px 15px;border-radius:8px}
+.skip:focus{top:10px}
+.container{width:min(1080px,calc(100% - 36px));margin:auto}
+.top{background:var(--navy);color:#fff}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{color:#fff;font-size:19px;font-weight:800;line-height:1.5}
+.brand small{display:block;color:#d5dfeb;font-size:14px;font-weight:500}
+.back{color:#ffe09a;font-size:16px;font-weight:700}
+.hero{background:linear-gradient(135deg,#10243e,#254c70);color:#fff;padding:42px 0 38px}
+.crumb{font-size:15px;color:#dce8f3;margin-bottom:12px}
+.crumb a{color:#ffe09a}
+.eyebrow{display:inline-block;background:#ffffff1c;border:1px solid #ffffff4d;border-radius:30px;padding:4px 13px;font-size:15px}
+h1{font-size:clamp(29px,5vw,42px);line-height:1.55;margin:14px 0 8px;color:#fff}
+.hero p{max-width:850px;margin:0;color:#edf3f8;font-size:19px}
+.facts{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.fact{border:1px solid #ffffff55;border-radius:8px;padding:5px 12px;font-size:15px;color:#fff}
+main{padding:24px 0 50px}
+section{margin:0 0 22px;scroll-margin-top:90px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:25px;box-shadow:var(--shadow)}
+h2{font-size:26px;line-height:1.7;color:var(--navy);margin:0 0 14px}
+h3{font-size:21px;line-height:1.75;color:var(--navy);margin:23px 0 8px}
+p{margin:9px 0}
+ul,ol{padding-right:26px;margin:8px 0}
+li{margin:5px 0}
+.meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.meta{background:var(--soft);border-radius:9px;padding:12px 15px;font-size:16px}
+.meta strong{color:var(--navy)}
+.callout{padding:16px 18px;border-right:5px solid var(--orange);background:#fff8ef;border-radius:9px;margin:17px 0}
+.callout.blue{border-color:#4679a5;background:var(--bluebg)}
+.callout.green{border-color:#25805b;background:var(--greenbg)}
+.callout.red{border-color:#b34b45;background:var(--redbg)}
+.callout strong{color:var(--navy)}
+.small{font-size:15px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:17px;background:#fff}
+.card h3{margin:0 0 7px;font-size:19px}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:16px;line-height:1.9}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top}
+th{background:#edf2f7;color:var(--navy);font-weight:800}
+.math{direction:ltr;text-align:center;unicode-bidi:isolate;display:block;overflow-x:auto;padding:12px;background:#f3f6f9;border:1px solid var(--line);border-radius:9px;color:#172c43;font-family:Cambria,"Times New Roman",serif;font-size:20px;margin:12px 0}
+.diagram{background:#f5f8fb;border:1px solid var(--line);border-radius:12px;padding:16px;margin:15px 0;overflow-x:auto}
+.diagram-row{display:flex;align-items:center;justify-content:center;gap:9px;min-width:560px;direction:ltr}
+.node{border:2px solid #7894ae;background:#fff;border-radius:10px;padding:12px 14px;text-align:center;color:#19344f;min-width:100px;font-size:15px;line-height:1.6}
+.node strong{display:block;font-size:16px}
+.arrow{font-size:25px;color:#b36b1d}
+.diagram-caption{text-align:center;font-size:14px;color:var(--muted);margin-top:9px}
+.steps{counter-reset:step;list-style:none;padding:0}
+.steps li{counter-increment:step;position:relative;padding:7px 49px 7px 0;margin:7px 0}
+.steps li:before{content:counter(step);position:absolute;right:0;top:7px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;text-align:center;line-height:34px;font-weight:800}
+details{border:1px solid var(--line);border-radius:10px;background:#fff;margin:12px 0;padding:12px 15px}
+summary{cursor:pointer;color:var(--navy);font-weight:800}
+details[open] summary{margin-bottom:9px}
+.quiz-question{padding:15px 0;border-bottom:1px solid var(--line)}
+.quiz-question:last-child{border:0}
+.quiz-question p{font-weight:700;color:var(--ink)}
+.quiz-question label{display:block;padding:5px 8px;border-radius:7px;cursor:pointer;font-size:16px}
+.quiz-question label:hover{background:var(--soft)}
+.quiz-question input{margin-left:8px;accent-color:var(--navy)}
+.feedback{margin-top:8px;padding:9px 12px;border-radius:8px;font-size:15px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--greenbg);color:var(--green)}
+.feedback.bad{background:var(--amberbg);color:var(--amber)}
+.quiz-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+.primary{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;font-weight:800}
+.primary:hover{background:var(--navy2)}
+.result{font-weight:800;color:var(--navy)}
+footer{background:#0b192b;color:#d5dde6;text-align:center;padding:24px 0;font-size:16px}
+footer a{color:#ffe09a}
+.contact{display:inline-block;border:1px solid #718096;border-radius:8px;padding:7px 14px;margin-top:8px}
+.index-toggle{position:fixed;z-index:1000;left:16px;bottom:16px;border:0;border-radius:10px;background:var(--navy);color:#fff;padding:12px 17px;font-weight:800;cursor:pointer;box-shadow:0 5px 18px #10243e33}
+.index-panel{position:fixed;z-index:999;left:16px;bottom:76px;width:min(360px,calc(100vw - 32px));max-height:72vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 35px #10243e33;padding:17px;display:none}
+.index-panel.open{display:block}
+.index-panel h2{font-size:20px;margin:0 0 9px}
+.index-panel ul{margin:0}
+.index-panel li{font-size:15px;margin:5px 0}
+.index-close{margin-top:12px;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:9px;cursor:pointer;color:var(--navy)}
+@media(max-width:700px){
+ body{font-size:17px;line-height:2}
+ .container{width:min(100% - 26px,1080px)}
+ .nav{align-items:flex-start;justify-content:center;flex-direction:column;padding:12px 0;gap:3px}
+ .hero{padding:30px 0}
+ .panel{padding:18px}
+ .meta-grid,.two-col{grid-template-columns:1fr}
+ h2{font-size:23px}
+ h3{font-size:19px}
+ table{font-size:14px}
+ th,td{padding:8px}
+ .index-toggle{left:10px;bottom:10px}
+ .index-panel{left:10px;bottom:68px;width:calc(100vw - 20px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header class="top">
+ <div class="container nav">
+  <a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></a>
+  <a class="back" href="index.html">بازگشت به قلمرو یادگیری ماشین ←</a>
+ </div>
+</header>
+<main id="main" class="container">
+ <section class="hero" id="top">
+  <div class="crumb"><a href="../index.html">مرکز آموزش</a> / <a href="index.html">یادگیری ماشین و شبکه‌های عصبی</a> / ML-06</div>
+  <span class="eyebrow">درس ششم از قلمرو یادگیری ماشین | سطح متوسط</span>
+  <h1>مبانی شبکه‌های عصبی مصنوعی</h1>
+  <p>در این درس می‌بینیم یک شبکه عصبی مصنوعی از چه اجزایی ساخته شده، چگونه از ورودی به خروجی می‌رسد و چطور با بررسی خطا و اصلاح تدریجی پارامترهایش آموزش می‌بیند. هدف، فهم سازوکار پایه است؛ نه ورود به جزئیات سنگین ریاضی یا معماری‌های پیشرفته.</p>
+  <div class="facts">
+   <span class="fact">سطح: متوسط</span><span class="fact">پیش‌نیاز: ML-01 و جبر و تابع مقدماتی</span><span class="fact">مسیر پیشنهادی: حدود ۴۵ تا ۶۰ دقیقه</span>
+  </div>
+ </section>
+
+ <section class="panel" id="goals">
+  <h2>در این درس چه یاد می‌گیریم؟</h2>
+  <p>پس از مطالعه، انتظار می‌رود بتوانید:</p>
+  <ul>
+   <li>توضیح دهید شبکه‌های عصبی مصنوعی با چه ایده‌ای شکل گرفته‌اند و چرا نباید آن‌ها را نسخه‌ای از مغز انسان دانست.</li>
+   <li>اجزای یک نورون مصنوعی، یعنی ورودی، وزن، بایاس و تابع فعال‌سازی را شناسایی کنید.</li>
+   <li>تفاوت لایه ورودی، پنهان و خروجی را توضیح دهید.</li>
+   <li>مسیر انتشار رو به جلو و تولید پیش‌بینی را شرح دهید.</li>
+   <li>نقش تابع زیان، پس‌انتشار خطا و گرادیان نزولی را در آموزش شبکه بیان کنید.</li>
+   <li>اثر نرخ یادگیری، کیفیت داده، ظرفیت مدل و منظم‌سازی را در حد مقدماتی تشخیص دهید.</li>
+  </ul>
+  <div class="meta-grid">
+   <div class="meta"><strong>پیش‌نیاز دانشی:</strong> آشنایی مقدماتی با داده، ویژگی، مدل و مفهوم یادگیری ماشین در ML-01.</div>
+   <div class="meta"><strong>پیش‌نیاز ریاضی:</strong> جمع و ضرب، مفهوم تابع و خواندن یک رابطه ساده؛ مشتق‌گیری پیشرفته لازم نیست.</div>
+   <div class="meta"><strong>روش مطالعه:</strong> ابتدا بخش‌های شهودی را بخوانید؛ سپس مثال عددی و توضیح فنی را دنبال کنید.</div>
+   <div class="meta"><strong>مرز این درس:</strong> معماری‌های عمیق مانند CNN، RNN و Transformer در ML-07 بررسی می‌شوند.</div>
+  </div>
+ </section>
+
+ <section class="panel" id="why">
+  <h2>۱. چرا شبکه‌های عصبی مصنوعی به وجود آمدند؟</h2>
+  <p>بعضی مسئله‌ها را نمی‌توان به‌سادگی با چند قانون ثابت و از پیش نوشته‌شده حل کرد. برای نمونه، تشخیص اینکه یک تصویر شامل گربه است یا سگ، فقط با نوشتن چند شرط ساده درباره رنگ و شکل دشوار است؛ چون تصویرها بسیار متنوع‌اند و ظاهر یک شیء از زاویه‌ها و شرایط مختلف تغییر می‌کند.</p>
+  <p>در یادگیری ماشین، به‌جای آنکه همه قواعد تشخیص را دستی بنویسیم، نمونه‌هایی از داده را به الگوریتم می‌دهیم تا پارامترهای یک مدل را طوری تنظیم کند که الگوهای مفید را بیاموزد. شبکه عصبی مصنوعی یکی از خانواده‌های مدل‌های یادگیری ماشین است که از واحدهای محاسباتی ساده و ارتباط میان آن‌ها تشکیل می‌شود.</p>
+  <p>ایده شبکه‌های عصبی تا اندازه‌ای از مطالعه سیستم عصبی زیستی الهام گرفته است: واحدهایی به هم متصل‌اند و پردازش اطلاعات در شبکه‌ای از ارتباط‌ها انجام می‌شود. اما این الهام به معنی بازسازی دقیق مغز نیست. نورون مصنوعی یک مدل ریاضی بسیار ساده‌شده است، نه یک سلول عصبی زنده.</p>
+  <div class="callout blue"><strong>نکته کلیدی:</strong> شبکه عصبی مصنوعی را باید یک روش محاسباتی برای یادگیری رابطه‌ها و الگوها بدانیم؛ نه مغزی کوچک درون رایانه.</div>
+ </section>
+
+ <section class="panel" id="brain">
+  <h2>۲. مقایسه‌ای محتاطانه میان مغز انسان و شبکه عصبی مصنوعی</h2>
+  <p>مقایسه با مغز برای ساختن یک تصویر ذهنی اولیه مفید است؛ به شرط آنکه شباهت‌های کلی را با یکسان‌بودن سازوکارها اشتباه نگیریم.</p>
+  <table>
+   <thead><tr><th>در سیستم عصبی زیستی</th><th>در مدل عصبی مصنوعی</th><th>حد این تشبیه</th></tr></thead>
+   <tbody>
+    <tr><td>دندریت‌ها در دریافت پیام‌های ورودی از سلول‌های دیگر نقش دارند.</td><td>ورودی‌ها مقادیر عددی‌اند که به نورون داده می‌شوند.</td><td>ورودی عددی، پیام الکتروشیمیایی زیستی نیست.</td></tr>
+    <tr><td>سیناپس‌ها محل ارتباط نورون‌ها هستند و قدرت و ویژگی ارتباط می‌تواند تغییر کند.</td><td>وزن (Weight) میزان اثر هر ورودی را در محاسبه تنظیم می‌کند.</td><td>وزن یک پارامتر عددی است؛ سیناپس ساختاری زیستی و پیچیده است.</td></tr>
+    <tr><td>نورون زیستی ورودی‌ها را در بستر سازوکارهای الکتریکی و شیمیایی پردازش می‌کند.</td><td>نورون مصنوعی معمولاً مجموع وزن‌دار ورودی‌ها را با بایاس محاسبه می‌کند.</td><td>این جمع ریاضی، مدل ساده‌شده‌ای از پردازش است.</td></tr>
+    <tr><td>آکسون در انتقال پیام عصبی به سلول‌های دیگر نقش دارد.</td><td>خروجی یک نورون به واحدها یا لایه‌های بعدی فرستاده می‌شود.</td><td>خروجی عددی شبکه معادل پالس عصبی نیست.</td></tr>
+   </tbody>
+  </table>
+  <div class="two-col">
+   <div class="card"><h3>شباهت در سطح ایده</h3><p>در هر دو، تعداد زیادی واحد از راه ارتباط‌هایی به هم پیوند دارند و رفتار کل سامانه فقط به یک واحد منفرد محدود نیست.</p></div>
+   <div class="card"><h3>تفاوت در سازوکار</h3><p>مغز سامانه‌ای زنده، الکتروشیمیایی، پویا و چندلایه از نظر ساختار و عملکرد است؛ شبکه مصنوعی بر عملیات ریاضی و اجرای محاسباتی تکیه دارد.</p></div>
+  </div>
+  <p>یادگیری مغز را نیز نباید فقط به قوی‌تر یا ضعیف‌تر شدن ارتباط سیناپسی فروکاست. تغییرات سیناپسی، فعالیت‌های شیمیایی، تغییر در ساختار ارتباط‌ها و سازوکارهای تنظیمی دیگر در یادگیری زیستی نقش دارند. در مقابل، در شبکه‌های مصنوعی متداولی که در این درس بررسی می‌کنیم، آموزش عمدتاً با تنظیم پارامترهای عددی مانند وزن‌ها و بایاس‌ها انجام می‌شود.</p>
+  <div class="callout"><strong>پرسش برای مکث:</strong> اگر شبکه‌های عصبی مصنوعی از مغز الهام گرفته‌اند، چرا ممکن است برای یادگیری تشخیص یک شیء به هزاران یا میلیون‌ها نمونه نیاز داشته باشند، درحالی‌که انسان گاهی با چند نمونه مفهوم آن را می‌آموزد؟ این پرسش یادآور تفاوت یادگیری زیستی و روش‌های رایج یادگیری ماشین است؛ پاسخ آن به عوامل متعددی مانند نوع مسئله، داده، تجربه قبلی و سازوکار یادگیری وابسته است.</div>
+ </section>
+
+ <section class="panel" id="neuron">
+  <h2>۳. نورون مصنوعی؛ واحد محاسباتی پایه</h2>
+  <p>فرض کنید می‌خواهیم از روی چند نشانه، احتمال بروز وضعیت غیرعادی در یک موتور الکتریکی را برآورد کنیم. ورودی‌های نمونه می‌توانند دمای یاتاقان، مقدار لرزش و جریان مصرفی باشند. یک نورون مصنوعی این ورودی‌ها را دریافت می‌کند و با توجه به وزن هرکدام، یک مقدار خروجی محاسبه می‌کند.</p>
+  <p>در ساده‌ترین مدل، ابتدا ورودی‌ها در وزن‌هایشان ضرب و با هم جمع می‌شوند؛ سپس بایاس به نتیجه افزوده می‌شود:</p>
+  <span class="math">z = w₁x₁ + w₂x₂ + … + wₙxₙ + b</span>
+  <p>در این رابطه، <bdi dir="ltr">x</bdi>ها ورودی‌ها، <bdi dir="ltr">w</bdi>ها وزن‌ها و <bdi dir="ltr">b</bdi> بایاس هستند. مقدار <bdi dir="ltr">z</bdi> هنوز خروجی نهایی نورون نیست؛ آن را به تابع فعال‌سازی می‌دهیم:</p>
+  <span class="math">y = f(z)</span>
+  <table>
+   <thead><tr><th>جزء</th><th>معنای ساده</th><th>نقش</th></tr></thead>
+   <tbody>
+    <tr><td>ورودی (Input)</td><td>اطلاعاتی که به نورون می‌رسد</td><td>نماینده ویژگی‌های نمونه است.</td></tr>
+    <tr><td>وزن (Weight)</td><td>ضریب اثر هر ورودی</td><td>مشخص می‌کند هر ورودی در محاسبه چه سهمی دارد.</td></tr>
+    <tr><td>بایاس (Bias)</td><td>یک مقدار قابل تنظیم مستقل از ورودی‌ها</td><td>امکان جابه‌جایی مقدار محاسبه‌شده را فراهم می‌کند.</td></tr>
+    <tr><td>تابع فعال‌سازی (Activation Function)</td><td>تابعی که روی مقدار محاسبه‌شده اعمال می‌شود</td><td>خروجی نورون را تعیین می‌کند و در بسیاری از شبکه‌ها امکان مدل‌کردن رابطه‌های غیرخطی را فراهم می‌سازد.</td></tr>
+    <tr><td>خروجی (Output)</td><td>نتیجه محاسبه نورون</td><td>می‌تواند ورودی نورون یا لایه بعدی باشد.</td></tr>
+   </tbody>
+  </table>
+  <div class="callout blue"><strong>وزن به‌تنهایی اهمیت یک ویژگی در جهان واقعی را اثبات نمی‌کند.</strong> وزن بخشی از یک مدل است و معنای آن به مقیاس داده، معماری، سایر وزن‌ها و روش آموزش وابسته است. برای مثال، اگر دما و لرزش با واحدها و مقیاس‌های متفاوت وارد مدل شوند، مقایسه مستقیم وزن‌ها می‌تواند گمراه‌کننده باشد.</div>
+ </section>
+
+ <section class="panel" id="activation">
+  <h2>۴. تابع فعال‌سازی چه می‌کند؟</h2>
+  <p>تابع فعال‌سازی (Activation Function) مقدار <bdi dir="ltr">z</bdi> را به خروجی نورون تبدیل می‌کند. انتخاب تابع به نوع لایه و مسئله بستگی دارد. سه نمونه پرکاربرد را در سطح مقدماتی می‌بینیم:</p>
+  <div class="two-col">
+   <div class="card"><h3>پله‌ای (Step)</h3><p>خروجی را بر اساس عبور از یک آستانه به دو حالت محدود می‌کند. برای توضیح مفهوم تصمیم آستانه‌ای ساده است، اما در آموزش بسیاری از شبکه‌های امروزی به دلیل مشتق‌پذیری نامناسب کاربرد اصلی ندارد.</p></div>
+   <div class="card"><h3>سیگموید (Sigmoid)</h3><p>مقدار را به بازه صفر تا یک می‌برد. در برخی خروجی‌های دودویی کاربرد دارد؛ اما در لایه‌های پنهان عمیق ممکن است با مشکل گرادیان‌های بسیار کوچک روبه‌رو شود.</p><span class="math">σ(z) = 1 / (1 + e⁻ᶻ)</span></div>
+   <div class="card"><h3>ReLU</h3><p>برای ورودی منفی خروجی صفر و برای ورودی مثبت همان مقدار را برمی‌گرداند. سادگی و رفتار آن باعث شده در بسیاری از لایه‌های پنهان شبکه‌های متداول استفاده شود.</p><span class="math">ReLU(z) = max(0, z)</span></div>
+   <div class="card"><h3>Softmax</h3><p>در یک لایه خروجی چندکلاسه، مجموعه‌ای از امتیازها را به مقادیری بین صفر و یک تبدیل می‌کند که مجموعشان یک است. این مقادیر در شرایط مناسب می‌توانند به‌عنوان توزیع احتمال تفسیر شوند.</p></div>
+  </div>
+  <p>وجود تابع فعال‌سازی غیرخطی اهمیت زیادی دارد. اگر چند لایه فقط تبدیل‌های خطی انجام دهند، ترکیب آن‌ها همچنان یک تبدیل خطی خواهد بود؛ در نتیجه افزودن لایه‌های بیشتر به‌تنهایی توان مدل‌کردن رابطه‌های غیرخطی را ایجاد نمی‌کند.</p>
+ </section>
+
+ <section class="panel" id="layers">
+  <h2>۵. شبکه از چه لایه‌هایی تشکیل می‌شود؟</h2>
+  <p>وقتی نورون‌ها در چند مرحله به هم متصل شوند، شبکه‌ای از لایه‌ها شکل می‌گیرد. در یک نمایش ساده، سه نوع لایه را از هم جدا می‌کنیم:</p>
+  <div class="diagram" role="img" aria-label="نمای شماتیک شبکه عصبی شامل لایه ورودی، یک لایه پنهان و لایه خروجی">
+   <div class="diagram-row">
+    <div class="node"><strong>لایه ورودی</strong>دما، لرزش، جریان</div><div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><strong>لایه پنهان</strong>ترکیب ویژگی‌ها</div><div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><strong>لایه خروجی</strong>امتیاز وضعیت</div>
+   </div>
+   <div class="diagram-caption">نمای مفهومی و ساده‌شده؛ تعداد نورون‌ها و اتصالات در شبکه‌های واقعی می‌تواند بسیار بیشتر باشد.</div>
+  </div>
+  <ul>
+   <li><strong>لایه ورودی (Input Layer):</strong> مقادیر ویژگی‌ها را دریافت می‌کند. معمولاً خود این لایه محاسبه پیچیده‌ای انجام نمی‌دهد.</li>
+   <li><strong>لایه پنهان (Hidden Layer):</strong> ترکیب‌های محاسباتی را انجام می‌دهد و بازنمایی‌هایی از داده می‌سازد که برای مسئله مفیدند.</li>
+   <li><strong>لایه خروجی (Output Layer):</strong> نتیجه نهایی مورد نیاز مسئله را تولید می‌کند؛ مثلاً یک مقدار عددی یا امتیاز مربوط به هر کلاس.</li>
+  </ul>
+  <p>به لایه‌ای «پنهان» می‌گوییم چون مستقیماً ورودی خام یا خروجی نهایی مسئله نیست؛ نه اینکه عملکرد آن رازآلود یا غیرقابل بررسی باشد. تعداد لایه‌ها، تعداد نورون‌ها و نحوه اتصال آن‌ها بخشی از طراحی معماری شبکه است.</p>
+ </section>
+
+ <section class="panel" id="forward">
+  <h2>۶. انتشار رو به جلو؛ از ورودی تا پیش‌بینی</h2>
+  <p>انتشار رو به جلو (Forward Propagation) یعنی داده از لایه ورودی عبور کند، محاسبات نورون‌ها در لایه‌های بعدی انجام شود و در پایان خروجی شبکه به دست آید. در این مرحله، شبکه با پارامترهای فعلی خود پیش‌بینی می‌کند؛ هنوز چیزی را اصلاح نکرده‌ایم.</p>
+  <ol class="steps">
+   <li>ویژگی‌های یک نمونه به لایه ورودی داده می‌شوند.</li>
+   <li>هر نورون، ورودی‌های وزن‌دار را جمع می‌کند و بایاس را می‌افزاید.</li>
+   <li>تابع فعال‌سازی روی حاصل محاسبه اعمال می‌شود.</li>
+   <li>خروجی نورون‌ها به لایه بعد می‌رود تا همین روند تکرار شود.</li>
+   <li>لایه خروجی، پیش‌بینی شبکه را تولید می‌کند.</li>
+  </ol>
+  <h3>مثال عددی ساده: یک نورون</h3>
+  <p>فرض کنید دو ورودی مقیاس‌بندی‌شده داریم: دما <bdi dir="ltr">x₁=0.6</bdi> و لرزش <bdi dir="ltr">x₂=0.8</bdi>. وزن‌ها به‌ترتیب <bdi dir="ltr">w₁=0.5</bdi> و <bdi dir="ltr">w₂=0.25</bdi> و بایاس <bdi dir="ltr">b=-0.1</bdi> هستند. برای سادگی از سیگموید استفاده می‌کنیم.</p>
+  <span class="math">z = (0.5 × 0.6) + (0.25 × 0.8) − 0.1 = 0.4</span>
+  <span class="math">y = σ(0.4) ≈ 0.599</span>
+  <p>پس خروجی نورون حدود ۰٫۵۹۹ است. اگر این نورون به‌عنوان خروجی یک مدل دودویی طراحی شده باشد، می‌توان آن را امتیازی نزدیک به ۰٫۶ تفسیر کرد؛ اما فقط در صورتی که طراحی، آموزش و کالیبراسیون مدل این تفسیر را پشتیبانی کند. این عدد به‌تنهایی اثبات نمی‌کند که موتور واقعاً ۵۹٫۹ درصد احتمال خرابی دارد.</p>
+  <div class="callout"><strong>محدودیت مثال:</strong> این محاسبه آموزشی و فرضی است؛ نه مدل تشخیص خرابی تأییدشده. در یک سامانه واقعی باید داده معتبر، تعریف دقیق برچسب، ارزیابی مستقل و بررسی هزینه خطاها وجود داشته باشد.</div>
+ </section>
+
+ <section class="panel" id="loss">
+  <h2>۷. تابع زیان؛ شبکه چقدر اشتباه کرده است؟</h2>
+  <p>بعد از تولید پیش‌بینی، باید آن را با پاسخ درستِ ثبت‌شده در داده آموزشی مقایسه کنیم. تابع زیان (Loss Function) یک معیار عددی برای سنجش اختلاف پیش‌بینی و هدف تعریف می‌کند. مقدار زیان به ما می‌گوید شبکه با پارامترهای فعلی، روی نمونه یا مجموعه داده مورد بررسی چقدر خطا دارد.</p>
+  <p>برای یک مسئله رگرسیون، یکی از انتخاب‌های رایج میانگین مربعات خطا (Mean Squared Error — MSE) است:</p>
+  <span class="math">MSE = (1/N) Σᵢ₌₁ᴺ (yᵢ − ŷᵢ)²</span>
+  <p>در این رابطه، <bdi dir="ltr">y</bdi> مقدار واقعی، <bdi dir="ltr">ŷ</bdi> مقدار پیش‌بینی‌شده و <bdi dir="ltr">N</bdi> تعداد نمونه‌هاست. مربع‌کردن اختلاف‌ها باعث می‌شود خطاهای بزرگ‌تر سهم بیشتری در مقدار نهایی داشته باشند.</p>
+  <p>برای طبقه‌بندی، تابع‌هایی مانند آنتروپی متقاطع (Cross-Entropy) رایج‌اند. انتخاب تابع زیان باید با نوع مسئله و شکل خروجی مدل سازگار باشد. «دقت» و «زیان» نیز یک چیز نیستند: دقت معمولاً نسبت پیش‌بینی‌های درست را می‌سنجد، درحالی‌که زیان می‌تواند میزان اطمینان و اندازه خطا را هم در نظر بگیرد.</p>
+ </section>
+
+ <section class="panel" id="backprop">
+  <h2>۸. پس‌انتشار خطا؛ خطا چگونه به اصلاح وزن‌ها کمک می‌کند؟</h2>
+  <p>اگر فقط پیش‌بینی کنیم و خطا را اندازه بگیریم، شبکه هنوز یاد نگرفته است. باید مشخص کنیم تغییر هر پارامتر چه اثری بر مقدار زیان دارد. پس‌انتشار خطا (Backpropagation) روشی محاسباتی برای به‌دست‌آوردن گرادیان زیان نسبت به وزن‌ها و بایاس‌های شبکه است.</p>
+  <p>ایده اصلی را می‌توان چنین خلاصه کرد: ابتدا خروجی و زیان محاسبه می‌شوند؛ سپس با استفاده از قاعده زنجیره‌ای مشتق، سهم پارامترهای لایه‌های مختلف در تغییر زیان محاسبه می‌شود. این اطلاعات از خروجی به سمت لایه‌های قبلی انتشار می‌یابد.</p>
+  <div class="diagram" role="img" aria-label="چرخه آموزش: انتشار رو به جلو، محاسبه زیان، پس‌انتشار گرادیان و به‌روزرسانی پارامترها">
+   <div class="diagram-row">
+    <div class="node"><strong>ورودی</strong>داده نمونه</div><div class="arrow">→</div>
+    <div class="node"><strong>انتشار رو به جلو</strong>پیش‌بینی</div><div class="arrow">→</div>
+    <div class="node"><strong>زیان</strong>اندازه خطا</div>
+   </div>
+   <div class="diagram-row" style="margin-top:12px">
+    <div class="node"><strong>به‌روزرسانی</strong>وزن و بایاس</div><div class="arrow">←</div>
+    <div class="node"><strong>پس‌انتشار</strong>محاسبه گرادیان</div><div class="arrow">←</div>
+    <div class="node"><strong>زیان</strong>بازخورد خطا</div>
+   </div>
+   <div class="diagram-caption">چرخه به‌صورت تکراری اجرا می‌شود تا مدل روی داده آموزشی به مقدار زیان مناسب برسد؛ توقف آموزش به معیارهای مشخص نیاز دارد.</div>
+  </div>
+  <p>پس‌انتشار به‌خودی‌خود وزن‌ها را تغییر نمی‌دهد؛ گرادیان‌ها را محاسبه می‌کند. الگوریتم بهینه‌سازی، مانند گرادیان نزولی، از این گرادیان‌ها برای به‌روزرسانی پارامترها استفاده می‌کند. این دو مفهوم مرتبط‌اند اما یکسان نیستند.</p>
+  <h3>نگاه فنی کوتاه: قاعده زنجیره‌ای</h3>
+  <p>فرض کنید زیان <bdi dir="ltr">L</bdi> به خروجی <bdi dir="ltr">y</bdi> وابسته است و خروجی نیز تابعی از مقدار <bdi dir="ltr">z</bdi> است. برای محاسبه اثر <bdi dir="ltr">z</bdi> بر زیان، مشتق‌ها در هم ضرب می‌شوند:</p>
+  <span class="math">∂L/∂z = (∂L/∂y) × (∂y/∂z)</span>
+  <p>در شبکه چندلایه، همین ایده با زنجیره‌ای از مشتق‌ها برای مسیرهای مختلف محاسباتی به کار می‌رود. چارچوب‌های نرم‌افزاری این محاسبات را به‌صورت خودکار و کارآمد انجام می‌دهند؛ اما فهم ایده آن برای درک آموزش شبکه ضروری است.</p>
+  <div class="callout blue"><strong>برداشت درست:</strong> پس‌انتشار به شبکه «نمی‌گوید پاسخ درست چیست». پاسخ هدف از داده آموزشی می‌آید؛ پس‌انتشار محاسبه می‌کند پارامترها در چه جهتی و با چه حساسیتی بر زیان اثر گذاشته‌اند.</div>
+ </section>
+
+ <section class="panel" id="gradient">
+  <h2>۹. گرادیان نزولی و نرخ یادگیری</h2>
+  <p>گرادیان (Gradient) نشان می‌دهد مقدار تابع زیان نسبت به پارامترهای مدل در چه جهتی و با چه شدتی تغییر می‌کند. در گرادیان نزولی (Gradient Descent)، پارامترها در جهتی تغییر داده می‌شوند که معمولاً زیان را کاهش دهد.</p>
+  <span class="math">w<sub>new</sub> = w<sub>old</sub> − η × (∂L/∂w)</span>
+  <p>در این رابطه <bdi dir="ltr">η</bdi> نرخ یادگیری (Learning Rate) است؛ یعنی اندازه گام به‌روزرسانی. اگر نرخ یادگیری بسیار بزرگ باشد، ممکن است از ناحیه مناسب عبور کنیم یا آموزش ناپایدار شود. اگر بسیار کوچک باشد، یادگیری می‌تواند کند شود. مقدار مناسب به مسئله، داده، معماری و روش بهینه‌سازی وابسته است.</p>
+  <h3>یک محاسبه ساده</h3>
+  <p>فرض کنید وزن فعلی ۲، گرادیان زیان نسبت به آن ۰٫۴ و نرخ یادگیری ۰٫۱ باشد:</p>
+  <span class="math">w<sub>new</sub> = 2 − (0.1 × 0.4) = 1.96</span>
+  <p>وزن از ۲ به ۱٫۹۶ تغییر می‌کند. این محاسبه فقط یک گام را نشان می‌دهد؛ در آموزش واقعی، گرادیان‌ها برای تعداد زیادی پارامتر محاسبه و به‌روزرسانی بارها تکرار می‌شود.</p>
+  <p>یک دور عبور از مجموعه داده آموزشی را معمولاً دوره (Epoch) می‌نامند. در عمل ممکن است داده‌ها به دسته‌های کوچک‌تر (Batch) تقسیم شوند و پارامترها پس از پردازش هر دسته به‌روزرسانی شوند. بنابراین یک Epoch می‌تواند شامل چندین گام به‌روزرسانی باشد.</p>
+ </section>
+
+ <section class="panel" id="factors">
+  <h2>۱۰. چه عواملی بر یادگیری شبکه اثر می‌گذارند؟</h2>
+  <div class="two-col">
+   <div class="card"><h3>کیفیت و نمایندگی داده</h3><p>داده ناقص، پرخطا، نامتوازن یا نامتناسب با شرایط واقعی می‌تواند یادگیری را منحرف کند. زیادبودن داده لزوماً به معنی مناسب‌بودن آن نیست.</p></div>
+   <div class="card"><h3>ظرفیت مدل</h3><p>تعداد پارامترها و پیچیدگی مدل بر توانایی آن در یادگیری الگوها اثر دارد. مدل بسیار ساده ممکن است رابطه‌های مهم را یاد نگیرد؛ مدل بسیار پیچیده نیز ممکن است داده آموزشی را بیش از حد دنبال کند.</p></div>
+   <div class="card"><h3>منظم‌سازی (Regularization)</h3><p>روش‌هایی برای محدودکردن پیچیدگی مؤثر مدل یا کاهش وابستگی افراطی به داده آموزشی‌اند. هدف، کمک به عملکرد بهتر روی داده‌های تازه است؛ نه تضمین آن.</p></div>
+   <div class="card"><h3>منابع محاسباتی</h3><p>آموزش شبکه‌های بزرگ می‌تواند به حافظه و توان پردازشی قابل توجه نیاز داشته باشد. پردازنده‌های گرافیکی (GPU) در بسیاری از محاسبات موازی شبکه‌ها مفیدند؛ اما هر شبکه عصبی الزاماً به GPU نیاز ندارد.</p></div>
+  </div>
+  <p>در این درس وارد بحث ارزیابی کامل مدل، تعمیم، بیش‌برازش و کم‌برازش نمی‌شویم؛ این موضوعات در ML-08 با تمرکز مستقل بررسی خواهند شد.</p>
+ </section>
+
+ <section class="panel" id="worked">
+  <h2>۱۱. نمونه حل‌شده: یک چرخه آموزشی در مقیاس ساده</h2>
+  <p>برای جمع‌بندی، فرض کنید یک نورون با ورودی‌های مقیاس‌بندی‌شده دما و لرزش، خروجی عددی تولید می‌کند. در داده آموزشی، برای این نمونه مقدار هدف ۱ ثبت شده است؛ یعنی نمونه در گروه «وضعیت غیرعادی» قرار دارد. شبکه در گام فعلی خروجی ۰٫۶ تولید کرده است.</p>
+  <ol class="steps">
+   <li><strong>پیش‌بینی:</strong> شبکه با وزن‌ها و بایاس فعلی خروجی ۰٫۶ را تولید می‌کند.</li>
+   <li><strong>محاسبه زیان:</strong> با فرض زیان مربعی برای همین نمونه، اختلاف هدف و پیش‌بینی ۰٫۴ است و مربع آن ۰٫۱۶ می‌شود. (در تعریف MSE روی چند نمونه، میانگین این مقادیر محاسبه می‌شود.)</li>
+   <li><strong>پس‌انتشار:</strong> مشتق زیان نسبت به وزن‌ها و بایاس محاسبه می‌شود تا حساسیت زیان به هر پارامتر مشخص شود.</li>
+   <li><strong>به‌روزرسانی:</strong> بهینه‌ساز پارامترها را با استفاده از گرادیان و نرخ یادگیری تغییر می‌دهد.</li>
+   <li><strong>تکرار:</strong> شبکه روی نمونه‌ها یا دسته‌های بعدی دوباره پیش‌بینی می‌کند و این چرخه ادامه می‌یابد.</li>
+  </ol>
+  <div class="callout"><strong>آنچه از این مثال نباید نتیجه بگیریم:</strong> یک خروجی منفرد یا یک بار به‌روزرسانی، به معنی آموزش موفق یا قابل اعتمادشدن سامانه نیست. کیفیت مدل باید با داده مستقل و معیارهای مناسب سنجیده شود.</div>
+ </section>
+
+ <section class="panel" id="practice">
+  <h2>۱۲. تمرین برای تثبیت یادگیری</h2>
+  <h3>تمرین اول: تشخیص اجزا</h3>
+  <p>در یک نورون فرضی، سه ویژگی دما، لرزش و جریان وارد می‌شوند. برای هر ویژگی یک وزن وجود دارد و یک بایاس نیز به مجموع وزن‌دار افزوده می‌شود. تابع فعال‌سازی در پایان اعمال می‌شود.</p>
+  <p><strong>وظیفه:</strong> مشخص کنید کدام بخش‌ها ورودی، وزن، بایاس و تابع فعال‌سازی هستند. سپس توضیح دهید اگر وزن مربوط به لرزش تغییر کند، کدام بخش محاسبه مستقیماً تحت تأثیر قرار می‌گیرد.</p>
+  <details><summary>مشاهده راهنمای پاسخ تمرین اول</summary><p>دما، لرزش و جریان ورودی‌اند. ضرایب عددی متناظر با آن‌ها وزن‌اند. مقدار مستقل افزوده‌شده بایاس است و تابعی که روی مجموع اعمال می‌شود تابع فعال‌سازی است. تغییر وزن لرزش، سهم ورودی لرزش در مجموع وزن‌دار را تغییر می‌دهد و در نتیجه می‌تواند مقدار خروجی نورون و زیان بعدی را نیز تغییر دهد.</p></details>
+  <h3>تمرین دوم: ترتیب چرخه آموزش</h3>
+  <p>عبارت‌های زیر را به ترتیب درست مرتب کنید: «به‌روزرسانی پارامترها»، «محاسبه پیش‌بینی»، «محاسبه زیان»، «پس‌انتشار و محاسبه گرادیان».</p>
+  <details><summary>مشاهده پاسخ تمرین دوم</summary><p>ترتیب درست: محاسبه پیش‌بینی با انتشار رو به جلو ← محاسبه زیان ← پس‌انتشار و محاسبه گرادیان ← به‌روزرسانی پارامترها. سپس چرخه برای داده‌ها و گام‌های بعدی تکرار می‌شود.</p></details>
+ </section>
+
+ <section class="panel" id="quiz">
+  <h2>۱۳. خودسنجی</h2>
+  <p>برای هر پرسش یک گزینه را انتخاب کنید. پس از ثبت پاسخ‌ها، نتیجه و توضیح هر پرسش نمایش داده می‌شود.</p>
+  <form id="quizForm">
+   <div class="quiz-question" data-answer="b" data-explain="وزن ضریب اثر ورودی در محاسبه نورون است. این پارامتر در فرایند آموزش تنظیم می‌شود.">
+    <p>۱. وزن در نورون مصنوعی چه نقشی دارد؟</p>
+    <label><input type="radio" name="q1" value="a"> نام ورودی نورون را تعیین می‌کند.</label>
+    <label><input type="radio" name="q1" value="b"> سهم و اثر عددی یک ورودی را در محاسبه تنظیم می‌کند.</label>
+    <label><input type="radio" name="q1" value="c"> پاسخ درست را از بیرون به شبکه اعلام می‌کند.</label>
+    <div class="feedback"></div>
+   </div>
+   <div class="quiz-question" data-answer="c" data-explain="نورون مصنوعی یک مدل ریاضی الهام‌گرفته از برخی ایده‌های کلی سیستم عصبی است؛ سازوکار زیستی را بازسازی نمی‌کند.">
+    <p>۲. کدام توصیف درباره رابطه مغز و شبکه عصبی مصنوعی دقیق‌تر است؟</p>
+    <label><input type="radio" name="q2" value="a"> شبکه مصنوعی نسخه کوچک‌شده مغز انسان است.</label>
+    <label><input type="radio" name="q2" value="b"> سازوکار یادگیری مغز و شبکه مصنوعی کاملاً یکسان است.</label>
+    <label><input type="radio" name="q2" value="c"> شبکه مصنوعی از برخی ایده‌های کلی الهام گرفته، اما سازوکار آن ریاضی و محاسباتی است.</label>
+    <div class="feedback"></div>
+   </div>
+   <div class="quiz-question" data-answer="a" data-explain="لایه پنهان میان ورودی و خروجی قرار دارد و محاسبات و بازنمایی‌های میانی را انجام می‌دهد.">
+    <p>۳. وظیفه معمول لایه پنهان چیست؟</p>
+    <label><input type="radio" name="q3" value="a"> انجام محاسبات میانی و ساخت بازنمایی‌های مفید از داده.</label>
+    <label><input type="radio" name="q3" value="b"> فقط نمایش نام ویژگی‌ها به کاربر.</label>
+    <label><input type="radio" name="q3" value="c"> ذخیره پاسخ درست هر نمونه بدون محاسبه.</label>
+    <div class="feedback"></div>
+   </div>
+   <div class="quiz-question" data-answer="b" data-explain="انتشار رو به جلو داده را از ورودی عبور می‌دهد و خروجی فعلی شبکه را محاسبه می‌کند.">
+    <p>۴. انتشار رو به جلو به چه معناست؟</p>
+    <label><input type="radio" name="q4" value="a"> انتقال گرادیان‌ها از خروجی به لایه‌های قبلی.</label>
+    <label><input type="radio" name="q4" value="b"> محاسبه خروجی شبکه با عبور داده از لایه‌ها.</label>
+    <label><input type="radio" name="q4" value="c"> حذف نمونه‌های خطادار از داده آموزشی.</label>
+    <div class="feedback"></div>
+   </div>
+   <div class="quiz-question" data-answer="c" data-explain="تابع زیان اختلاف یا هزینه پیش‌بینی را طبق معیاری مشخص می‌کند؛ انتخاب آن به نوع مسئله بستگی دارد.">
+    <p>۵. تابع زیان چه چیزی را اندازه می‌گیرد؟</p>
+    <label><input type="radio" name="q5" value="a"> تعداد نورون‌های شبکه را.</label>
+    <label><input type="radio" name="q5" value="b"> سرعت سخت‌افزار را.</label>
+    <label><input type="radio" name="q5" value="c"> میزان خطای پیش‌بینی بر اساس یک معیار تعریف‌شده را.</label>
+    <div class="feedback"></div>
+   </div>
+   <div class="quiz-question" data-answer="a" data-explain="پس‌انتشار گرادیان زیان نسبت به پارامترها را محاسبه می‌کند؛ بهینه‌ساز از آن برای تغییر پارامترها استفاده می‌کند.">
+    <p>۶. کدام عبارت تفاوت پس‌انتشار و گرادیان نزولی را درست بیان می‌کند؟</p>
+    <label><input type="radio" name="q6" value="a"> پس‌انتشار گرادیان را محاسبه می‌کند؛ گرادیان نزولی از آن برای به‌روزرسانی پارامترها استفاده می‌کند.</label>
+    <label><input type="radio" name="q6" value="b"> هر دو دقیقاً نام یک عملیات هستند.</label>
+    <label><input type="radio" name="q6" value="c"> گرادیان نزولی پاسخ درست را به داده آموزشی اضافه می‌کند.</label>
+    <div class="feedback"></div>
+   </div>
+   <div class="quiz-question" data-answer="b" data-explain="نرخ یادگیری اندازه گام به‌روزرسانی است؛ مقدار بسیار بزرگ یا بسیار کوچک می‌تواند آموزش را دشوار کند.">
+    <p>۷. اگر نرخ یادگیری بیش از حد بزرگ انتخاب شود، چه خطری وجود دارد؟</p>
+    <label><input type="radio" name="q7" value="a"> شبکه دیگر به داده نیاز نخواهد داشت.</label>
+    <label><input type="radio" name="q7" value="b"> به‌روزرسانی‌ها ممکن است از ناحیه مناسب عبور کنند و آموزش ناپایدار شود.</label>
+    <label><input type="radio" name="q7" value="c"> همه وزن‌ها الزاماً صفر می‌شوند.</label>
+    <div class="feedback"></div>
+   </div>
+   <div class="quiz-question" data-answer="c" data-explain="داده نامناسب یا کم‌کیفیت می‌تواند یادگیری را منحرف کند؛ افزایش تعداد داده به‌تنهایی کیفیت را تضمین نمی‌کند.">
+    <p>۸. کدام گزاره درباره داده آموزشی درست‌تر است؟</p>
+    <label><input type="radio" name="q8" value="a"> هرچه تعداد داده بیشتر باشد، مدل حتماً قابل اعتمادتر است.</label>
+    <label><input type="radio" name="q8" value="b"> کیفیت داده بر نتیجه آموزش اثری ندارد.</label>
+    <label><input type="radio" name="q8" value="c"> کیفیت، نمایندگی و تناسب داده با مسئله بر یادگیری اثر می‌گذارد.</label>
+    <div class="feedback"></div>
+   </div>
+   <div class="quiz-actions"><button class="primary" type="submit">بررسی پاسخ‌ها</button><button class="primary" type="reset">پاک‌کردن پاسخ‌ها</button><span class="result" id="quizResult" aria-live="polite"></span></div>
+  </form>
+  <div class="callout blue"><strong>راهنمای نتیجه:</strong> ۷ یا ۸ پاسخ درست: تسلط اولیه مناسب؛ ۵ یا ۶ پاسخ درست: بخش‌های مربوط به پاسخ‌های نادرست را مرور کنید؛ کمتر از ۵ پاسخ درست: پیشنهاد می‌شود درس را دوباره با تمرکز بر مثال‌ها مطالعه کنید. این نتیجه فقط یک خودسنجی آموزشی است، نه ارزیابی رسمی توانایی شما.</div>
+ </section>
+
+ <section class="panel" id="summary">
+  <h2>۱۴. جمع‌بندی و مسیر ادامه</h2>
+  <ul>
+   <li>شبکه عصبی مصنوعی خانواده‌ای از مدل‌های یادگیری ماشین است که از واحدهای محاسباتی متصل تشکیل می‌شود.</li>
+   <li>نورون مصنوعی ورودی‌ها را با وزن‌ها ترکیب می‌کند، بایاس را می‌افزاید و تابع فعال‌سازی را اعمال می‌کند.</li>
+   <li>لایه‌های ورودی، پنهان و خروجی نقش‌های متفاوتی در مسیر محاسبه دارند.</li>
+   <li>انتشار رو به جلو خروجی را می‌سازد؛ تابع زیان خطا را می‌سنجد؛ پس‌انتشار گرادیان‌ها را محاسبه می‌کند؛ و بهینه‌ساز پارامترها را تغییر می‌دهد.</li>
+   <li>نرخ یادگیری، کیفیت داده، ظرفیت مدل، منظم‌سازی و منابع محاسباتی در روند آموزش مؤثرند.</li>
+   <li>شبکه مصنوعی از مغز الهام گرفته است، اما نباید سازوکار آن را با سیستم عصبی زیستی یکسان دانست.</li>
+  </ul>
+  <div class="callout green"><strong>درس بعدی:</strong> در ML-07 از مبانی شبکه عصبی به سراغ یادگیری عمیق و خانواده معماری‌ها می‌رویم و بررسی می‌کنیم چرا برای داده‌ها و مسئله‌های متفاوت، معماری‌های متفاوتی طراحی شده‌اند.</div>
+  <p><a href="reinforcement-learning.html">← درس قبلی: ML-05 | یادگیری تقویتی</a></p>
+  <p><strong>درس بعدی در نقشه یادگیری:</strong> ML-07 | یادگیری عمیق و خانواده معماری‌ها. <span class="small">صفحه این درس هنوز منتشر نشده است؛ بنابراین عمداً پیوند غیرفعال درج شده است.</span></p>
+  <p><a href="index.html">بازگشت به فهرست قلمرو یادگیری ماشین</a></p>
+ </section>
+
+ <section class="panel" id="sources">
+  <h2>منابع و مطالعه تکمیلی</h2>
+  <p>منابع زیر برای بررسی دقیق‌تر مبانی شبکه‌های عصبی و سازوکار آموزش انتخاب شده‌اند. متن درس برای شروع مستقل طراحی شده است و مراجعه به منابع بیرونی جایگزین توضیح‌های اصلی آن نیست.</p>
+  <ol>
+   <li>Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). <em>Learning representations by back-propagating errors.</em> Nature, 323, 533–536. <a href="https://doi.org/10.1038/323533a0" target="_blank" rel="noopener noreferrer">متن و مشخصات مقاله</a>.</li>
+   <li>Rosenblatt, F. (1958). <em>The perceptron: A probabilistic model for information storage and organization in the brain.</em> Psychological Review, 65(6), 386–408. <a href="https://doi.org/10.1037/h0042519" target="_blank" rel="noopener noreferrer">مشخصات مقاله</a>.</li>
+   <li>Goodfellow, I., Bengio, Y., & Courville, A. (2016). <em>Deep Learning.</em> MIT Press. <a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">نسخه برخط کتاب</a>.</li>
+   <li>Stanford University, CS229. <em>Neural Networks.</em> <a href="https://cs229.stanford.edu/" target="_blank" rel="noopener noreferrer">منابع درس یادگیری ماشین</a>.</li>
+   <li>Google. <em>Machine Learning Crash Course: Neural Networks.</em> <a href="https://developers.google.com/machine-learning/crash-course/neural-networks" target="_blank" rel="noopener noreferrer">آموزش شبکه‌های عصبی</a>.</li>
+  </ol>
+  <p class="small">تاریخ تدوین این نسخه: ۱ ژانویه ۲۰۲۷. پیوندهای بیرونی پیش از انتشار نهایی باید از نظر دسترس‌پذیری و به‌روز بودن کنترل شوند.</p>
+ </section>
+</main>
+<footer>
+ <div class="container">
+  <strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong>
+  <p><a href="index.html">قلمرو یادگیری ماشین</a> | <a href="../index.html">مرکز آموزش</a> | <a href="../../index.html">صفحه اصلی</a></p>
+  <p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p>
+  <a class="contact" href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer">ارتباط با مدرس</a>
+ </div>
+</footer>
+<button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">فهرست درس</button>
+<nav class="index-panel" id="indexPanel" aria-label="فهرست شناور درس" aria-hidden="true">
+ <h2>فهرست این درس</h2>
+ <ul>
+  <li><a href="#goals">هدف‌ها و پیش‌نیازها</a></li><li><a href="#why">۱. چرا شبکه عصبی؟</a></li>
+  <li><a href="#brain">۲. مقایسه مغز و شبکه مصنوعی</a></li><li><a href="#neuron">۳. نورون مصنوعی</a></li>
+  <li><a href="#activation">۴. تابع فعال‌سازی</a></li><li><a href="#layers">۵. لایه‌های شبکه</a></li>
+  <li><a href="#forward">۶. انتشار رو به جلو</a></li><li><a href="#loss">۷. تابع زیان</a></li>
+  <li><a href="#backprop">۸. پس‌انتشار خطا</a></li><li><a href="#gradient">۹. گرادیان نزولی</a></li>
+  <li><a href="#factors">۱۰. عوامل مؤثر بر یادگیری</a></li><li><a href="#worked">۱۱. نمونه حل‌شده</a></li>
+  <li><a href="#practice">۱۲. تمرین</a></li><li><a href="#quiz">۱۳. خودسنجی</a></li>
+  <li><a href="#summary">۱۴. جمع‌بندی</a></li><li><a href="#sources">منابع</a></li>
+ </ul>
+ <button class="index-close" id="indexClose" type="button">بستن فهرست</button>
+</nav>
+<script>
+(function(){
+ const toggle=document.getElementById("indexToggle"),panel=document.getElementById("indexPanel"),close=document.getElementById("indexClose");
+ function openIndex(){panel.classList.add("open");panel.setAttribute("aria-hidden","false");toggle.setAttribute("aria-expanded","true");const first=panel.querySelector("a");if(first)first.focus()}
+ function closeIndex(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");toggle.setAttribute("aria-expanded","false")}
+ toggle.addEventListener("click",()=>panel.classList.contains("open")?closeIndex():openIndex());
+ close.addEventListener("click",()=>{closeIndex();toggle.focus()});
+ panel.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeIndex));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open")){closeIndex();toggle.focus()}});
+ document.addEventListener("click",e=>{if(!panel.contains(e.target)&&!toggle.contains(e.target))closeIndex()});
+ const form=document.getElementById("quizForm");
+ form.addEventListener("submit",e=>{
+  e.preventDefault();let score=0;
+  form.querySelectorAll(".quiz-question").forEach(q=>{
+   const chosen=q.querySelector("input:checked"),fb=q.querySelector(".feedback"),correct=q.dataset.answer;
+   const ok=chosen&&chosen.value===correct;if(ok)score++;
+   fb.className="feedback show "+(ok?"good":"bad");
+   fb.textContent=(ok?"درست است. ":"نیاز به بازبینی دارد. ")+q.dataset.explain;
+  });
+  const n=form.querySelectorAll(".quiz-question").length;
+  let advice=score>=7?"تسلط اولیه مناسب؛ می‌توانید به درس بعد بروید.":score>=5?"بخش‌های مربوط به پاسخ‌های نادرست را مرور کنید.":"پیشنهاد می‌شود درس را دوباره، به‌ویژه مثال‌ها و چرخه آموزش، مطالعه کنید.";
+  document.getElementById("quizResult").textContent="نتیجه: "+score+" از "+n+" — "+advice;
+ });
+ form.addEventListener("reset",()=>{form.querySelectorAll(".feedback").forEach(f=>{f.className="feedback";f.textContent=""});document.getElementById("quizResult").textContent=""});
+})();
+</script>
+</body>
+</html>
