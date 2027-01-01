@@ -1,203 +1,161 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#10243E">
-  <title>روش‌ها و رویکردهای کلاسیک هوش مصنوعی | آموزش هوش مصنوعی</title>
-  <meta name="description" content="معرفی هفت موضوع آموزشی قلمرو روش‌ها و رویکردهای کلاسیک هوش مصنوعی؛ از بازنمایی دانش و منطق تا جست‌وجو، برنامه‌ریزی، سیستم‌های خبره و استدلال احتمالاتی.">
-  <link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/classical/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;--ink:#17191D;--text:#263445;--muted:#5C6878;--bg:#F4F6F9;--white:#FFF;--line:#E1E6ED;--gray:#596575;--graybg:#EEF1F5;--green:#176B45;--greenbg:#E8F5EE;--radius:12px}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:2}
-    a{color:inherit;text-decoration:none}
-    a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-    .container{width:min(960px,calc(100% - 30px));margin:auto}
-    .skip{position:absolute;top:-100px;right:10px;z-index:2000;background:var(--gold);color:var(--navy);padding:9px 13px;border-radius:7px;font-size:14px}
-    .skip:focus{top:10px}
-    .top{background:var(--white);border-bottom:1px solid var(--line)}
-    .nav{min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-    .brand{font-size:15px;font-weight:800;color:var(--navy)}
-    .brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}
-    .back{font-size:14px;color:var(--navy);font-weight:800}
-    .hero{padding:38px 0;background:var(--navy);color:var(--white)}
-    .crumb{font-size:13px;color:#E0E7EF}
-    .crumb a{color:var(--gold);text-decoration:underline}
-    .eyebrow{color:var(--gold);font-size:13px;font-weight:800}
-    .hero h1{font-size:clamp(27px,4.3vw,39px);line-height:1.55;margin:8px 0}
-    .hero p{max-width:780px;margin:0;color:#E0E7EF;font-size:15px;line-height:2}
-    .facts{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-    .fact{padding:6px 11px;border:1px solid #52657A;border-radius:8px;font-size:12px}
-    .section{padding:30px 0}
-    .heading h2{margin:0 0 6px;color:var(--navy);font-size:24px;line-height:1.7}
-    .heading p{margin:0 0 18px;color:var(--muted);font-size:14px}
-    .intro{padding:20px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
-    .intro p{margin:0;color:var(--text);font-size:14px;line-height:2.05}
-    .status{display:inline-block;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:800;white-space:nowrap}
-    .planned{background:var(--graybg);color:var(--gray)}
-    .published{background:var(--greenbg);color:var(--green)}
-    .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .topic{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);scroll-margin-top:100px}
-    .topic-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-    .lesson-id{color:var(--muted);font-size:13px;font-weight:800;direction:ltr}
-    .topic h3{font-size:17px;line-height:1.85;color:var(--navy);margin:0 0 9px}
-    .topic h3 a:hover{text-decoration:underline;text-underline-offset:4px}
-    .topic p{font-size:13px;line-height:2;color:var(--muted);margin:0 0 14px}
-    .topic-meta{display:grid;gap:6px;padding:12px;margin-bottom:12px;background:#F7F9FB;border-radius:8px;font-size:12px;line-height:1.9;color:var(--text)}
-    .topic-meta strong{color:var(--navy)}
-    .topic-footer{border-top:1px solid var(--line);padding-top:11px}
-    .lesson-link{display:inline-flex;align-items:center;gap:5px;color:var(--green);font-size:14px;font-weight:800}
-    .lesson-link:hover{text-decoration:underline}
-    .note{margin-top:16px;padding:14px;border-right:4px solid var(--orange);background:#FFF8F2;border-radius:7px;color:#5F4A38;font-size:13px;line-height:2}
-    .return{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;padding:11px 17px;border-radius:9px;background:var(--navy);color:var(--white);font-size:14px;font-weight:800}
-    .return:hover{background:var(--navy2)}
-    footer{margin-top:18px;padding:22px 0;background:#0B192B;color:#C4CFDA;text-align:center;font-size:13px}
-    footer p{margin:6px 0}
-    footer a{color:var(--gold)}
-    .teacher-contact{display:inline-block;margin-top:8px;padding:7px 14px;border:1px solid #52657A;border-radius:8px}
-    .index-toggle{position:fixed;z-index:1000;left:18px;bottom:18px;border:0;border-radius:10px;background:var(--navy);color:var(--white);padding:12px 17px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 5px 18px rgba(16,36,62,.2)}
-    .index-toggle:hover{background:var(--navy2)}
-    .index-panel{position:fixed;z-index:999;left:18px;bottom:76px;width:min(340px,calc(100vw - 36px));max-height:min(70vh,500px);overflow-y:auto;background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 12px 35px rgba(16,36,62,.2);padding:18px;display:none}
-    .index-panel.open{display:block}
-    .index-panel h2{color:var(--navy);font-size:17px;margin:0 0 12px}
-    .index-panel ul{margin:0;padding:0 21px 0 0}
-    .index-panel li{margin:8px 0;font-size:14px;line-height:1.9}
-    .index-panel a{color:#334E68}
-    .index-panel a:hover{color:#A36D00}
-    .index-close{margin-top:14px;width:100%;border:1px solid var(--line);border-radius:8px;background:#F5F7FA;padding:10px;font-family:inherit;font-size:14px;cursor:pointer;color:var(--navy)}
-    @media(max-width:600px){.topics{grid-template-columns:1fr}.hero{padding:29px 0}.section{padding:24px 0}.nav{min-height:64px}.brand{font-size:14px}.back{font-size:13px}.topic{padding:17px}.index-toggle{left:12px;bottom:12px}.index-panel{left:12px;bottom:68px;width:calc(100vw - 24px)}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#10243E">
+<title>روش‌ها و رویکردهای کلاسیک هوش مصنوعی | آموزش هوش مصنوعی</title>
+<meta name="description" content="نقشه موضوعی قلمرو روش‌ها و رویکردهای کلاسیک هوش مصنوعی؛ از بازنمایی دانش و منطق تا جست‌وجو، برنامه‌ریزی، سیستم‌های خبره و استدلال احتمالاتی.">
+<link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/classical/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;--ink:#17191D;--text:#263445;--muted:#5C6878;--bg:#F4F6F9;--white:#FFF;--line:#E1E6ED;--gray:#596575;--graybg:#EEF1F5;--green:#176B45;--greenbg:#E8F5EE;--radius:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:2}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.container{width:min(960px,calc(100% - 30px));margin:auto}
+.skip{position:absolute;top:-100px;right:10px;z-index:2000;background:var(--gold);color:var(--navy);padding:9px 13px;border-radius:7px;font-size:14px}
+.skip:focus{top:10px}
+.top{background:var(--white);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:15px;font-weight:800;color:var(--navy)}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.back{font-size:14px;color:var(--navy);font-weight:800}
+.hero{padding:38px 0;background:var(--navy);color:var(--white)}
+.crumb{font-size:13px;color:#E0E7EF}
+.crumb a{color:var(--gold);text-decoration:underline}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:800}
+.hero h1{font-size:clamp(27px,4.3vw,39px);line-height:1.55;margin:8px 0}
+.hero p{max-width:780px;margin:0;color:#E0E7EF;font-size:15px;line-height:2}
+.facts{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.fact{padding:6px 11px;border:1px solid #52657A;border-radius:8px;font-size:12px}
+.section{padding:30px 0}
+.heading h2{margin:0 0 6px;color:var(--navy);font-size:24px;line-height:1.7}
+.heading p{margin:0 0 18px;color:var(--muted);font-size:14px}
+.intro{padding:20px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+.intro p{margin:0;color:var(--text);font-size:15px;line-height:2.05}
+.status{display:inline-block;padding:4px 9px;border-radius:20px;font-size:13px;font-weight:800;white-space:nowrap}
+.planned{background:var(--graybg);color:var(--gray)}
+.published{background:var(--greenbg);color:var(--green)}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.topic{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);scroll-margin-top:100px}
+.topic-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.lesson-id{color:var(--muted);font-size:14px;font-weight:800;direction:ltr}
+.topic h3{font-size:18px;line-height:1.85;color:var(--navy);margin:0 0 9px}
+.topic h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.topic p{font-size:14px;line-height:2;color:var(--muted);margin:0 0 14px}
+.topic-meta{display:grid;gap:6px;padding:12px;margin-bottom:12px;background:#F7F9FB;border-radius:8px;font-size:13px;line-height:1.9;color:var(--text)}
+.topic-meta strong{color:var(--navy)}
+.topic-footer{border-top:1px solid var(--line);padding-top:11px}
+.lesson-link{display:inline-flex;align-items:center;gap:5px;color:var(--green);font-size:15px;font-weight:800}
+.lesson-link:hover{text-decoration:underline}
+.note{margin-top:16px;padding:14px;border-right:4px solid var(--orange);background:#FFF8F2;border-radius:7px;color:#5F4A38;font-size:14px;line-height:2}
+.return{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;padding:11px 17px;border-radius:9px;background:var(--navy);color:var(--white);font-size:15px;font-weight:800}
+.return:hover{background:var(--navy2)}
+footer{margin-top:18px;padding:22px 0;background:#0B192B;color:#C4CFDA;text-align:center;font-size:14px}
+footer p{margin:6px 0}
+footer a{color:var(--gold)}
+.teacher-contact{display:inline-block;margin-top:8px;padding:7px 14px;border:1px solid #52657A;border-radius:8px}
+.index-toggle{position:fixed;z-index:1000;left:18px;bottom:18px;border:0;border-radius:10px;background:var(--navy);color:var(--white);padding:12px 17px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 5px 18px rgba(16,36,62,.2)}
+.index-toggle:hover{background:var(--navy2)}
+.index-panel{position:fixed;z-index:999;left:18px;bottom:76px;width:min(340px,calc(100vw - 36px));max-height:min(70vh,500px);overflow-y:auto;background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 12px 35px rgba(16,36,62,.2);padding:18px;display:none}
+.index-panel.open{display:block}
+.index-panel h2{color:var(--navy);font-size:18px;margin:0 0 12px}
+.index-panel ul{margin:0;padding:0 21px 0 0}
+.index-panel li{margin:8px 0;font-size:14px;line-height:1.9}
+.index-panel a{color:#334E68}
+.index-panel a:hover{color:#A36D00}
+.index-close{margin-top:14px;width:100%;border:1px solid var(--line);border-radius:8px;background:#F5F7FA;padding:10px;font-family:inherit;font-size:14px;cursor:pointer;color:var(--navy)}
+@media(max-width:600px){.topics{grid-template-columns:1fr}.hero{padding:29px 0}.section{padding:24px 0}.nav{min-height:64px}.brand{font-size:14px}.back{font-size:13px}.topic{padding:17px}.index-toggle{left:12px;bottom:12px}.index-panel{left:12px;bottom:68px;width:calc(100vw - 24px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
-<header class="top">
-  <div class="container nav">
-    <a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></a>
-    <a class="back" href="../index.html">بازگشت به مرکز آموزش ←</a>
-  </div>
-</header>
+<header class="top"><div class="container nav">
+<a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></a>
+<a class="back" href="../index.html">بازگشت به مرکز آموزش ←</a>
+</div></header>
 <main id="main">
-  <section class="hero" id="top">
-    <div class="container">
-      <div class="crumb"><a href="../index.html">مرکز آموزش</a> / روش‌ها و رویکردهای کلاسیک هوش مصنوعی</div>
-      <span class="eyebrow">قلمرو دوم آموزش</span>
-      <h1>روش‌ها و رویکردهای کلاسیک هوش مصنوعی</h1>
-      <p>هوش مصنوعی فقط به یادگیری ماشین و شبکه‌های عصبی محدود نیست. پیش از گسترش روش‌های یادگیری از داده، رویکردهایی بر پایه بازنمایی دانش، منطق، جست‌وجو و قواعد توسعه یافته‌اند. این قلمرو به شناخت مبانی، سازوکارها و محدودیت‌های این روش‌ها می‌پردازد.</p>
-      <div class="facts">
-        <span class="fact">۷ موضوع آموزشی</span>
-        <span class="fact">۲ درس منتشرشده؛ ۵ درس برنامه‌ریزی‌شده</span>
-        <span class="fact">سطوح: مبتدی، متوسط و پیشرفته</span>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="introduction">
-    <div class="container">
-      <div class="heading"><h2>در این قلمرو چه می‌آموزیم؟</h2><p>آشنایی با روش‌هایی که دانش، قواعد، منطق و ساختار مسئله را در حل مسائل هوش مصنوعی به کار می‌گیرند.</p></div>
-      <div class="intro"><p>در این قلمرو بررسی می‌کنیم چگونه می‌توان دانش مربوط به یک مسئله را به شکل نمادها و روابط بازنمایی کرد، چگونه از قواعد منطقی برای استنتاج استفاده می‌شود، و چگونه الگوریتم‌های جست‌وجو و برنامه‌ریزی راه‌حل مسائل را پیدا می‌کنند. همچنین با سیستم‌های خبره، استدلال احتمالاتی و برخی روش‌های تصمیم‌گیری و بهینه‌سازی آشنا می‌شویم. این روش‌ها در بسیاری از مسائل همچنان اهمیت دارند؛ به‌ویژه هنگامی که ساختار مسئله یا دانش تخصصی قابل صورت‌بندی باشد.</p></div>
-      <div class="note">کارت‌های زیر نقشه موضوعی این قلمرو هستند. وضعیت هر درس جداگانه مشخص شده است؛ معرفی یک موضوع به معنی انتشار درس کامل آن نیست.</div>
-    </div>
-  </section>
-  <section class="section" id="lessons">
-    <div class="container">
-      <div class="heading"><h2>موضوعات این قلمرو</h2><p>هفت موضوع مستقل این قلمرو بر اساس شناسه‌ها و ترتیب نقشه جامع محتوای بخش آموزش تنظیم شده‌اند.</p></div>
-      <div class="topics">
-        <article class="topic" id="cls-01">
-          <div class="topic-top"><span class="lesson-id">CLS-01</span><span class="status published">منتشرشده</span></div>
-          <h3><a href="symbolic-ai-knowledge-representation.html">هوش مصنوعی نمادین و بازنمایی دانش</a></h3>
-          <p>آشنایی با رویکرد نمادین در هوش مصنوعی و روش‌های نمایش مفاهیم، اشیا، ویژگی‌ها و روابط میان آن‌ها. بررسی نقش بازنمایی دانش در ساخت سامانه‌هایی که بر پایه اطلاعات و قواعد مشخص عمل می‌کنند.</p>
-          <div class="topic-meta"><span><strong>سطح:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> FND-03 و FND-04</span></div>
-          <div class="topic-footer"><a class="lesson-link" href="symbolic-ai-knowledge-representation.html">مطالعه درس ←</a></div>
-        </article>
-        <article class="topic" id="cls-02">
-          <div class="topic-top"><span class="lesson-id">CLS-02</span><span class="status published">منتشرشده</span></div>
-          <h3><a href="logic-and-reasoning.html">منطق و استنتاج در هوش مصنوعی</a></h3>
-          <p>بررسی نقش منطق در بیان گزاره‌ها، صورت‌بندی روابط و استخراج نتیجه از اطلاعات موجود. آشنایی با استنتاج منطقی، منطق محمولات، روش‌های پیشرو و پسرو و محدودیت‌های منطق کلاسیک.</p>
-          <div class="topic-meta"><span><strong>سطح:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> CLS-01 و آشنایی مقدماتی با گزاره‌ها</span></div>
-          <div class="topic-footer"><a class="lesson-link" href="logic-and-reasoning.html">مطالعه درس ←</a></div>
-        </article>
-        <article class="topic" id="cls-03">
-          <div class="topic-top"><span class="lesson-id">CLS-03</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
-          <h3>جست‌وجو و روش‌های اکتشافی</h3>
-          <p>بررسی چگونگی صورت‌بندی مسئله به شکل فضای حالت، جست‌وجوی مسیرهای ممکن و استفاده از روش‌های اکتشافی برای هدایت جست‌وجو به سوی راه‌حل مناسب.</p>
-          <div class="topic-meta"><span><strong>سطح:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> FND-04 و FND-06</span></div>
-          <div class="topic-footer"><span class="status planned">درس هنوز منتشر نشده است</span></div>
-        </article>
-        <article class="topic" id="cls-04">
-          <div class="topic-top"><span class="lesson-id">CLS-04</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
-          <h3>برنامه‌ریزی و مسائل ارضای محدودیت</h3>
-          <p>آشنایی با برنامه‌ریزی در هوش مصنوعی و طراحی دنباله‌ای از اعمال برای رسیدن به هدف. همچنین بررسی مسائلی که در آن‌ها باید مجموعه‌ای از محدودیت‌ها به‌طور هم‌زمان برآورده شوند.</p>
-          <div class="topic-meta"><span><strong>سطح:</strong> پیشرفته</span><span><strong>پیش‌نیاز:</strong> CLS-03 و CLS-01</span></div>
-          <div class="topic-footer"><span class="status planned">درس هنوز منتشر نشده است</span></div>
-        </article>
-        <article class="topic" id="cls-05">
-          <div class="topic-top"><span class="lesson-id">CLS-05</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
-          <h3>سیستم‌های خبره و سامانه‌های قاعده‌محور</h3>
-          <p>شناخت ساختار سیستم‌های خبره، پایگاه دانش و موتور استنتاج. بررسی چگونگی استفاده از دانش تخصصی و قواعد برای ارائه نتیجه یا پیشنهاد در یک حوزه مشخص.</p>
-          <div class="topic-meta"><span><strong>سطح:</strong> مبتدی</span><span><strong>پیش‌نیاز:</strong> CLS-01 و CLS-02</span></div>
-          <div class="topic-footer"><span class="status planned">درس هنوز منتشر نشده است</span></div>
-        </article>
-        <article class="topic" id="cls-06">
-          <div class="topic-top"><span class="lesson-id">CLS-06</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
-          <h3>استدلال احتمالاتی و شبکه‌های بیزی</h3>
-          <p>آشنایی با نقش احتمال در استدلال تحت عدم‌قطعیت، بررسی وابستگی‌های احتمالاتی و شناخت شبکه‌های بیزی به‌عنوان یکی از ابزارهای مدل‌سازی و استنتاج احتمالاتی.</p>
-          <div class="topic-meta"><span><strong>سطح:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> FND-05؛ احتمال پایه مفید است</span></div>
-          <div class="topic-footer"><span class="status planned">درس هنوز منتشر نشده است</span></div>
-        </article>
-        <article class="topic" id="cls-07">
-          <div class="topic-top"><span class="lesson-id">CLS-07</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
-          <h3>بازی‌ها، تصمیم‌گیری رقابتی و روش‌های بهینه‌سازی</h3>
-          <p>بررسی مسائل تصمیم‌گیری در محیط‌های رقابتی، جست‌وجو در بازی‌ها و روش‌هایی برای انتخاب راه‌حل مناسب یا بهینه در میان گزینه‌های ممکن.</p>
-          <div class="topic-meta"><span><strong>سطح:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> CLS-03؛ احتمال پایه برای بخش تصادفی مفید است</span></div>
-          <div class="topic-footer"><span class="status planned">درس هنوز منتشر نشده است</span></div>
-        </article>
-      </div>
-      <a class="return" href="../index.html">← بازگشت به مرکز آموزش</a>
-    </div>
-  </section>
+<section class="hero" id="top"><div class="container">
+<div class="crumb"><a href="../index.html">مرکز آموزش</a> / روش‌ها و رویکردهای کلاسیک هوش مصنوعی</div>
+<span class="eyebrow">قلمرو دوم آموزش</span>
+<h1>روش‌ها و رویکردهای کلاسیک هوش مصنوعی</h1>
+<p>هوش مصنوعی فقط به یادگیری ماشین و شبکه‌های عصبی محدود نیست. پیش از گسترش روش‌های یادگیری از داده، رویکردهایی بر پایه بازنمایی دانش، منطق، جست‌وجو و قواعد توسعه یافته‌اند. این قلمرو به شناخت مبانی، سازوکارها و محدودیت‌های این روش‌ها می‌پردازد.</p>
+<div class="facts"><span class="fact">۷ موضوع آموزشی</span><span class="fact">۳ درس منتشرشده؛ ۴ درس برنامه‌ریزی‌شده</span><span class="fact">سطوح: مبتدی، متوسط و پیشرفته</span></div>
+</div></section>
+<section class="section" id="introduction"><div class="container">
+<div class="heading"><h2>در این قلمرو چه می‌آموزیم؟</h2><p>آشنایی با روش‌هایی که دانش، قواعد، منطق و ساختار مسئله را در حل مسائل هوش مصنوعی به کار می‌گیرند.</p></div>
+<div class="intro"><p>در این قلمرو بررسی می‌کنیم چگونه می‌توان دانش مربوط به یک مسئله را به شکل نمادها و روابط بازنمایی کرد، چگونه از قواعد منطقی برای استنتاج استفاده می‌شود، و چگونه الگوریتم‌های جست‌وجو و برنامه‌ریزی راه‌حل مسائل را پیدا می‌کنند. همچنین با سیستم‌های خبره، استدلال احتمالاتی و برخی روش‌های تصمیم‌گیری و بهینه‌سازی آشنا می‌شویم. این روش‌ها در بسیاری از مسائل همچنان اهمیت دارند؛ به‌ویژه هنگامی که ساختار مسئله یا دانش تخصصی قابل صورت‌بندی باشد.</p></div>
+<div class="note">کارت‌های زیر نقشه موضوعی این قلمرو هستند. وضعیت هر درس جداگانه مشخص شده است؛ معرفی یک موضوع به معنی انتشار درس کامل آن نیست.</div>
+</div></section>
+<section class="section" id="lessons"><div class="container">
+<div class="heading"><h2>موضوعات این قلمرو</h2><p>هفت موضوع مستقل این قلمرو بر اساس شناسه‌ها و ترتیب نقشه جامع محتوای بخش آموزش تنظیم شده‌اند.</p></div>
+<div class="topics">
+<article class="topic" id="cls-01"><div class="topic-top"><span class="lesson-id">CLS-01</span><span class="status published">منتشرشده</span></div>
+<h3><a href="symbolic-ai-knowledge-representation.html">هوش مصنوعی نمادین و بازنمایی دانش</a></h3>
+<p>آشنایی با رویکرد نمادین در هوش مصنوعی و روش‌های نمایش مفاهیم، اشیا، ویژگی‌ها و روابط میان آن‌ها. بررسی نقش بازنمایی دانش در ساخت سامانه‌هایی که بر پایه اطلاعات و قواعد مشخص عمل می‌کنند.</p>
+<div class="topic-meta"><span><strong>سطح:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> FND-03 و FND-04</span></div><div class="topic-footer"><a class="lesson-link" href="symbolic-ai-knowledge-representation.html">مطالعه درس ←</a></div></article>
+<article class="topic" id="cls-02"><div class="topic-top"><span class="lesson-id">CLS-02</span><span class="status published">منتشرشده</span></div>
+<h3><a href="logic-and-reasoning.html">منطق و استنتاج در هوش مصنوعی</a></h3>
+<p>بررسی نقش منطق در بیان گزاره‌ها، صورت‌بندی روابط و استخراج نتیجه از اطلاعات موجود. آشنایی با استنتاج منطقی، منطق محمولات، روش‌های پیشرو و پسرو و محدودیت‌های منطق کلاسیک.</p>
+<div class="topic-meta"><span><strong>سطح:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> CLS-01 و آشنایی مقدماتی با گزاره‌ها</span></div><div class="topic-footer"><a class="lesson-link" href="logic-and-reasoning.html">مطالعه درس ←</a></div></article>
+<article class="topic" id="cls-03"><div class="topic-top"><span class="lesson-id">CLS-03</span><span class="status published">منتشرشده</span></div>
+<h3><a href="search-heuristics.html">جست‌وجو و روش‌های اکتشافی</a></h3>
+<p>صورت‌بندی مسئله به شکل فضای حالت، بررسی الگوریتم‌های جست‌وجوی سطحی، عمقی و هزینه یکنواخت و استفاده از روش‌های آگاهانه، تابع ابتکاری و الگوریتم A* برای هدایت جست‌وجو.</p>
+<div class="topic-meta"><span><strong>سطح:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> FND-04 و FND-06</span></div><div class="topic-footer"><a class="lesson-link" href="search-heuristics.html">مطالعه درس ←</a></div></article>
+<article class="topic" id="cls-04"><div class="topic-top"><span class="lesson-id">CLS-04</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
+<h3>برنامه‌ریزی و مسائل ارضای محدودیت</h3>
+<p>آشنایی با برنامه‌ریزی در هوش مصنوعی و طراحی دنباله‌ای از اعمال برای رسیدن به هدف. همچنین بررسی مسائلی که در آن‌ها باید مجموعه‌ای از محدودیت‌ها به‌طور هم‌زمان برآورده شوند.</p>
+<div class="topic-meta"><span><strong>سطح:</strong> پیشرفته</span><span><strong>پیش‌نیاز:</strong> CLS-03 و CLS-01</span></div><div class="topic-footer"><span class="status planned">درس هنوز منتشر نشده است</span></div></article>
+<article class="topic" id="cls-05"><div class="topic-top"><span class="lesson-id">CLS-05</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
+<h3>سیستم‌های خبره و سامانه‌های قاعده‌محور</h3>
+<p>شناخت ساختار سیستم‌های خبره، پایگاه دانش و موتور استنتاج. بررسی چگونگی استفاده از دانش تخصصی و قواعد برای ارائه نتیجه یا پیشنهاد در یک حوزه مشخص.</p>
+<div class="topic-meta"><span><strong>سطح:</strong> مبتدی</span><span><strong>پیش‌نیاز:</strong> CLS-01 و CLS-02</span></div><div class="topic-footer"><span class="status planned">درس هنوز منتشر نشده است</span></div></article>
+<article class="topic" id="cls-06"><div class="topic-top"><span class="lesson-id">CLS-06</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
+<h3>استدلال احتمالاتی و شبکه‌های بیزی</h3>
+<p>آشنایی با نقش احتمال در استدلال تحت عدم‌قطعیت، بررسی وابستگی‌های احتمالاتی و شناخت شبکه‌های بیزی به‌عنوان یکی از ابزارهای مدل‌سازی و استنتاج احتمالاتی.</p>
+<div class="topic-meta"><span><strong>سطح:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> FND-05؛ احتمال پایه مفید است</span></div><div class="topic-footer"><span class="status planned">درس هنوز منتشر نشده است</span></div></article>
+<article class="topic" id="cls-07"><div class="topic-top"><span class="lesson-id">CLS-07</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
+<h3>بازی‌ها، تصمیم‌گیری رقابتی و روش‌های بهینه‌سازی</h3>
+<p>بررسی مسائل تصمیم‌گیری در محیط‌های رقابتی، جست‌وجو در بازی‌ها و روش‌هایی برای انتخاب راه‌حل مناسب یا بهینه در میان گزینه‌های ممکن.</p>
+<div class="topic-meta"><span><strong>سطح:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> CLS-03؛ احتمال پایه برای بخش تصادفی مفید است</span></div><div class="topic-footer"><span class="status planned">درس هنوز منتشر نشده است</span></div></article>
+</div>
+<a class="return" href="../index.html">← بازگشت به مرکز آموزش</a>
+</div></section>
 </main>
-<footer>
-  <div class="container">
-    <p>هوش مصنوعی؛ از افسانه تا واقعیت</p>
-    <p><a href="../index.html">مرکز آموزش هوش مصنوعی</a> | <a href="../../index.html">صفحه اصلی وب‌سایت</a></p>
-    <p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p>
-    <p><a class="teacher-contact" href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer" aria-label="ارتباط با مدرس از طریق تلگرام">ارتباط با مدرس</a></p>
-  </div>
-</footer>
+<footer><div class="container">
+<p>هوش مصنوعی؛ از افسانه تا واقعیت</p>
+<p><a href="../index.html">مرکز آموزش هوش مصنوعی</a> | <a href="../../index.html">صفحه اصلی وب‌سایت</a></p>
+<p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p>
+<p><a class="teacher-contact" href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer" aria-label="ارتباط با مدرس از طریق تلگرام">ارتباط با مدرس</a></p>
+</div></footer>
 <button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">فهرست صفحه</button>
 <nav class="index-panel" id="indexPanel" aria-label="فهرست بخش‌های صفحه" aria-hidden="true">
-  <h2>فهرست این صفحه</h2>
-  <ul>
-    <li><a href="#top">معرفی قلمرو</a></li>
-    <li><a href="#introduction">در این قلمرو چه می‌آموزیم؟</a></li>
-    <li><a href="#lessons">موضوعات این قلمرو</a></li>
-    <li><a href="#cls-01">CLS-01 ـ هوش مصنوعی نمادین</a> <span class="status published">منتشرشده</span></li>
-    <li><a href="#cls-02">CLS-02 ـ منطق و استنتاج</a> <span class="status published">منتشرشده</span></li>
-    <li><a href="#cls-03">CLS-03 ـ جست‌وجو</a></li>
-    <li><a href="#cls-04">CLS-04 ـ برنامه‌ریزی</a></li>
-    <li><a href="#cls-05">CLS-05 ـ سیستم‌های خبره</a></li>
-    <li><a href="#cls-06">CLS-06 ـ استدلال احتمالاتی</a></li>
-    <li><a href="#cls-07">CLS-07 ـ بازی‌ها و بهینه‌سازی</a></li>
-  </ul>
-  <button class="index-close" id="indexClose" type="button">بستن فهرست</button>
+<h2>فهرست این صفحه</h2><ul>
+<li><a href="#top">معرفی قلمرو</a></li><li><a href="#introduction">در این قلمرو چه می‌آموزیم؟</a></li><li><a href="#lessons">موضوعات این قلمرو</a></li>
+<li><a href="#cls-01">CLS-01 ـ هوش مصنوعی نمادین</a> <span class="status published">منتشرشده</span></li>
+<li><a href="#cls-02">CLS-02 ـ منطق و استنتاج</a> <span class="status published">منتشرشده</span></li>
+<li><a href="#cls-03">CLS-03 ـ جست‌وجو</a> <span class="status published">منتشرشده</span></li>
+<li><a href="#cls-04">CLS-04 ـ برنامه‌ریزی</a></li><li><a href="#cls-05">CLS-05 ـ سیستم‌های خبره</a></li><li><a href="#cls-06">CLS-06 ـ استدلال احتمالاتی</a></li><li><a href="#cls-07">CLS-07 ـ بازی‌ها و بهینه‌سازی</a></li>
+</ul><button class="index-close" id="indexClose" type="button">بستن فهرست</button>
 </nav>
 <script>
-  const indexToggle = document.getElementById("indexToggle");
-  const indexPanel = document.getElementById("indexPanel");
-  const indexClose = document.getElementById("indexClose");
-  function openIndex(){indexPanel.classList.add("open");indexPanel.setAttribute("aria-hidden","false");indexToggle.setAttribute("aria-expanded","true");}
-  function closeIndex(){indexPanel.classList.remove("open");indexPanel.setAttribute("aria-hidden","true");indexToggle.setAttribute("aria-expanded","false");}
-  indexToggle.addEventListener("click",()=>indexPanel.classList.contains("open")?closeIndex():openIndex());
-  indexClose.addEventListener("click",()=>{closeIndex();indexToggle.focus();});
-  indexPanel.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeIndex));
-  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeIndex();});
-  document.addEventListener("click",event=>{if(!indexPanel.contains(event.target)&&!indexToggle.contains(event.target))closeIndex();});
+(function(){
+ const toggle=document.getElementById("indexToggle"),panel=document.getElementById("indexPanel"),close=document.getElementById("indexClose");
+ function openIndex(){panel.classList.add("open");panel.setAttribute("aria-hidden","false");toggle.setAttribute("aria-expanded","true");}
+ function closeIndex(){panel.classList.remove("open");panel.setAttribute("aria-hidden","true");toggle.setAttribute("aria-expanded","false");}
+ toggle.addEventListener("click",()=>panel.classList.contains("open")?closeIndex():openIndex());
+ close.addEventListener("click",()=>{closeIndex();toggle.focus();});
+ panel.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeIndex));
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!panel.classList.contains("open"))return;if(event.key==="Escape"){closeIndex();toggle.focus();}});
+ document.addEventListener("click",event=>{if(!panel.contains(event.target)&&!toggle.contains(event.target))closeIndex();});
+})();
 </script>
 </body>
 </html>
