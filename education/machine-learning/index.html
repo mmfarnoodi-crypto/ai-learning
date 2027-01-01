@@ -4,68 +4,251 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#10243E">
 <title>یادگیری ماشین و شبکه‌های عصبی | آموزش هوش مصنوعی</title>
 <meta name="description" content="نقشه موضوعی قلمرو یادگیری ماشین و شبکه‌های عصبی؛ از یادگیری از داده تا شبکه‌های عصبی و یادگیری عمیق.">
+<link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/machine-learning/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#10243E;--gold:#F4B400;--orange:#F07824;--ink:#17191D;--muted:#596575;--bg:#F4F6F9;--line:#E1E6ED;--green:#176B45;--greenbg:#E8F5EE;--amber:#805A00;--amberbg:#FFF5D8;--gray:#596575;--graybg:#EEF1F5}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:17px;line-height:1.9}
-a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.container{width:min(1040px,calc(100% - 32px));margin:auto}.skip{position:absolute;top:-100px;right:12px;z-index:20;background:var(--gold);padding:8px 14px}.skip:focus{top:10px}
-.top{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-size:17px;font-weight:800;color:var(--navy)}.brand small{display:block;color:var(--muted);font-size:13px;font-weight:500}.back{font-size:15px;color:var(--navy);font-weight:700}
-.hero{padding:42px 0;background:var(--navy);color:#fff}.crumb{font-size:14px;color:#E0E7EF}.crumb a{color:var(--gold);text-decoration:underline}.eyebrow{color:var(--gold);font-size:14px;font-weight:800}.hero h1{font-size:clamp(27px,4vw,38px);line-height:1.5;margin:8px 0}.hero p{max-width:850px;margin:0;color:#E0E7EF;font-size:17px}.facts{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.fact{padding:6px 12px;border:1px solid #607188;border-radius:9px;font-size:14px}
-.section{padding:32px 0}.heading h2{margin:0 0 7px;color:var(--navy);font-size:24px}.heading p{margin:0 0 18px;color:var(--muted);font-size:16px}
-.notice{margin:20px 0 0;padding:18px 20px;border:2px solid var(--orange);border-right-width:7px;border-radius:12px;background:#FFF9F1;color:var(--ink)}.notice h2{font-size:20px;margin:0 0 8px;color:var(--navy)}.notice p{margin:7px 0}.notice ul{margin:8px 0 0;padding-right:24px}
-.status{display:inline-block;padding:4px 11px;border-radius:20px;font-size:13px;font-weight:800}.published{background:var(--greenbg);color:var(--green)}.progress{background:var(--amberbg);color:var(--amber)}.planned{background:var(--graybg);color:var(--gray)}
-.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.topic{padding:19px;border:1px solid var(--line);border-radius:14px;background:#fff;scroll-margin-top:100px}.topic h3{font-size:19px;color:var(--navy);margin:0 0 8px}.topic p{font-size:16px;color:var(--muted);margin:0 0 12px}.meta{font-size:14px;color:var(--muted);margin-top:10px}.meta strong{color:var(--ink)}
-.callout{padding:16px 18px;border-right:4px solid var(--gold);background:#fff;border-radius:10px;margin-top:18px}.callout p{margin:0;font-size:16px}
-.return{display:inline-flex;align-items:center;justify-content:center;margin-top:22px;padding:10px 17px;border-radius:9px;background:var(--gold);border:2px solid var(--orange);color:#17191D;font-size:16px;font-weight:800}.return:hover{background:#FFD45A}
-footer{margin-top:20px;padding:22px 0;background:#0B192B;color:#D5DDE6;text-align:center;font-size:14px}footer a{color:var(--gold)}
-.index-toggle{position:fixed;right:16px;bottom:18px;z-index:30;padding:11px 16px;border:2px solid var(--orange);border-radius:10px;background:var(--gold);color:#17191D;font:800 16px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
-.index-panel{position:fixed;right:16px;bottom:72px;z-index:31;width:min(310px,calc(100vw - 32px));max-height:70vh;overflow:auto;padding:15px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 35px #10243E2B}.index-panel[hidden]{display:none}.index-panel a,.index-panel button{display:block;width:100%;padding:8px 10px;text-align:right;border:0;border-bottom:1px solid var(--line);background:white;color:var(--navy);font:600 15px "Vazirmatn",Tahoma,sans-serif}.index-panel button{color:#8A3D0C;cursor:pointer}
-@media(max-width:650px){.topics{grid-template-columns:1fr}.hero{padding:30px 0}.section{padding:25px 0}.nav{align-items:flex-start;padding:12px 0;flex-direction:column;gap:4px}.notice{padding:14px}.topic{padding:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+:root{
+ --navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;
+ --ink:#17191D;--text:#263445;--muted:#596575;--bg:#F4F6F9;
+ --white:#fff;--line:#E1E6ED;--green:#176B45;--greenbg:#E8F5EE;
+ --amber:#805A00;--amberbg:#FFF5D8;--gray:#596575;--graybg:#EEF1F5;
+ --shadow:0 8px 28px rgba(16,36,62,.07)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:18px;line-height:2}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.container{width:min(1080px,calc(100% - 36px));margin-inline:auto}
+.skip{position:absolute;top:-100px;right:12px;z-index:100;background:var(--gold);color:var(--ink);padding:9px 15px;border-radius:8px}
+.skip:focus{top:10px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.nav{min-height:74px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-size:18px;font-weight:800;color:var(--navy)}
+.brand small{display:block;color:var(--muted);font-size:14px;font-weight:500}
+.back{font-size:16px;color:var(--navy);font-weight:700}
+.hero{padding:43px 0;background:var(--navy);color:#fff}
+.crumb{font-size:15px;color:#E0E7EF}
+.crumb a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.eyebrow{color:var(--gold);font-size:15px;font-weight:800}
+.hero h1{font-size:clamp(29px,4vw,40px);line-height:1.55;margin:9px 0 12px}
+.hero p{max-width:900px;margin:0;color:#E0E7EF;font-size:18px;line-height:2.05}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.fact{padding:7px 13px;border:1px solid #607188;border-radius:9px;font-size:15px}
+.section{padding:34px 0}
+.heading{margin-bottom:19px}
+.heading h2{margin:0 0 7px;color:var(--navy);font-size:26px;line-height:1.7}
+.heading p{margin:0;color:var(--muted);font-size:17px}
+.intro{padding:19px 21px;background:#fff;border:1px solid var(--line);border-right:5px solid var(--gold);border-radius:13px;box-shadow:var(--shadow)}
+.intro p{margin:0;color:var(--text);font-size:18px}
+.notice{margin-top:20px;padding:19px 21px;border:2px solid var(--orange);border-right-width:7px;border-radius:12px;background:#FFF9F1;color:var(--ink)}
+.notice h2{font-size:22px;margin:0 0 9px;color:var(--navy)}
+.notice p{margin:8px 0;font-size:17px;line-height:2.05}
+.notice ul{margin:8px 0 0;padding-right:25px}
+.notice li{margin:6px 0}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.topic{padding:21px;border:1px solid var(--line);border-radius:15px;background:#fff;scroll-margin-top:105px;box-shadow:var(--shadow)}
+.topic-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.lesson-id{color:var(--muted);font-size:17px;font-weight:800;direction:ltr}
+.status{display:inline-block;padding:5px 12px;border-radius:22px;font-size:15px;font-weight:800;white-space:nowrap}
+.published{background:var(--greenbg);color:var(--green)}
+.progress{background:var(--amberbg);color:var(--amber)}
+.planned{background:var(--graybg);color:var(--gray)}
+.topic h3{font-size:21px;line-height:1.85;color:var(--navy);margin:0 0 10px}
+.topic h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.topic p{font-size:17px;line-height:2.05;color:var(--muted);margin:0 0 15px}
+.topic-meta{display:grid;gap:7px;padding:14px;margin-bottom:14px;background:#F7F9FB;border-radius:9px;font-size:16px;line-height:1.95;color:var(--text)}
+.topic-meta strong{color:var(--navy)}
+.topic-footer{border-top:1px solid var(--line);padding-top:13px}
+.lesson-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:9px 18px;border:2px solid var(--orange);border-radius:9px;background:var(--gold);color:#17191D;font-size:18px;font-weight:800;line-height:1.7;transition:background .15s ease,border-color .15s ease}
+.lesson-link:hover{background:#FFD05A;border-color:#D96B18}
+.note{margin-top:18px;padding:16px;border-right:5px solid var(--orange);background:#FFF8F2;border-radius:8px;color:#5F4A38;font-size:17px;line-height:2.05}
+.return{display:inline-flex;align-items:center;justify-content:center;margin-top:23px;padding:12px 19px;border-radius:9px;background:var(--navy);color:#fff;font-size:18px;font-weight:800}
+.return:hover{background:var(--navy2)}
+footer{margin-top:20px;padding:24px 0;background:#0B192B;color:#D5DDE6;text-align:center;font-size:17px}
+footer p{margin:7px 0}
+footer a{color:var(--gold)}
+.teacher-contact{display:inline-block;margin-top:9px;padding:9px 16px;border:1px solid #52657A;border-radius:8px}
+.index-toggle{position:fixed;z-index:1000;left:18px;bottom:18px;border:0;border-radius:10px;background:var(--navy);color:#fff;padding:13px 18px;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 5px 18px #10243e33}
+.index-panel{position:fixed;z-index:999;left:18px;bottom:82px;width:min(360px,calc(100vw - 36px));max-height:min(72vh,540px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 12px 35px #10243e33;padding:19px;display:none}
+.index-panel.open{display:block}
+.index-panel h2{color:var(--navy);font-size:22px;margin:0 0 13px}
+.index-panel ul{margin:0;padding:0 23px 0 0}
+.index-panel li{margin:9px 0;font-size:17px;line-height:1.95}
+.index-panel a{color:#334E68}
+.index-close{margin-top:15px;width:100%;border:1px solid var(--line);border-radius:8px;background:#F5F7FA;padding:12px;font-family:inherit;font-size:17px;cursor:pointer;color:var(--navy)}
+@media(max-width:650px){
+ .topics{grid-template-columns:1fr}
+ .hero{padding:31px 0}
+ .section{padding:27px 0}
+ .nav{min-height:70px;align-items:flex-start;padding:12px 0;flex-direction:column;gap:4px}
+ .brand{font-size:17px}.back{font-size:15px}
+ .topic{padding:18px}
+ .notice{padding:15px}
+ .index-toggle{left:12px;bottom:12px}
+ .index-panel{left:12px;bottom:74px;width:calc(100vw - 24px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lesson-link{transition:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
-<header class="top"><div class="container nav"><a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></a><a class="back" href="../index.html">بازگشت به مرکز آموزش ←</a></div></header>
+<header class="top"><div class="container nav">
+<a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></a>
+<a class="back" href="../index.html">بازگشت به مرکز آموزش ←</a>
+</div></header>
+
 <main id="main">
 <section class="hero" id="top"><div class="container">
 <div class="crumb"><a href="../index.html">مرکز آموزش</a> / یادگیری ماشین و شبکه‌های عصبی</div>
 <span class="eyebrow">قلمرو سوم آموزش | زمان هدف مسیر اصلی: ۴ ساعت</span>
 <h1>یادگیری ماشین و شبکه‌های عصبی</h1>
 <p>در این قلمرو بررسی می‌کنیم ماشین‌ها چگونه از داده‌ها الگو می‌آموزند، مدل‌ها چگونه آموزش می‌بینند و ارزیابی می‌شوند و شبکه‌های عصبی چه نقشی در یادگیری عمیق دارند. هدف، فهم سازوکارها و محدودیت‌هاست؛ نه صرفاً آشنایی با نام الگوریتم‌ها.</p>
-<div class="facts"><span class="fact">زمان هدف: ۴ ساعت</span><span class="fact">۴ موضوع اصلی</span><span class="fact">وضعیت: در برنامه تولید</span><span class="fact">مسیر اصلی آموزش ۱۸ ساعته</span></div>
+<div class="facts"><span class="fact">زمان هدف: ۴ ساعت</span><span class="fact">۸ درس آموزشی</span><span class="fact">وضعیت: ۱ درس منتشرشده؛ ۷ درس برنامه‌ریزی‌شده</span><span class="fact">مسیر اصلی آموزش ۱۸ ساعته</span></div>
 </div></section>
+
 <section class="section" id="introduction"><div class="container">
 <div class="heading"><h2>این قلمرو درباره چیست؟</h2><p>از یادگیری الگوهای ساده در داده تا ساخت مدل‌هایی که می‌توانند مسائل پیچیده‌تری را حل کنند.</p></div>
-<p>در برنامه‌نویسی معمولی، انسان قواعد و دستورها را تا حد زیادی مشخص می‌کند. در یادگیری ماشین، به‌جای نوشتن همه قواعد، نمونه‌هایی از داده در اختیار الگوریتم قرار می‌گیرد تا مدلی بسازد که بتواند در داده‌های تازه پیش‌بینی یا دسته‌بندی انجام دهد.</p>
-<div class="callout"><p><strong>مثال ملموس:</strong> برای تشخیص احتمال خرابی یک موتور، می‌توان داده‌هایی مانند دما، لرزش و فشار را همراه با نمونه‌های قبلیِ سالم و معیوب بررسی کرد. مدل از این نمونه‌ها الگو می‌آموزد؛ اما نتیجه آن قطعی و بی‌خطا نیست و به کیفیت داده و ارزیابی وابسته است.</p></div>
-<div class="notice" id="difficulty-note"><h2>راهنمای سطح و دشواری این قلمرو</h2>
+<div class="intro"><p>در برنامه‌نویسی معمولی، انسان قواعد و دستورها را تا حد زیادی مشخص می‌کند. در یادگیری ماشین، به‌جای نوشتن همه قواعد، نمونه‌هایی از داده در اختیار الگوریتم قرار می‌گیرد تا مدلی بسازد که بتواند در داده‌های تازه پیش‌بینی یا دسته‌بندی انجام دهد.</p></div>
+<div class="notice" id="difficulty-note">
+<h2>راهنمای سطح و دشواری این قلمرو</h2>
 <p>این بخش نسبت به قلمرو مبانی فنی‌تر است. برای فهم درست آن باید با مفاهیمی مانند داده، ویژگی، مدل، الگوریتم و ارزیابی آشنا باشید. بعضی موضوعات، به‌ویژه شبکه‌های عصبی و یادگیری عمیق، ممکن است برای خواننده‌ای که تازه با هوش مصنوعی آشنا شده دشوار باشند.</p>
 <p>اگر در برخورد نخست همه مطالب را متوجه نشدید، اشکالی ندارد. لازم نیست به‌زور ادامه دهید؛ می‌توانید پیش‌نیازها را مرور کنید، فعلاً از بخش‌های دشوار عبور کنید و بعداً با آمادگی بیشتر بازگردید. دشواری یک مفهوم به معنی ناتوانی شما نیست.</p>
-<p><strong>پیش‌نیاز پیشنهادی:</strong> آشنایی با FND-05 «داده، مدل، ویژگی و پارامتر» و درک مقدماتی از مفهوم الگوریتم. برای بخش‌های عمیق‌تر، آشنایی پایه با احتمال، آمار و جبر مفید است؛ اما برای شروع همه موضوعات این قلمرو الزاماً به برنامه‌نویسی نیاز ندارید.</p></div>
+<p><strong>پیش‌نیاز پیشنهادی:</strong> آشنایی با FND-05 «داده، مدل، ویژگی و پارامتر» و درک مقدماتی از مفهوم الگوریتم. برای بخش‌های عمیق‌تر، آشنایی پایه با احتمال، آمار و جبر مفید است؛ اما برای شروع همه موضوعات این قلمرو الزاماً به برنامه‌نویسی نیاز ندارید.</p>
+</div>
 </div></section>
+
 <section class="section" id="lessons"><div class="container">
 <div class="heading"><h2>موضوعات این قلمرو</h2><p>کارت‌ها نقشه راه مطالعه‌اند. معرفی موضوع به معنی انتشار درس کامل نیست؛ وضعیت هر درس جداگانه اعلام می‌شود.</p></div>
 <div class="topics">
-<article class="topic" id="basics"><span class="status planned">برنامه‌ریزی‌شده</span><h3>مبانی یادگیری ماشین</h3><p>تفاوت برنامه‌نویسی قاعده‌محور با یادگیری از داده؛ مجموعه‌داده، ویژگی، مدل، آموزش، آزمون و ارزیابی. با مثال‌هایی مانند تشخیص پیام ناخواسته یا برآورد خرابی آشنا می‌شویم.</p><div class="meta"><strong>سطح پیشنهادی:</strong> مبتدی تا متوسط<br><strong>پیش‌نیاز:</strong> FND-05 و آشنایی با الگوریتم</div></article>
-<article class="topic" id="types"><span class="status planned">برنامه‌ریزی‌شده</span><h3>انواع یادگیری ماشین</h3><p>یادگیری نظارت‌شده، بدون نظارت و تقویتی؛ تفاوت نوع داده و بازخورد در هر روش و نمونه‌هایی از کاربرد آن‌ها در مسائل واقعی.</p><div class="meta"><strong>سطح پیشنهادی:</strong> متوسط<br><strong>پیش‌نیاز:</strong> مبانی یادگیری ماشین</div></article>
-<article class="topic" id="neural"><span class="status planned">برنامه‌ریزی‌شده</span><h3>شبکه‌های عصبی مصنوعی</h3><p>نورون مصنوعی، وزن‌ها، لایه‌ها، تابع فعال‌سازی و ایده کلی آموزش شبکه. با یک مثال ساده می‌بینیم خطا چگونه برای اصلاح پارامترها به کار می‌رود.</p><div class="meta"><strong>سطح پیشنهادی:</strong> متوسط<br><strong>پیش‌نیاز:</strong> مبانی یادگیری ماشین؛ آشنایی مقدماتی با تابع و نمودار مفید است.</div></article>
-<article class="topic" id="deep"><span class="status planned">برنامه‌ریزی‌شده</span><h3>یادگیری عمیق و معماری‌های تخصصی</h3><p>شبکه‌های عصبی چندلایه و نمونه‌هایی از معماری‌های تخصصی؛ چرایی نیاز به داده و توان محاسباتی بیشتر، توانایی‌ها، محدودیت‌ها و خطر بیش‌برازش.</p><div class="meta"><strong>سطح پیشنهادی:</strong> متوسط تا پیشرفته<br><strong>پیش‌نیاز:</strong> شبکه‌های عصبی مصنوعی؛ آشنایی پایه با جبر خطی و احتمال مفید است.</div></article>
+<article class="topic" id="basics">
+<div class="topic-top"><span class="lesson-id">ML-01</span><span class="status published">منتشرشده</span></div>
+<h3><a href="machine-learning-fundamentals.html">مبانی یادگیری ماشین و چرخه یادگیری</a></h3>
+<p>یادگیری ماشین چگونه از داده‌ها الگو می‌گیرد؟ در این درس با تفاوت برنامه‌نویسی قاعده‌محور و یادگیری از داده، مفهوم نمونه و ویژگی، الگوریتم و مدل، آموزش و برازش و استفاده از مدل برای داده‌های تازه آشنا می‌شویم.</p>
+<div class="topic-meta"><span><strong>سطح پیشنهادی:</strong> مبتدی</span><span><strong>پیش‌نیاز:</strong> FND-03 تا FND-05</span></div>
+<div class="topic-footer"><a class="lesson-link" href="machine-learning-fundamentals.html">مطالعه درس ←</a></div>
+</article>
+
+<article class="topic" id="data">
+<div class="topic-top"><span class="lesson-id">ML-02</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
+<h3>آماده‌سازی داده و مهندسی ویژگی</h3>
+<p>آشنایی با کیفیت داده، پاک‌سازی، داده‌های گمشده، مقیاس‌بندی و آماده‌سازی ویژگی‌ها؛ اینکه چرا داده خام همیشه برای آموزش مدل آماده نیست و انتخاب ویژگی چگونه بر نتیجه اثر می‌گذارد.</p>
+<div class="topic-meta"><span><strong>سطح پیشنهادی:</strong> مبتدی</span><span><strong>پیش‌نیاز:</strong> ML-01 و FND-05</span></div>
+
+</article>
+
+<article class="topic" id="supervised">
+<div class="topic-top"><span class="lesson-id">ML-03</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
+<h3>یادگیری نظارت‌شده: رگرسیون و طبقه‌بندی</h3>
+<p>یادگیری از نمونه‌هایی که پاسخ آن‌ها مشخص است؛ تفاوت پیش‌بینی مقدار عددی (رگرسیون) و تشخیص گروه یا دسته (طبقه‌بندی)، همراه با مثال‌هایی از پیش‌بینی مصرف برق و تشخیص پیام ناخواسته.</p>
+<div class="topic-meta"><span><strong>سطح پیشنهادی:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> ML-01 و ML-02</span></div>
+
+</article>
+
+<article class="topic" id="unsupervised">
+<div class="topic-top"><span class="lesson-id">ML-04</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
+<h3>یادگیری بدون نظارت و نیمه‌نظارت‌شده</h3>
+<p>چگونه می‌توان از داده‌هایی که برچسب کامل ندارند الگو و گروه‌های پنهان را پیدا کرد؟ آشنایی با خوشه‌بندی و ایده استفاده ترکیبی از داده‌های برچسب‌دار و بدون برچسب.</p>
+<div class="topic-meta"><span><strong>سطح پیشنهادی:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> ML-01 و ML-02</span></div>
+
+</article>
+
+<article class="topic" id="reinforcement">
+<div class="topic-top"><span class="lesson-id">ML-05</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
+<h3>یادگیری تقویتی</h3>
+<p>یادگیری از راه تعامل با محیط و دریافت پاداش یا پیامد عمل؛ آشنایی با عامل، محیط، حالت، عمل و پاداش و بررسی یک مثال ساده از تصمیم‌گیری مرحله‌به‌مرحله.</p>
+<div class="topic-meta"><span><strong>سطح پیشنهادی:</strong> پیشرفته</span><span><strong>پیش‌نیاز:</strong> FND-06 و CLS-06؛ احتمال پایه مفید است</span></div>
+
+</article>
+
+<article class="topic" id="neural">
+<div class="topic-top"><span class="lesson-id">ML-06</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
+<h3>مبانی شبکه‌های عصبی مصنوعی</h3>
+<p>شناخت نورون مصنوعی، وزن، بایاس، تابع فعال‌سازی و لایه‌های شبکه؛ آشنایی مفهومی با انتشار رو به جلو، تابع زیان و مسیر کلی آموزش یک شبکه ساده.</p>
+<div class="topic-meta"><span><strong>سطح پیشنهادی:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> ML-01؛ جبر و تابع مقدماتی</span></div>
+
+</article>
+
+<article class="topic" id="deep">
+<div class="topic-top"><span class="lesson-id">ML-07</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
+<h3>یادگیری عمیق و خانواده معماری‌ها</h3>
+<p>آشنایی با شبکه‌های عمیق و خانواده‌هایی مانند شبکه‌های کانولوشنی و بازگشتی، انتقال یادگیری و توجه؛ بررسی اینکه چرا معماری‌های مختلف برای انواع داده و مسئله به کار می‌روند.</p>
+<div class="topic-meta"><span><strong>سطح پیشنهادی:</strong> پیشرفته</span><span><strong>پیش‌نیاز:</strong> ML-06</span></div>
+
+</article>
+
+<article class="topic" id="evaluation">
+<div class="topic-top"><span class="lesson-id">ML-08</span><span class="status planned">برنامه‌ریزی‌شده</span></div>
+<h3>ارزیابی مدل، تعمیم و سوگیری</h3>
+<p>چگونه بفهمیم مدل واقعاً خوب عمل می‌کند؟ بررسی داده آموزش، اعتبارسنجی و آزمون، بیش‌برازش و کم‌برازش، معیارهای ارزیابی و اثر سوگیری داده و مدل.</p>
+<div class="topic-meta"><span><strong>سطح پیشنهادی:</strong> متوسط</span><span><strong>پیش‌نیاز:</strong> ML-01 تا ML-03؛ ML-06 برای شبکه‌ها</span></div>
+
+</article>
 </div>
-<div class="note">سطح‌های درج‌شده در این نسخه راهنمای اولیه قلمرو هستند و باید هنگام تدوین هر درس، با عمق واقعی محتوا و پیش‌نیازهای آن تطبیق داده شوند. تا پیش از تدوین و ممیزی، هیچ‌یک از کارت‌ها به‌عنوان درس منتشرشده معرفی نمی‌شود.</div>
+<div class="note">این هشت کارت، نقشه محتوایی قلمرو را نشان می‌دهند. در حال حاضر فقط ML-01 به‌صورت درس مستقل منتشر شده است؛ هفت موضوع دیگر تا زمان تدوین، بررسی و انتشار صفحه مستقل، برنامه‌ریزی‌شده باقی می‌مانند و عمداً پیوند مطالعه فعال ندارند.</div>
 <a class="return" href="../index.html">← بازگشت به مرکز آموزش</a>
 </div></section>
 </main>
-<footer><div class="container"><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong><p><a href="../index.html">مرکز آموزش</a> | <a href="../../index.html">صفحه اصلی</a> | ارتباط با مدرس: <a href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer">تلگرام مدرس</a></p></div></footer>
+
+<footer><div class="container">
+<strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong>
+<p><a href="../index.html">مرکز آموزش</a> | <a href="../../index.html">صفحه اصلی</a></p>
+<p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p>
+<a class="teacher-contact" href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer" aria-label="ارتباط با مدرس از طریق تلگرام">ارتباط با مدرس</a>
+</div></footer>
+
 <button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">فهرست قلمرو</button>
-<nav class="index-panel" id="indexPanel" aria-label="فهرست شناور قلمرو" hidden><button type="button" id="indexClose">بستن فهرست</button><a href="#introduction">معرفی قلمرو</a><a href="#difficulty-note">راهنمای سطح و دشواری</a><a href="#lessons">موضوعات این قلمرو</a><a href="#basics">مبانی یادگیری ماشین</a><a href="#types">انواع یادگیری ماشین</a><a href="#neural">شبکه‌های عصبی مصنوعی</a><a href="#deep">یادگیری عمیق</a></nav>
+<nav class="index-panel" id="indexPanel" aria-label="فهرست شناور قلمرو" aria-hidden="true">
+<h2>فهرست این صفحه</h2>
+<ul>
+<li><a href="#top">معرفی قلمرو</a></li>
+<li><a href="#introduction">این قلمرو درباره چیست؟</a></li>
+<li><a href="#difficulty-note">راهنمای سطح و دشواری</a></li>
+<li><a href="#lessons">موضوعات این قلمرو</a></li>
+<li><a href="#basics">ML-01 ـ مبانی یادگیری ماشین</a> <span class="status published">منتشرشده</span></li>
+<li><a href="#data">ML-02 ـ آماده‌سازی داده</a> <span class="status planned">برنامه‌ریزی‌شده</span></li>
+<li><a href="#supervised">ML-03 ـ یادگیری نظارت‌شده</a> <span class="status planned">برنامه‌ریزی‌شده</span></li>
+<li><a href="#unsupervised">ML-04 ـ یادگیری بدون نظارت</a> <span class="status planned">برنامه‌ریزی‌شده</span></li>
+<li><a href="#reinforcement">ML-05 ـ یادگیری تقویتی</a> <span class="status planned">برنامه‌ریزی‌شده</span></li>
+<li><a href="#neural">ML-06 ـ شبکه‌های عصبی</a> <span class="status planned">برنامه‌ریزی‌شده</span></li>
+<li><a href="#deep">ML-07 ـ یادگیری عمیق</a> <span class="status planned">برنامه‌ریزی‌شده</span></li>
+<li><a href="#evaluation">ML-08 ـ ارزیابی مدل</a> <span class="status planned">برنامه‌ریزی‌شده</span></li>
+</ul>
+<button class="index-close" id="indexClose" type="button">بستن فهرست</button>
+</nav>
+
 <script>
-(function(){const t=document.getElementById('indexToggle'),p=document.getElementById('indexPanel'),c=document.getElementById('indexClose');function setOpen(v){p.hidden=!v;t.setAttribute('aria-expanded',String(v));if(v)p.querySelector('a').focus();else t.focus()}t.addEventListener('click',()=>setOpen(p.hidden));c.addEventListener('click',()=>setOpen(false));p.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)setOpen(false)});})();
+(function(){
+ const toggle=document.getElementById("indexToggle");
+ const panel=document.getElementById("indexPanel");
+ const close=document.getElementById("indexClose");
+ function openIndex(){
+  panel.classList.add("open");
+  panel.setAttribute("aria-hidden","false");
+  toggle.setAttribute("aria-expanded","true");
+  const first=panel.querySelector("a");
+  if(first)first.focus();
+ }
+ function closeIndex(){
+  panel.classList.remove("open");
+  panel.setAttribute("aria-hidden","true");
+  toggle.setAttribute("aria-expanded","false");
+ }
+ toggle.addEventListener("click",()=>panel.classList.contains("open")?closeIndex():openIndex());
+ close.addEventListener("click",()=>{closeIndex();toggle.focus();});
+ panel.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeIndex));
+ document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&panel.classList.contains("open")){closeIndex();toggle.focus();}
+ });
+ document.addEventListener("click",event=>{
+  if(!panel.contains(event.target)&&!toggle.contains(event.target))closeIndex();
+ });
+})();
 </script>
 </body>
 </html>
