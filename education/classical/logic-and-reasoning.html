@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#10243E">
+  <title>منطق و استنتاج در هوش مصنوعی | آموزش هوش مصنوعی</title>
+  <meta name="description" content="آموزش منطق و استنتاج در هوش مصنوعی؛ از گزاره‌ها، صدق و اعتبار تا منطق محمولات، استنتاج پیشرو و پسرو، زنجیره‌سازی و محدودیت‌های منطق کلاسیک.">
+  <link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/classical/logic-and-reasoning.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--orange:#F07824;--ink:#17191D;--text:#263445;--muted:#596879;--bg:#F4F6F9;--white:#fff;--line:#E1E6ED;--soft:#F7F9FB;--green:#176B45;--greenbg:#E8F5EE;--red:#8A3A32;--redbg:#FFF1EF;--radius:13px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;line-height:2.05}
+    a{color:#174F83;text-decoration:underline;text-underline-offset:3px}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+    .container{width:min(900px,calc(100% - 30px));margin:auto}
+    .skip{position:absolute;top:-100px;right:10px;z-index:2000;background:var(--gold);color:var(--navy);padding:9px 13px;border-radius:7px}
+    .skip:focus{top:10px}
+    header{background:#fff;border-bottom:1px solid var(--line)}
+    .nav{min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{font-size:14px;font-weight:800;color:var(--navy);text-decoration:none}
+    .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+    .back{font-size:13px;font-weight:700}
+    .hero{background:var(--navy);color:#fff;padding:37px 0}
+    .crumb{font-size:12px;color:#dce5ee}
+    .crumb a{color:var(--gold)}
+    .eyebrow{color:var(--gold);font-size:12px;font-weight:800}
+    .hero h1{font-size:clamp(27px,4.7vw,39px);line-height:1.55;margin:9px 0}
+    .hero p{max-width:770px;color:#e1e8ef;font-size:15px;margin:0}
+    .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+    .fact{border:1px solid #52657a;border-radius:8px;padding:5px 10px;font-size:12px}
+    main{padding-bottom:30px}
+    .section{padding:27px 0}
+    .section h2{font-size:23px;color:var(--navy);line-height:1.7;margin:0 0 11px}
+    .section h3{font-size:18px;color:var(--navy);margin:22px 0 8px;line-height:1.8}
+    .section p,.section li{font-size:14px;color:var(--text)}
+    .section p{margin:9px 0 14px}
+    .section ul,.section ol{padding-right:25px}
+    .section li{margin:7px 0}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:19px;margin:13px 0}
+    .lead{font-size:15px!important}
+    .note{border-right:4px solid var(--orange);background:#fff8f2;padding:14px 17px;border-radius:8px;margin:17px 0}
+    .note p{margin:0}
+    .definition{background:#f0f5fa;border:1px solid #dce6ef;border-radius:10px;padding:14px 17px}
+    .term{font-weight:800;color:var(--navy)}
+    .example{border:1px solid #dce6ef;background:#fff;border-radius:11px;padding:16px;margin:15px 0}
+    .example-title{font-weight:800;color:var(--navy);font-size:15px}
+    .example p{margin-bottom:7px}
+    .mathline{direction:ltr;text-align:center;font-family:Tahoma,sans-serif;font-size:16px;font-weight:700;color:var(--navy);background:#f1f5f9;border:1px solid #dce5ee;border-radius:9px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+    .diagram{direction:rtl;background:#f7f9fb;border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;text-align:center}
+    .diagram-row{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
+    .node{background:#fff;border:1px solid #b9c8d7;border-radius:9px;padding:9px 13px;font-size:13px;color:var(--navy);font-weight:700}
+    .arrow{color:#9a6b00;font-weight:800}
+    .small{font-size:12px!important;color:var(--muted)!important}
+    .table-wrap{overflow-x:auto;margin:14px 0}
+    .compare{width:100%;border-collapse:collapse;font-size:13px;background:#fff;min-width:650px}
+    .compare th,.compare td{border:1px solid var(--line);padding:11px;text-align:right;vertical-align:top}
+    .compare th{background:#eef2f6;color:var(--navy)}
+    details.deep{border:1px solid var(--line);border-radius:10px;background:#fff;margin:15px 0;padding:0 15px}
+    details.deep summary{cursor:pointer;color:var(--navy);font-size:14px;font-weight:800;padding:13px 2px}
+    details.deep[open] summary{border-bottom:1px solid var(--line)}
+    details.deep .inside{padding:7px 0 12px}
+    .steps{counter-reset:step;list-style:none;padding:0!important}
+    .steps li{position:relative;padding:10px 48px 10px 12px;background:#fff;border:1px solid var(--line);border-radius:9px;margin:9px 0}
+    .steps li:before{counter-increment:step;content:counter(step);position:absolute;right:12px;top:11px;width:25px;height:25px;border-radius:50%;background:var(--navy);color:#fff;text-align:center;line-height:25px;font-size:12px;font-weight:800}
+    .quiz-question{border-bottom:1px solid var(--line);padding:14px 0}
+    .quiz-question:last-child{border:0}
+    .quiz-question legend{font-weight:800;color:var(--navy);font-size:14px}
+    .option{display:block;font-size:13px;color:var(--text);padding:7px 0}
+    .option input{margin-left:8px;accent-color:var(--navy)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+    button{font-family:inherit;cursor:pointer;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:700}
+    .primary{background:var(--navy);color:#fff;border:1px solid var(--navy)}
+    .secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}
+    #quizResult{display:none;margin-top:16px;padding:15px;background:#f1f6fa;border:1px solid #d7e2ec;border-radius:10px}
+    #quizResult:focus{outline:3px solid var(--orange);outline-offset:3px}
+    .lesson-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:27px 0}
+    .lesson-nav a,.lesson-nav div{display:block;padding:15px;border:1px solid var(--line);background:#fff;border-radius:10px;text-decoration:none}
+    .lesson-nav strong,.lesson-nav span{display:block}
+    .lesson-nav strong{color:var(--navy);font-size:14px}
+    .lesson-nav span{color:var(--muted);font-size:12px;margin-top:5px}
+    footer{background:#0b192b;color:#c4cfda;text-align:center;padding:22px 0;font-size:12px}
+    footer p{margin:6px 0}
+    footer a{color:var(--gold)}
+    .index-toggle{position:fixed;left:16px;bottom:calc(15px + env(safe-area-inset-bottom));z-index:1001;border:0;border-radius:999px;background:var(--navy);color:#fff;padding:12px 17px;box-shadow:0 5px 18px #10243e38}
+    .index-panel{position:fixed;left:16px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:1000;width:min(345px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 30px #10243e30;padding:16px}
+    .index-panel[hidden]{display:none}
+    .index-head{display:flex;justify-content:space-between;align-items:center;color:var(--navy);font-size:15px;font-weight:800}
+    .index-panel ul{padding-right:22px;margin:10px 0}
+    .index-panel li{font-size:13px;margin:7px 0}
+    .index-panel a{text-decoration:none}
+    .close{padding:5px 10px;background:#f4f6f9;border:1px solid var(--line);color:var(--navy)}
+    @media(max-width:600px){.hero{padding:28px 0}.section{padding:22px 0}.lesson-nav{grid-template-columns:1fr}.nav{min-height:60px}.back{font-size:12px}.card{padding:15px}.section p,.section li{font-size:14px}.index-toggle{left:10px;bottom:calc(10px + env(safe-area-inset-bottom))}.index-panel{left:10px;bottom:calc(66px + env(safe-area-inset-bottom));width:calc(100vw - 20px)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header><div class="container nav"><a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت<small>مرکز آموزش و یادگیری</small></a><a class="back" href="index.html">بازگشت به قلمرو کلاسیک ←</a></div></header>
+<section class="hero" id="top"><div class="container">
+  <div class="crumb"><a href="../index.html">مرکز آموزش</a> / <a href="index.html">روش‌ها و رویکردهای کلاسیک</a> / CLS-02</div>
+  <span class="eyebrow">قلمرو دوم آموزش · درس دوم</span>
+  <h1>منطق و استنتاج در هوش مصنوعی</h1>
+  <p>چگونه یک سامانه از چند گزاره و قاعده به نتیجه می‌رسد؟ در این درس با منطق به‌عنوان زبان صورت‌بندی دانش، مفهوم صدق و اعتبار، استنتاج از قواعد و مرز میان نتیجه‌گیری منطقی و قضاوت در شرایط مبهم آشنا می‌شویم.</p>
+  <div class="facts"><span class="fact">شناسه: CLS-02</span><span class="fact">سطح: متوسط</span><span class="fact">پیش‌نیاز: CLS-01 و آشنایی مقدماتی با گزاره‌ها</span><span class="fact">زمان تقریبی: ۴۰ تا ۵۰ دقیقه</span></div>
+</div></section>
+<main id="main" class="container">
+<section class="section" id="start">
+  <h2>پیش از شروع: چرا منطق برای هوش مصنوعی مهم است؟</h2>
+  <div class="card"><p class="lead">فرض کنید سامانه‌ای در یک کارخانه باید بررسی کند آیا ورود یک تکنسین به اتاق برق مجاز است یا نه. سامانه اطلاعاتی درباره هویت فرد، اعتبار مجوز و وضعیت اتاق دارد. برای اینکه نتیجه‌اش قابل بررسی باشد، باید روشن کنیم چه گزاره‌هایی را می‌پذیرد و با چه قاعده‌ای از آن‌ها به نتیجه می‌رسد.</p><p>منطق به ما کمک می‌کند این رابطه را دقیق بیان کنیم. اما منطق به‌تنهایی تضمین نمی‌کند داده‌های ورودی درست باشند یا همه شرایط واقعی را پوشش دهند. این تمایز در سراسر درس مهم است.</p></div>
+  <h3>هدف‌های یادگیری</h3>
+  <ul><li>توضیح دهید گزاره چیست و چگونه ارزش صدق می‌گیرد.</li><li>تفاوت صدق یک گزاره، اعتبار یک استدلال و استلزام منطقی را بیان کنید.</li><li>با عملگرهای اصلی منطق گزاره‌ای و نقش آن‌ها آشنا شوید.</li><li>ایده منطق محمولات را برای بیان اشیا، ویژگی‌ها و رابطه‌ها درک کنید.</li><li>یک زنجیره استنتاج ساده را با روش پیشرو یا پسرو تحلیل کنید.</li><li>محدودیت منطق کلاسیک را در برابر ابهام، عدم‌قطعیت و داده ناقص تشخیص دهید.</li></ul>
+  <div class="note"><p><strong>ارتباط با درس قبل:</strong> در CLS-01 دیدیم دانش چگونه با مفهوم‌ها، رابطه‌ها و قواعد نمایش داده می‌شود. این درس روی بخشی از آن ساختار تمرکز می‌کند: چگونه از گزاره‌ها و قواعد، نتیجه منطقی به دست آوریم.</p></div>
+</section>
+<section class="section" id="propositions">
+  <h2>۱. گزاره چیست؟</h2>
+  <p><span class="term">گزاره (Proposition)</span> جمله خبری‌ای است که در یک تفسیر مشخص بتوان درباره درست یا نادرست بودن آن داوری کرد. پرسش، فرمان و عبارت مبهم معمولاً گزاره منطقی محسوب نمی‌شوند.</p>
+  <div class="example"><div class="example-title">چند نمونه</div>
+    <p>«شیر اصلی خط بسته است.» یک گزاره است؛ در وضعیت مورد بررسی می‌تواند درست یا نادرست باشد.</p>
+    <p>«لطفاً شیر را ببندید.» فرمان است، نه گزاره خبری.</p>
+    <p>«این دستگاه خیلی خوب است.» بدون معیار و زمینه روشن، مبهم است و برای استنتاج دقیق کافی نیست.</p>
+  </div>
+  <p>در منطق کلاسیک، هر گزاره در یک تفسیر، یکی از دو ارزش صدق را می‌گیرد: <strong>درست (True)</strong> یا <strong>نادرست (False)</strong>. این فرض دوارزشی در بسیاری از صورت‌بندی‌ها مفید است، اما همه وضعیت‌های واقعی را به‌سادگی پوشش نمی‌دهد؛ مثلاً ممکن است داده‌ای در دسترس نباشد یا سنجش قابل اعتماد نباشد.</p>
+  <div class="definition"><strong>نمادگذاری:</strong> برای کوتاه‌نویسی، گزاره‌ها را با حروفی مانند P و Q نشان می‌دهیم. مثلاً P: «مجوز تکنسین معتبر است» و Q: «اتاق برق برای ورود باز است».</div>
+</section>
+<section class="section" id="connectives">
+  <h2>۲. عملگرهای منطقی پایه</h2>
+  <p>عملگرهای منطقی گزاره‌ها را به هم پیوند می‌دهند و گزاره مرکب می‌سازند. در این درس پنج عملگر پرکاربرد را می‌شناسیم.</p>
+  <div class="table-wrap"><table class="compare"><thead><tr><th>عملگر</th><th>نماد</th><th>معنا</th><th>نمونه</th></tr></thead><tbody>
+    <tr><td>نقیض (NOT)</td><td>¬P</td><td>درست است اگر P نادرست باشد.</td><td>«مجوز معتبر نیست»</td></tr>
+    <tr><td>و (AND)</td><td>P ∧ Q</td><td>درست است اگر هر دو گزاره درست باشند.</td><td>«مجوز معتبر است و هویت تأیید شده است»</td></tr>
+    <tr><td>یا (OR)</td><td>P ∨ Q</td><td>درست است اگر دست‌کم یکی درست باشد.</td><td>«مجوز دائم یا مجوز موقت معتبر است»</td></tr>
+    <tr><td>اگر... آنگاه (IMPLIES)</td><td>P → Q</td><td>در منطق کلاسیک فقط وقتی نادرست است که P درست و Q نادرست باشد.</td><td>«اگر شرایط مجاز باشد، ورود مجاز است»</td></tr>
+    <tr><td>اگر و تنها اگر (IFF)</td><td>P ↔ Q</td><td>درست است اگر P و Q ارزش صدق یکسان داشته باشند.</td><td>«P شرط لازم و کافی Q است»</td></tr>
+  </tbody></table></div>
+  <h3>جدول صدق برای «و» و «یا»</h3>
+  <div class="table-wrap"><table class="compare"><thead><tr><th>P</th><th>Q</th><th>P ∧ Q</th><th>P ∨ Q</th></tr></thead><tbody><tr><td>درست</td><td>درست</td><td>درست</td><td>درست</td></tr><tr><td>درست</td><td>نادرست</td><td>نادرست</td><td>درست</td></tr><tr><td>نادرست</td><td>درست</td><td>نادرست</td><td>درست</td></tr><tr><td>نادرست</td><td>نادرست</td><td>نادرست</td><td>نادرست</td></tr></tbody></table></div>
+  <div class="note"><p>در منطق، «یا» معمولاً به معنای یا‌ی فراگیر است؛ یعنی اگر هر دو گزینه درست باشند، عبارت P ∨ Q نیز درست است. این معنا ممکن است با کاربرد روزمره «یا این یا آن» تفاوت داشته باشد.</p></div>
+</section>
+<section class="section" id="truth-validity">
+  <h2>۳. صدق، اعتبار و استلزام؛ سه مفهوم متفاوت</h2>
+  <p>این سه اصطلاح به هم مرتبط‌اند، اما مترادف نیستند. اشتباه گرفتن آن‌ها می‌تواند باعث شود یک استدلال ظاهراً منطقی را بیش از اندازه معتبر بدانیم.</p>
+  <div class="card"><h3>صدق (Truth)</h3><p>صدق ویژگی یک گزاره در یک تفسیر یا وضعیت مشخص است. مثلاً گزاره «شیر اصلی بسته است» با وضعیت واقعی شیر سنجیده می‌شود.</p></div>
+  <div class="card"><h3>اعتبار (Validity)</h3><p>اعتبار ویژگی ساختار یک استدلال است. استدلال معتبر است اگر محال باشد همه مقدمات درست و نتیجه نادرست باشد. اعتبار به‌تنهایی نمی‌گوید مقدمات واقعاً درست‌اند.</p></div>
+  <div class="card"><h3>استلزام منطقی (Logical Entailment)</h3><p>می‌گوییم مجموعه مقدمات، نتیجه‌ای را مستلزم می‌شود اگر در هر تفسیر ممکنی که همه مقدمات درست‌اند، نتیجه نیز درست باشد. به بیان ساده، با پذیرفتن مقدمات، نمی‌توان نتیجه را نادرست داشت.</p></div>
+  <div class="example"><div class="example-title">نمونه یک استدلال معتبر</div>
+    <p>مقدمه ۱: همه تجهیزاتی که قفل ایمنی فعال دارند، نباید وارد مدار شوند.</p>
+    <p>مقدمه ۲: تجهیز A قفل ایمنی فعال دارد.</p>
+    <p>نتیجه: تجهیز A نباید وارد مدار شود.</p>
+    <p>اگر دو مقدمه را بپذیریم، نتیجه به‌صورت منطقی از آن‌ها به دست می‌آید. اما در کاربرد واقعی باید جداگانه بررسی کنیم که آیا قفل واقعاً فعال است و قاعده برای این نوع تجهیز درست تعریف شده است یا نه.</p>
+  </div>
+  <div class="note"><p><strong>اصل کلیدی:</strong> استدلال معتبر از مقدمات نادرست، لزوماً نتیجه‌ای قابل اعتماد درباره جهان واقعی تولید نمی‌کند. اعتبار منطقی را با صحت داده و درستی مدل اشتباه نگیریم.</p></div>
+</section>
+<section class="section" id="inference">
+  <h2>۴. استنتاج؛ حرکت از مقدمات به نتیجه</h2>
+  <p><span class="term">استنتاج (Inference)</span> فرایند به‌دست‌آوردن نتیجه از یک یا چند مقدمه، با استفاده از قاعده‌ای مشخص است. یکی از الگوهای پایه، «وضع مقدم» یا <span class="term">Modus Ponens</span> است.</p>
+  <div class="mathline">P → Q &nbsp;&nbsp; , &nbsp;&nbsp; P &nbsp;&nbsp; ∴ Q</div>
+  <p>یعنی اگر «اگر P آنگاه Q» را داشته باشیم و P نیز برقرار باشد، می‌توانیم Q را نتیجه بگیریم.</p>
+  <div class="example"><div class="example-title">مثال: مجوز ورود به اتاق برق</div>
+    <p>P: مجوز فنی فرد معتبر است.</p><p>Q: شرط مجوز برای ورود برقرار است.</p>
+    <p>قاعده: اگر مجوز فنی معتبر باشد، شرط مجوز برای ورود برقرار است.</p>
+    <p>واقعیت ثبت‌شده: مجوز فنی این فرد معتبر است.</p>
+    <p><strong>نتیجه:</strong> شرط مجوز برای ورود برقرار است.</p>
+    <p class="small">توجه: این نتیجه فقط شرط مجوز را پوشش می‌دهد؛ ممکن است ورود به تأیید هویت، نبود وضعیت اضطراری یا شروط دیگری نیز وابسته باشد.</p>
+  </div>
+  <h3>یک خطای رایج: تأیید تالی</h3>
+  <p>از «اگر P آنگاه Q» و «Q برقرار است» نمی‌توان همیشه نتیجه گرفت P برقرار بوده است. ممکن است Q علت یا راه تحقق دیگری داشته باشد.</p>
+  <div class="mathline">P → Q &nbsp;&nbsp; , &nbsp;&nbsp; Q &nbsp;&nbsp; ⇏ P</div>
+  <p>مثلاً اگر «اگر باران ببارد، خیابان خیس می‌شود» و «خیابان خیس است»، نمی‌توان با قطعیت نتیجه گرفت باران باریده؛ شست‌وشوی خیابان نیز می‌تواند علت باشد.</p>
+</section>
+<section class="section" id="predicate">
+  <h2>۵. منطق محمولات؛ وقتی درباره اشیا و رابطه‌ها حرف می‌زنیم</h2>
+  <p>منطق گزاره‌ای با گزاره‌های کامل کار می‌کند؛ اما در بسیاری از مسائل می‌خواهیم درباره افراد، تجهیزات یا اشیا و ویژگی‌های مشترک آن‌ها صحبت کنیم. <span class="term">منطق محمولات (Predicate Logic)</span> امکان بیان اشیا، ویژگی‌ها، رابطه‌ها و کمیت‌گذارها را فراهم می‌کند.</p>
+  <p>دو کمیت‌گذار مهم عبارت‌اند از:</p>
+  <ul><li><strong>همگانی (∀):</strong> برای همه اعضای دامنه.</li><li><strong>وجودی (∃):</strong> دست‌کم یک عضو در دامنه وجود دارد.</li></ul>
+  <div class="example"><div class="example-title">مثال در حوزه تجهیزات</div>
+    <p>«همه پمپ‌های فعال باید شناسه تجهیز داشته باشند.»</p>
+    <div class="mathline">∀x (ActivePump(x) → HasAssetID(x))</div>
+    <p>«دست‌کم یک حسگر، دمای یاتاقان پمپ شماره ۲ را اندازه‌گیری می‌کند.»</p>
+    <div class="mathline">∃x (Sensor(x) ∧ Measures(x, BearingTemp(Pump2)))</div>
+    <p>نمادها شکل فشرده بیان هستند؛ دامنه متغیرها و معنای محمول‌ها باید دقیق تعریف شود. اگر دامنه x مشخص نباشد، جمله می‌تواند مبهم یا گمراه‌کننده شود.</p>
+  </div>
+  <details class="deep"><summary>مطالعه عمیق‌تر: چرا دامنه و تفسیر اهمیت دارند؟</summary><div class="inside">
+    <p>در منطق محمولات، دامنه (Domain) مجموعه اشیایی است که متغیرها می‌توانند به آن‌ها اشاره کنند. اگر دامنه فقط «پمپ‌های یک کارخانه» باشد، گزاره همگانی درباره همان پمپ‌هاست، نه همه پمپ‌های جهان.</p>
+    <p>همچنین باید تفسیر محمول‌ها روشن باشد: «فعال» بر اساس وضعیت لحظه‌ای است یا وضعیت ثبت‌شده در سامانه؟ «دارای شناسه» یعنی شناسه ثبت شده یا شناسه یکتا و معتبر؟ صورت منطقی دقیق بدون تعریف معنای اصطلاحات، مسئله را حل نمی‌کند.</p>
+  </div></details>
+</section>
+<section class="section" id="reasoning-methods">
+  <h2>۶. استنتاج پیشرو و پسرو</h2>
+  <p>وقتی سامانه مجموعه‌ای از واقعیت‌ها و قواعد دارد، باید تصمیم بگیرد از کجا شروع کند و چگونه قواعد را به کار ببرد. دو راهبرد شناخته‌شده، استنتاج پیشرو و پسرو هستند.</p>
+  <div class="card"><h3>استنتاج پیشرو (Forward Chaining)</h3><p>از واقعیت‌های موجود شروع می‌کند، قواعدی را که شرطشان برقرار است فعال می‌کند و نتیجه‌های تازه را به دست می‌آورد. این فرایند می‌تواند تا رسیدن به نتیجه‌های جدید یا نبود قاعده قابل اجرا ادامه پیدا کند.</p><p><strong>مناسب برای:</strong> موقعیت‌هایی که داده یا رویداد تازه وارد می‌شود و سامانه باید پیامدهای ممکن را بررسی کند؛ مانند پایش هشدارها.</p></div>
+  <div class="card"><h3>استنتاج پسرو (Backward Chaining)</h3><p>از یک هدف یا پرسش شروع می‌کند و بررسی می‌کند چه قواعد و واقعیت‌هایی می‌توانند آن را پشتیبانی کنند. سپس برای اثبات شرط‌های لازم به عقب برمی‌گردد.</p><p><strong>مناسب برای:</strong> پاسخ به پرسش مشخص؛ مانند «آیا این تجهیز باید برای بازرسی ارجاع شود؟»</p></div>
+  <div class="table-wrap"><table class="compare"><thead><tr><th>ویژگی</th><th>پیشرو</th><th>پسرو</th></tr></thead><tbody>
+    <tr><td>نقطه شروع</td><td>واقعیت‌های معلوم</td><td>هدف یا پرسش</td></tr>
+    <tr><td>جهت حرکت</td><td>از داده به نتیجه</td><td>از هدف به شرط‌های پشتیبان</td></tr>
+    <tr><td>پرسش اصلی</td><td>از این داده‌ها چه نتیجه‌هایی می‌توان گرفت؟</td><td>برای اثبات این هدف چه چیزهایی لازم است؟</td></tr>
+    <tr><td>کاربرد نمونه</td><td>فعال‌سازی هشدارهای مرتبط با داده تازه</td><td>بررسی یک فرضیه یا پاسخ مشخص</td></tr>
+  </tbody></table></div>
+  <h3>مثال زنجیره‌سازی ساده</h3>
+  <p>فرض کنید پایگاه دانش این واقعیت‌ها و قواعد را دارد:</p>
+  <ol><li>واقعیت: دمای یاتاقان پمپ A بالاتر از حد هشدار ثبت شده است.</li><li>قاعده ۱: اگر دمای یاتاقان بالا باشد، «نیاز به بررسی دما» نتیجه می‌شود.</li><li>قاعده ۲: اگر نیاز به بررسی دما وجود داشته باشد و حسگر معتبر باشد، «بازرسی تجهیز پیشنهاد می‌شود» نتیجه می‌شود.</li><li>واقعیت: اعتبار حسگر تأیید شده است.</li></ol>
+  <div class="diagram" role="img" aria-label="زنجیره استنتاج از داده حسگر تا پیشنهاد بازرسی">
+    <div class="diagram-row"><span class="node">دمای بالا</span><span class="arrow">← قاعده ۱ →</span><span class="node">نیاز به بررسی</span></div>
+    <p class="arrow">↓ قاعده ۲ همراه با اعتبار حسگر</p>
+    <div class="diagram-row"><span class="node">پیشنهاد بازرسی</span></div>
+    <p class="small">نتیجه، پیشنهاد بازرسی است؛ نه تشخیص قطعی خرابی.</p>
+  </div>
+  <p>در استنتاج پیشرو، سامانه از دمای بالا شروع می‌کند و به پیشنهاد بازرسی می‌رسد. در استنتاج پسرو، اگر پرسش «آیا بازرسی پیشنهاد می‌شود؟» مطرح شود، سامانه به عقب برمی‌گردد و بررسی می‌کند آیا نیاز به بررسی دما و اعتبار حسگر پشتیبانی می‌شوند.</p>
+</section>
+<section class="section" id="resolution">
+  <h2>۷. اثبات، زنجیره‌سازی و اصل Resolution در سطح مفهومی</h2>
+  <p>در سامانه‌های منطقی، گاهی لازم است نشان دهیم یک نتیجه از مجموعه‌ای از مقدمات به دست می‌آید. اثبات منطقی، زنجیره‌ای از گام‌های مجاز است که هر گام بر اساس قواعد استنتاج انجام می‌شود.</p>
+  <p><span class="term">Resolution</span> یا اصل حل، یکی از قواعد استنتاج مهم در منطق گزاره‌ای و منطق محمولاتِ صورت‌بندی‌شده است. در سطح مفهومی، دو بند دارای گزاره‌های مکمل می‌توانند ترکیب شوند و آن گزاره مکمل حذف شود.</p>
+  <div class="example"><div class="example-title">نمونه ساده اصل حل</div>
+    <div class="mathline">(P ∨ Q) &nbsp;&nbsp; , &nbsp;&nbsp; (¬P ∨ R)</div>
+    <div class="mathline">نتیجه: (Q ∨ R)</div>
+    <p>چون P و ¬P مکمل یکدیگرند، در ترکیب دو بند حذف می‌شوند و بند Q ∨ R باقی می‌ماند. این نمایش فقط برای فهم ایده است؛ اجرای ماشینی کامل به تبدیل فرمول‌ها و رعایت شرایط فنی نیاز دارد.</p>
+  </div>
+  <p>یکی از کاربردهای مهم Resolution، اثبات با برهان خلف است: برای بررسی اینکه آیا مقدمات، نتیجه‌ای را مستلزم می‌شوند، نقیض نتیجه را به مقدمات اضافه می‌کنیم و می‌کوشیم به تناقض برسیم. جزئیات الگوریتمی این روش در این درس فقط در حد آشنایی مفهومی مطرح می‌شود.</p>
+</section>
+<section class="section" id="knowledge-agent">
+  <h2>۸. عامل مبتنی بر دانش</h2>
+  <p><span class="term">عامل مبتنی بر دانش (Knowledge-Based Agent)</span> عاملی است که بخشی از اطلاعات خود را در یک پایگاه دانش نگه می‌دارد و برای انتخاب پاسخ یا عمل، از سازوکار استنتاج استفاده می‌کند.</p>
+  <div class="diagram" role="img" aria-label="چرخه ساده عامل مبتنی بر دانش">
+    <div class="diagram-row"><span class="node">دریافت مشاهده</span><span class="arrow">←</span><span class="node">به‌روزرسانی پایگاه دانش</span></div>
+    <p class="arrow">↓ پرس‌وجو و استنتاج</p>
+    <div class="diagram-row"><span class="node">انتخاب عمل یا پاسخ</span><span class="arrow">←</span><span class="node">ثبت نتیجه تازه</span></div>
+  </div>
+  <p>برای مثال، عامل می‌تواند مشاهده کند که یک حسگر هشدار داده است، واقعیت تازه را در پایگاه دانش ثبت کند، قواعد مرتبط را اجرا کند و پیشنهاد بررسی را به اپراتور نشان دهد. اما اگر حسگر خراب باشد یا قاعده ناقص تعریف شده باشد، نتیجه نیز ممکن است نامناسب شود.</p>
+  <div class="note"><p>داشتن پایگاه دانش و موتور استنتاج، سامانه را از خطا مصون نمی‌کند. منبع داده، زمان ثبت، دامنه اعتبار قواعد و امکان بازبینی انسانی باید روشن باشند.</p></div>
+</section>
+<section class="section" id="limits">
+  <h2>۹. محدودیت منطق کلاسیک در برابر ابهام و عدم‌قطعیت</h2>
+  <p>منطق کلاسیک برای صورت‌بندی دقیق و استنتاج معتبر قدرتمند است، اما بسیاری از موقعیت‌های واقعی با اطلاعات ناقص، اندازه‌گیری پرخطا، واژه‌های مبهم یا شواهد متعارض روبه‌رو هستند.</p>
+  <ul><li><strong>داده ناقص:</strong> ممکن است وضعیت یک حسگر هنوز دریافت نشده باشد. نبود داده، به‌خودی‌خود به معنای نادرست بودن گزاره نیست.</li><li><strong>عدم‌قطعیت:</strong> دمای غیرعادی می‌تواند احتمال خرابی را افزایش دهد، اما لزوماً آن را اثبات نمی‌کند.</li><li><strong>ابهام زبانی:</strong> واژه‌هایی مانند «زیاد»، «نزدیک» یا «مناسب» به معیار و زمینه نیاز دارند.</li><li><strong>تعارض دانش:</strong> ممکن است دو منبع معتبر ظاهراً اطلاعات ناسازگار ثبت کرده باشند؛ سامانه باید تعارض را آشکار کند، نه اینکه بی‌توضیح یکی را انتخاب کند.</li><li><strong>تغییر جهان:</strong> قاعده‌ای که دیروز درست بوده ممکن است با تغییر مقررات یا شرایط عملیاتی نیازمند بازنگری شود.</li></ul>
+  <div class="example"><div class="example-title">تفاوت «نادرست» با «نامعلوم»</div><p>اگر سامانه نمی‌داند مجوز یک فرد معتبر است یا نه، نباید خودکار نتیجه بگیرد مجوز نامعتبر است. وضعیت درست در این مرحله «نامعلوم» یا «نیازمند بررسی» است. منطق کلاسیک دوارزشی به‌تنهایی برای نمایش همه این حالت‌ها کافی نیست و باید سیاست داده ناقص یا روش‌های منطقی دیگر به‌کار گرفته شوند.</p></div>
+  <p>برای مدل‌سازی برخی از این مسائل می‌توان از منطق‌های چندارزشی، منطق فازی، استدلال احتمالاتی یا روش‌های دیگر استفاده کرد. این روش‌ها یکسان نیستند و هرکدام مسئله متفاوتی را هدف می‌گیرند؛ آشنایی با استدلال احتمالاتی در CLS-06 ادامه پیدا می‌کند.</p>
+</section>
+<section class="section" id="practice">
+  <h2>۱۰. تمرین کاربردی: طراحی زنجیره استنتاج برای مجوز ورود</h2>
+  <p>این تمرین به برنامه‌نویسی نیاز ندارد. هدف آن است که یک مسئله واقعی‌نما را به گزاره‌ها و قواعد روشن تبدیل کنید و مرز نتیجه منطقی و اطلاعات نامعلوم را تشخیص دهید.</p>
+  <div class="card">
+    <h3>صورت مسئله</h3>
+    <p>در یک مجموعه صنعتی، ورود به اتاق برق فقط در صورتی مجاز است که هویت فرد تأیید شده باشد، مجوز فنی او معتبر باشد و اتاق در وضعیت ممنوعیت ورود نباشد.</p>
+    <ol class="steps">
+      <li>سه گزاره اتمی تعریف کنید؛ برای نمونه: هویت تأیید شده، مجوز معتبر، ممنوعیت ورود فعال.</li>
+      <li>یک قاعده منطقی برای مجاز بودن ورود بنویسید.</li>
+      <li>برای یک فرد فرضی، مقادیر معلوم هر گزاره را تعیین کنید.</li>
+      <li>نتیجه را با استنتاج توضیح دهید؛ اگر یک داده نامعلوم است، آن را درست یا نادرست فرض نکنید.</li>
+      <li>یک محدودیت یا شرط تکمیلی را نام ببرید که در مدل ساده شما پوشش داده نشده است.</li>
+    </ol>
+    <h3>پاسخ نمونه</h3>
+    <p>P: هویت فرد تأیید شده است. Q: مجوز فنی معتبر است. R: ممنوعیت ورود فعال است. S: ورود مجاز است.</p>
+    <div class="mathline">(P ∧ Q ∧ ¬R) → S</div>
+    <p>اگر P و Q درست باشند و R نادرست باشد، با قاعده تعریف‌شده می‌توان S را نتیجه گرفت. اگر وضعیت R نامعلوم باشد، نمی‌توان ¬R را فرض کرد؛ بنابراین شرط کامل مجاز بودن ورود اثبات نشده است و پاسخ سامانه باید «نیازمند بررسی» باشد.</p>
+    <p>یک محدودیت مدل: ممکن است مجوز فرد معتبر باشد اما برای کار مشخص یا بازه زمانی موردنظر مجوز کافی نباشد. این موضوع باید در تعریف گزاره‌ها یا قواعد تکمیلی لحاظ شود.</p>
+  </div>
+  <h3>معیار ارزیابی پاسخ (۱۰ امتیاز)</h3>
+  <div class="table-wrap"><table class="compare"><thead><tr><th>معیار</th><th>امتیاز</th><th>نشانه پاسخ قابل قبول</th></tr></thead><tbody>
+    <tr><td>تعریف گزاره‌ها</td><td>۲</td><td>گزاره‌ها روشن، خبری و از نظر معنا قابل تشخیص‌اند.</td></tr>
+    <tr><td>صورت‌بندی قاعده</td><td>۲</td><td>شرط‌ها و نتیجه با عملگر مناسب بیان شده‌اند.</td></tr>
+    <tr><td>تحلیل استنتاج</td><td>۲</td><td>نتیجه از مقدمات پیروی می‌کند و گام‌ها توضیح داده شده‌اند.</td></tr>
+    <tr><td>تشخیص داده نامعلوم</td><td>۲</td><td>نبود داده با نادرست بودن گزاره اشتباه نشده است.</td></tr>
+    <tr><td>بیان محدودیت</td><td>۲</td><td>یک شرط واقعی یا کاستی مدل شناسایی شده است.</td></tr>
+  </tbody></table></div>
+  <p class="small">پاسخ‌های دیگر نیز در صورتی پذیرفتنی‌اند که گزاره‌ها دقیق تعریف شده باشند و نتیجه از مقدمات و قواعد اعلام‌شده پیروی کند.</p>
+</section>
+<section class="section" id="self-check">
+  <h2>۱۱. خودسنجی</h2>
+  <p>پاسخ دهید و سپس «بررسی پاسخ‌ها» را انتخاب کنید. برای هر پرسش، توضیح پاسخ درست نمایش داده می‌شود.</p>
+  <form id="quizForm">
+    <fieldset class="quiz-question"><legend>۱. کدام گزینه تعریف مناسب‌تری از گزاره است؟</legend>
+      <label class="option"><input type="radio" name="q1" value="a">هر جمله‌ای که در زبان گفته شود.</label>
+      <label class="option"><input type="radio" name="q1" value="b">جمله خبری‌ای که در تفسیر مشخص بتوان درست یا نادرست بودنش را سنجید.</label>
+      <label class="option"><input type="radio" name="q1" value="c">هر پرسش یا فرمانی که به رایانه داده شود.</label>
+    </fieldset>
+    <fieldset class="quiz-question"><legend>۲. یک استدلال معتبر چه ویژگی‌ای دارد؟</legend>
+      <label class="option"><input type="radio" name="q2" value="a">همه مقدمات آن حتماً در جهان واقعی درست‌اند.</label>
+      <label class="option"><input type="radio" name="q2" value="b">نتیجه آن همیشه محتمل‌تر از مقدمات است.</label>
+      <label class="option"><input type="radio" name="q2" value="c">ناممکن است مقدمات درست و نتیجه نادرست باشند.</label>
+    </fieldset>
+    <fieldset class="quiz-question"><legend>۳. از «اگر باران ببارد، خیابان خیس می‌شود» و «خیابان خیس است» چه نتیجه‌ای می‌توان گرفت؟</legend>
+      <label class="option"><input type="radio" name="q3" value="a">قطعاً باران باریده است.</label>
+      <label class="option"><input type="radio" name="q3" value="b">نمی‌توان فقط از این دو گزاره نتیجه گرفت که باران باریده است.</label>
+      <label class="option"><input type="radio" name="q3" value="c">باران هیچ‌وقت نمی‌تواند علت خیسی خیابان باشد.</label>
+    </fieldset>
+    <fieldset class="quiz-question"><legend>۴. استنتاج پسرو معمولاً از کجا آغاز می‌شود؟</legend>
+      <label class="option"><input type="radio" name="q4" value="a">از یک هدف یا پرسش که باید پشتیبانی آن بررسی شود.</label>
+      <label class="option"><input type="radio" name="q4" value="b">از همه داده‌های خام، بدون پرسش مشخص.</label>
+      <label class="option"><input type="radio" name="q4" value="c">از نتیجه‌ای که از قبل قطعی فرض شده است.</label>
+    </fieldset>
+    <fieldset class="quiz-question"><legend>۵. اگر اعتبار یک مجوز در سامانه ثبت نشده باشد، کدام برداشت دقیق‌تر است؟</legend>
+      <label class="option"><input type="radio" name="q5" value="a">مجوز حتماً نامعتبر است.</label>
+      <label class="option"><input type="radio" name="q5" value="b">مجوز حتماً معتبر است.</label>
+      <label class="option"><input type="radio" name="q5" value="c">وضعیت نامعلوم است و برای نتیجه‌گیری به اطلاعات بیشتری نیاز داریم.</label>
+    </fieldset>
+    <div class="actions"><button class="primary" type="submit">بررسی پاسخ‌ها</button><button class="secondary" type="reset">پاک کردن پاسخ‌ها</button></div>
+  </form>
+  <div id="quizResult" tabindex="-1" aria-live="polite"></div>
+</section>
+<section class="section" id="summary">
+  <h2>۱۲. جمع‌بندی</h2>
+  <ul>
+    <li>گزاره، جمله خبری‌ای است که در تفسیر مشخص ارزش صدق دارد.</li>
+    <li>صدق درباره گزاره، اعتبار درباره ساختار استدلال و استلزام درباره رابطه منطقی مقدمات و نتیجه است.</li>
+    <li>عملگرهای منطقی، گزاره‌های ساده را به عبارت‌های مرکب تبدیل می‌کنند.</li>
+    <li>منطق محمولات برای بیان اشیا، ویژگی‌ها، رابطه‌ها و کمیت‌گذارها به کار می‌رود.</li>
+    <li>استنتاج پیشرو از واقعیت‌های موجود به سوی نتیجه‌ها حرکت می‌کند؛ استنتاج پسرو از هدف به سوی شرط‌های لازم بازمی‌گردد.</li>
+    <li>منطق کلاسیک برای استنتاج دقیق مفید است، اما داده ناقص، ابهام و عدم‌قطعیت را به‌تنهایی حل نمی‌کند.</li>
+  </ul>
+  <div class="note"><p><strong>پرسش برای فکرکردن:</strong> در یک سامانه تصمیم‌یار صنعتی، کدام قواعد را می‌توان دقیق و قطعی نوشت و کدام تصمیم‌ها به داده احتمالی، زمینه عملیاتی یا قضاوت متخصص نیاز دارند؟</p></div>
+</section>
+<section class="section" id="sources">
+  <h2>۱۳. منابع برای مطالعه بیشتر</h2>
+  <ol>
+    <li>Russell, S. &amp; Norvig, P. <em>Artificial Intelligence: A Modern Approach</em>, 4th edition, Pearson, 2021. بخش‌های منطق، استنتاج و عامل‌های مبتنی بر دانش.</li>
+    <li>Berkeley CS188. <em>Introduction to Artificial Intelligence</em>. <a href="https://inst.eecs.berkeley.edu/~cs188/" target="_blank" rel="noopener noreferrer">صفحه رسمی درس و منابع</a>.</li>
+    <li>Stanford CS221. <em>Artificial Intelligence: Principles and Techniques</em>. <a href="https://stanford-cs221.github.io/" target="_blank" rel="noopener noreferrer">صفحه رسمی درس</a>.</li>
+    <li>Stanford Encyclopedia of Philosophy. <em>Classical Logic</em>. <a href="https://plato.stanford.edu/entries/logic-classical/" target="_blank" rel="noopener noreferrer">مطالعه مدخل</a>.</li>
+    <li>Open Logic Project. <em>Open Logic Text</em>. <a href="https://openlogicproject.org/" target="_blank" rel="noopener noreferrer">متن آموزشی منطق</a>.</li>
+  </ol>
+  <p class="small">منابع برای مطالعه تکمیلی معرفی شده‌اند. مثال‌های ورود به اتاق برق و تجهیزات، مثال‌های آموزشی فرضی‌اند و به مقررات یا سامانه واقعی مشخصی اشاره ندارند.</p>
+</section>
+<nav class="lesson-nav" aria-label="ادامه مسیر یادگیری">
+  <a href="symbolic-ai-knowledge-representation.html"><strong>درس پیشین: CLS-01</strong><span>هوش مصنوعی نمادین و بازنمایی دانش</span></a>
+  <div><strong>موضوع بعدی در نقشه: CLS-03</strong><span>جست‌وجو و روش‌های اکتشافی؛ هنوز منتشر نشده است.</span></div>
+</nav>
+</main>
+<footer><div class="container"><p><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong></p><p>آموزش علمی، واقع‌گرا و ساختاریافته هوش مصنوعی</p><p><a href="../index.html">مرکز آموزش</a> · <a href="index.html">قلمرو کلاسیک</a></p><p>ارتباط با مدرس: <a href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer">تلگرام مدرس</a></p></div></footer>
+<button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">فهرست درس</button>
+<nav class="index-panel" id="indexPanel" aria-label="فهرست بخش‌های درس" hidden>
+  <div class="index-head"><span>رفتن به بخش موردنظر</span><button class="close" id="indexClose" type="button">بستن</button></div>
+  <ul>
+    <li><a href="#start">هدف‌ها و شروع</a></li><li><a href="#propositions">گزاره چیست؟</a></li><li><a href="#connectives">عملگرهای منطقی</a></li><li><a href="#truth-validity">صدق، اعتبار و استلزام</a></li><li><a href="#inference">استنتاج</a></li><li><a href="#predicate">منطق محمولات</a></li><li><a href="#reasoning-methods">استنتاج پیشرو و پسرو</a></li><li><a href="#resolution">اثبات و Resolution</a></li><li><a href="#knowledge-agent">عامل مبتنی بر دانش</a></li><li><a href="#limits">محدودیت‌های منطق کلاسیک</a></li><li><a href="#practice">تمرین کاربردی</a></li><li><a href="#self-check">خودسنجی</a></li><li><a href="#summary">جمع‌بندی</a></li><li><a href="#sources">منابع</a></li>
+  </ul>
+</nav>
+<script>
+(function(){
+  'use strict';
+  const toggle=document.getElementById('indexToggle'),panel=document.getElementById('indexPanel'),close=document.getElementById('indexClose');
+  function setOpen(open,focus){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open&&focus){const first=panel.querySelector('a');if(first)first.focus()}if(!open&&focus)toggle.focus()}
+  toggle.addEventListener('click',()=>setOpen(panel.hidden,panel.hidden));
+  close.addEventListener('click',()=>setOpen(false,true));
+  panel.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false,false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setOpen(false,true)});
+  document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!toggle.contains(e.target))setOpen(false,false)});
+  const form=document.getElementById('quizForm'),result=document.getElementById('quizResult');
+  const qs=[
+    {n:'q1',a:'b',why:'گزاره جمله خبری‌ای است که در تفسیر مشخص بتوان ارزش صدق آن را تعیین کرد.'},
+    {n:'q2',a:'c',why:'اعتبار یعنی ناممکن است همه مقدمات درست و نتیجه نادرست باشند؛ این مفهوم، درستی واقعی مقدمات را تضمین نمی‌کند.'},
+    {n:'q3',a:'b',why:'این استنتاج، تأیید تالی است و معتبر نیست؛ خیسی خیابان می‌تواند علت دیگری داشته باشد.'},
+    {n:'q4',a:'a',why:'در استنتاج پسرو، سامانه از هدف یا پرسش آغاز می‌کند و شرط‌ها و واقعیت‌های پشتیبان آن را بررسی می‌کند.'},
+    {n:'q5',a:'c',why:'ثبت‌نشدن اطلاعات، به‌خودی‌خود اثبات نامعتبر بودن مجوز نیست؛ وضعیت در حال حاضر نامعلوم است.'}
+  ];
+  form.addEventListener('submit',e=>{
+    e.preventDefault();let score=0,unanswered=0;const list=document.createElement('ol');
+    qs.forEach((q,i)=>{
+      const chosen=form.querySelector('input[name="'+q.n+'"]:checked'),ok=!!chosen&&chosen.value===q.a;
+      if(!chosen)unanswered++;if(ok)score++;
+      const li=document.createElement('li'),strong=document.createElement('strong');
+      strong.textContent='پرسش '+(i+1)+' ـ '+(!chosen?'بی‌پاسخ':ok?'درست':'نیازمند بازبینی');
+      li.appendChild(strong);const p=document.createElement('p');p.textContent=q.why;li.appendChild(p);list.appendChild(li);
+    });
+    result.replaceChildren();const h=document.createElement('strong');h.textContent='نتیجه: '+score+' از ۵ پاسخ درست';result.appendChild(h);
+    const p=document.createElement('p');p.textContent=unanswered?'تعداد '+unanswered+' پرسش بی‌پاسخ مانده است. توضیح‌ها را برای یادگیری مرور کنید.':score===5?'همه پاسخ‌ها درست است؛ تمرین کاربردی را نیز انجام دهید.':'توضیح پاسخ‌ها را بخوانید و بخش‌های مرتبط درس را دوباره مرور کنید.';
+    result.appendChild(p);result.appendChild(list);result.style.display='block';result.focus();
+  });
+  form.addEventListener('reset',()=>{result.style.display='none';result.replaceChildren()});
+})();
+</script>
+</body>
+</html>
