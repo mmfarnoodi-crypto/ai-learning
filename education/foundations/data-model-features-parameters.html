@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="درس FND-05: آشنایی با داده، مجموعه‌داده، کلان‌داده، ویژگی، برچسب، مدل، پارامتر و فرایند آموزش و استنتاج در هوش مصنوعی.">
+<meta name="theme-color" content="#10243E">
+<link rel="canonical" href="https://mmfarnoodi-crypto.github.io/ai-learning/education/foundations/data-model-features-parameters.html">
+<title>داده، مدل، ویژگی و پارامتر | مبانی هوش مصنوعی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10243E;--navy2:#193A5A;--gold:#F4B400;--ink:#17191D;--text:#263445;--muted:#596779;--bg:#F4F6F9;--white:#fff;--border:#DDE3EA;--blue:#EDF3F8;--goldbg:#FFF7DF;--orangebg:#FFF3EA;--green:#176B4B;--greenbg:#EAF5EF;--radius:16px;--shadow:0 7px 24px rgba(16,36,62,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.95}
+a{color:#174F7A;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #A65A00;outline-offset:3px}
+.container{width:min(980px,calc(100% - 32px));margin:auto}
+.skip{position:absolute;top:-100px;right:12px;background:var(--gold);padding:8px 12px;z-index:99}
+.skip:focus{top:8px}
+.topbar{background:white;border-bottom:1px solid var(--border)}
+.nav{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--navy);text-decoration:none}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+.hero{background:linear-gradient(115deg,#10243E,#193A5A);border-bottom:4px solid var(--gold);color:white;padding:36px 0}
+.breadcrumb{font-size:12px;color:#E0E8F0}
+.breadcrumb a{color:#FFE08A}
+.eyebrow{color:#FFE08A;font-size:12px;font-weight:700}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.55;margin:8px 0}
+.hero p{max-width:790px;color:#E8EEF4}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:11px;border:1px solid #ffffff55;border-radius:30px;padding:4px 10px;background:#ffffff12}
+main{padding:28px 0 50px}
+.card,.section{background:white;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:18px;padding:22px}
+.kicker{color:#8A4B00;font-size:11px;font-weight:800}
+h2{font-size:21px;color:var(--navy);margin:0 0 12px}
+h3{font-size:17px;color:var(--navy);margin:22px 0 8px}
+h4{color:var(--navy);margin:16px 0 5px}
+p{margin:8px 0 13px}
+.muted,.small{color:var(--muted)}
+.small{font-size:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.box{background:var(--blue);border:1px solid #D6E2EC;border-radius:12px;padding:14px}
+.box.gold{background:var(--goldbg);border-color:#E9D99D}
+.box.orange{background:var(--orangebg);border-color:#F0D4C2}
+.box.green{background:var(--greenbg);border-color:#B9D9C8}
+.box strong{color:var(--navy)}
+.objectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0;list-style:none}
+.objectives li{background:#F7F9FB;border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:13px}
+.objectives li:before{content:'✓';color:var(--green);font-weight:800;margin-left:8px}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.toc a{background:#F7F9FB;border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-size:12px;text-decoration:none}
+.toc a:hover{background:var(--goldbg)}
+.diagram{border:1px solid var(--border);border-radius:14px;background:#FAFBFC;padding:18px;margin:16px 0}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center}
+.node{border:2px solid #8BA5BC;border-radius:12px;padding:12px;text-align:center;background:white}
+.node strong{color:var(--navy)}
+.callout{border-right:4px solid var(--gold);background:#FFF9E8;padding:12px 15px;border-radius:8px;margin:14px 0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}
+th,td{border:1px solid var(--border);padding:10px;text-align:right;vertical-align:top}
+th{background:var(--blue);color:var(--navy)}
+.formula{direction:ltr;text-align:center;background:#10243E;color:#F4F7FA;border-radius:12px;padding:15px;margin:14px 0;font:16px/1.8 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.quiz{background:#F7F9FB;border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0}
+.quiz fieldset{border:0;padding:0;margin:0 0 15px}
+.quiz legend{font-weight:700;color:var(--navy);margin-bottom:7px}
+.quiz label{display:block;padding:4px 0;font-size:14px}
+.quiz button{font:700 13px Vazirmatn;background:var(--navy);color:white;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+.feedback{display:none;background:var(--greenbg);border:1px solid #B9D9C8;border-radius:10px;padding:12px;margin-top:12px}
+.navcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.navcards a,.future{border:1px solid var(--border);background:#F7F9FB;border-radius:10px;padding:12px;text-decoration:none}
+.future{color:var(--muted)}
+footer{background:var(--navy);color:white;padding:24px 0;font-size:13px}
+footer a{color:#FFE08A}
+.index-toggle{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:1001;border:0;border-radius:999px;padding:10px 16px;background:var(--navy);color:white;box-shadow:0 5px 18px #10243e38;font:700 13px Vazirmatn;cursor:pointer}
+.index-panel{position:fixed;left:14px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:1000;width:min(350px,calc(100vw - 28px));max-height:65vh;overflow:auto;padding:14px;border:1px solid var(--border);border-radius:14px;background:white;box-shadow:0 8px 28px #10243e33}
+.index-panel[hidden]{display:none}
+.index-panel a{display:block;padding:7px 9px;margin:5px 0;border:1px solid var(--border);border-radius:7px;text-decoration:none;font-size:12px}
+.index-panel button{font:600 12px Vazirmatn;padding:5px 9px}
+@media(max-width:620px){.grid2,.objectives,.flow,.navcards,.toc{grid-template-columns:1fr}.card,.section{padding:17px}.nav{padding:8px 0}.index-toggle{left:10px;bottom:calc(10px + env(safe-area-inset-bottom))}.index-panel{left:10px;bottom:calc(62px + env(safe-area-inset-bottom));width:calc(100vw - 20px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main-content">رفتن به محتوای اصلی</a>
+<header class="topbar"><div class="container nav">
+<a class="brand" href="../../index.html">هوش مصنوعی؛ از افسانه تا واقعیت</a>
+<nav class="navlinks" aria-label="ناوبری اصلی"><a href="../index.html">مرکز آموزش</a><a href="index.html">قلمرو مبانی</a><a href="../../index.html">صفحه اصلی</a></nav>
+</div></header>
+
+<header class="hero"><div class="container">
+<div class="breadcrumb"><a href="../index.html">مرکز آموزش</a> ← <a href="index.html">مبانی و مفاهیم پایه</a> ← درس پنجم</div>
+<div class="eyebrow">FND-05 | مبانی و مفاهیم پایه</div>
+<h1>داده، مدل، ویژگی و پارامتر</h1>
+<p>مدل‌های هوش مصنوعی از کجا یاد می‌گیرند و وقتی می‌گوییم یک مدل آموزش دیده، دقیقاً چه اتفاقی افتاده است؟ در این درس با زبان ساده و مثال‌های روزمره، از داده و کلان‌داده تا مدل، پارامتر و پیش‌بینی را دنبال می‌کنیم.</p>
+<div class="chips"><span class="chip">سطح: مبتدی</span><span class="chip">زمان تقریبی: ۲۵ تا ۳۰ دقیقه</span><span class="chip">پیش‌نیاز: FND-03 و FND-04</span><span class="chip">شناسه: FND-05</span></div>
+</div></header>
+
+<main id="main-content" class="container">
+<section class="card" id="profile">
+<span class="kicker">شناسنامه درس</span><h2>در این درس چه یاد می‌گیریم؟</h2>
+<div class="grid2">
+<div class="box"><strong>جایگاه درس</strong><p>پنجمین مدخل قلمرو مبانی؛ پلی میان شناخت الگوریتم و ورود به مباحث یادگیری ماشین.</p></div>
+<div class="box"><strong>پیش‌نیاز واقعی</strong><p>آشنایی مقدماتی با رابطه AI، ML و DL و مفهوم الگوریتم. برای فهم این درس به برنامه‌نویسی یا ریاضی پیشرفته نیاز ندارید.</p></div>
+</div>
+<ul class="objectives">
+<li>تمایز داده، نمونه و مجموعه‌داده</li><li>درک مفهوم کلان‌داده و کاربردهای آن</li>
+<li>تشخیص ویژگی و برچسب در یک مسئله</li><li>توضیح ساده مفهوم مدل در یادگیری ماشین</li>
+<li>تمایز پارامتر و اَبَرپارامتر</li><li>آشنایی با آموزش و استنتاج</li>
+<li>شناخت نقش داده‌های آموزش، اعتبارسنجی و آزمون</li><li>درک محدودیت‌های ناشی از داده نامناسب</li>
+</ul>
+</section>
+
+<section class="card" id="toc"><span class="kicker">راهنمای مطالعه</span><h2>فهرست مطالب</h2>
+<nav class="toc" aria-label="فهرست مطالب">
+<a href="#data">۱. داده از کجا وارد ماجرا می‌شود؟</a><a href="#bigdata">۲. کلان‌داده؛ وقتی مقیاس مهم می‌شود</a>
+<a href="#features">۳. ویژگی و برچسب</a><a href="#model">۴. مدل چیست؟</a>
+<a href="#parameters">۵. پارامتر و اَبَرپارامتر</a><a href="#training">۶. آموزش مدل چگونه انجام می‌شود؟</a>
+<a href="#splits">۷. چرا داده‌ها را تقسیم می‌کنیم؟</a><a href="#inference">۸. آموزش و استنتاج</a>
+<a href="#limits">۹. مدل از داده چه چیزی یاد می‌گیرد؟</a><a href="#practice">۱۰. تمرین و خودسنجی</a>
+<a href="#summary">۱۱. جمع‌بندی و ادامه مسیر</a><a href="#sources">۱۲. منابع</a>
+</nav></section>
+
+<section class="section" id="data"><span class="kicker">بخش اول | نقطه شروع</span>
+<h2>۱. داده از کجا وارد ماجرا می‌شود؟</h2>
+<p>فرض کنید یک شرکت املاک می‌خواهد سامانه‌ای بسازد که قیمت تقریبی خانه‌ها را برآورد کند. کارشناس املاک برای چنین تخمینی معمولاً به مساحت، سن ساختمان، موقعیت، تعداد اتاق‌ها و وضعیت امکانات توجه می‌کند. اگر قرار باشد سامانه‌ای از تجربه معاملات قبلی الگو بگیرد، باید نمونه‌هایی از خانه‌ها و قیمت واقعی معامله آن‌ها را در اختیار داشته باشد.</p>
+<p>به بیان ساده، داده‌ها مواد اولیه‌ای هستند که سامانه برای شناخت الگوها از آن‌ها استفاده می‌کند. البته داده به‌تنهایی پاسخ مسئله نیست؛ باید بدانیم هر داده چه چیزی را توصیف می‌کند و قرار است چه نتیجه‌ای از آن بگیریم.</p>
+<h3>نمونه و مجموعه‌داده</h3>
+<p>هر مورد ثبت‌شده، یک <strong>نمونه (Sample)</strong> است. مثلاً اطلاعات یک واحد مسکونی مشخص، یک نمونه به شمار می‌آید. وقتی نمونه‌های زیادی را به شکلی سازمان‌یافته کنار هم قرار می‌دهیم، یک <strong>مجموعه‌داده (Dataset)</strong> تشکیل می‌شود.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>مساحت (مترمربع)</th><th>سن ساختمان</th><th>اتاق خواب</th><th>منطقه</th><th>قیمت معامله</th></tr></thead>
+<tbody>
+<tr><td>۸۰</td><td>۱۰ سال</td><td>۲</td><td>الف</td><td>۶ میلیارد</td></tr>
+<tr><td>۱۲۰</td><td>۵ سال</td><td>۳</td><td>ب</td><td>۱۰ میلیارد</td></tr>
+<tr><td>۶۵</td><td>۲۰ سال</td><td>۱</td><td>الف</td><td>۴ میلیارد</td></tr>
+<tr><td>۱۵۰</td><td>۳ سال</td><td>۳</td><td>ج</td><td>۱۵ میلیارد</td></tr>
+</tbody></table></div>
+<p class="small">این اعداد فرضی و صرفاً آموزشی‌اند؛ به بازار واقعی یا زمان مشخصی تعلق ندارند.</p>
+<p>این جدول فقط یک نمونه ساده از مجموعه‌داده است. در عمل، داده ممکن است به شکل جدول، متن، تصویر، صدا، ویدئو، داده حسگر یا ترکیبی از آن‌ها باشد.</p>
+<div class="callout"><strong>نکته:</strong> زیاد بودن داده لزوماً به معنای خوب بودن آن نیست. اطلاعات اشتباه، ناقص یا نامرتبط می‌توانند مدل را به نتیجه نادرست برسانند.</div>
+</section>
+
+<section class="section" id="bigdata"><span class="kicker">بخش دوم | مقیاس و تنوع داده</span>
+<h2>۲. کلان‌داده (Big Data)؛ وقتی مقیاس مهم می‌شود</h2>
+<p>حالا یک فروشگاه اینترنتی کوچک را با فروشگاهی در مقیاس جهانی مقایسه کنید. فروشگاه کوچک شاید روزانه چند صد سفارش ثبت کند. اما فروشگاهی بزرگ با میلیون‌ها مشتری، هر روز با اطلاعات جست‌وجو، بازدید کالا، سفارش، پرداخت، نظر کاربران و موجودی انبار روبه‌روست. نگهداری و تحلیل چنین داده‌هایی با ابزارهای معمولی ممکن است دشوار یا ناکارآمد شود.</p>
+<p><strong>کلان‌داده</strong> به مجموعه‌داده‌هایی گفته می‌شود که حجم، سرعت تولید یا تنوع آن‌ها چالش‌هایی ایجاد می‌کند که روش‌های سنتی ذخیره‌سازی و پردازش به‌سادگی از پس آن برنمی‌آیند. پس کلان‌داده فقط «یک فایل خیلی بزرگ» نیست؛ مقیاس و دشواری مدیریت و تحلیل آن اهمیت دارد.</p>
+<h3>پنج ویژگی شناخته‌شده کلان‌داده</h3>
+<p>برای توضیح کلان‌داده اغلب از پنج ویژگی یا پنج V صحبت می‌شود. این چارچوب یک ابزار توضیحی رایج است، نه یک قانون قطعی که همه پروژه‌ها دقیقاً باید هر پنج ویژگی را داشته باشند.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>ویژگی</th><th>اصطلاح</th><th>معنای ساده</th><th>نمونه</th></tr></thead>
+<tbody>
+<tr><td>حجم</td><td>Volume</td><td>مقدار بسیار زیاد اطلاعات</td><td>میلیون‌ها رکورد خرید</td></tr>
+<tr><td>سرعت</td><td>Velocity</td><td>سرعت تولید و ورود داده</td><td>جریان پیوسته داده حسگرها</td></tr>
+<tr><td>تنوع</td><td>Variety</td><td>قالب‌ها و شکل‌های متفاوت</td><td>متن، تصویر، صدا و عدد</td></tr>
+<tr><td>اعتبار و کیفیت</td><td>Veracity</td><td>میزان قابل اعتماد بودن داده</td><td>اطلاعات ناقص یا تکراری</td></tr>
+<tr><td>ارزش</td><td>Value</td><td>فایده‌ای که از تحلیل به دست می‌آید</td><td>کشف الگوی تقاضا</td></tr>
+</tbody></table></div>
+<h3>فروشگاه‌های اینترنتی چه استفاده‌ای می‌کنند؟</h3>
+<p>وقتی در فروشگاهی مانند <strong>Amazon</strong> محصولی را جست‌وجو می‌کنید، می‌بینید یا می‌خرید، این رویدادها می‌توانند بخشی از اطلاعاتی باشند که سامانه‌های آن برای تحلیل رفتار خرید و بهبود پیشنهادها به کار می‌گیرند. برای مثال، اگر مشتری به دوربین عکاسی علاقه نشان داده باشد، ممکن است کالاهای مرتبط مانند لنز یا سه‌پایه نیز به او پیشنهاد شوند.</p>
+<p>چنین پیشنهادهایی معمولاً با کمک سامانه‌های توصیه‌گر (Recommendation Systems) ساخته و رتبه‌بندی می‌شوند. این سامانه‌ها می‌توانند از سابقه تعامل کاربران، ویژگی کالاها و الگوهای رفتاری جمعی استفاده کنند. کلان‌داده در مقیاس و تنوع اطلاعات نقش دارد؛ اما خودِ کلان‌داده به‌تنهایی پیشنهاد تولید نمی‌کند. برای تحلیل و رتبه‌بندی، روش‌ها و مدل‌های محاسباتی نیز لازم‌اند.</p>
+<h3>شبکه‌های اجتماعی چه می‌کنند؟</h3>
+<p>در شبکه‌ای مانند <strong>Instagram</strong>، رویدادهایی از قبیل دنبال‌کردن حساب‌ها، پسندیدن یا فرستادن محتوا، جست‌وجو و تماشای ویدئو می‌توانند اطلاعاتی درباره علاقه‌ها و تعامل کاربران فراهم کنند. سامانه‌های رتبه‌بندی و پیشنهاد محتوا از مجموعه‌ای از نشانه‌ها و مدل‌ها برای انتخاب ترتیب نمایش استفاده می‌کنند. به همین دلیل، دو نفر ممکن است در بخش پیشنهادها یا خوراک خود محتوای یکسانی نبینند.</p>
+<p>این توضیح، تصویری کلی از کاربرد داده و سامانه‌های پیشنهاددهنده است؛ جزئیات الگوریتم‌های داخلی شرکت‌ها ممکن است تغییر کند و همه آن‌ها نیز عمومی نیست.</p>
+<h3>ارتباط کلان‌داده با مدل‌های مولد</h3>
+<p>مدل‌های زبانی بزرگ (Large Language Models یا LLMs) با مجموعه‌های بسیار بزرگی از داده‌های متنی آموزش می‌بینند. مدل‌های چندوجهی نیز ممکن است با ترکیبی از متن، تصویر، صوت و داده‌های دیگر آموزش داده شوند. در اینجا حجم و تنوع داده اهمیت دارد؛ اما بزرگ‌تر بودن مجموعه‌داده به‌تنهایی تضمین نمی‌کند مدل بهتر یا قابل اعتمادتر شود.</p>
+<p>کیفیت، تنوع، تناسب، پالایش، حذف داده‌های تکراری، حقوق استفاده از داده و حفاظت از حریم خصوصی نیز اهمیت دارند. داده فراوان اما نامناسب می‌تواند به یادگیری الگوهای نادرست یا بازتولید سوگیری‌ها کمک کند.</p>
+<div class="box gold"><strong>این سه مفهوم را یکی نگیریم</strong>
+<p><strong>کلان‌داده:</strong> مسئله مقیاس، تنوع و مدیریت داده‌هاست.</p>
+<p><strong>یادگیری ماشین:</strong> مجموعه‌ای از روش‌ها برای آموختن الگو از داده‌هاست.</p>
+<p><strong>هوش مصنوعی:</strong> حوزه گسترده‌تری است که روش‌های مختلفی برای ساخت سامانه‌های دارای قابلیت‌هایی مانند پیش‌بینی، ادراک، تصمیم‌گیری یا تولید محتوا را در بر می‌گیرد.</p>
+</div>
+<div class="callout"><strong>یادمان باشد:</strong> هر پروژه هوش مصنوعی به کلان‌داده نیاز ندارد. برای بعضی مسائل، مجموعه‌داده‌ای کوچک اما دقیق و متناسب، از انبوهی اطلاعات نامرتبط مفیدتر است.</div>
+</section>
+
+<section class="section" id="features"><span class="kicker">بخش سوم | توصیف نمونه‌ها</span>
+<h2>۳. ویژگی و برچسب چه هستند؟</h2>
+<p>در جدول خانه‌ها، مساحت، سن ساختمان، تعداد اتاق و منطقه، مشخصات هر خانه را توصیف می‌کنند. به هر یک از این مشخصه‌ها که برای تحلیل یا پیش‌بینی به کار می‌روند، <strong>ویژگی (Feature)</strong> می‌گوییم.</p>
+<p>اگر هدف ما پیش‌بینی قیمت خانه باشد، قیمت واقعی معامله همان چیزی است که می‌خواهیم مدل یاد بگیرد پیش‌بینی کند. در یادگیری نظارت‌شده (Supervised Learning)، به این پاسخِ ثبت‌شده <strong>برچسب (Label)</strong> می‌گویند.</p>
+<div class="grid2">
+<div class="box"><strong>ویژگی‌ها</strong><p>مساحت، سن ساختمان، تعداد اتاق و منطقه؛ اطلاعاتی که برای پیش‌بینی در اختیار مدل می‌گذاریم.</p></div>
+<div class="box"><strong>برچسب</strong><p>قیمت واقعی معامله؛ پاسخی که مدل در نمونه‌های آموزشی باید یاد بگیرد تخمین بزند.</p></div>
+</div>
+<h3>ویژگی‌ها همیشه عددی نیستند</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>ویژگی</th><th>نوع</th><th>نمونه</th></tr></thead>
+<tbody><tr><td>مساحت</td><td>عددی</td><td>۱۲۰ مترمربع</td></tr><tr><td>سن ساختمان</td><td>عددی</td><td>۸ سال</td></tr><tr><td>تعداد اتاق</td><td>شمارشی</td><td>۳</td></tr><tr><td>منطقه</td><td>دسته‌ای</td><td>منطقه الف</td></tr><tr><td>پارکینگ</td><td>دودویی</td><td>دارد / ندارد</td></tr></tbody>
+</table></div>
+<p>مدل‌های یادگیری ماشین معمولاً برای پردازش به نمایش عددی نیاز دارند. بنابراین ویژگی‌هایی مانند منطقه یا نوع خودرو باید با روش مناسب به نمایش عددی تبدیل شوند. این کار همیشه به معنی جایگزین‌کردن هر دسته با یک عدد دلخواه نیست؛ روش تبدیل باید با ماهیت داده سازگار باشد.</p>
+<p>برای نمونه، سه ویژگی عددی یک خانه را می‌توان به شکل یک بردار ویژگی (Feature Vector) نمایش داد:</p>
+<div class="formula">x = [120, 5, 3]</div>
+<p>این بردار می‌تواند به‌ترتیب نشان‌دهنده مساحت، سن ساختمان و تعداد اتاق باشد. در پروژه واقعی ممکن است ویژگی‌های بیشتری داشته باشیم و پیش از استفاده، لازم باشد کیفیت و تناسب آن‌ها را بررسی کنیم.</p>
+<div class="callout"><strong>یک تمایز مهم:</strong> هر اطلاعاتی که درباره یک نمونه داریم الزاماً ویژگی مناسبی نیست. ویژگی باید با مسئله ارتباط داشته باشد و هنگام استفاده از مدل نیز واقعاً در دسترس باشد. آماده‌سازی و انتخاب ویژگی‌ها در درس تخصصی‌تر ML-02 بررسی می‌شود.</div>
+</section>
+
+<section class="section" id="model"><span class="kicker">بخش چهارم | چیزی که از داده یاد می‌گیرد</span>
+<h2>۴. مدل (Model) چیست؟</h2>
+<p>داده‌ها به‌تنهایی قیمت خانه را پیش‌بینی نمی‌کنند. به ساختاری محاسباتی نیاز داریم که بتواند از نمونه‌های قبلی الگو بگیرد و آن الگوها را برای یک خانه جدید به کار ببرد. در یادگیری ماشین، به این ساختار یادگرفته‌شده <strong>مدل</strong> می‌گوییم.</p>
+<p>مدل، ورودی را دریافت می‌کند و بر اساس ساختار و مقادیری که در فرایند آموزش به دست آورده است، خروجی تولید می‌کند. در مثال ما، ورودی مشخصات خانه و خروجی قیمت تخمینی آن است.</p>
+<div class="diagram"><div class="flow">
+<div class="node"><strong>ورودی</strong><br><span class="small">ویژگی‌های خانه</span></div><div class="node"><strong>مدل</strong><br><span class="small">الگوی آموخته‌شده</span></div><div class="node"><strong>خروجی</strong><br><span class="small">قیمت تخمینی</span></div>
+</div></div>
+<p>در نمایش ریاضی ساده، می‌توان رابطه را چنین نوشت:</p>
+<div class="formula">ŷ = f(x; θ)</div>
+<ul><li><strong>x:</strong> ویژگی‌های ورودی</li><li><strong>f:</strong> ساختار یا تابع مدل</li><li><strong>θ:</strong> پارامترهای مدل</li><li><strong>ŷ:</strong> خروجی پیش‌بینی‌شده؛ نه لزوماً مقدار واقعی</li></ul>
+<p>مدل همیشه یک فرمول ساده و قابل خواندن برای انسان نیست. بعضی مدل‌ها ساده‌اند و بعضی دیگر، مانند شبکه‌های عصبی عمیق، از تعداد بسیار زیادی محاسبه و پارامتر تشکیل می‌شوند.</p>
+</section>
+
+<section class="section" id="parameters"><span class="kicker">بخش پنجم | تنظیمات درونی و بیرونی</span>
+<h2>۵. پارامتر و اَبَرپارامتر چه تفاوتی دارند؟</h2>
+<h3>پارامتر (Parameter)</h3>
+<p>پارامتر مقداری است که مدل در جریان آموزش آن را یاد می‌گیرد یا تنظیم می‌کند. برای مثال، یک مدل خطی ساده برای تخمین قیمت بر اساس مساحت را در نظر بگیرید:</p>
+<div class="formula">ŷ = w × x + b</div>
+<p>در این رابطه، x مساحت، w وزن یا ضریب و b مقدار ثابت یا بایاس است. مدل با استفاده از داده‌های آموزشی، مقادیر مناسبی برای w و b پیدا می‌کند. این دو مقدار پارامترهای مدل‌اند.</p>
+<h3>اَبَرپارامتر (Hyperparameter)</h3>
+<p>ابرپارامتر تنظیمی است که طراح یا فرایند انتخاب مدل برای هدایت آموزش تعیین می‌کند. نرخ یادگیری (Learning Rate)، اندازه دسته داده (Batch Size) و تعداد دوره‌های آموزش (Epochs) نمونه‌هایی از ابرپارامترها هستند. تعداد لایه‌های شبکه نیز از تنظیمات معماری مدل است که معمولاً پیش از آموزش تعیین می‌شود.</p>
+<div class="grid2">
+<div class="box green"><strong>پارامتر</strong><p>مدل آن را از راه فرایند یادگیری تنظیم می‌کند؛ مانند وزن‌ها و بایاس‌ها.</p></div>
+<div class="box gold"><strong>ابرپارامتر</strong><p>نحوه یا شرایط یادگیری را هدایت می‌کند؛ مانند نرخ یادگیری و اندازه دسته.</p></div>
+</div>
+<p>پس این دو را نباید به جای هم به کار ببریم: پارامتر بخشی از وضعیت آموخته‌شده مدل است؛ ابرپارامتر به انتخاب و تنظیم فرایند یادگیری مربوط می‌شود.</p>
+</section>
+
+<section class="section" id="training"><span class="kicker">بخش ششم | یادگیری از نمونه‌ها</span>
+<h2>۶. آموزش مدل چگونه انجام می‌شود؟</h2>
+<p>آموزش (Training) فرایندی است که طی آن مدل با استفاده از داده‌های آموزشی، پارامترهای خود را طوری تنظیم می‌کند که برای مسئله موردنظر خروجی مناسب‌تری تولید کند.</p>
+<p>فرض کنید مدل قیمت خانه‌ای را ۸ میلیارد تومان تخمین می‌زند، در حالی که قیمت ثبت‌شده آن ۱۰ میلیارد تومان است. اختلاف میان پیش‌بینی و مقدار واقعی را می‌توان با یک <strong>تابع خطا یا زیان (Loss Function)</strong> اندازه‌گیری کرد. الگوریتم آموزش سپس پارامترها را تغییر می‌دهد تا مقدار این خطا کاهش پیدا کند.</p>
+<div class="diagram">
+<div class="node"><strong>داده‌های آموزشی</strong><br><span class="small">ویژگی‌ها و پاسخ‌های واقعی</span></div>
+<div class="arrow">↓</div>
+<div class="node"><strong>مدل پیش‌بینی می‌کند</strong><br><span class="small">با پارامترهای فعلی</span></div>
+<div class="arrow">↓</div>
+<div class="node"><strong>محاسبه خطا</strong><br><span class="small">مقایسه پیش‌بینی با پاسخ واقعی</span></div>
+<div class="arrow">↓</div>
+<div class="node"><strong>به‌روزرسانی پارامترها</strong><br><span class="small">تلاش برای کاهش خطا</span></div>
+<div class="arrow">↻ تکرار فرایند آموزش</div>
+</div>
+<p>در بسیاری از مدل‌ها، روش‌هایی مانند گرادیان کاهشی (Gradient Descent) برای تغییر پارامترها به کار می‌روند. در این روش، مدل با توجه به تغییرات تابع خطا، پارامترها را گام‌به‌گام تنظیم می‌کند. در این درس نیازی به محاسبات مشتق نداریم؛ کافی است بدانیم آموزش فرایند تنظیم مدل بر اساس بازخورد خطاست.</p>
+</section>
+
+<section class="section" id="splits"><span class="kicker">بخش هفتم | سنجش عملکرد</span>
+<h2>۷. چرا داده‌ها را به چند بخش تقسیم می‌کنیم؟</h2>
+<p>اگر مدل فقط روی همان داده‌هایی خوب عمل کند که با آن‌ها آموزش دیده، هنوز نمی‌دانیم در برابر نمونه‌های تازه چه عملکردی خواهد داشت. برای بررسی این موضوع، مجموعه‌داده را معمولاً به چند بخش تقسیم می‌کنند:</p>
+<div class="grid2">
+<div class="box"><strong>داده آموزش (Training Data)</strong><p>برای یادگیری و تنظیم پارامترهای مدل استفاده می‌شود.</p></div>
+<div class="box"><strong>داده اعتبارسنجی (Validation Data)</strong><p>برای مقایسه مدل‌ها و انتخاب تنظیمات مناسب در جریان توسعه به کار می‌رود.</p></div>
+<div class="box"><strong>داده آزمون (Test Data)</strong><p>برای ارزیابی نهایی روی نمونه‌هایی که در آموزش و انتخاب تنظیمات استفاده نشده‌اند.</p></div>
+<div class="box gold"><strong>یک نمونه تقسیم</strong><p>۷۰٪ آموزش، ۱۵٪ اعتبارسنجی و ۱۵٪ آزمون؛ فقط یک مثال است و نسبت مناسب به مسئله و مقدار داده بستگی دارد.</p></div>
+</div>
+<h3>نشت داده (Data Leakage)</h3>
+<p>فرض کنید در مسئله پیش‌بینی قیمت خانه، اطلاعاتی از قیمت نهایی معامله به‌طور مستقیم یا غیرمستقیم در ویژگی‌های ورودی باقی بماند؛ در حالی که هنگام پیش‌بینی یک خانه جدید چنین اطلاعاتی در دسترس نیست. مدل ممکن است در ارزیابی ظاهراً بسیار خوب عمل کند، اما در استفاده واقعی شکست بخورد. این نوع ورود اطلاعات نامناسب به فرایند آموزش یا ارزیابی را نشت داده می‌نامند.</p>
+<p>داده آزمون باید تا ارزیابی نهایی از فرایند انتخاب و تنظیم مدل کنار نگه داشته شود؛ وگرنه دیگر تصویر بی‌طرفانه‌ای از عملکرد مدل ارائه نمی‌کند.</p>
+</section>
+
+<section class="section" id="inference"><span class="kicker">بخش هشتم | استفاده از مدل</span>
+<h2>۸. آموزش و استنتاج چه تفاوتی دارند؟</h2>
+<p><strong>آموزش</strong> مرحله‌ای است که مدل از داده‌ها الگو می‌آموزد و پارامترهایش تنظیم می‌شوند. <strong>استنتاج (Inference)</strong> زمانی است که مدل آموزش‌دیده، ورودی جدید دریافت می‌کند و خروجی می‌دهد.</p>
+<div class="grid2">
+<div class="box"><strong>هنگام آموزش</strong><p>مدل نمونه‌هایی از خانه‌ها را همراه با قیمت واقعی آن‌ها می‌بیند و پارامترهایش را تنظیم می‌کند.</p></div>
+<div class="box green"><strong>هنگام استنتاج</strong><p>مشخصات خانه‌ای تازه را دریافت می‌کند و قیمت احتمالی آن را تخمین می‌زند.</p></div>
+</div>
+<p>در این کاربرد، استنتاج به معنی استدلال انسانی نیست؛ منظور اجرای مدل آموزش‌دیده برای تولید خروجی است.</p>
+</section>
+
+<section class="section" id="limits"><span class="kicker">بخش نهم | واقع‌بینی درباره داده و مدل</span>
+<h2>۹. آیا مدل همیشه از داده‌هایش چیز درستی یاد می‌گیرد؟</h2>
+<p>خیر. مدل ممکن است الگوهای ناقص یا گمراه‌کننده یاد بگیرد. فرض کنید اطلاعات خانه‌ها فقط از محله‌های گران‌قیمت جمع‌آوری شده باشد. مدل در چنین شرایطی ممکن است برای محله‌های ارزان‌تر تخمین‌های ضعیفی ارائه کند. یا اگر داده‌ها مربوط به چند سال قبل باشند، تغییر شرایط اقتصادی می‌تواند رابطه‌های گذشته را کم‌اعتبار کند.</p>
+<ul>
+<li><strong>کیفیت:</strong> داده اشتباه، ناقص یا تکراری می‌تواند یادگیری را مختل کند.</li>
+<li><strong>نمایندگی:</strong> نمونه‌ها باید تا حد مناسبی تنوع دنیای واقعی را بازتاب دهند.</li>
+<li><strong>ارتباط:</strong> ویژگی‌ها باید با مسئله ارتباط معقول داشته باشند.</li>
+<li><strong>تغییر شرایط:</strong> الگوهای گذشته ممکن است با گذشت زمان تغییر کنند.</li>
+<li><strong>سوگیری:</strong> داده‌های نامتوازن یا بازتاب‌دهنده نابرابری‌های گذشته می‌توانند بر خروجی اثر بگذارند.</li>
+</ul>
+<div class="callout"><strong>نتیجه:</strong> مدل پیشرفته با داده نامناسب، الزاماً مدل قابل اعتمادی نیست. کیفیت داده، تناسب مدل و ارزیابی منصفانه باید کنار هم دیده شوند.</div>
+</section>
+
+<section class="section" id="practice"><span class="kicker">بخش دهم | تمرین و خودسنجی</span>
+<h2>۱۰. آموخته‌ها را به یک مسئله واقعی وصل کنید</h2>
+<h3>تمرین مستقل: پیش‌بینی خرابی موتور الکتریکی</h3>
+<p>فرض کنید کارخانه‌ای می‌خواهد با استفاده از اطلاعات ثبت‌شده، احتمال خرابی موتورهای الکتریکی را پیش‌بینی کند. برای هر موتور، دمای کار، میزان لرزش، ساعت کارکرد و جریان مصرفی ثبت شده است. پس از مدتی نیز مشخص می‌شود موتور سالم مانده یا خراب شده است.</p>
+<p>پیش از دیدن پاسخ، مشخص کنید:</p>
+<ol><li>یک نمونه در این مجموعه‌داده چیست؟</li><li>کدام اطلاعات ویژگی‌اند؟</li><li>برچسب کدام است؟</li><li>مدل پس از آموزش، برای موتور تازه چه کاری انجام می‌دهد؟</li><li>اگر نمونه‌های خرابی بسیار کمتر از نمونه‌های سلامت باشند، چه مشکلی ممکن است ایجاد شود؟</li></ol>
+<details class="box"><summary><strong>پاسخ تشریحی تمرین</strong></summary>
+<ol><li>اطلاعات ثبت‌شده مربوط به یک موتور مشخص، یک نمونه است.</li><li>دما، لرزش، ساعت کارکرد و جریان مصرفی ویژگی‌اند.</li><li>وضعیت سالم یا خراب بودن موتور، برچسب است.</li><li>مدل آموزش‌دیده اطلاعات موتور تازه را دریافت می‌کند و وضعیت یا احتمال خرابی آن را پیش‌بینی می‌کند.</li><li>عدم تعادل داده‌ها ممکن است باعث شود مدل در شناسایی خرابی‌ها ضعیف باشد؛ حتی اگر در مجموع درصد زیادی از پیش‌بینی‌هایش درست به نظر برسند.</li></ol>
+</details>
+<h3>خودسنجی</h3>
+<div class="quiz"><form id="quizForm">
+<fieldset><legend>۱. در مسئله پیش‌بینی قیمت خانه، قیمت واقعی معامله چه نقشی دارد؟</legend><label><input type="radio" name="q1" value="a"> ویژگی</label><label><input type="radio" name="q1" value="b"> برچسب</label><label><input type="radio" name="q1" value="c"> ابرپارامتر</label></fieldset>
+<fieldset><legend>۲. کدام مورد نمونه‌ای از پارامتر مدل است؟</legend><label><input type="radio" name="q2" value="a"> نرخ یادگیری</label><label><input type="radio" name="q2" value="b"> وزن یادگرفته‌شده مدل</label><label><input type="radio" name="q2" value="c"> تعداد داده‌های آزمون</label></fieldset>
+<fieldset><legend>۳. هدف داده آزمون چیست؟</legend><label><input type="radio" name="q3" value="a"> تنظیم مستقیم وزن‌ها</label><label><input type="radio" name="q3" value="b"> ارزیابی نهایی روی نمونه‌های کنارگذاشته‌شده</label><label><input type="radio" name="q3" value="c"> افزایش تعداد ویژگی‌ها</label></fieldset>
+<fieldset><legend>۴. کدام عبارت درباره کلان‌داده دقیق‌تر است؟</legend><label><input type="radio" name="q4" value="a"> هر مجموعه‌داده‌ای که در یک فایل ذخیره شده باشد</label><label><input type="radio" name="q4" value="b"> فقط داده‌های عددی بسیار بزرگ</label><label><input type="radio" name="q4" value="c"> داده‌هایی که حجم، سرعت یا تنوعشان چالش‌های مدیریتی و تحلیلی ایجاد می‌کند</label></fieldset>
+<button type="submit">بررسی پاسخ‌ها</button> <button type="reset" style="background:#596779">پاک‌کردن پاسخ‌ها</button>
+<div class="feedback" id="quizFeedback" role="status" aria-live="polite" tabindex="-1"></div>
+</form></div>
+</section>
+
+<section class="section" id="summary"><span class="kicker">بخش یازدهم | جمع‌بندی</span>
+<h2>۱۱. آنچه باید به خاطر بسپاریم</h2>
+<ul>
+<li>نمونه، یک مورد از اطلاعات است و مجموعه‌داده از چندین نمونه تشکیل می‌شود.</li>
+<li>کلان‌داده فقط به حجم زیاد محدود نیست؛ سرعت، تنوع، کیفیت و ارزش نیز در توصیف آن مطرح‌اند.</li>
+<li>ویژگی، مشخصه ورودی و برچسب، پاسخ مورد انتظار در یادگیری نظارت‌شده است.</li>
+<li>مدل ساختار محاسباتیِ آموخته‌شده‌ای است که می‌تواند برای پیش‌بینی یا وظیفه‌ای دیگر به کار رود.</li>
+<li>پارامترها در جریان آموزش تنظیم می‌شوند؛ ابرپارامترها فرایند یادگیری را هدایت می‌کنند.</li>
+<li>آموزش با استنتاج فرق دارد: اولی برای یادگیری و تنظیم مدل است و دومی برای استفاده از مدل آموزش‌دیده.</li>
+<li>عملکرد خوب روی داده‌های آموزش، به‌تنهایی تضمین‌کننده عملکرد خوب روی داده‌های تازه نیست.</li>
+</ul>
+<div class="callout"><strong>پیام اصلی درس:</strong> داده نقطه شروع یادگیری است، اما نتیجه قابل اعتماد به کیفیت داده، تعریف درست مسئله، انتخاب مدل مناسب و ارزیابی منصفانه وابسته است.</div>
+<h3>ادامه مسیر</h3>
+<p>در FND-06 با مفهوم عامل هوشمند، محیط و عقلانیت آشنا می‌شویم؛ یعنی بررسی می‌کنیم یک سامانه چگونه محیط را دریافت می‌کند، بر اساس هدف تصمیم می‌گیرد و عمل می‌کند.</p>
+<div class="navcards">
+<a href="algorithms-problem-solving.html"><strong>← بازگشت به FND-04</strong><br><span class="small">الگوریتم و حل مسئله</span></a>
+<div class="future"><strong>درس بعدی: FND-06</strong><br><span class="small">عامل هوشمند، محیط و عقلانیت | در حال تدوین</span></div>
+</div>
+<p class="small">برای مشاهده مسیر کامل مبانی، به صفحه قلمرو مبانی بازگردید.</p>
+</section>
+
+<section class="section" id="sources"><span class="kicker">بخش دوازدهم | منابع و مطالعه بیشتر</span>
+<h2>۱۲. منابع</h2>
+<ol>
+<li>Google for Developers, <em>Machine Learning Crash Course</em>. <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">دوره آموزشی یادگیری ماشین</a>.</li>
+<li>Google for Developers, <em>Machine Learning Glossary</em>. <a href="https://developers.google.com/machine-learning/glossary" target="_blank" rel="noopener noreferrer">واژه‌نامه یادگیری ماشین</a>.</li>
+<li>NIST, <em>Big Data Interoperability Framework</em>. <a href="https://www.nist.gov/itl/big-data" target="_blank" rel="noopener noreferrer">چارچوب و منابع NIST درباره کلان‌داده</a>.</li>
+<li>Amazon Science, <em>Personalization and Recommendation</em>. <a href="https://www.amazon.science/" target="_blank" rel="noopener noreferrer">پژوهش‌های علمی آمازون</a>.</li>
+<li>Meta Transparency Center. <a href="https://transparency.meta.com/" target="_blank" rel="noopener noreferrer">توضیحات متا درباره سامانه‌ها و شفافیت</a>.</li>
+<li>Russell, S. J., &amp; Norvig, P. <em>Artificial Intelligence: A Modern Approach</em>, 4th edition. Pearson, 2021.</li>
+</ol>
+<p class="small">منابع برای مطالعه تکمیلی معرفی شده‌اند. توضیح این درس مقدماتی است و جایگزین مطالعه منابع کامل یا مستندات فنی شرکت‌ها نیست.</p>
+<p class="small">آخرین بازبینی محتوایی: ۱ ژانویه ۲۰۲۷</p>
+</section>
+</main>
+
+<footer><div class="container">
+<p><strong>هوش مصنوعی؛ از افسانه تا واقعیت</strong></p>
+<p><a href="index.html">بازگشت به قلمرو مبانی</a> | <a href="../index.html">مرکز آموزش</a> | <a href="../../index.html">صفحه اصلی وب‌سایت</a></p>
+<p>ارتباط با مدرس: <a href="https://t.me/M_Farnood" target="_blank" rel="noopener noreferrer">تلگرام مدرس</a></p>
+</div></footer>
+
+<button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">فهرست درس</button>
+<nav class="index-panel" id="indexPanel" aria-label="فهرست شناور درس" hidden>
+<strong>رفتن به بخش</strong>
+<a href="#profile">شناسنامه و اهداف</a><a href="#data">داده و مجموعه‌داده</a><a href="#bigdata">کلان‌داده</a><a href="#features">ویژگی و برچسب</a><a href="#model">مدل</a><a href="#parameters">پارامتر و اَبَرپارامتر</a><a href="#training">آموزش مدل</a><a href="#splits">تقسیم داده و ارزیابی</a><a href="#inference">استنتاج</a><a href="#limits">محدودیت‌ها</a><a href="#practice">تمرین و خودسنجی</a><a href="#summary">جمع‌بندی</a><a href="#sources">منابع</a>
+<button type="button" id="indexClose">بستن فهرست</button>
+</nav>
+<script>
+(function(){
+const toggle=document.getElementById('indexToggle');
+const panel=document.getElementById('indexPanel');
+const close=document.getElementById('indexClose');
+function setOpen(open){
+ panel.hidden=!open;
+ toggle.setAttribute('aria-expanded',String(open));
+ if(open){const first=panel.querySelector('a');if(first)first.focus();}
+ else{toggle.focus();}
+}
+toggle.addEventListener('click',()=>setOpen(panel.hidden));
+close.addEventListener('click',()=>setOpen(false));
+panel.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setOpen(false)));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden)setOpen(false);});
+const form=document.getElementById('quizForm');
+const feedback=document.getElementById('quizFeedback');
+const answers={q1:'b',q2:'b',q3:'b',q4:'c'};
+const explanations={
+ q1:'قیمت واقعی پاسخ مورد انتظار است؛ بنابراین برچسب محسوب می‌شود.',
+ q2:'وزن‌های مدل در جریان آموزش تنظیم می‌شوند. نرخ یادگیری نمونه‌ای از اَبَرپارامتر است.',
+ q3:'داده آزمون برای ارزیابی نهایی روی نمونه‌هایی است که در آموزش و انتخاب تنظیمات به کار نرفته‌اند.',
+ q4:'کلان‌داده با چالش حجم، سرعت یا تنوع داده و مدیریت و تحلیل آن شناخته می‌شود.'
+};
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ let score=0,items='';
+ Object.keys(answers).forEach((key,index)=>{
+  const chosen=form.querySelector('input[name="'+key+'"]:checked');
+  const correct=chosen&&chosen.value===answers[key];
+  if(correct)score++;
+  items+='<li><strong>پرسش '+(index+1)+': '+(correct?'درست':'نیازمند بازبینی')+'</strong> — '+explanations[key]+'</li>';
+ });
+ feedback.innerHTML='<strong>نتیجه: '+score+' از ۴ پاسخ درست</strong><ol>'+items+'</ol>';
+ feedback.style.display='block';
+ feedback.focus();
+});
+form.addEventListener('reset',()=>{feedback.style.display='none';feedback.innerHTML='';});
+})();
+</script>
+</body>
+</html>
